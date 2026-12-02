@@ -1,0 +1,20 @@
+{
+ "stack_rate_unpinned": 21.5,
+ "half_life_unpinned_days": 0.98,
+ "half_life_pinned_days": 4.2,
+ "residual_without_engines": 1.0,
+ "container_comparable": false,
+ "groupsize_ratio_30k": 0.9179,
+ "unexplained_factor": 0.9369,
+ "tree_reclaimable_mib": 16.0,
+ "tree_hashed_mib": 42.0,
+ "inventory_total_gb": 90.93,
+ "inventory_reclaimable_gb": 56.29,
+ "fixture_reclaimable_gb": 12.86,
+ "second_model_need_gb": 15.69,
+ "aldermoor_installed_mib": null,
+ "observed_partial_installed_mib": 314.6,
+ "missing_distributions": [
+  "markdown"
+ ]
+}

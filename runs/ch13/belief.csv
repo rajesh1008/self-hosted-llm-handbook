@@ -1,0 +1,6 @@
+model,gb_read,ceiling,with_mlx_overhead,with_llamacpp_overhead,ratio
+3B dense,1.74,353,200,137,1.46
+8B dense,4.5,136,105,85,1.24
+Qwen3.6-35B-A3B (3B active + shared),1.69,364,203,138,1.47
+31B dense,17.27,36,33,31,1.08
+70B dense,39.38,16,15,15,1.03

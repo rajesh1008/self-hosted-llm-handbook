@@ -1,0 +1,184 @@
+{
+ "A": {
+  "resent": 174400,
+  "distinct": 11600
+ },
+ "B": {
+  "stable prefix, reasoning dropped": {
+   "uncached": 11579,
+   "t20_prefill": 0.13,
+   "t20_visible": 3.12,
+   "t1_prefill": 2.18,
+   "t2_prefill": 0.112
+  },
+  "stable prefix, reasoning kept": {
+   "uncached": 7380,
+   "t20_prefill": 0.03,
+   "t20_visible": 3.07,
+   "t1_prefill": 2.18,
+   "t2_prefill": 0.027
+  },
+  "time stamp at the top of the system prompt": {
+   "uncached": 176404,
+   "t20_prefill": 4.44,
+   "t20_visible": 7.44,
+   "t1_prefill": 2.18,
+   "t2_prefill": 2.29
+  },
+  "no prefix cache": {
+   "uncached": 176480,
+   "t20_prefill": 4.44,
+   "t20_visible": 7.44,
+   "t1_prefill": 2.18,
+   "t2_prefill": 2.291
+  }
+ },
+ "C": {
+  "keep all (no policy)": {
+   "over": 8,
+   "first_over": 33,
+   "misses": 0,
+   "uncached": 17499,
+   "prefill_s": 7.2,
+   "facts": {
+    "client is an EU client": true,
+    "documents are Restricted": true,
+    "manager marked transcript for the client file": true
+   }
+  },
+  "drop oldest pairs": {
+   "over": 0,
+   "first_over": null,
+   "misses": 8,
+   "uncached": 88019,
+   "prefill_s": 37.1,
+   "facts": {
+    "client is an EU client": false,
+    "documents are Restricted": false,
+    "manager marked transcript for the client file": true
+   }
+  },
+  "pin first pair + recent": {
+   "over": 0,
+   "first_over": null,
+   "misses": 8,
+   "uncached": 85659,
+   "prefill_s": 36.3,
+   "facts": {
+    "client is an EU client": true,
+    "documents are Restricted": false,
+    "manager marked transcript for the client file": true
+   }
+  },
+  "summary when history passes 6,000 (keep 6 pairs, 300-token summary)": {
+   "over": 0,
+   "first_over": null,
+   "misses": 2,
+   "uncached": 21143,
+   "prefill_s": 8.4,
+   "facts": {
+    "client is an EU client": true,
+    "documents are Restricted": true,
+    "manager marked transcript for the client file": true
+   }
+  },
+  "block drop to half the budget, first pair pinned": {
+   "over": 0,
+   "first_over": null,
+   "misses": 1,
+   "uncached": 21624,
+   "prefill_s": 8.8,
+   "facts": {
+    "client is an EU client": true,
+    "documents are Restricted": false,
+    "manager marked transcript for the client file": false
+   }
+  }
+ },
+ "D": {
+  "cpt_en": 3.36,
+  "cpt_hi": 2.51
+ },
+ "E": {
+  "naive_bad": 64,
+  "incremental_bad": 0,
+  "bytes": 2072,
+  "mss_lost": 59,
+  "mss_pieces": 400
+ },
+ "F": {
+  "rows": [
+   [
+    495,
+    0,
+    51,
+    15,
+    0.0151,
+    0.0761,
+    "stop"
+   ],
+   [
+    550,
+    495,
+    48,
+    15,
+    0.005,
+    0.0619,
+    "stop"
+   ],
+   [
+    602,
+    550,
+    31,
+    15,
+    0.0038,
+    0.0408,
+    "stop"
+   ],
+   [
+    632,
+    602,
+    29,
+    15,
+    0.0037,
+    0.0389,
+    "stop"
+   ],
+   [
+    664,
+    632,
+    28,
+    15,
+    0.0034,
+    0.0348,
+    "stop"
+   ]
+  ],
+  "cancel_generated": 21,
+  "cancel_noticed": true
+ },
+ "G": {
+  "220": {
+   "per_piece_ms": 50.0,
+   "coalesced_ms": 8.5
+  },
+  "2000": {
+   "per_piece_ms": 1366.6,
+   "coalesced_ms": 288.8
+  }
+ },
+ "H": {
+  "roundtrip": true,
+  "tamper": "refused",
+  "purged": 3
+ },
+ "I": {
+  "leak": true,
+  "isolated": true
+ },
+ "K": {
+  "one_slot": 33404,
+  "two_slots": 17358,
+  "cache16k_gb": 0.41
+ }
+}

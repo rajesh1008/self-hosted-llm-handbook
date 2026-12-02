@@ -1,0 +1,139 @@
+{
+  "scope": "synthetic two-page PDF, actual pinned CPU extraction, no OCR, no LLM",
+  "artifact": {
+    "schema": "reviewed-pdf-regions/1",
+    "pdf_sha256": "5853bd9ee9ab080171833ca95b1a2d00899771b69b3abbfb40672076cb60d5c1",
+    "extractor": "PyMuPDF==1.26.7",
+    "plan_sha256": "b3b61b3f304acc60a0f4027a302bcc58dec8833549c9921764f9baed081f95f5",
+    "regions": [
+      {
+        "ordinal": 0,
+        "page": 1,
+        "box": [
+          30,
+          30,
+          280,
+          180
+        ],
+        "kind": "text",
+        "content": "Travel policy, revision 2.\n\nSupervisor approval required.",
+        "content_sha256": "de547de4e5ac414cb04e4546b487321e264b2e7a868339b8089ee2ee949802ce"
+      },
+      {
+        "ordinal": 1,
+        "page": 1,
+        "box": [
+          310,
+          30,
+          570,
+          180
+        ],
+        "kind": "text",
+        "content": "Staff must retain a receipt.\n\nEffective 1 December 2026.",
+        "content_sha256": "d04c00ce1c861ceaaafe2a7dc2e90536ec4f5905dd1ef9055228c0c7701d408a"
+      },
+      {
+        "ordinal": 2,
+        "page": 2,
+        "box": [
+          30,
+          30,
+          570,
+          180
+        ],
+        "kind": "table",
+        "content": {
+          "cells": [
+            [
+              "Category",
+              "Limit (INR)"
+            ],
+            [
+              "Hotel",
+              "8000"
+            ],
+            [
+              "Taxi",
+              "1200"
+            ]
+          ],
+          "cell_boxes": [
+            [
+              [
+                40.0,
+                40.0,
+                260.0,
+                70.0
+              ],
+              [
+                260.0,
+                40.0,
+                550.0,
+                70.0
+              ]
+            ],
+            [
+              [
+                40.0,
+                70.0,
+                260.0,
+                100.0
+              ],
+              [
+                260.0,
+                70.0,
+                550.0,
+                100.0
+              ]
+            ],
+            [
+              [
+                40.0,
+                100.0,
+                260.0,
+                130.0
+              ],
+              [
+                260.0,
+                100.0,
+                550.0,
+                130.0
+              ]
+            ]
+          ]
+        },
+        "content_sha256": "c3ed63285fc3f9ba0bafebf9bfd92ebb33d1942e16add8ca8380ca90bc3bcfb5"
+      }
+    ],
+    "extraction_sha256": "908d09147c94735f3489453f14214cd6c5c637ec830f4b6926872a9dd794be6b"
+  },
+  "hotel": {
+    "extraction_sha256": "908d09147c94735f3489453f14214cd6c5c637ec830f4b6926872a9dd794be6b",
+    "region_sha256": "c3ed63285fc3f9ba0bafebf9bfd92ebb33d1942e16add8ca8380ca90bc3bcfb5",
+    "page": 2,
+    "row": 1,
+    "header": [
+      "Category",
+      "Limit (INR)"
+    ],
+    "values": [
+      "Hotel",
+      "8000"
+    ],
+    "boxes": [
+      [
+        40.0,
+        70.0,
+        260.0,
+        100.0
+      ],
+      [
+        260.0,
+        70.0,
+        550.0,
+        100.0
+      ]
+    ]
+  },
+  "verified": true
+}

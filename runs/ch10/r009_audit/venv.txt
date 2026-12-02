@@ -1,0 +1,10 @@
+pyvenv.cfg:
+  home = /usr/bin
+  include-system-site-packages = false
+  version = 3.13.5
+  executable = /opt/pyvenv/bin/python
+  command = /opt/pyvenv/bin/python -m venv --without-pip /tmp/shlh-venv-7yhz4but/v
+bin/python -> /usr/bin/python
+resolves to /usr/bin/python3.13
+regular-file bytes inside the venv: 14,528 (the interpreter itself is not copied)
+python inside the venv reports: version, in_venv = 3.13.5 True

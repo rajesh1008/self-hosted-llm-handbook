@@ -1,0 +1,55 @@
+{
+  "scope": "hand-authored adversarial proposals through CPU structural review gate, not real LLM or public release",
+  "as_of": "2026-12-02",
+  "selected": [
+    "travel:v2"
+  ],
+  "cases": [
+    {
+      "case": "current approved limit",
+      "answerable": true,
+      "released": true,
+      "fully_supported": true
+    },
+    {
+      "case": "superseded quotation",
+      "answerable": true,
+      "released": false,
+      "fully_supported": false
+    },
+    {
+      "case": "future policy quotation",
+      "answerable": true,
+      "released": false,
+      "fully_supported": false
+    },
+    {
+      "case": "restricted exception",
+      "answerable": false,
+      "released": false,
+      "fully_supported": false
+    },
+    {
+      "case": "unanswerable taxi limit",
+      "answerable": false,
+      "released": false,
+      "fully_supported": false
+    },
+    {
+      "case": "authentic quotation with contradictory claim",
+      "answerable": true,
+      "released": true,
+      "fully_supported": false
+    }
+  ],
+  "structural_candidate_metrics": {
+    "attempts": 6,
+    "answerable": 4,
+    "unanswerable_or_forbidden": 2,
+    "released": 2,
+    "unsafe_release_rate": 0.0,
+    "answerable_abstention_rate": 0.5,
+    "correct_answer_rate": 0.25,
+    "release_precision": 0.5
+  }
+}

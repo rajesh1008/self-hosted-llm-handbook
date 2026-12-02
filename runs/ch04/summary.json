@@ -1,0 +1,62 @@
+{
+ "verdicts": {
+  "cr_api_eu": [
+   "pass",
+   "fail",
+   "fail"
+  ],
+  "cr_dedicated_eu": [
+   "unknown",
+   "fail",
+   "unknown"
+  ],
+  "cr_partition_serverless": [
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "cr_selfhost_eu": [
+   "pass",
+   "pass",
+   "pass"
+  ],
+  "cr_eu_vendor_api": [
+   "pass",
+   "pass",
+   "fail"
+  ],
+  "tn_serverless": [
+   "unknown",
+   "not required",
+   "not required"
+  ],
+  "al_airgap_cluster": [
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "al_airgap_first_try": [
+   "unknown",
+   "unknown",
+   "fail"
+  ],
+  "al_partition_hints": [
+   "unknown",
+   "unknown",
+   "unknown"
+  ]
+ },
+ "eu_contracts_per_day": 114.29,
+ "cost_per_fallback_day_usd": 2857.1,
+ "exit_days": {
+  "closed_api": 45,
+  "open_no_standby": 24,
+  "open_standby": 4,
+  "api_prequalified": 3
+ },
+ "standby_selfhost_usd_month": 100.4,
+ "standby_euapi_usd_month": 159.5,
+ "full_move_usd_month": 1081.0,
+ "h100_tpp": 15831,
+ "h100_at_threshold": 758
+}

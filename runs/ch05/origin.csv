@@ -1,0 +1,43 @@
+policy,model,origin,licence,runtime,behaviour,continuity
+Saffron Ledger (no origin rule; client questionnaires may ask),gpt-oss-120b,pass,pass,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),gpt-oss-20b,pass,pass,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),gemma-4-31b,pass,pass,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),gemma-4-26b-a4b,pass,pass,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),gemma-4-e4b,pass,pass,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),qwen3.5-397b-a17b,pass,unknown,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),qwen3.6-35b-a3b,pass,pass,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),qwen3.8-27b,pass,pass,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),deepseek-v4-pro,pass,unknown,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),deepseek-v4-flash,pass,unknown,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),kimi-k3,pass,unknown,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),mistral-large-4,pass,unknown,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),nemotron-3-super,pass,unknown,test,test,price
+Saffron Ledger (no origin rule; client questionnaires may ask),sarvam-105b,pass,pass,test,test,price
+US federal civilian agency (illustration),gpt-oss-120b,pass,pass,test,test,price
+US federal civilian agency (illustration),gpt-oss-20b,pass,pass,test,test,price
+US federal civilian agency (illustration),gemma-4-31b,pass,pass,test,test,price
+US federal civilian agency (illustration),gemma-4-26b-a4b,pass,pass,test,test,price
+US federal civilian agency (illustration),gemma-4-e4b,pass,pass,test,test,price
+US federal civilian agency (illustration),qwen3.5-397b-a17b,pass,unknown,test,test,price
+US federal civilian agency (illustration),qwen3.6-35b-a3b,pass,pass,test,test,price
+US federal civilian agency (illustration),qwen3.8-27b,pass,pass,test,test,price
+US federal civilian agency (illustration),deepseek-v4-pro,fail,unknown,test,test,price
+US federal civilian agency (illustration),deepseek-v4-flash,fail,unknown,test,test,price
+US federal civilian agency (illustration),kimi-k3,pass,unknown,test,test,price
+US federal civilian agency (illustration),mistral-large-4,pass,unknown,test,test,price
+US federal civilian agency (illustration),nemotron-3-super,pass,unknown,test,test,price
+US federal civilian agency (illustration),sarvam-105b,pass,pass,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),gpt-oss-120b,pass,pass,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),gpt-oss-20b,pass,pass,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),gemma-4-31b,pass,pass,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),gemma-4-26b-a4b,pass,pass,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),gemma-4-e4b,pass,pass,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),qwen3.5-397b-a17b,pass,unknown,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),qwen3.6-35b-a3b,pass,pass,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),qwen3.8-27b,pass,pass,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),deepseek-v4-pro,pass,unknown,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),deepseek-v4-flash,pass,unknown,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),kimi-k3,pass,fail,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),mistral-large-4,pass,fail,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),nemotron-3-super,pass,fail,test,test,price
+Aldermoor (no origin rule; OSI licences only for the air gap),sarvam-105b,pass,pass,test,test,price

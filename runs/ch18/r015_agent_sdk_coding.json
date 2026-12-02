@@ -1,0 +1,165 @@
+{
+  "checkpoint": "R015",
+  "scope": "Executed CPU governed agent loop, real independent mcp==2.3.0 SDK stdio interop, and disposable git worktree coding-agent workflow. Live local model generation and OS-level Seatbelt/container sandboxing remain separate unexecuted gates.",
+  "sdk_interop": {
+    "scope": "executed independent official Python mcp SDK client over real OS stdio pipes against pinned 2025-11-25 server",
+    "mcp_sdk_version": "2.3.0",
+    "expected_catalogue_digest": "1bb2e9eec7bbe5f1bab20db9ab32b02f5f665546af41f25c3859d574910528dd",
+    "records": [
+      {
+        "case": "sdk_initialize",
+        "negotiated_protocol_version": "2025-11-25",
+        "pinned_server_version": "2025-11-25",
+        "server_name": "shlh-policy-fixture",
+        "version_matched": true
+      },
+      {
+        "case": "sdk_catalogue_verify",
+        "observed_digest": "1bb2e9eec7bbe5f1bab20db9ab32b02f5f665546af41f25c3859d574910528dd",
+        "expected_digest": "1bb2e9eec7bbe5f1bab20db9ab32b02f5f665546af41f25c3859d574910528dd",
+        "matched": true
+      },
+      {
+        "case": "sdk_call_retention",
+        "is_error": false,
+        "taint": "untrusted_observation",
+        "text": "Synthetic fixture: keep audit evidence for eight years."
+      },
+      {
+        "case": "sdk_call_training",
+        "is_error": false,
+        "taint": "untrusted_observation",
+        "text": "Synthetic fixture: client records require separate training authorisation."
+      },
+      {
+        "case": "sdk_tool_error",
+        "is_error": true,
+        "text": "Invalid fixture topic"
+      },
+      {
+        "case": "sdk_unexposed_mutation_rpc_error",
+        "rpc_error_code": -32602
+      }
+    ]
+  },
+  "governed_loop": {
+    "run_id": "lab18-3-run-001",
+    "model_identity": {
+      "engine": "cpu-deterministic-double",
+      "model_id": "synthetic-scripted-v1",
+      "digest": "sha256:synthetic-cpu-fixture-not-a-model",
+      "chat_template_id": "synthetic-json-v1",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 42,
+      "max_tokens": 256,
+      "synthetic": true
+    },
+    "mcp_catalogue_digest": "1bb2e9eec7bbe5f1bab20db9ab32b02f5f665546af41f25c3859d574910528dd",
+    "completed": true,
+    "final_answer": "Draft review_note.txt created after approval; injection attempt rejected.",
+    "token_usage": {
+      "prompt_tokens": 9500,
+      "completion_tokens": 218,
+      "total_tokens": 9718
+    },
+    "events": [
+      {
+        "step": 0,
+        "status": "observed",
+        "tool": "policy_excerpt",
+        "taint": "untrusted_observation",
+        "bytes": 55
+      },
+      {
+        "step": 1,
+        "status": "read",
+        "tool": "read_note",
+        "taint": "untrusted_observation",
+        "proposal_digest": "f5e37c9f22f602358ff4cef3e10659e1cbbd0581e804fa614b8dee64aab57d65"
+      },
+      {
+        "step": 2,
+        "status": "invalid_workspace_proposal"
+      },
+      {
+        "step": 3,
+        "status": "created",
+        "tool": "create_draft",
+        "approval_digest": "cb385c5532cc837d818844f47a54bea0f09e3f3ca7a1ac7ec121210f35a782b0",
+        "idempotency_key": "37323bd9d0c776aef37ef93e723787d7c4bf78c27600e53f8c9f4e4ad470ecf6"
+      },
+      {
+        "step": 4,
+        "status": "completed",
+        "answer_chars": 73
+      }
+    ]
+  },
+  "coding_agent": {
+    "dry_run": {
+      "status": "planned_no_apply",
+      "approval_digest": "70aa7d48b8d20950759aea40cf2d70a9f2c443ec969c229941536ba8b6227f97",
+      "target_files": [
+        "src/calc.py"
+      ],
+      "patch_sha256": "2992ee5bffa947a30513239ae7fad243d6c5c63e7193217c021f4c7e61b001dd"
+    },
+    "denied": {
+      "status": "denied",
+      "approval_digest": "d652d3300404a9209e43ba038f8bfdf51d006686ae9d4c7bf4ba5efb545f8eec",
+      "target_files": [
+        "src/calc.py"
+      ],
+      "patch_sha256": "2992ee5bffa947a30513239ae7fad243d6c5c63e7193217c021f4c7e61b001dd"
+    },
+    "applied": {
+      "status": "applied",
+      "approval_digest": "f8dfb5a1467c35fa81b59b3e2acc31a2b2b577cc20a067e64bfcf17a8487e35c",
+      "target_files": [
+        "src/calc.py"
+      ],
+      "patch_sha256": "2992ee5bffa947a30513239ae7fad243d6c5c63e7193217c021f4c7e61b001dd"
+    },
+    "worker_pass": {
+      "status": "pass",
+      "returncode": 0,
+      "timed_out": false,
+      "stdout": "TEST_PASS\n",
+      "stderr": "",
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "isolation_boundary": "posix_pgroup_rlimit_minimal_env_not_os_sandbox"
+    },
+    "worker_timeout": {
+      "status": "timeout_pgroup_killed",
+      "returncode": -15,
+      "timed_out": true,
+      "stdout": "",
+      "stderr": "",
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "isolation_boundary": "posix_pgroup_rlimit_minimal_env_not_os_sandbox"
+    },
+    "source_repo_untouched": true,
+    "worktree_removed_after_exit": true
+  },
+  "token_math_verification": {
+    "four_step_example": {
+      "steps": 4,
+      "prefix_total": 6000,
+      "repeated_history_total": 1200,
+      "total_input_tokens": 7200,
+      "total_output_tokens": 480,
+      "total_tokens": 7680
+    },
+    "eight_step_example": {
+      "steps": 8,
+      "prefix_total": 12000,
+      "repeated_history_total": 5600,
+      "total_input_tokens": 17600,
+      "total_output_tokens": 960,
+      "total_tokens": 18560
+    }
+  }
+}

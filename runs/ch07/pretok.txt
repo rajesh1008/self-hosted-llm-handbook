@@ -1,0 +1,15 @@
+'Please reply to the tax notice within 15 days.': 46 code points, 46 UTF-8 bytes, 11 pieces
+   'Please' | ' reply' | ' to' | ' the' | ' tax' | ' notice' | ' within' | ' ' | '15' | ' days' | '.'
+'कृपया 15 दिनों के भीतर कर नोटिस का उत्तर दें।': 45 code points, 113 UTF-8 bytes, 12 pieces
+   'कृपया' | ' ' | '15' | ' दिनों' | ' के' | ' भीतर' | ' कर' | ' नोटिस' | ' का' | ' उत्तर' | ' दें' | '।'
+'Rs 1,24,500.00': 14 code points, 14 UTF-8 bytes, 9 pieces
+   'Rs' | ' ' | '1' | ',' | '24' | ',' | '500' | '.' | '00'
+'Rs 124,500.00': 13 code points, 13 UTF-8 bytes, 7 pieces
+   'Rs' | ' ' | '124' | ',' | '500' | '.' | '00'
+'2026': 4 code points, 4 UTF-8 bytes, 2 pieces
+   '202' | '6'
+'27KQPRT4821M1Z8': 15 code points, 15 UTF-8 bytes, 8 pieces
+   '27' | 'KQPRT' | '482' | '1' | 'M' | '1' | 'Z' | '8'
+'tax': code points ['0x74', '0x61', '0x78'], bytes [116, 97, 120]
+'कर': code points ['0x915', '0x930'], bytes [224, 164, 149, 224, 164, 176]
+'नोटिस': code points ['0x928', '0x94b', '0x91f', '0x93f', '0x938'], bytes [224, 164, 168, 224, 165, 139, 224, 164, 159, 224, 164, 191, 224, 164, 184]

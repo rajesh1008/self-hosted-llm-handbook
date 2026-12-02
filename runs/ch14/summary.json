@@ -1,0 +1,51 @@
+{
+ "defaults_kept": {
+  "Ollama Modelfile": 4,
+  "llama-server CLI": 5,
+  "vLLM SamplingParams": 12,
+  "mlx_lm.server": 1,
+  "Qwen3 card, non-thinking": 2
+ },
+ "order_T2_minp_kept": {
+  "llama.cpp": 3,
+  "temperature-first": 5
+ },
+ "copy_bad": {
+  "1.0": 6,
+  "1.15": 29
+ },
+ "copy_digit_err": [
+  0.0014,
+  0.0121
+ ],
+ "seeded_flip": 0.01615,
+ "div_identical": {
+  "2": 22,
+  "4": 26,
+  "8": 25
+ },
+ "div_median": {
+  "2": 61,
+  "4": 56,
+  "8": 64
+ },
+ "q": 0.0056,
+ "ties": 0.0115,
+ "bi_ratio": 1.615,
+ "retained_reasoning": 36000,
+ "conf0": {
+  "fraction": 0.8,
+  "percent": 0.03
+ },
+ "v1_triage_fails": [
+  "R1 explicit sampler",
+  "R4 reasoning set",
+  "R5 output budget",
+  "R7 prompt matches schema",
+  "R7 prompt matches schema"
+ ],
+ "v2_fingerprints": {
+  "saffron/triage:v2": "efd01329ce67d24d",
+  "saffron/drafter:v2": "f30af836228cbbfc"
+ }
+}

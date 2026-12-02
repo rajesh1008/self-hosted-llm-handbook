@@ -1,0 +1,9 @@
+component,usd
+uncached input,33124.84
+cached input,3955.02
+visible output,11887.85
+reasoning,17248.79
+purpose:evaluation,2970.8
+purpose:guardrail,16.88
+purpose:retry,629.57
+audio,2160.0

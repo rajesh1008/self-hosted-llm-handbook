@@ -1,0 +1,59 @@
+Tax-notice triage
+  [pass   ] Keep the mid-tier API (mode 6)
+      residency         pass    firm policy: contracted processor, any approved region, zero retention (case)
+      licence_modality  pass    text task; current vendor terms
+      capability        pass    incumbent
+  [unknown] Managed serverless open-weight (gpt-oss-120B) (mode 5a)
+      residency         pass    firm policy: contracted processor, any approved region, zero retention (case)
+      licence_modality  pass    Apache 2.0, text model (S-0026)
+      retention         unknown zero retention must be written into the chosen provider's contract
+      capability        unknown golden set with deadline-notice recall test (Chapter 29)
+  [unknown] Managed dedicated open-weight endpoint (mode 5b)
+      residency         pass    firm policy: contracted processor, any approved region, zero retention (case)
+      licence_modality  pass    Apache 2.0
+      capability        unknown golden set (Chapter 29)
+  [unknown] Self-operated on a rented GPU (mode 3)
+      residency         pass    firm policy: contracted processor, any approved region, zero retention (case)
+      licence_modality  pass    Apache 2.0
+      capability        unknown golden set (Chapter 29)
+
+Invoice extraction
+  [pass   ] Keep the mid-tier vision API (mode 6)
+      residency         pass    firm policy: contracted processor, approved region, zero retention (case)
+      licence_modality  pass    incumbent reads images
+      capability        pass    incumbent
+  [unknown] Managed serverless open vision model (price proxy) (mode 5a)
+      residency         pass    firm policy: contracted processor, approved region, zero retention (case)
+      licence_modality  unknown gpt-oss is text-only (S-0026); no open vision-language model shortlisted or priced yet (Chapter 34)
+      retention         unknown zero retention in contract
+      capability        unknown field-level golden set (Chapter 29)
+  [unknown] Managed dedicated open vision model (mode 5b)
+      residency         pass    firm policy: contracted processor, approved region, zero retention (case)
+      licence_modality  unknown gpt-oss is text-only (S-0026); no open vision-language model shortlisted or priced yet (Chapter 34)
+      capability        unknown field-level golden set
+  [unknown] Self-operated vision model on a rented GPU (mode 3)
+      residency         pass    firm policy: contracted processor, approved region, zero retention (case)
+      licence_modality  unknown gpt-oss is text-only (S-0026); no open vision-language model shortlisted or priced yet (Chapter 34)
+      capability        unknown field-level golden set
+
+Contract review
+  [pass   ] Keep the frontier API with EU processing (mode 6)
+      residency         pass    vendor contract covers EU processing for EU clients (case)
+      licence_modality  pass    incumbent
+      review            pass    every output reviewed by a qualified person before use (firm policy, case)
+      capability        pass    incumbent
+  [fail   ] Managed serverless open-weight, shared US pool (mode 5a)
+      residency         fail    about 40% of contracts are EU clients' and must be processed in the EU; the priced plan offers no EU-only pool (case)
+      licence_modality  pass    Apache 2.0
+      review            pass    every output reviewed by a qualified person before use (firm policy, case)
+      capability        unknown clause-level golden set
+  [unknown] Managed dedicated endpoint in an EU region (mode 5b)
+      residency         unknown EU-region dedicated capacity for the chosen model not yet confirmed (Chapter 4)
+      licence_modality  pass    Apache 2.0
+      review            pass    every output reviewed by a qualified person before use (firm policy, case)
+      capability        unknown clause-level golden set
+  [unknown] Self-operated large model on a rented EU GPU (mode 3)
+      residency         pass    EU-region rental
+      licence_modality  pass    Apache 2.0
+      review            pass    every output reviewed by a qualified person before use (firm policy, case)
+      capability        unknown clause-level golden set

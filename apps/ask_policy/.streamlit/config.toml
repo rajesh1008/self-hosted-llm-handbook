@@ -1,0 +1,9 @@
+# Streamlit settings for a private, single-user tool (Chapter 15).
+[server]
+address = "127.0.0.1"        # listen on this machine only; the documented default is unset
+port = 8501
+headless = true              # do not open a browser on start
+enableXsrfProtection = true  # the documented default, written down so a change shows in review
+
+[browser]
+gatherUsageStats = false     # the documented default is true: "Whether to send usage statistics to Streamlit."

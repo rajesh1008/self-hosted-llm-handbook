@@ -1,0 +1,29 @@
+interpreter 3.13.18 at /usr/local/bin/python3; in_venv False
+platform Linux-6.18.44-fc-v880-x86_64-with-glibc2.39
+uv: uv 0.11.32 (x86_64-unknown-linux-gnu)
+sw_vers: not available; brew: not available; ollama: not available
+  numpy       2.5.3    wheel cp313-cp313-manylinux_2_27_x86_64,cp313-cp313-manylinux_2_28_x86_64
+  scipy       1.18.1   wheel cp313-cp313-manylinux_2_27_x86_64,cp313-cp313-manylinux_2_28_x86_64
+  pandas      3.0.5    wheel cp313-cp313-manylinux_2_24_x86_64,cp313-cp313-manylinux_2_28_x86_64
+  matplotlib  3.11.2   wheel cp313-cp313-manylinux_2_17_x86_64,cp313-cp313-manylinux2014_x86_64
+  lxml        6.1.3    wheel cp313-cp313-manylinux_2_26_x86_64,cp313-cp313-manylinux_2_28_x86_64
+  jinja2      3.1.6    wheel py3-none-any
+              shadowed copy 3.1.6 at /usr/local/lib/python3.13/site-packages/jinja2-3.1.6.dist-info
+  markdown    3.11     wheel py3-none-any
+  pyyaml      6.0.3    wheel cp313-cp313-manylinux_2_17_x86_64,cp313-cp313-manylinux2014_x86_64,cp313-cp313-manylinux_2_28_x86_64
+              shadowed copy 6.0.3 at /usr/local/lib/python3.13/site-packages/pyyaml-6.0.3.dist-info
+              shadowed copy 6.0.1 at /usr/lib/python3/dist-packages/PyYAML-6.0.1.dist-info
+  pytest      9.1.1    wheel py3-none-any
+lock check: 2 differences; comparable = True
+  shadowed Python packages / jinja2: lock 3.1.6 found 3.1.6 at /usr/local/lib/python3.13/site-packages/jinja2-3.1.6.dist-info
+  shadowed Python packages / pyyaml: lock 6.0.3 found 6.0.3 at /usr/local/lib/python3.13/site-packages/pyyaml-6.0.3.dist-info; 6.0.1 at /usr/lib/python3/dist-packages/PyYAML-6.0.1.dist-info
+$ uv lock --offline   (exit 1)
+    Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+    × No solution found when resolving dependencies:
+    ╰─▶ Because jinja2 was not found in the cache and your project depends on
+    jinja2==3.1.6, we can conclude that your project's requirements are
+$ uv sync --locked --offline   (exit 2)
+    Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+    Creating virtual environment at: .venv
+    error: Unable to find lockfile at `uv.lock`, but `--locked` was provided. To create a lockfile, run `uv lock` or `uv sync` without the flag.
+latest uv in the changelog read on 28 Nov 2026: 0.13.9 (17 Nov 2026)

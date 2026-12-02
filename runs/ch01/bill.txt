@@ -1,0 +1,30 @@
+Saffron Ledger (fictional), October 2026, synthetic usage sample, seed 20261031
+records in sample: 59,016
+
+workload                     calls  input Mtok  output Mtok  reason Mtok        USD  share
+knowledge_assistant        381,600     1,922.6         91.5        163.7     27,739  40.6%
+coding_assistant           208,202     4,625.0         62.5        104.0     22,776  33.3%
+invoice_extraction       1,272,000     2,269.1        281.0          0.0      6,328   9.3%
+contract_review              6,240       235.8         15.5         25.0      4,350   6.4%
+tax_notice_triage          400,000       436.1         12.1        261.0      3,381   4.9%
+meeting_summaries           24,000       336.1         16.7          0.0        839   1.2%
+email_drafting             193,500       312.7         36.4          0.0        803   1.2%
+audio transcription                                                           2,160   3.2%
+TOTAL                    2,485,542                                           68,376
+total in INR at the case planning rate of 90: Rs 61.5 lakh
+
+by purpose (token lines only)
+  primary      calls   2,108,202   USD     62,599    94.5%
+  evaluation   calls      21,600   USD      2,971     4.5%
+  retry        calls      85,740   USD        630     1.0%
+  guardrail    calls     270,000   USD         17     0.0%
+by cost component (token lines only)
+  uncached input  USD     33,125    50.0%
+  cached input    USD      3,955     6.0%
+  visible output  USD     11,888    18.0%
+  reasoning       USD     17,249    26.0%
+spend nobody sees in the product (reasoning + retries + guardrails + evaluation): USD 19,941 = 30.1% of token spend
+by price tier (share of total bill)
+  frontier  USD     54,853    80.2%
+  mid       USD     11,346    16.6%
+  small     USD         17     0.0%

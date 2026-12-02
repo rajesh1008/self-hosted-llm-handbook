@@ -1,0 +1,18 @@
+{
+  "evidence": "CPU_SYNTHETIC",
+  "speaker_labels": [
+    "S01",
+    "UNKNOWN",
+    "UNKNOWN"
+  ],
+  "overlap_flags": [
+    false,
+    true,
+    false
+  ],
+  "rejected_modified_approval": true,
+  "export_bytes": 328,
+  "mode": "0o600",
+  "export_sha256": "df62eaa5dc502dee5c3aa9d2cdc7dde36e7b8d9388a465e51ec810a8fcf06467",
+  "real_device": null
+}

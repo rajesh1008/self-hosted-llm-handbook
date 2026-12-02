@@ -1,0 +1,8 @@
+mode,O,S,V,D,X
+on_device,2,0,0,5,0
+desk_side,7,0,0,0,0
+rented_gpu,2,4,1,0,0
+own_cluster,7,0,0,0,0
+managed_serverless,0,3,4,0,0
+managed_dedicated,0,7,0,0,0
+frontier_api,0,3,2,0,2

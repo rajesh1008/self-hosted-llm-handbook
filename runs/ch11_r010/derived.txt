@@ -1,0 +1,115 @@
+A. MODEL NAMES AND WHERE THEY LIVE ON DISK (defaults: registry.ollama.ai / library / latest)
+  gemma4                                         -> registry.ollama.ai/library/gemma4:latest                 manifests/registry.ollama.ai/library/gemma4/latest
+  gemma4:26b                                     -> registry.ollama.ai/library/gemma4:26b                    manifests/registry.ollama.ai/library/gemma4/26b
+  saffron/triage:v1                              -> registry.ollama.ai/saffron/triage:v1                     manifests/registry.ollama.ai/saffron/triage/v1
+  mirror.aldermoor.example/eval/gemma4:31b-q4    -> mirror.aldermoor.example/eval/gemma4:31b-q4              manifests/mirror.aldermoor.example/eval/gemma4/31b-q4
+  qwen3.6:35b-a3b                                -> registry.ollama.ai/library/qwen3.6:35b-a3b               manifests/registry.ollama.ai/library/qwen3.6/35b-a3b
+
+B. A SYNTHETIC STORE: THREE BASES, THREE PERSONAS, ONE RE-PUBLISHED TAG, ONE CORRUPTED BLOB
+  tags in store: 6; apparent bytes 1,003,739; on disk 501,909; ratio 2.00
+  removing saffron/coder:v1 frees 13 bytes (its system and params layers; the weights blob is shared)
+  at real sizes (planning formats): bases gpt-oss-20b 13.75 GB, Gemma 4 26B-A4B 14.18 GB, Qwen3.6-35B-A3B 19.69 GB
+  'ollama list' style sum over six tags 95.23 GB; unique blobs on disk 47.61 GB
+  gemma4:26b re-published under the same tag: manifest digest sha256:c2d4b41ad686... -> sha256:5e653cdfc7a2...; a lock that pinned the digest fails, a lock that pinned the tag passes silently
+  after the re-publish: saffron/drafter:v1 still references the old weights blob (True); referenced only by the persona now: True; orphaned blobs 0; on disk 665,749 bytes (was 501,909)
+  verify saffron/triage:v1 before: ok=True; after flipping one bit: ok=False, corrupt layers 1; gpt-oss:20b, which shares the blob, also ok=False
+
+C. THREE PERSONA MODELFILES (the chapter's artefact), ROUND TRIP AND LINT
+  triage.Modelfile   round trip identical: True; lint findings: 0
+  drafter.Modelfile  round trip identical: True; lint findings: 0
+  coder.Modelfile    round trip identical: True; lint findings: 0
+  naive Modelfile L1: FROM gemma4 resolves to a movable tag; name an explicit tag and pin its manifest digest
+  naive Modelfile L2: num_ctx not set; the server's default depends on version, memory and settings
+  naive Modelfile L3: num_predict unbounded; set the largest output the task needs
+  naive Modelfile L4: temperature > 0 with no seed; runs cannot be compared output for output
+  naive Modelfile L5: parameter 'num_tokens' is not in the Modelfile reference table
+  naive Modelfile L6: REQUIRES missing or invalid; state the minimum tested server version
+
+D. WHAT THE DURATIONS IN A RESPONSE MEAN (response JSON constructed in the documented format: SYNTHETIC)
+  cold                               load  7.48 s  prompt 1.210 s  decode 0.580 s  other 0.042 s  TTFT  8.69 s  decode  79.3 tok/s  prompt rate naive   1,529  true  1,529 tok/s
+  warm                               load  0.02 s  prompt 1.240 s  decode 0.575 s  other 0.048 s  TTFT  1.26 s  decode  80.0 tok/s  prompt rate naive   1,492  true  1,492 tok/s
+  warm, 1,600-token prefix cached    load  0.02 s  prompt 0.168 s  decode 0.579 s  other 0.046 s  TTFT  0.19 s  decode  79.4 tok/s  prompt rate naive  11,012  true  1,488 tok/s
+  hand check (warm): 1,850 / 1.240 = 1,492 tok/s prompt; 46 / 0.575 = 80.0 tok/s decode; other = 1.884 - 0.021 - 1.240 - 0.575 = 0.048 s
+  cached case: naive 1,850 / 0.168 = 11,012 tok/s overstates the true 250 / 0.168 = 1,488 tok/s by 7.4x
+
+E. DEFAULT CONTEXT, PARALLEL SLOTS AND MEMORY (cache BF16; weights in planning formats; reserves as Chapter 9)
+  default num_ctx: Modelfile reference 2,048; FAQ 4,096; context-length page by memory tier (4k/32k/256k)
+    tier rule at  24 GiB -> 32,768
+    tier rule at  36 GiB -> 32,768
+    tier rule at  48 GiB -> 262,144
+    tier rule at  96 GiB -> 262,144
+    tier rule at 128 GiB -> 262,144
+  gpt-oss-20b       weights 13.75 GB | cache at 8k x1  0.20 GB | 256k x1   6.45 GB | 256k x4  25.78 GB
+  Gemma 4 26B-A4B   weights 14.18 GB | cache at 8k x1  0.29 GB | 256k x1   2.89 GB | 256k x4  11.58 GB
+  Gemma 4 31B       weights 17.27 GB | cache at 8k x1  1.17 GB | 256k x1  11.58 GB | 256k x4  46.31 GB
+  Qwen3.6-35B-A3B   weights 19.69 GB | cache at 8k x1  0.20 GB | 256k x1   5.40 GB | 256k x4  21.60 GB
+  128 GB pilot machine (synthetic planning check): drafter + coder at num_ctx 262,144 x parallel 2: Gemma 4 26B-A4B 14.18 + 5.79 GB; Qwen3.6-35B-A3B 19.69 + 10.80 GB; total with 1 GB overhead each 52.45 GB vs GPU limit 96 GB at f = 0.75 and 115 GB left after the 13 GB of planning reserves
+  same two personas at their Modelfile num_ctx (8,192 and 32,768) x parallel 1: 36.86 GB
+  48 GB standard laptop, coder at 32,768 x 1: need 21.39 GB, system left 14.61 GB -> fits
+  48 GB standard laptop, coder at 32,768 x 2: need 22.09 GB, system left 13.91 GB -> fits
+  48 GB standard laptop, coder at 32,768 x 4: need 23.50 GB, system left 12.50 GB -> fits
+  Rohan Desai's 48 GB standard laptop (synthetic event): Gemma 4 31B under each reading of the default, OLLAMA_NUM_PARALLEL=2
+    Modelfile reference                        num_ctx   2,048 x 1: cache   0.92 GB, need  19.19 GB, GPU spare  16.81 GB, system left  16.81 GB -> fits
+    Modelfile reference                        num_ctx   2,048 x 2: cache   1.85 GB, need  20.11 GB, GPU spare  15.89 GB, system left  15.89 GB -> fits
+    FAQ                                        num_ctx   4,096 x 1: cache   1.01 GB, need  19.28 GB, GPU spare  16.72 GB, system left  16.72 GB -> fits
+    FAQ                                        num_ctx   4,096 x 2: cache   2.01 GB, need  20.28 GB, GPU spare  15.72 GB, system left  15.72 GB -> fits
+    tier rule (36 GB = 33.53 GiB)              num_ctx  32,768 x 1: cache   2.18 GB, need  20.45 GB, GPU spare  15.55 GB, system left  15.55 GB -> fits
+    tier rule (36 GB = 33.53 GiB)              num_ctx  32,768 x 2: cache   4.36 GB, need  22.63 GB, GPU spare  13.37 GB, system left  13.37 GB -> fits
+    counterfactual reported capacity >=48 GiB  num_ctx 262,144 x 1: cache  11.58 GB, need  29.85 GB, GPU spare   6.15 GB, system left   6.15 GB -> fits
+    counterfactual reported capacity >=48 GiB  num_ctx 262,144 x 2: cache  23.15 GB, need  41.42 GB, GPU spare  -5.42 GB, system left  -5.42 GB -> does not fit
+
+F. KEEP-ALIVE: RELOADS AGAINST RESIDENT MEMORY (Poisson arrivals; cold load = weights / drive rate)
+    2 req/h  keep-alive   5 min: reloads  1.69/h, resident 15.4% of the hour, reload time  4.80 s/h (drafter cold load >= 2.83 s)
+    2 req/h  keep-alive  30 min: reloads  0.74/h, resident 63.2% of the hour, reload time  2.09 s/h (drafter cold load >= 2.83 s)
+    6 req/h  keep-alive   5 min: reloads  3.64/h, resident 39.3% of the hour, reload time 10.32 s/h (drafter cold load >= 2.83 s)
+    6 req/h  keep-alive  30 min: reloads  0.30/h, resident 95.0% of the hour, reload time  0.85 s/h (drafter cold load >= 2.83 s)
+   12 req/h  keep-alive   5 min: reloads  4.41/h, resident 63.2% of the hour, reload time 12.52 s/h (drafter cold load >= 2.83 s)
+   12 req/h  keep-alive  30 min: reloads  0.03/h, resident 99.8% of the hour, reload time  0.08 s/h (drafter cold load >= 2.83 s)
+   30 req/h  keep-alive   5 min: reloads  2.46/h, resident 91.8% of the hour, reload time  6.98 s/h (drafter cold load >= 2.83 s)
+   30 req/h  keep-alive  30 min: reloads  0.00/h, resident 100.0% of the hour, reload time  0.00 s/h (drafter cold load >= 2.83 s)
+   60 req/h  keep-alive   5 min: reloads  0.40/h, resident 99.3% of the hour, reload time  1.15 s/h (drafter cold load >= 2.83 s)
+   60 req/h  keep-alive  30 min: reloads  0.00/h, resident 100.0% of the hour, reload time  0.00 s/h (drafter cold load >= 2.83 s)
+  hand check at 6 req/h, 5 min: lam = 0.1/min, e^(-0.5) = 0.6065, reloads = 6 x 0.6065 = 3.64/h
+
+G. OLLAMA_MAX_LOADED_MODELS (default 3 per GPU) ON THE 48 GB STANDARD LAPTOP, EACH PERSONA AT ITS OWN num_ctx
+  gpt-oss-20b       at  8,192: 14.96 GB
+  Gemma 4 26B-A4B   at  8,192: 15.47 GB
+  Qwen3.6-35B-A3B   at 32,768: 21.39 GB
+  all three resident: 51.82 GB; with 12 GB of macOS and application reserves the machine has -15.82 GB left (does not fit); GPU limit at f = 0.75 is 36 GB
+
+H. PARALLEL REQUESTS ON ONE MAC: PER-REQUEST AND AGGREGATE DECODE CEILINGS (planning share 0.791, M5 Pro 307 GB/s)
+  Gemma 4 26B-A4B   8k context, 1 parallel:   99.9 tok/s each,   99.9 aggregate, step 10.01 ms
+  Gemma 4 26B-A4B   8k context, 2 parallel:   69.8 tok/s each,  139.7 aggregate, step 14.32 ms
+  Gemma 4 26B-A4B   8k context, 4 parallel:   44.7 tok/s each,  178.9 aggregate, step 22.36 ms
+  Gemma 4 26B-A4B   8k context, 8 parallel:   27.4 tok/s each,  219.2 aggregate, step 36.49 ms
+  Gemma 4 31B       8k context, 1 parallel:   13.2 tok/s each,   13.2 aggregate, step 75.95 ms
+  Gemma 4 31B       8k context, 2 parallel:   12.4 tok/s each,   24.8 aggregate, step 80.78 ms
+  Gemma 4 31B       8k context, 4 parallel:   11.1 tok/s each,   44.2 aggregate, step 90.46 ms
+  Gemma 4 31B       8k context, 8 parallel:    9.1 tok/s each,   72.9 aggregate, step 109.80 ms
+  dense Gemma 4 31B: four parallel requests give 3.36x the aggregate at 84% of the single-request speed
+  MoE Gemma 4 26B-A4B: four parallel give 1.79x aggregate at 45% of single speed (each extra sequence touches other experts)
+  OLLAMA_MAX_QUEUE 512: triage requests one at a time on gpt-oss-20b take about 2.11 s each (46 tokens at the 53 tok/s ceiling + 1,850 prompt tokens at 1,492 tok/s); a full queue takes 18.0 min to drain
+
+I. OLLAMA 0.19 MLX CLAIM AGAINST THE BANDWIDTH CEILING (vendor figures S-0148; model shape: Qwen3.6-35B-A3B as a proxy)
+  bytes read per token at batch 1 (NVFP4 or 4-bit affine, 4.5 bits): 1.69 GB; ceiling at 546 GB/s and 2k context: 310 tok/s
+    0.18 (Q4_K_M, llama.cpp engine)      58 tok/s = 18.7% of the ceiling
+    0.19 (NVFP4, MLX engine)            112 tok/s = 36.1% of the ceiling
+    0.19 int4 (MLX)                     134 tok/s = 43.2% of the ceiling
+  if Q4_K_M cost 4.5 bits per weight, bytes alone explain a speed ratio of 1.00x; the reported ratio is 1.93x
+  if Q4_K_M cost 4.85 bits per weight, bytes alone explain a speed ratio of 1.08x; the reported ratio is 1.93x
+  if Q4_K_M cost 5.0 bits per weight, bytes alone explain a speed ratio of 1.11x; the reported ratio is 1.93x
+  so at least 1.74x of the 1.93x comes from the engine, not the format (bound uses 5.0 bits)
+
+J. NILGIRI LABS: DIFF SUMMARIES AGAINST A 4,096-TOKEN DEFAULT (synthetic diff sizes, lognormal, seed 1106)
+  2,000 diffs: median 2,609 tokens, 95th percentile 8,302; with 350 instruction and 200 output tokens, 647 (32.4%) exceed 4,096; 2 exceed 32,768
+  closed form: P(D > 3546) = 1 - Phi((8.174 - 7.863) / 0.7) = 1 - Phi(0.443) = 32.9%
+  a num_ctx covering the 95th percentile with instructions and output: 8,852 -> next power of two 16,384
+  default on Nilgiri's 24 GB laptops: FAQ 4,096; tier rule 4,096 for decimal 18 GB or 24 GB, 32,768 counterfactually at reported 24 GiB
+  8B-class dense at 4.5 bits, num_ctx  4,096: need  6.04 GB; Nilgiri rule (<= 24 - 12 = 12 GB) met
+  8B-class dense at 4.5 bits, num_ctx  8,192: need  6.57 GB; Nilgiri rule (<= 24 - 12 = 12 GB) met
+  8B-class dense at 4.5 bits, num_ctx 16,384: need  7.65 GB; Nilgiri rule (<= 24 - 12 = 12 GB) met
+  gpt-oss-20b even at 4,096 needs 14.86 GB, over the 12 GB rule: diff summaries stay on the 8B class or move to the box
+
+K. ALDERMOOR: IMPORTING INTO AN AIR-GAPPED STORE WITHOUT A REGISTRY (synthetic files)
+  weights blob digest equals the signed manifest's sha256 of the transferred file: True
+  so the change board's existing hash list identifies the blob without trusting the tool that imported it

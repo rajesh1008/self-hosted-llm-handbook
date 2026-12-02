@@ -1,0 +1,10 @@
+workload,volume_x,winner,status,winner_total_usd,tie_band_usd,options_in_band,weight_stability
+tax_notice_triage,1,serverless,conditional: test the unknown gates first,540,300,serverless,1.0
+tax_notice_triage,10,serverless,conditional: test the unknown gates first,2604,300,serverless,1.0
+tax_notice_triage,50,selfhost,conditional: test the unknown gates first,11567,1157,selfhost;serverless,0.663
+invoice_extraction,1,serverless,conditional: test the unknown gates first,820,300,serverless,1.0
+invoice_extraction,10,serverless,conditional: test the unknown gates first,5400,540,serverless,1.0
+invoice_extraction,50,serverless,conditional: test the unknown gates first,25758,2576,serverless,1.0
+contract_review,1,api,decide,4660,466,api,1.0
+contract_review,10,api,decide,43810,4381,api,1.0
+contract_review,50,api,decide,217809,21781,api,1.0

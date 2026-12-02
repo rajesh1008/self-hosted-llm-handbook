@@ -1,0 +1,8 @@
+store,item,gb,status
+huggingface,"Gemma 4 26B-A4B MLX 4-bit, g64 revision no branch names (pinned by the lock)",14.175,keep
+huggingface,"Gemma 4 26B-A4B MLX 4-bit, main (g32, not in the lock)",15.75,remove
+huggingface,"Gemma 4 31B, 4-bit GGUF (assumed 4.5 bits/weight)",17.269,keep
+ollama,"same GGUF, imported",17.269,duplicate
+lmstudio,"same GGUF, imported",17.269,duplicate
+huggingface,interrupted download (.incomplete),6.0,prune
+huggingface,"small models, tokenizers, embeddings",3.2,keep

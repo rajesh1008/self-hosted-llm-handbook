@@ -1,0 +1,36 @@
+# Open-weight model tracker entry (Chapter 5). One entry per model you might evaluate.
+# Leave a field as "unknown" until a source you have opened states it, and record that source.
+# Computed fields (weights_gb, gpus_for_weights, moe split) are produced by shlh/field/tracker.py.
+snapshot_date: 2026-11-28
+entry:
+  key: example-model-27b          # your identifier; pin the exact repository and revision below
+  family: Example
+  publisher: Example Labs
+  origin: XX                      # ISO country of the publisher's headquarters
+  repository: org/model           # hub repository
+  revision: unknown               # commit hash you will pin (Chapter 4's manifest uses it)
+  licence: unknown                # the name the publisher gives; Chapter 6 classifies it
+  licence_class: unknown          # osi | open-weight-custom | restricted | unknown
+  arch: unknown                   # dense | moe | hybrid-moe
+  total_b: unknown                # billions of parameters, as stated
+  active_b: unknown               # for MoE; for "effective" counts say so in notes
+  experts: unknown                # MoE only: routed experts per layer
+  routed_per_token: unknown       # MoE only: k
+  context: unknown                # native tokens; note any extension method separately
+  modalities: unknown             # inputs, e.g. text+image
+  reasoning: unknown              # none | toggle | effort levels
+  released: unknown
+  native_format: unknown          # BF16 | FP8 | MXFP4 | ...
+  kv_bytes_token: unknown         # from config: 2 x full-attention layers x KV heads x head dim x bytes
+  serving: unknown                # engines the publisher names, with versions
+  sources: []                     # source-register IDs, each with the inspection level
+  notes: ""
+slots:                            # the workloads this model is a candidate for, with the requirement it meets
+  - workload: example_workload
+    inputs: text
+    min_context: 0
+    fit: "devices and format"
+    gates: {modality: unknown, context: unknown, licence: unknown, origin: unknown, capability: unknown}
+refresh:
+  cadence_days: 30
+  triggers: [new release in a tracked family, licence change, engine support added, golden-set regression]

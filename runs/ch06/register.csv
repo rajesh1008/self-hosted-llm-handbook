@@ -1,0 +1,8 @@
+key,name,spdx,osi_approved,commercial,use_policy,maas_threshold_usd,display,name_prefix,patent_termination,indemnity,eu_foss_reading,sources
+apache-2.0,Apache License 2.0,Apache-2.0,True,yes,none,,,False,patent,False,meets on its face,S-0066
+apache-2.0+usage-policy,Apache License 2.0 with gpt-oss usage policy,Apache-2.0,True,yes,law-only,,,False,patent,False,meets on its face,"S-0026, S-0064, S-0066"
+mit,MIT License,MIT,True,yes,none,,,False,none,False,meets on its face,S-0055
+kimi-k3,Kimi K3 License,,False,conditional,law-only,20000000,"{""mau"": 100000000.0, ""monthly_revenue"": 20000000.0}",False,none,False,doubtful,S-0043 (re-read 28 Nov 2026)
+mistral-ecosystem,Mistral Ecosystem Open-Weight License,,False,conditional,none,0,,False,none,False,doubtful,"S-0062, S-0045, S-0063"
+nvidia-nemotron,NVIDIA Nemotron Open Model License (v. 15 Dec 2025),,False,yes,none,,,False,patent-or-copyright-incl-output,True,meets on its face,"S-0060, S-0061"
+llama-3.1,Llama 3.1 Community License Agreement,,False,conditional,incorporated,,"{""trigger"": ""distribute-or-service""}",True,none,False,fails,S-0067

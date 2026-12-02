@@ -1,0 +1,16 @@
+{
+ "snapshot": "2026-11-28",
+ "entries": 14,
+ "moe_entries": 10,
+ "fits_node_mxfp4": 12,
+ "fits_box_mxfp4": 9,
+ "kimi_k3_mxfp4_gb": 1487.5,
+ "mistral_l4_mxfp4_gb": 531.2,
+ "kv_70b_kib": 320.0,
+ "kv_qwen35_kib": 30,
+ "gap_rate_points_per_month": 2.0,
+ "year_behind_points": 24.0,
+ "gap_rate_interpretation": "illustrative linear conversion, not observed growth",
+ "gemma26_vs_31_ceiling_ratio_b1": 8.08,
+ "gemma26_vs_31_ceiling_ratio_b128": 1.22
+}

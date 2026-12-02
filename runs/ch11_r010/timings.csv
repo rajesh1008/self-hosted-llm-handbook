@@ -1,0 +1,4 @@
+case,load_s,prompt_s,decode_s,other_s,ttft_s,decode_tok_s,prompt_tok_s_naive,prompt_tok_s_uncached
+cold,7.48,1.21,0.58,0.042,8.69,79.3,1529,1529
+warm,0.021,1.24,0.575,0.048,1.261,80.0,1492,1492
+"warm, 1,600-token prefix cached",0.019,0.168,0.579,0.046,0.187,79.4,11012,1488

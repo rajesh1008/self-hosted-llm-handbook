@@ -1,0 +1,81 @@
+{
+  "scope": "hand-authored synthetic claims and manual labels; NOT measured LLM quality",
+  "source_span": {
+    "source_sha256": "be34b837d5a88611470c31020ae4c201b1ae885d9d6a3fe2104524f786f872d6",
+    "extractor": "utf8-strict-v1",
+    "char_start": 0,
+    "char_end": 65,
+    "byte_start": 0,
+    "byte_end": 65,
+    "text_sha256": "be34b837d5a88611470c31020ae4c201b1ae885d9d6a3fe2104524f786f872d6"
+  },
+  "variants": [
+    {
+      "fixture": "complete",
+      "gate": "needs_semantic_review",
+      "manual_labels": [
+        "supported",
+        "supported"
+      ],
+      "metrics": {
+        "claims": 2,
+        "supported": 2,
+        "claim_precision": 1.0,
+        "required_facets": 2,
+        "covered_facets": 2,
+        "completeness": 1.0,
+        "abstained": false
+      }
+    },
+    {
+      "fixture": "incomplete",
+      "gate": "needs_semantic_review",
+      "manual_labels": [
+        "supported"
+      ],
+      "metrics": {
+        "claims": 1,
+        "supported": 1,
+        "claim_precision": 1.0,
+        "required_facets": 2,
+        "covered_facets": 1,
+        "completeness": 0.5,
+        "abstained": false
+      }
+    },
+    {
+      "fixture": "contradiction",
+      "gate": "needs_semantic_review",
+      "manual_labels": [
+        "contradicted",
+        "supported"
+      ],
+      "metrics": {
+        "claims": 2,
+        "supported": 1,
+        "claim_precision": 0.5,
+        "required_facets": 2,
+        "covered_facets": 1,
+        "completeness": 0.5,
+        "abstained": false
+      }
+    },
+    {
+      "fixture": "fabricated_quote",
+      "gate": "abstain",
+      "manual_labels": [
+        "unsupported"
+      ],
+      "metrics": {
+        "claims": 0,
+        "supported": 0,
+        "claim_precision": null,
+        "required_facets": 2,
+        "covered_facets": 0,
+        "completeness": 0.0,
+        "abstained": true
+      }
+    }
+  ],
+  "revocation": true
+}

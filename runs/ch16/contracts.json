@@ -1,0 +1,14 @@
+{
+  "evidence": "CPU_SYNTHETIC_CONTRACTS_NOT_ASR",
+  "edit_errors": 3,
+  "reference_words": 7,
+  "micro_wer": 0.42857142857142855,
+  "speaker_labels": [
+    "S0",
+    "UNKNOWN",
+    "S1",
+    "UNKNOWN"
+  ],
+  "late_old_generation_accepted": false,
+  "new_generation_payload": "new"
+}

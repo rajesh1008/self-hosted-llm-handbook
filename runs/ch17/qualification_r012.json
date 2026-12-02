@@ -1,0 +1,161 @@
+{
+  "scope": "hand-authored rankings; no model or independent review",
+  "baseline": {
+    "k": 2,
+    "gold_digest": "c66a19f7256706cbb335858f63da08bcf4b8bf4b1f503558521ad3a4ae03afc3",
+    "rows": [
+      {
+        "case": "expense",
+        "slice": "en",
+        "answerable": true,
+        "facets": 2,
+        "found": 1,
+        "facet_recall": 0.5,
+        "complete": false,
+        "forbidden": 0,
+        "returned": 2,
+        "empty": false
+      },
+      {
+        "case": "retention",
+        "slice": "en",
+        "answerable": true,
+        "facets": 2,
+        "found": 2,
+        "facet_recall": 1.0,
+        "complete": true,
+        "forbidden": 0,
+        "returned": 2,
+        "empty": false
+      },
+      {
+        "case": "leave",
+        "slice": "hi",
+        "answerable": true,
+        "facets": 1,
+        "found": 0,
+        "facet_recall": 0.0,
+        "complete": false,
+        "forbidden": 0,
+        "returned": 1,
+        "empty": false
+      },
+      {
+        "case": "unknown",
+        "slice": "unanswerable",
+        "answerable": false,
+        "facets": 0,
+        "found": 0,
+        "facet_recall": null,
+        "complete": false,
+        "forbidden": 0,
+        "returned": 1,
+        "empty": false
+      },
+      {
+        "case": "revoked",
+        "slice": "forbidden",
+        "answerable": false,
+        "facets": 0,
+        "found": 0,
+        "facet_recall": null,
+        "complete": false,
+        "forbidden": 0,
+        "returned": 0,
+        "empty": true
+      }
+    ],
+    "answerable": 3,
+    "unanswerable": 2,
+    "macro_facet_recall": 0.5,
+    "qualifier_complete_rate": 0.3333333333333333,
+    "ineligible_query_rate": 0.0,
+    "unanswerable_nonempty_rate": 0.5
+  },
+  "candidate": {
+    "k": 2,
+    "gold_digest": "c66a19f7256706cbb335858f63da08bcf4b8bf4b1f503558521ad3a4ae03afc3",
+    "rows": [
+      {
+        "case": "expense",
+        "slice": "en",
+        "answerable": true,
+        "facets": 2,
+        "found": 2,
+        "facet_recall": 1.0,
+        "complete": true,
+        "forbidden": 0,
+        "returned": 2,
+        "empty": false
+      },
+      {
+        "case": "retention",
+        "slice": "en",
+        "answerable": true,
+        "facets": 2,
+        "found": 1,
+        "facet_recall": 0.5,
+        "complete": false,
+        "forbidden": 0,
+        "returned": 2,
+        "empty": false
+      },
+      {
+        "case": "leave",
+        "slice": "hi",
+        "answerable": true,
+        "facets": 1,
+        "found": 1,
+        "facet_recall": 1.0,
+        "complete": true,
+        "forbidden": 0,
+        "returned": 1,
+        "empty": false
+      },
+      {
+        "case": "unknown",
+        "slice": "unanswerable",
+        "answerable": false,
+        "facets": 0,
+        "found": 0,
+        "facet_recall": null,
+        "complete": false,
+        "forbidden": 0,
+        "returned": 0,
+        "empty": true
+      },
+      {
+        "case": "revoked",
+        "slice": "forbidden",
+        "answerable": false,
+        "facets": 0,
+        "found": 0,
+        "facet_recall": null,
+        "complete": false,
+        "forbidden": 0,
+        "returned": 0,
+        "empty": true
+      }
+    ],
+    "answerable": 3,
+    "unanswerable": 2,
+    "macro_facet_recall": 0.8333333333333334,
+    "qualifier_complete_rate": 0.6666666666666666,
+    "ineligible_query_rate": 0.0,
+    "unanswerable_nonempty_rate": 0.0
+  },
+  "paired": {
+    "both": 0,
+    "baseline_only": 1,
+    "candidate_only": 2,
+    "neither": 0,
+    "delta": 0.3333333333333333
+  },
+  "zero_event_upper_95": {
+    "1": 0.95,
+    "2": 0.7763932022500211,
+    "100": 0.029513049607039932,
+    "299": 0.00996914679289927,
+    "1000": 0.002991249545095296
+  }
+}

@@ -1,0 +1,73 @@
+chip,achieved_tflops,model,prompt_tokens,ttft_s_lower_bound
+M4,2.98,8B-class dense,1000,5.45
+M4,2.98,8B-class dense,8192,49.84
+M4,2.98,8B-class dense,32768,270.12
+M4,2.98,Gemma 4 26B-A4B,1000,2.64
+M4,2.98,Gemma 4 26B-A4B,8192,23.79
+M4,2.98,Gemma 4 26B-A4B,32768,117.51
+M4,2.98,gpt-oss-120b,1000,3.5
+M4,2.98,gpt-oss-120b,8192,31.6
+M4,2.98,gpt-oss-120b,32768,166.2
+M4,2.98,70B-class dense,1000,47.37
+M4,2.98,70B-class dense,8192,413.96
+M4,2.98,70B-class dense,32768,2009.71
+M4 Max,11.94,8B-class dense,1000,1.36
+M4 Max,11.94,8B-class dense,8192,12.45
+M4 Max,11.94,8B-class dense,32768,67.49
+M4 Max,11.94,Gemma 4 26B-A4B,1000,0.66
+M4 Max,11.94,Gemma 4 26B-A4B,8192,5.95
+M4 Max,11.94,Gemma 4 26B-A4B,32768,29.36
+M4 Max,11.94,gpt-oss-120b,1000,0.87
+M4 Max,11.94,gpt-oss-120b,8192,7.89
+M4 Max,11.94,gpt-oss-120b,32768,41.53
+M4 Max,11.94,70B-class dense,1000,11.84
+M4 Max,11.94,70B-class dense,8192,103.43
+M4 Max,11.94,70B-class dense,32768,502.13
+M5,9.74,8B-class dense,1000,1.67
+M5,9.74,8B-class dense,8192,15.26
+M5,9.74,8B-class dense,32768,82.7
+M5,9.74,Gemma 4 26B-A4B,1000,0.81
+M5,9.74,Gemma 4 26B-A4B,8192,7.28
+M5,9.74,Gemma 4 26B-A4B,32768,35.98
+M5,9.74,gpt-oss-120b,1000,1.07
+M5,9.74,gpt-oss-120b,8192,9.67
+M5,9.74,gpt-oss-120b,32768,50.88
+M5,9.74,70B-class dense,1000,14.5
+M5,9.74,70B-class dense,8192,126.74
+M5,9.74,70B-class dense,32768,615.29
+M5 Pro,21.85,8B-class dense,1000,0.74
+M5 Pro,21.85,8B-class dense,8192,6.81
+M5 Pro,21.85,8B-class dense,32768,36.88
+M5 Pro,21.85,Gemma 4 26B-A4B,1000,0.36
+M5 Pro,21.85,Gemma 4 26B-A4B,8192,3.25
+M5 Pro,21.85,Gemma 4 26B-A4B,32768,16.05
+M5 Pro,21.85,gpt-oss-120b,1000,0.48
+M5 Pro,21.85,gpt-oss-120b,8192,4.31
+M5 Pro,21.85,gpt-oss-120b,32768,22.69
+M5 Pro,21.85,70B-class dense,1000,6.47
+M5 Pro,21.85,70B-class dense,8192,56.52
+M5 Pro,21.85,70B-class dense,32768,274.42
+M5 Max,43.41,8B-class dense,1000,0.37
+M5 Max,43.41,8B-class dense,8192,3.43
+M5 Max,43.41,8B-class dense,32768,18.56
+M5 Max,43.41,Gemma 4 26B-A4B,1000,0.18
+M5 Max,43.41,Gemma 4 26B-A4B,8192,1.64
+M5 Max,43.41,Gemma 4 26B-A4B,32768,8.08
+M5 Max,43.41,gpt-oss-120b,1000,0.24
+M5 Max,43.41,gpt-oss-120b,8192,2.17
+M5 Max,43.41,gpt-oss-120b,32768,11.42
+M5 Max,43.41,70B-class dense,1000,3.26
+M5 Max,43.41,70B-class dense,8192,28.45
+M5 Max,43.41,70B-class dense,32768,138.11
+M5 Ultra,66.65,8B-class dense,1000,0.24
+M5 Ultra,66.65,8B-class dense,8192,2.23
+M5 Ultra,66.65,8B-class dense,32768,12.09
+M5 Ultra,66.65,Gemma 4 26B-A4B,1000,0.12
+M5 Ultra,66.65,Gemma 4 26B-A4B,8192,1.06
+M5 Ultra,66.65,Gemma 4 26B-A4B,32768,5.26
+M5 Ultra,66.65,gpt-oss-120b,1000,0.16
+M5 Ultra,66.65,gpt-oss-120b,8192,1.41
+M5 Ultra,66.65,gpt-oss-120b,32768,7.44
+M5 Ultra,66.65,70B-class dense,1000,2.12
+M5 Ultra,66.65,70B-class dense,8192,18.53
+M5 Ultra,66.65,70B-class dense,32768,89.94

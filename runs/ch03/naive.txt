@@ -1,0 +1,10 @@
+Naive weighted scorecard for contract review at 1x (residency treated as one criterion among five)
+weights: cost 0.35, capability 0.2, control 0.15, latency 0.15, residency 0.15
+cost score = 5 x cheapest monthly total / this option's total
+
+  serverless, US pool    total 3.10   cost 5.00  capability 3  control 2  latency 3  residency 0   (USD 371/month)
+  self-host, EU GPU      total 2.66   cost 0.32  capability 3  control 4  latency 4  residency 5   (USD 5,741/month)
+  frontier API, EU       total 2.64   cost 0.40  capability 5  control 1  latency 4  residency 5   (USD 4,660/month)
+  dedicated, EU          total 2.16   cost 0.39  capability 3  control 3  latency 4  residency 2.5   (USD 4,729/month)
+
+winner under the scorecard: serverless, US pool, which fails the residency requirement for EU clients
