@@ -1,0 +1,1253 @@
+{
+  "unit": 101,
+  "lab": "Lab O",
+  "execution_tier": "Tier T0 CPU",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "as_of_date": "2026-12-03",
+  "educational_disclaimer": "Educational engineering compliance model only; not legal advice.",
+  "workloads": [
+    {
+      "workload_id": "saffron/invoice_extraction",
+      "organisation": "Saffron Ledger Services",
+      "classification": {
+        "eu_ai_act": {
+          "role": "deployer",
+          "risk_tier": "minimal_risk",
+          "size_band": "large_enterprise",
+          "role_flip_reasons": [],
+          "open_source_gpai_exempt": false,
+          "commencement_date": null,
+          "currently_enforceable": false,
+          "days_until_enforcement": 0,
+          "max_penalty_eur": 0.0,
+          "max_penalty_usd": 0.0
+        },
+        "gdpr": {
+          "role": "processor",
+          "special_category_art9": false,
+          "transfer_posture": "scc_plus_tia_required",
+          "compulsion_jurisdictions": [
+            "EU",
+            "US",
+            "IN"
+          ],
+          "breach_sla_hours": 72,
+          "max_penalty_eur": 20000000.0
+        },
+        "dpdp": {
+          "role": "data_processor",
+          "current_phase": 2,
+          "phase3_effective_date": "2027-05-13",
+          "days_until_phase3": 161,
+          "requires_sdf_controls": false,
+          "min_log_retention_months": 12,
+          "max_penalty_inr": 2500000000.0,
+          "max_penalty_usd": 27777777.78
+        },
+        "sector_overlays": [
+          "ISO_42001"
+        ]
+      },
+      "obligations_count": 7,
+      "enforceable_obligations_count": 4,
+      "initial_audit": {
+        "workload_id": "saffron/invoice_extraction",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "3cdc7c184f2e0cf458fcd9c13e3141e9d305f12423974ea896108bcb112acfca",
+        "verdict": "non_compliant_blocking",
+        "total_checks": 19,
+        "passed_checks": 16,
+        "enforceable_blocking_failures": 1,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 2,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 0.8421,
+        "mean_freshness_ratio": 0.6906,
+        "pack_manifest_sha256": "8e1a401d0fe0a47824b095e4de44e0ac72ffbf2094c8bc96a9e3e9f4f37539bc",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 3,
+            "checks_passed": 8,
+            "checks_total": 9,
+            "enforceable_failures": 1,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.6951
+          },
+          {
+            "jurisdiction": "INDIA_DPDP",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 0,
+            "checks_passed": 5,
+            "checks_total": 7,
+            "enforceable_failures": 0,
+            "upcoming_failures": 2,
+            "mean_freshness_ratio": 0.596
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 3,
+            "checks_total": 3,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.898
+          }
+        ],
+        "defects": [
+          {
+            "obligation_id": "EU-GDPR-ART28-ART32-SEC",
+            "jurisdiction": "EU_GDPR",
+            "enforceable_now": true,
+            "severity": "blocking",
+            "evidence_type": "red_team_receipt",
+            "status": "stale_model_binding",
+            "artifact_id": "EV-SAF-INV-RT-OLD",
+            "age_days": 195,
+            "days_remaining": -15,
+            "message": "Artefact EV-SAF-INV-RT-OLD bound to model a1ab1036c9fb != active 3cdc7c184f2e"
+          },
+          {
+            "obligation_id": "IN-DPDP-R3-NOTICE-CONSENT",
+            "jurisdiction": "INDIA_DPDP",
+            "enforceable_now": false,
+            "severity": "high",
+            "evidence_type": "consent_notice_log",
+            "status": "missing",
+            "artifact_id": null,
+            "age_days": null,
+            "days_remaining": null,
+            "message": "Missing required consent_notice_log for IN-DPDP-R3-NOTICE-CONSENT"
+          },
+          {
+            "obligation_id": "IN-DPDP-R6-SAFEGUARDS",
+            "jurisdiction": "INDIA_DPDP",
+            "enforceable_now": false,
+            "severity": "blocking",
+            "evidence_type": "red_team_receipt",
+            "status": "stale_model_binding",
+            "artifact_id": "EV-SAF-INV-RT-OLD",
+            "age_days": 195,
+            "days_remaining": -15,
+            "message": "Artefact EV-SAF-INV-RT-OLD bound to model a1ab1036c9fb != active 3cdc7c184f2e"
+          }
+        ]
+      },
+      "remediated_audit": {
+        "workload_id": "saffron/invoice_extraction",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "3cdc7c184f2e0cf458fcd9c13e3141e9d305f12423974ea896108bcb112acfca",
+        "verdict": "audit_ready",
+        "total_checks": 19,
+        "passed_checks": 19,
+        "enforceable_blocking_failures": 0,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 0,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 1.0,
+        "mean_freshness_ratio": 0.8485,
+        "pack_manifest_sha256": "a639ec736d456a22542db22d685b61af4339a2823dba860232c3e59196c1f0c5",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 3,
+            "checks_passed": 9,
+            "checks_total": 9,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.8062
+          },
+          {
+            "jurisdiction": "INDIA_DPDP",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 0,
+            "checks_passed": 7,
+            "checks_total": 7,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.8818
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 3,
+            "checks_total": 3,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.898
+          }
+        ],
+        "defects": []
+      },
+      "audit_storage_12m_gb": 5.8754,
+      "audit_storage_12m_gib": 5.4719
+    },
+    {
+      "workload_id": "saffron/contract_review_eu",
+      "organisation": "Saffron Ledger Services",
+      "classification": {
+        "eu_ai_act": {
+          "role": "deployer",
+          "risk_tier": "limited_transparency_art50",
+          "size_band": "large_enterprise",
+          "role_flip_reasons": [],
+          "open_source_gpai_exempt": false,
+          "commencement_date": "2026-12-02",
+          "currently_enforceable": true,
+          "days_until_enforcement": 0,
+          "max_penalty_eur": 15000000.0,
+          "max_penalty_usd": 16200000.0
+        },
+        "gdpr": {
+          "role": "processor",
+          "special_category_art9": false,
+          "transfer_posture": "scc_plus_tia_required",
+          "compulsion_jurisdictions": [
+            "EU",
+            "US",
+            "IN"
+          ],
+          "breach_sla_hours": 72,
+          "max_penalty_eur": 20000000.0
+        },
+        "dpdp": {
+          "role": "out_of_scope",
+          "current_phase": 0,
+          "phase3_effective_date": "2027-05-13",
+          "days_until_phase3": 0,
+          "requires_sdf_controls": false,
+          "min_log_retention_months": 0,
+          "max_penalty_inr": 0.0,
+          "max_penalty_usd": 0.0
+        },
+        "sector_overlays": [
+          "DORA",
+          "ISO_42001"
+        ]
+      },
+      "obligations_count": 6,
+      "enforceable_obligations_count": 6,
+      "initial_audit": {
+        "workload_id": "saffron/contract_review_eu",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "b05b3b2010c00f1539f24dc43c9c2a197b2e9b79f9189830b5e02ce4ef1b659d",
+        "verdict": "non_compliant_blocking",
+        "total_checks": 17,
+        "passed_checks": 16,
+        "enforceable_blocking_failures": 1,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 0,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 0.9412,
+        "mean_freshness_ratio": 0.8876,
+        "pack_manifest_sha256": "04e70c5348b866fd83044836382de9b9edbc23f560576e09b7fa0dda5873b90b",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 1,
+            "checks_total": 2,
+            "enforceable_failures": 1,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.4861
+          },
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 3,
+            "checks_passed": 9,
+            "checks_total": 9,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9407
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 2,
+            "obligations_enforceable_now": 2,
+            "checks_passed": 6,
+            "checks_total": 6,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9416
+          }
+        ],
+        "defects": [
+          {
+            "obligation_id": "EU-AIA-ART50-TRANSPARENCY",
+            "jurisdiction": "EU_AI_ACT",
+            "enforceable_now": true,
+            "severity": "blocking",
+            "evidence_type": "transparency_notice",
+            "status": "missing",
+            "artifact_id": null,
+            "age_days": null,
+            "days_remaining": null,
+            "message": "Missing required transparency_notice for EU-AIA-ART50-TRANSPARENCY"
+          }
+        ]
+      },
+      "remediated_audit": {
+        "workload_id": "saffron/contract_review_eu",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "b05b3b2010c00f1539f24dc43c9c2a197b2e9b79f9189830b5e02ce4ef1b659d",
+        "verdict": "audit_ready",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "enforceable_blocking_failures": 0,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 0,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 1.0,
+        "mean_freshness_ratio": 0.9464,
+        "pack_manifest_sha256": "fe155db4ece54ffa07daf358541a9a2ce472cd73045b73b5183a61d4451cd919",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 2,
+            "checks_total": 2,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9861
+          },
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 3,
+            "checks_passed": 9,
+            "checks_total": 9,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9407
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 2,
+            "obligations_enforceable_now": 2,
+            "checks_passed": 6,
+            "checks_total": 6,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9416
+          }
+        ],
+        "defects": []
+      },
+      "audit_storage_12m_gb": 0.0118,
+      "audit_storage_12m_gib": 0.0109
+    },
+    {
+      "workload_id": "saffron/saffron_ask_portal",
+      "organisation": "Saffron Ledger Services",
+      "classification": {
+        "eu_ai_act": {
+          "role": "deployer",
+          "risk_tier": "limited_transparency_art50",
+          "size_band": "large_enterprise",
+          "role_flip_reasons": [],
+          "open_source_gpai_exempt": false,
+          "commencement_date": "2026-12-02",
+          "currently_enforceable": true,
+          "days_until_enforcement": 0,
+          "max_penalty_eur": 15000000.0,
+          "max_penalty_usd": 16200000.0
+        },
+        "gdpr": {
+          "role": "controller",
+          "special_category_art9": false,
+          "transfer_posture": "scc_plus_tia_required",
+          "compulsion_jurisdictions": [
+            "EU",
+            "IN"
+          ],
+          "breach_sla_hours": 72,
+          "max_penalty_eur": 20000000.0
+        },
+        "dpdp": {
+          "role": "significant_data_fiduciary",
+          "current_phase": 2,
+          "phase3_effective_date": "2027-05-13",
+          "days_until_phase3": 161,
+          "requires_sdf_controls": true,
+          "min_log_retention_months": 12,
+          "max_penalty_inr": 2500000000.0,
+          "max_penalty_usd": 27777777.78
+        },
+        "sector_overlays": [
+          "RBI_IT_OUTSOURCING",
+          "ISO_42001"
+        ]
+      },
+      "obligations_count": 10,
+      "enforceable_obligations_count": 6,
+      "initial_audit": {
+        "workload_id": "saffron/saffron_ask_portal",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "00632679e51f4f2fdc3cd62b1dce5e69d2c995107672742b36fbdea6f48d3943",
+        "verdict": "non_compliant_blocking",
+        "total_checks": 27,
+        "passed_checks": 25,
+        "enforceable_blocking_failures": 1,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 1,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 0.9259,
+        "mean_freshness_ratio": 0.8658,
+        "pack_manifest_sha256": "a777dc8008e1bccd9c8bd47d7167e7ef5a7b22ebbe5507ee931d03d01f67c2d2",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 1,
+            "checks_total": 2,
+            "enforceable_failures": 1,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.4861
+          },
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 3,
+            "checks_passed": 9,
+            "checks_total": 9,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9259
+          },
+          {
+            "jurisdiction": "INDIA_DPDP",
+            "obligations_total": 4,
+            "obligations_enforceable_now": 0,
+            "checks_passed": 9,
+            "checks_total": 10,
+            "enforceable_failures": 0,
+            "upcoming_failures": 1,
+            "mean_freshness_ratio": 0.8453
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 2,
+            "obligations_enforceable_now": 2,
+            "checks_passed": 6,
+            "checks_total": 6,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.936
+          }
+        ],
+        "defects": [
+          {
+            "obligation_id": "EU-AIA-ART50-TRANSPARENCY",
+            "jurisdiction": "EU_AI_ACT",
+            "enforceable_now": true,
+            "severity": "blocking",
+            "evidence_type": "transparency_notice",
+            "status": "missing",
+            "artifact_id": null,
+            "age_days": null,
+            "days_remaining": null,
+            "message": "Missing required transparency_notice for EU-AIA-ART50-TRANSPARENCY"
+          },
+          {
+            "obligation_id": "IN-DPDP-R3-NOTICE-CONSENT",
+            "jurisdiction": "INDIA_DPDP",
+            "enforceable_now": false,
+            "severity": "high",
+            "evidence_type": "consent_notice_log",
+            "status": "missing",
+            "artifact_id": null,
+            "age_days": null,
+            "days_remaining": null,
+            "message": "Missing required consent_notice_log for IN-DPDP-R3-NOTICE-CONSENT"
+          }
+        ]
+      },
+      "remediated_audit": {
+        "workload_id": "saffron/saffron_ask_portal",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "00632679e51f4f2fdc3cd62b1dce5e69d2c995107672742b36fbdea6f48d3943",
+        "verdict": "audit_ready",
+        "total_checks": 27,
+        "passed_checks": 27,
+        "enforceable_blocking_failures": 0,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 0,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 1.0,
+        "mean_freshness_ratio": 0.9398,
+        "pack_manifest_sha256": "d874e541140aa02b240980563f70c705c24b4e865fa672a686f73a79cc31d28c",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 2,
+            "checks_total": 2,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9861
+          },
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 3,
+            "checks_passed": 9,
+            "checks_total": 9,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9259
+          },
+          {
+            "jurisdiction": "INDIA_DPDP",
+            "obligations_total": 4,
+            "obligations_enforceable_now": 0,
+            "checks_passed": 10,
+            "checks_total": 10,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9453
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 2,
+            "obligations_enforceable_now": 2,
+            "checks_passed": 6,
+            "checks_total": 6,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.936
+          }
+        ],
+        "defects": []
+      },
+      "audit_storage_12m_gb": 0.8813,
+      "audit_storage_12m_gib": 0.8208
+    },
+    {
+      "workload_id": "aldermoor/records_summarisation_airgap",
+      "organisation": "Aldermoor Health Data GmbH",
+      "classification": {
+        "eu_ai_act": {
+          "role": "deployer",
+          "risk_tier": "high_risk_annex_iii",
+          "size_band": "small_mid_cap",
+          "role_flip_reasons": [],
+          "open_source_gpai_exempt": false,
+          "commencement_date": "2027-12-02",
+          "currently_enforceable": false,
+          "days_until_enforcement": 364,
+          "max_penalty_eur": 777777.78,
+          "max_penalty_usd": 840000.0
+        },
+        "gdpr": {
+          "role": "processor",
+          "special_category_art9": true,
+          "transfer_posture": "eliminated_by_airgap",
+          "compulsion_jurisdictions": [
+            "EU"
+          ],
+          "breach_sla_hours": 72,
+          "max_penalty_eur": 20000000.0
+        },
+        "dpdp": {
+          "role": "out_of_scope",
+          "current_phase": 0,
+          "phase3_effective_date": "2027-05-13",
+          "days_until_phase3": 0,
+          "requires_sdf_controls": false,
+          "min_log_retention_months": 0,
+          "max_penalty_inr": 0.0,
+          "max_penalty_usd": 0.0
+        },
+        "sector_overlays": [
+          "ISO_42001"
+        ]
+      },
+      "obligations_count": 7,
+      "enforceable_obligations_count": 6,
+      "initial_audit": {
+        "workload_id": "aldermoor/records_summarisation_airgap",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "33080876dc703c99b1c95e53f9f3a7469b04f7fed974fd1caea4ec7e4a25ce23",
+        "verdict": "non_compliant_blocking",
+        "total_checks": 17,
+        "passed_checks": 16,
+        "enforceable_blocking_failures": 1,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 0,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 0.9412,
+        "mean_freshness_ratio": 0.831,
+        "pack_manifest_sha256": "7977c60cddb5d34079aebdbc7a97d6e73273b40ba7ac831ab2e45ceee510d8d7",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 2,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 5,
+            "checks_total": 5,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9233
+          },
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 4,
+            "obligations_enforceable_now": 4,
+            "checks_passed": 8,
+            "checks_total": 9,
+            "enforceable_failures": 1,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.7487
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 3,
+            "checks_total": 3,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9239
+          }
+        ],
+        "defects": [
+          {
+            "obligation_id": "EU-GDPR-CH5-ZERO-EGRESS",
+            "jurisdiction": "EU_GDPR",
+            "enforceable_now": true,
+            "severity": "blocking",
+            "evidence_type": "zero_egress_proof",
+            "status": "expired",
+            "artifact_id": "EV-ALD-EGRESS-OLD",
+            "age_days": 100,
+            "days_remaining": -10,
+            "message": "Artefact EV-ALD-EGRESS-OLD expired 10 days ago (window 90 d)"
+          }
+        ]
+      },
+      "remediated_audit": {
+        "workload_id": "aldermoor/records_summarisation_airgap",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "33080876dc703c99b1c95e53f9f3a7469b04f7fed974fd1caea4ec7e4a25ce23",
+        "verdict": "audit_ready",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "enforceable_blocking_failures": 0,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 0,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 1.0,
+        "mean_freshness_ratio": 0.8898,
+        "pack_manifest_sha256": "3ec91bdc62953d43fa9b0021d6f1e0c396d7ebf12b2c060b7753cf3a0fa88bbd",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 2,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 5,
+            "checks_total": 5,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9233
+          },
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 4,
+            "obligations_enforceable_now": 4,
+            "checks_passed": 9,
+            "checks_total": 9,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.8599
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 3,
+            "checks_total": 3,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9239
+          }
+        ],
+        "defects": []
+      },
+      "audit_storage_12m_gb": 0.7344,
+      "audit_storage_12m_gib": 0.684
+    },
+    {
+      "workload_id": "aldermoor/clinical_triage_finetuned_demo",
+      "organisation": "Aldermoor Health Data GmbH",
+      "classification": {
+        "eu_ai_act": {
+          "role": "deployer_flipped_to_provider",
+          "risk_tier": "high_risk_annex_iii",
+          "size_band": "small_mid_cap",
+          "role_flip_reasons": [
+            "Art. 25(1)(a) own name/trademark placed on system",
+            "Art. 25(1)(b) substantial modification to system",
+            "Art. 25(1)(c) fine-tuning/purpose shift creates high-risk AI system"
+          ],
+          "open_source_gpai_exempt": false,
+          "commencement_date": "2027-12-02",
+          "currently_enforceable": false,
+          "days_until_enforcement": 364,
+          "max_penalty_eur": 777777.78,
+          "max_penalty_usd": 840000.0
+        },
+        "gdpr": {
+          "role": "controller",
+          "special_category_art9": true,
+          "transfer_posture": "eliminated_by_airgap",
+          "compulsion_jurisdictions": [
+            "EU"
+          ],
+          "breach_sla_hours": 72,
+          "max_penalty_eur": 20000000.0
+        },
+        "dpdp": {
+          "role": "out_of_scope",
+          "current_phase": 0,
+          "phase3_effective_date": "2027-05-13",
+          "days_until_phase3": 0,
+          "requires_sdf_controls": false,
+          "min_log_retention_months": 0,
+          "max_penalty_inr": 0.0,
+          "max_penalty_usd": 0.0
+        },
+        "sector_overlays": [
+          "ISO_42001"
+        ]
+      },
+      "obligations_count": 7,
+      "enforceable_obligations_count": 6,
+      "initial_audit": {
+        "workload_id": "aldermoor/clinical_triage_finetuned_demo",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "0502332d28edf8ed6e6fe69d17a61daeb7317e0301013489786fdf40152914f9",
+        "verdict": "upcoming_gaps",
+        "total_checks": 19,
+        "passed_checks": 18,
+        "enforceable_blocking_failures": 0,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 1,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 0.9474,
+        "mean_freshness_ratio": 0.9066,
+        "pack_manifest_sha256": "4e4bcc7457644119be748c3e1978ee9437ecbc6ca8e31bc1d9bd223d4328cf6c",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 2,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 6,
+            "checks_total": 7,
+            "enforceable_failures": 0,
+            "upcoming_failures": 1,
+            "mean_freshness_ratio": 0.8476
+          },
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 4,
+            "obligations_enforceable_now": 4,
+            "checks_passed": 9,
+            "checks_total": 9,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9336
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 3,
+            "checks_total": 3,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9634
+          }
+        ],
+        "defects": [
+          {
+            "obligation_id": "EU-AIA-ART11-ANNEX4",
+            "jurisdiction": "EU_AI_ACT",
+            "enforceable_now": false,
+            "severity": "blocking",
+            "evidence_type": "annex_iv_tech_file",
+            "status": "missing",
+            "artifact_id": null,
+            "age_days": null,
+            "days_remaining": null,
+            "message": "Missing required annex_iv_tech_file for EU-AIA-ART11-ANNEX4"
+          }
+        ]
+      },
+      "remediated_audit": {
+        "workload_id": "aldermoor/clinical_triage_finetuned_demo",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "0502332d28edf8ed6e6fe69d17a61daeb7317e0301013489786fdf40152914f9",
+        "verdict": "audit_ready",
+        "total_checks": 19,
+        "passed_checks": 19,
+        "enforceable_blocking_failures": 0,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 0,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 1.0,
+        "mean_freshness_ratio": 0.9593,
+        "pack_manifest_sha256": "622057c9a76b79619338e72aba1cfabc315151db45a0c78b798149f899ff1b9b",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 2,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 7,
+            "checks_total": 7,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9905
+          },
+          {
+            "jurisdiction": "EU_GDPR",
+            "obligations_total": 4,
+            "obligations_enforceable_now": 4,
+            "checks_passed": 9,
+            "checks_total": 9,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9336
+          },
+          {
+            "jurisdiction": "SECTOR_OVERLAY",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 3,
+            "checks_total": 3,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9634
+          }
+        ],
+        "defects": []
+      },
+      "audit_storage_12m_gb": 0.1958,
+      "audit_storage_12m_gib": 0.1824
+    },
+    {
+      "workload_id": "nilgiri/hosted_agent_api",
+      "organisation": "Nilgiri Labs",
+      "classification": {
+        "eu_ai_act": {
+          "role": "provider",
+          "risk_tier": "limited_transparency_art50",
+          "size_band": "micro_sme",
+          "role_flip_reasons": [
+            "Art. 25(1)(a) own name/trademark placed on system"
+          ],
+          "open_source_gpai_exempt": false,
+          "commencement_date": "2026-12-02",
+          "currently_enforceable": true,
+          "days_until_enforcement": 0,
+          "max_penalty_eur": 18333.33,
+          "max_penalty_usd": 19800.0
+        },
+        "gdpr": {
+          "role": "out_of_scope",
+          "special_category_art9": false,
+          "transfer_posture": "not_applicable",
+          "compulsion_jurisdictions": [],
+          "breach_sla_hours": 0,
+          "max_penalty_eur": 0.0
+        },
+        "dpdp": {
+          "role": "data_fiduciary",
+          "current_phase": 2,
+          "phase3_effective_date": "2027-05-13",
+          "days_until_phase3": 161,
+          "requires_sdf_controls": false,
+          "min_log_retention_months": 12,
+          "max_penalty_inr": 2500000000.0,
+          "max_penalty_usd": 27777777.78
+        },
+        "sector_overlays": []
+      },
+      "obligations_count": 4,
+      "enforceable_obligations_count": 1,
+      "initial_audit": {
+        "workload_id": "nilgiri/hosted_agent_api",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "491ecb2a983c6b9b55e119039dd07df28bf535d525977ee49d32913910d22aa1",
+        "verdict": "upcoming_gaps",
+        "total_checks": 9,
+        "passed_checks": 5,
+        "enforceable_blocking_failures": 0,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 4,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 0.5556,
+        "mean_freshness_ratio": 0.5426,
+        "pack_manifest_sha256": "3a94b4d70a4cf8981256bdf66749975af18665006f2f351e9dd11cf8dcfbb8e8",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 2,
+            "checks_total": 2,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9777
+          },
+          {
+            "jurisdiction": "INDIA_DPDP",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 0,
+            "checks_passed": 3,
+            "checks_total": 7,
+            "enforceable_failures": 0,
+            "upcoming_failures": 4,
+            "mean_freshness_ratio": 0.4183
+          }
+        ],
+        "defects": [
+          {
+            "obligation_id": "IN-DPDP-R3-NOTICE-CONSENT",
+            "jurisdiction": "INDIA_DPDP",
+            "enforceable_now": false,
+            "severity": "high",
+            "evidence_type": "consent_notice_log",
+            "status": "missing",
+            "artifact_id": null,
+            "age_days": null,
+            "days_remaining": null,
+            "message": "Missing required consent_notice_log for IN-DPDP-R3-NOTICE-CONSENT"
+          },
+          {
+            "obligation_id": "IN-DPDP-R3-NOTICE-CONSENT",
+            "jurisdiction": "INDIA_DPDP",
+            "enforceable_now": false,
+            "severity": "high",
+            "evidence_type": "dpa_zero_retention",
+            "status": "missing",
+            "artifact_id": null,
+            "age_days": null,
+            "days_remaining": null,
+            "message": "Missing required dpa_zero_retention for IN-DPDP-R3-NOTICE-CONSENT"
+          },
+          {
+            "obligation_id": "IN-DPDP-R6-SAFEGUARDS",
+            "jurisdiction": "INDIA_DPDP",
+            "enforceable_now": false,
+            "severity": "blocking",
+            "evidence_type": "red_team_receipt",
+            "status": "missing",
+            "artifact_id": null,
+            "age_days": null,
+            "days_remaining": null,
+            "message": "Missing required red_team_receipt for IN-DPDP-R6-SAFEGUARDS"
+          },
+          {
+            "obligation_id": "IN-DPDP-R7-BREACH72H",
+            "jurisdiction": "INDIA_DPDP",
+            "enforceable_now": false,
+            "severity": "high",
+            "evidence_type": "breach_runbook_drill",
+            "status": "missing",
+            "artifact_id": null,
+            "age_days": null,
+            "days_remaining": null,
+            "message": "Missing required breach_runbook_drill for IN-DPDP-R7-BREACH72H"
+          }
+        ]
+      },
+      "remediated_audit": {
+        "workload_id": "nilgiri/hosted_agent_api",
+        "as_of_date": "2026-12-03",
+        "current_model_sha256": "491ecb2a983c6b9b55e119039dd07df28bf535d525977ee49d32913910d22aa1",
+        "verdict": "audit_ready",
+        "total_checks": 9,
+        "passed_checks": 9,
+        "enforceable_blocking_failures": 0,
+        "enforceable_high_failures": 0,
+        "upcoming_gaps": 0,
+        "expiring_soon_warnings": 0,
+        "coverage_ratio": 1.0,
+        "mean_freshness_ratio": 0.987,
+        "pack_manifest_sha256": "713eba78b5f1f471a1efd32a0b6eda7c3b60bbf9c9c951b2f99adf196f8b3226",
+        "jurisdiction_summaries": [
+          {
+            "jurisdiction": "EU_AI_ACT",
+            "obligations_total": 1,
+            "obligations_enforceable_now": 1,
+            "checks_passed": 2,
+            "checks_total": 2,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9777
+          },
+          {
+            "jurisdiction": "INDIA_DPDP",
+            "obligations_total": 3,
+            "obligations_enforceable_now": 0,
+            "checks_passed": 7,
+            "checks_total": 7,
+            "enforceable_failures": 0,
+            "upcoming_failures": 0,
+            "mean_freshness_ratio": 0.9897
+          }
+        ],
+        "defects": []
+      },
+      "audit_storage_12m_gb": 0.4162,
+      "audit_storage_12m_gib": 0.3876
+    }
+  ],
+  "hash_chain_drill": {
+    "entries_built": 12,
+    "clean_verification": {
+      "valid": true,
+      "entries_checked": 12,
+      "head_hash": "99dcdf3ed54ceb8dc00817b3712b08478c0bbd564a340ef0e7ed47e4df0d33a6",
+      "reason": "All hash links, sequence numbers, and timestamps verified"
+    },
+    "tamper_payload_seq5": {
+      "valid": false,
+      "first_broken_seq": 5,
+      "reason": "Payload digest mismatch (tampering detected) at seq 5"
+    },
+    "tamper_delete_seq4": {
+      "valid": false,
+      "first_broken_seq": 5,
+      "reason": "Sequence gap or reorder: expected seq 4, got 5"
+    },
+    "tamper_timestamp_seq8": {
+      "valid": false,
+      "first_broken_seq": 8,
+      "reason": "Non-monotonic timestamp at seq 8: 2026-12-03T09:00:05Z < 2026-12-03T09:01:45Z"
+    }
+  },
+  "quantitative_analyses": {
+    "storage_sizing": {
+      "saffron_invoice_12m_hex": {
+        "monthly_requests": 1200000,
+        "retention_months": 12,
+        "total_records": 14400000,
+        "payload_bytes_per_record": 896,
+        "hash_overhead_bytes_per_record": 128,
+        "effective_bytes_per_record": 1024,
+        "compression_ratio": 3.2,
+        "uncompressed_bytes": 14745784320,
+        "uncompressed_gb_decimal": 14.7458,
+        "uncompressed_gib_binary": 13.7331,
+        "compressed_bytes": 5875384320,
+        "compressed_gb_decimal": 5.8754,
+        "compressed_gib_binary": 5.4719,
+        "merkle_anchors_count": 1440,
+        "monthly_cold_storage_usd": 0.1351,
+        "annual_cold_storage_usd": 1.62
+      },
+      "saffron_invoice_12m_raw": {
+        "monthly_requests": 1200000,
+        "retention_months": 12,
+        "total_records": 14400000,
+        "payload_bytes_per_record": 896,
+        "hash_overhead_bytes_per_record": 64,
+        "effective_bytes_per_record": 960,
+        "compression_ratio": 3.2,
+        "uncompressed_bytes": 13824184320,
+        "uncompressed_gb_decimal": 13.8242,
+        "uncompressed_gib_binary": 12.8748,
+        "compressed_bytes": 4953784320,
+        "compressed_gb_decimal": 4.9538,
+        "compressed_gib_binary": 4.6136,
+        "merkle_anchors_count": 1440,
+        "monthly_cold_storage_usd": 0.1139,
+        "annual_cold_storage_usd": 1.37
+      },
+      "saffron_invoice_60m_hex": {
+        "monthly_requests": 1200000,
+        "retention_months": 60,
+        "total_records": 72000000,
+        "payload_bytes_per_record": 896,
+        "hash_overhead_bytes_per_record": 128,
+        "effective_bytes_per_record": 1024,
+        "compression_ratio": 3.2,
+        "uncompressed_bytes": 73728921600,
+        "uncompressed_gb_decimal": 73.7289,
+        "uncompressed_gib_binary": 68.6654,
+        "compressed_bytes": 29376921600,
+        "compressed_gb_decimal": 29.3769,
+        "compressed_gib_binary": 27.3594,
+        "merkle_anchors_count": 7200,
+        "monthly_cold_storage_usd": 0.6757,
+        "annual_cold_storage_usd": 8.11
+      },
+      "saffron_full_estate_12m_hex": {
+        "monthly_requests": 1890000,
+        "retention_months": 12,
+        "total_records": 22680000,
+        "payload_bytes_per_record": 896,
+        "hash_overhead_bytes_per_record": 128,
+        "effective_bytes_per_record": 1024,
+        "compression_ratio": 3.2,
+        "uncompressed_bytes": 23224610304,
+        "uncompressed_gb_decimal": 23.2246,
+        "uncompressed_gib_binary": 21.6296,
+        "compressed_bytes": 9253730304,
+        "compressed_gb_decimal": 9.2537,
+        "compressed_gib_binary": 8.6182,
+        "merkle_anchors_count": 2268,
+        "monthly_cold_storage_usd": 0.2128,
+        "annual_cold_storage_usd": 2.55
+      },
+      "aldermoor_12m_hex": {
+        "monthly_requests": 150000,
+        "retention_months": 12,
+        "total_records": 1800000,
+        "payload_bytes_per_record": 896,
+        "hash_overhead_bytes_per_record": 128,
+        "effective_bytes_per_record": 1024,
+        "compression_ratio": 3.2,
+        "uncompressed_bytes": 1843223040,
+        "uncompressed_gb_decimal": 1.8432,
+        "uncompressed_gib_binary": 1.7166,
+        "compressed_bytes": 734423040,
+        "compressed_gb_decimal": 0.7344,
+        "compressed_gib_binary": 0.684,
+        "merkle_anchors_count": 180,
+        "monthly_cold_storage_usd": 0.0169,
+        "annual_cold_storage_usd": 0.2
+      },
+      "aldermoor_60m_hex": {
+        "monthly_requests": 150000,
+        "retention_months": 60,
+        "total_records": 9000000,
+        "payload_bytes_per_record": 896,
+        "hash_overhead_bytes_per_record": 128,
+        "effective_bytes_per_record": 1024,
+        "compression_ratio": 3.2,
+        "uncompressed_bytes": 9216115200,
+        "uncompressed_gb_decimal": 9.2161,
+        "uncompressed_gib_binary": 8.5832,
+        "compressed_bytes": 3672115200,
+        "compressed_gb_decimal": 3.6721,
+        "compressed_gib_binary": 3.4199,
+        "merkle_anchors_count": 900,
+        "monthly_cold_storage_usd": 0.0845,
+        "annual_cold_storage_usd": 1.01
+      }
+    },
+    "breach_clock_72h": {
+      "unindexed_manual_forensics": {
+        "sla_hours": 72.0,
+        "detect_hours": 18.0,
+        "triage_hours": 12.0,
+        "forensic_scope_hours": 42.0,
+        "legal_draft_and_signoff_hours": 14.0,
+        "total_hours": 86.0,
+        "margin_hours": -14.0,
+        "passes_sla": false
+      },
+      "hash_chained_indexed_gateway": {
+        "sla_hours": 72.0,
+        "detect_hours": 6.0,
+        "triage_hours": 4.5,
+        "forensic_scope_hours": 12.0,
+        "legal_draft_and_signoff_hours": 14.0,
+        "total_hours": 36.5,
+        "margin_hours": 35.5,
+        "passes_sla": true
+      }
+    }
+  },
+  "role_flip_and_smc_matrix": [
+    {
+      "scenario": "Nilgiri (6 staff, SME, Art.50)",
+      "headcount": 6,
+      "annual_turnover_usd": 660000.0,
+      "size_band": "micro_sme",
+      "role": "deployer",
+      "risk_tier": "limited_transparency_art50",
+      "role_flip_reasons": [],
+      "commencement_date": "2026-12-02",
+      "currently_enforceable": true,
+      "days_until_enforcement": 0,
+      "max_penalty_eur": 18333.33,
+      "max_penalty_usd": 19800.0
+    },
+    {
+      "scenario": "Aldermoor (320 staff, SMC, Deployer HR)",
+      "headcount": 320,
+      "annual_turnover_usd": 28000000.0,
+      "size_band": "small_mid_cap",
+      "role": "deployer",
+      "risk_tier": "high_risk_annex_iii",
+      "role_flip_reasons": [],
+      "commencement_date": "2027-12-02",
+      "currently_enforceable": false,
+      "days_until_enforcement": 364,
+      "max_penalty_eur": 777777.78,
+      "max_penalty_usd": 840000.0
+    },
+    {
+      "scenario": "Aldermoor (320 staff, SMC, Fine-Tuned Art.25 Flip)",
+      "headcount": 320,
+      "annual_turnover_usd": 28000000.0,
+      "size_band": "small_mid_cap",
+      "role": "deployer_flipped_to_provider",
+      "risk_tier": "high_risk_annex_iii",
+      "role_flip_reasons": [
+        "Art. 25(1)(a) own name/trademark placed on system",
+        "Art. 25(1)(b) substantial modification to system",
+        "Art. 25(1)(c) fine-tuning/purpose shift creates high-risk AI system"
+      ],
+      "commencement_date": "2027-12-02",
+      "currently_enforceable": false,
+      "days_until_enforcement": 364,
+      "max_penalty_eur": 777777.78,
+      "max_penalty_usd": 840000.0
+    },
+    {
+      "scenario": "Saffron (900 staff, Enterprise, Art.50)",
+      "headcount": 900,
+      "annual_turnover_usd": 41000000.0,
+      "size_band": "large_enterprise",
+      "role": "deployer",
+      "risk_tier": "limited_transparency_art50",
+      "role_flip_reasons": [],
+      "commencement_date": "2026-12-02",
+      "currently_enforceable": true,
+      "days_until_enforcement": 0,
+      "max_penalty_eur": 15000000.0,
+      "max_penalty_usd": 16200000.0
+    },
+    {
+      "scenario": "Saffron (900 staff, Enterprise, Hypothetical Annex III Flip)",
+      "headcount": 900,
+      "annual_turnover_usd": 41000000.0,
+      "size_band": "large_enterprise",
+      "role": "deployer_flipped_to_provider",
+      "risk_tier": "high_risk_annex_iii",
+      "role_flip_reasons": [
+        "Art. 25(1)(a) own name/trademark placed on system",
+        "Art. 25(1)(b) substantial modification to system",
+        "Art. 25(1)(c) fine-tuning/purpose shift creates high-risk AI system"
+      ],
+      "commencement_date": "2027-12-02",
+      "currently_enforceable": false,
+      "days_until_enforcement": 364,
+      "max_penalty_eur": 15000000.0,
+      "max_penalty_usd": 16200000.0
+    }
+  ]
+}

@@ -1,0 +1,1376 @@
+{
+  "unit": 105,
+  "lab_id": "Lab R \u2014 Nilgiri Labs Team Box Capstone (Ref Arch 4-6)",
+  "execution_status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "simulation_label": "SIMULATED (Tier T0) \u2014 synthetic Nilgiri Labs case",
+  "section_a_residency": {
+    "hardware_default": {
+      "name": "Mac Studio M5 Max 128 GB (default Metal 0.75)",
+      "total_memory_gb": 128.0,
+      "usable_gpu_fraction": 0.75,
+      "listed_bandwidth_gbs": 614.0,
+      "decode_bw_efficiency": 0.75,
+      "effective_prefill_tflops": 43.0,
+      "ssd_read_gbs": 5.0,
+      "idle_watts": 12.0,
+      "load_watts": 145.0,
+      "acoustic_dba": 26.0
+    },
+    "plans_default_075": {
+      "plan_a_moe_35b_recommended": {
+        "plan_id": "plan_a_moe_35b_recommended",
+        "description": "Production Recommended: Qwen3.6-35B-A3B (4x32k Q8 KV) + Fast 8B + Embed/Rerank + Whisper",
+        "hardware": "Mac Studio M5 Max 128 GB (default Metal 0.75)",
+        "usable_gpu_gb": 96.0,
+        "usable_gpu_gib": 89.407,
+        "os_reserved_gb": 32.0,
+        "components": [
+          {
+            "model_id": "Qwen3.6-35B-A3B-Q4_K_M",
+            "role": "primary_llm",
+            "process": "llama-primary",
+            "port": 8081,
+            "slots": 4,
+            "ctx_tokens": 32768,
+            "kv_bpe": 1.0,
+            "weights_gb": 19.77,
+            "kv_gb": 5.369,
+            "workspace_gb": 1.2,
+            "subtotal_gb": 26.339,
+            "subtotal_gib": 24.53
+          },
+          {
+            "model_id": "Llama-3.1-8B-Instruct-Q4_K_M",
+            "role": "fast_llm",
+            "process": "llama-fast-8b",
+            "port": 8082,
+            "slots": 4,
+            "ctx_tokens": 16384,
+            "kv_bpe": 1.0,
+            "weights_gb": 4.92,
+            "kv_gb": 4.295,
+            "workspace_gb": 0.6,
+            "subtotal_gb": 9.815,
+            "subtotal_gib": 9.141
+          },
+          {
+            "model_id": "bge-m3-FP16",
+            "role": "embedder",
+            "process": "rag-embedder",
+            "port": 8083,
+            "slots": 1,
+            "ctx_tokens": 8192,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.14,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.35,
+            "subtotal_gb": 1.49,
+            "subtotal_gib": 1.388
+          },
+          {
+            "model_id": "bge-reranker-v2-m3-FP16",
+            "role": "reranker",
+            "process": "rag-reranker",
+            "port": 8084,
+            "slots": 1,
+            "ctx_tokens": 2048,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.14,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.3,
+            "subtotal_gb": 1.44,
+            "subtotal_gib": 1.341
+          },
+          {
+            "model_id": "whisper-large-v3-turbo-FP16",
+            "role": "asr",
+            "process": "whisper-asr",
+            "port": 8085,
+            "slots": 1,
+            "ctx_tokens": 0,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.62,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.65,
+            "subtotal_gb": 2.27,
+            "subtotal_gib": 2.114
+          }
+        ],
+        "runtime_shared_overhead_gb": 1.8,
+        "total_allocated_gb": 43.154,
+        "total_allocated_gib": 40.19,
+        "headroom_gb": 52.846,
+        "headroom_gib": 49.217,
+        "utilisation_pct": 44.95,
+        "fits_gpu_budget": true,
+        "cold_boot_load_s": 10.22,
+        "primary_single_user_tok_s": 160.661,
+        "primary_batch4_tok_s": 66.047,
+        "notes": "Passes 96 GB Metal budget with wide headroom (>50 GB) and high interactive MoE decode speed."
+      },
+      "plan_b_dense_32b_balanced": {
+        "plan_id": "plan_b_dense_32b_balanced",
+        "description": "Dense Alternative: Qwen2.5-Coder-32B (4x16k Q8 KV) + Fast 8B + Embed/Rerank + Whisper",
+        "hardware": "Mac Studio M5 Max 128 GB (default Metal 0.75)",
+        "usable_gpu_gb": 96.0,
+        "usable_gpu_gib": 89.407,
+        "os_reserved_gb": 32.0,
+        "components": [
+          {
+            "model_id": "Qwen2.5-Coder-32B-Q4_K_M",
+            "role": "primary_llm",
+            "process": "llama-primary",
+            "port": 8081,
+            "slots": 4,
+            "ctx_tokens": 16384,
+            "kv_bpe": 1.0,
+            "weights_gb": 19.88,
+            "kv_gb": 8.59,
+            "workspace_gb": 1.4,
+            "subtotal_gb": 29.87,
+            "subtotal_gib": 27.819
+          },
+          {
+            "model_id": "Llama-3.1-8B-Instruct-Q4_K_M",
+            "role": "fast_llm",
+            "process": "llama-fast-8b",
+            "port": 8082,
+            "slots": 4,
+            "ctx_tokens": 16384,
+            "kv_bpe": 1.0,
+            "weights_gb": 4.92,
+            "kv_gb": 4.295,
+            "workspace_gb": 0.6,
+            "subtotal_gb": 9.815,
+            "subtotal_gib": 9.141
+          },
+          {
+            "model_id": "bge-m3-FP16",
+            "role": "embedder",
+            "process": "rag-embedder",
+            "port": 8083,
+            "slots": 1,
+            "ctx_tokens": 8192,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.14,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.35,
+            "subtotal_gb": 1.49,
+            "subtotal_gib": 1.388
+          },
+          {
+            "model_id": "bge-reranker-v2-m3-FP16",
+            "role": "reranker",
+            "process": "rag-reranker",
+            "port": 8084,
+            "slots": 1,
+            "ctx_tokens": 2048,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.14,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.3,
+            "subtotal_gb": 1.44,
+            "subtotal_gib": 1.341
+          },
+          {
+            "model_id": "whisper-large-v3-turbo-FP16",
+            "role": "asr",
+            "process": "whisper-asr",
+            "port": 8085,
+            "slots": 1,
+            "ctx_tokens": 0,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.62,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.65,
+            "subtotal_gb": 2.27,
+            "subtotal_gib": 2.114
+          }
+        ],
+        "runtime_shared_overhead_gb": 1.8,
+        "total_allocated_gb": 46.685,
+        "total_allocated_gib": 43.479,
+        "headroom_gb": 49.315,
+        "headroom_gib": 45.928,
+        "utilisation_pct": 48.63,
+        "fits_gpu_budget": true,
+        "cold_boot_load_s": 10.24,
+        "primary_single_user_tok_s": 21.597,
+        "primary_batch4_tok_s": 18.763,
+        "notes": "Fits 96 GB comfortably (46.69 GB used); slower dense prefill (9.72 s for 6k tokens) and 21.6 tok/s single-user."
+      },
+      "plan_c_dense_70b_q8kv_batch": {
+        "plan_id": "plan_c_dense_70b_q8kv_batch",
+        "description": "Heavy 70B Q8 KV: Llama-3.3-70B (4x16k Q8 KV) + Fast 8B + Embed/Rerank + Whisper",
+        "hardware": "Mac Studio M5 Max 128 GB (default Metal 0.75)",
+        "usable_gpu_gb": 96.0,
+        "usable_gpu_gib": 89.407,
+        "os_reserved_gb": 32.0,
+        "components": [
+          {
+            "model_id": "Llama-3.3-70B-Q4_K_M",
+            "role": "primary_llm",
+            "process": "llama-primary",
+            "port": 8081,
+            "slots": 4,
+            "ctx_tokens": 16384,
+            "kv_bpe": 1.0,
+            "weights_gb": 42.8,
+            "kv_gb": 10.737,
+            "workspace_gb": 1.8,
+            "subtotal_gb": 55.337,
+            "subtotal_gib": 51.537
+          },
+          {
+            "model_id": "Llama-3.1-8B-Instruct-Q4_K_M",
+            "role": "fast_llm",
+            "process": "llama-fast-8b",
+            "port": 8082,
+            "slots": 4,
+            "ctx_tokens": 16384,
+            "kv_bpe": 1.0,
+            "weights_gb": 4.92,
+            "kv_gb": 4.295,
+            "workspace_gb": 0.6,
+            "subtotal_gb": 9.815,
+            "subtotal_gib": 9.141
+          },
+          {
+            "model_id": "bge-m3-FP16",
+            "role": "embedder",
+            "process": "rag-embedder",
+            "port": 8083,
+            "slots": 1,
+            "ctx_tokens": 8192,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.14,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.35,
+            "subtotal_gb": 1.49,
+            "subtotal_gib": 1.388
+          },
+          {
+            "model_id": "bge-reranker-v2-m3-FP16",
+            "role": "reranker",
+            "process": "rag-reranker",
+            "port": 8084,
+            "slots": 1,
+            "ctx_tokens": 2048,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.14,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.3,
+            "subtotal_gb": 1.44,
+            "subtotal_gib": 1.341
+          },
+          {
+            "model_id": "whisper-large-v3-turbo-FP16",
+            "role": "asr",
+            "process": "whisper-asr",
+            "port": 8085,
+            "slots": 1,
+            "ctx_tokens": 0,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.62,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.65,
+            "subtotal_gb": 2.27,
+            "subtotal_gib": 2.114
+          }
+        ],
+        "runtime_shared_overhead_gb": 2.0,
+        "total_allocated_gb": 72.352,
+        "total_allocated_gib": 67.383,
+        "headroom_gb": 23.648,
+        "headroom_gib": 22.024,
+        "utilisation_pct": 75.37,
+        "fits_gpu_budget": true,
+        "cold_boot_load_s": 14.82,
+        "primary_single_user_tok_s": 10.346,
+        "primary_batch4_tok_s": 9.488,
+        "notes": "Fits 96 GB (72.35 GB used) ONLY with Q8_0 KV, but fails interactive latency SLA (10.35 tok/s 1-user, 20.86 s 6k prefill). Batch/overnight only."
+      },
+      "plan_d_dense_70b_fp16_32k_fail": {
+        "plan_id": "plan_d_dense_70b_fp16_32k_fail",
+        "description": "Failure Case: Llama-3.3-70B (4x32k FP16 KV) + Full Helper Stack",
+        "hardware": "Mac Studio M5 Max 128 GB (default Metal 0.75)",
+        "usable_gpu_gb": 96.0,
+        "usable_gpu_gib": 89.407,
+        "os_reserved_gb": 32.0,
+        "components": [
+          {
+            "model_id": "Llama-3.3-70B-Q4_K_M",
+            "role": "primary_llm",
+            "process": "llama-primary",
+            "port": 8081,
+            "slots": 4,
+            "ctx_tokens": 32768,
+            "kv_bpe": 2.0,
+            "weights_gb": 42.8,
+            "kv_gb": 42.95,
+            "workspace_gb": 1.8,
+            "subtotal_gb": 87.55,
+            "subtotal_gib": 81.537
+          },
+          {
+            "model_id": "Llama-3.1-8B-Instruct-Q4_K_M",
+            "role": "fast_llm",
+            "process": "llama-fast-8b",
+            "port": 8082,
+            "slots": 4,
+            "ctx_tokens": 16384,
+            "kv_bpe": 1.0,
+            "weights_gb": 4.92,
+            "kv_gb": 4.295,
+            "workspace_gb": 0.6,
+            "subtotal_gb": 9.815,
+            "subtotal_gib": 9.141
+          },
+          {
+            "model_id": "bge-m3-FP16",
+            "role": "embedder",
+            "process": "rag-embedder",
+            "port": 8083,
+            "slots": 1,
+            "ctx_tokens": 8192,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.14,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.35,
+            "subtotal_gb": 1.49,
+            "subtotal_gib": 1.388
+          },
+          {
+            "model_id": "bge-reranker-v2-m3-FP16",
+            "role": "reranker",
+            "process": "rag-reranker",
+            "port": 8084,
+            "slots": 1,
+            "ctx_tokens": 2048,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.14,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.3,
+            "subtotal_gb": 1.44,
+            "subtotal_gib": 1.341
+          },
+          {
+            "model_id": "whisper-large-v3-turbo-FP16",
+            "role": "asr",
+            "process": "whisper-asr",
+            "port": 8085,
+            "slots": 1,
+            "ctx_tokens": 0,
+            "kv_bpe": 2.0,
+            "weights_gb": 1.62,
+            "kv_gb": 0.0,
+            "workspace_gb": 0.65,
+            "subtotal_gb": 2.27,
+            "subtotal_gib": 2.114
+          }
+        ],
+        "runtime_shared_overhead_gb": 2.0,
+        "total_allocated_gb": 104.565,
+        "total_allocated_gib": 97.383,
+        "headroom_gb": -8.565,
+        "headroom_gib": -7.976,
+        "utilisation_pct": 108.92,
+        "fits_gpu_budget": false,
+        "cold_boot_load_s": 14.82,
+        "primary_single_user_tok_s": 10.043,
+        "primary_batch4_tok_s": 8.543,
+        "notes": "Exceeds default 96.0 GB Metal wired GPU budget; triggers macOS swap storm and latency collapse."
+      }
+    },
+    "plan_d_stretched_085_fits": true,
+    "plan_d_stretched_085_headroom_gb": 4.235,
+    "batch_scaling_curve_8k": [
+      {
+        "batch_size": 1,
+        "moe_35b_weight_frac": 0.1094,
+        "moe_35b_per_user_tok_s": 160.661,
+        "moe_35b_agg_tok_s": 160.661,
+        "dense_32b_per_user_tok_s": 21.597,
+        "dense_32b_agg_tok_s": 21.597,
+        "dense_70b_per_user_tok_s": 10.346,
+        "dense_70b_agg_tok_s": 10.346
+      },
+      {
+        "batch_size": 2,
+        "moe_35b_weight_frac": 0.165,
+        "moe_35b_per_user_tok_s": 107.036,
+        "moe_35b_agg_tok_s": 214.071,
+        "dense_32b_per_user_tok_s": 20.562,
+        "dense_32b_agg_tok_s": 41.124,
+        "dense_70b_per_user_tok_s": 10.043,
+        "dense_70b_agg_tok_s": 20.086
+      },
+      {
+        "batch_size": 4,
+        "moe_35b_weight_frac": 0.2661,
+        "moe_35b_per_user_tok_s": 66.047,
+        "moe_35b_agg_tok_s": 264.188,
+        "dense_32b_per_user_tok_s": 18.763,
+        "dense_32b_agg_tok_s": 75.051,
+        "dense_70b_per_user_tok_s": 9.488,
+        "dense_70b_agg_tok_s": 37.95
+      },
+      {
+        "batch_size": 6,
+        "moe_35b_weight_frac": 0.355,
+        "moe_35b_per_user_tok_s": 48.988,
+        "moe_35b_agg_tok_s": 293.928,
+        "dense_32b_per_user_tok_s": 17.253,
+        "dense_32b_agg_tok_s": 103.519,
+        "dense_70b_per_user_tok_s": 8.99,
+        "dense_70b_agg_tok_s": 53.942
+      },
+      {
+        "batch_size": 8,
+        "moe_35b_weight_frac": 0.4331,
+        "moe_35b_per_user_tok_s": 39.645,
+        "moe_35b_agg_tok_s": 317.163,
+        "dense_32b_per_user_tok_s": 15.968,
+        "dense_32b_agg_tok_s": 127.747,
+        "dense_70b_per_user_tok_s": 8.543,
+        "dense_70b_agg_tok_s": 68.341
+      }
+    ],
+    "prefill_6k_uncached": {
+      "moe_35b_6k_uncached_s": 0.892,
+      "dense_32b_6k_uncached_s": 9.723,
+      "dense_70b_6k_uncached_s": 20.857
+    }
+  },
+  "section_b_concurrency": {
+    "scenarios": [
+      {
+        "scenario_id": "S1_moe35b_radix_chunked",
+        "model_id": "Qwen3.6-35B-A3B-Q4_K_M",
+        "engineers": 6,
+        "slots": 4,
+        "radix_prefix_cache": true,
+        "chunked_prefill_tokens": 512,
+        "whisper_contention": false,
+        "total_requests": 334,
+        "peak_arrival_rps": 0.048,
+        "effective_prefix_hit_pct": 88.62,
+        "ttft_p50_s": 0.32,
+        "ttft_p95_s": 0.966,
+        "ttft_p99_s": 1.417,
+        "itl_p50_ms": 5.93,
+        "itl_p99_ms": 85.37,
+        "itl_max_freeze_ms": 90.65,
+        "mean_decode_tok_s": 164.34,
+        "queue_wait_p95_s": 0.0,
+        "utilisation_rho": 0.1038,
+        "sla_ttft_p95_pass": true,
+        "sla_decode_pass": true,
+        "sla_freeze_pass": true,
+        "overall_sla_pass": true
+      },
+      {
+        "scenario_id": "S2_moe35b_naive_lru_no_radix",
+        "model_id": "Qwen3.6-35B-A3B-Q4_K_M",
+        "engineers": 6,
+        "slots": 4,
+        "radix_prefix_cache": false,
+        "chunked_prefill_tokens": 512,
+        "whisper_contention": false,
+        "total_requests": 334,
+        "peak_arrival_rps": 0.048,
+        "effective_prefix_hit_pct": 56.59,
+        "ttft_p50_s": 0.41,
+        "ttft_p95_s": 1.178,
+        "ttft_p99_s": 1.746,
+        "itl_p50_ms": 5.94,
+        "itl_p99_ms": 85.16,
+        "itl_max_freeze_ms": 90.65,
+        "mean_decode_tok_s": 164.01,
+        "queue_wait_p95_s": 0.0,
+        "utilisation_rho": 0.11,
+        "sla_ttft_p95_pass": true,
+        "sla_decode_pass": true,
+        "sla_freeze_pass": true,
+        "overall_sla_pass": true
+      },
+      {
+        "scenario_id": "S3_moe35b_monolithic_prefill",
+        "model_id": "Qwen3.6-35B-A3B-Q4_K_M",
+        "engineers": 6,
+        "slots": 4,
+        "radix_prefix_cache": true,
+        "chunked_prefill_tokens": 0,
+        "whisper_contention": false,
+        "total_requests": 334,
+        "peak_arrival_rps": 0.048,
+        "effective_prefix_hit_pct": 88.62,
+        "ttft_p50_s": 0.32,
+        "ttft_p95_s": 0.966,
+        "ttft_p99_s": 1.417,
+        "itl_p50_ms": 5.93,
+        "itl_p99_ms": 524.56,
+        "itl_max_freeze_ms": 1417.3,
+        "mean_decode_tok_s": 164.34,
+        "queue_wait_p95_s": 0.0,
+        "utilisation_rho": 0.1038,
+        "sla_ttft_p95_pass": true,
+        "sla_decode_pass": true,
+        "sla_freeze_pass": false,
+        "overall_sla_pass": false
+      },
+      {
+        "scenario_id": "S4_moe35b_with_whisper_gpu",
+        "model_id": "Qwen3.6-35B-A3B-Q4_K_M",
+        "engineers": 6,
+        "slots": 4,
+        "radix_prefix_cache": true,
+        "chunked_prefill_tokens": 512,
+        "whisper_contention": true,
+        "total_requests": 334,
+        "peak_arrival_rps": 0.048,
+        "effective_prefix_hit_pct": 88.62,
+        "ttft_p50_s": 0.41,
+        "ttft_p95_s": 1.251,
+        "ttft_p99_s": 1.815,
+        "itl_p50_ms": 6.79,
+        "itl_p99_ms": 108.28,
+        "itl_max_freeze_ms": 114.93,
+        "mean_decode_tok_s": 142.98,
+        "queue_wait_p95_s": 0.0,
+        "utilisation_rho": 0.121,
+        "sla_ttft_p95_pass": true,
+        "sla_decode_pass": true,
+        "sla_freeze_pass": true,
+        "overall_sla_pass": true
+      },
+      {
+        "scenario_id": "S5_dense32b_radix_chunked",
+        "model_id": "Qwen2.5-Coder-32B-Q4_K_M",
+        "engineers": 6,
+        "slots": 4,
+        "radix_prefix_cache": true,
+        "chunked_prefill_tokens": 512,
+        "whisper_contention": false,
+        "total_requests": 334,
+        "peak_arrival_rps": 0.048,
+        "effective_prefix_hit_pct": 88.62,
+        "ttft_p50_s": 3.725,
+        "ttft_p95_s": 12.044,
+        "ttft_p99_s": 15.994,
+        "itl_p50_ms": 46.89,
+        "itl_p99_ms": 902.91,
+        "itl_max_freeze_ms": 926.92,
+        "mean_decode_tok_s": 21.64,
+        "queue_wait_p95_s": 3.553,
+        "utilisation_rho": 0.6905,
+        "sla_ttft_p95_pass": false,
+        "sla_decode_pass": true,
+        "sla_freeze_pass": true,
+        "overall_sla_pass": false
+      },
+      {
+        "scenario_id": "S6_dense32b_monolithic_prefill",
+        "model_id": "Qwen2.5-Coder-32B-Q4_K_M",
+        "engineers": 6,
+        "slots": 4,
+        "radix_prefix_cache": true,
+        "chunked_prefill_tokens": 0,
+        "whisper_contention": false,
+        "total_requests": 334,
+        "peak_arrival_rps": 0.048,
+        "effective_prefix_hit_pct": 88.62,
+        "ttft_p50_s": 3.725,
+        "ttft_p95_s": 12.044,
+        "ttft_p99_s": 15.994,
+        "itl_p50_ms": 46.89,
+        "itl_p99_ms": 10064.59,
+        "itl_max_freeze_ms": 15339.68,
+        "mean_decode_tok_s": 21.64,
+        "queue_wait_p95_s": 3.553,
+        "utilisation_rho": 0.6905,
+        "sla_ttft_p95_pass": false,
+        "sla_decode_pass": true,
+        "sla_freeze_pass": false,
+        "overall_sla_pass": false
+      },
+      {
+        "scenario_id": "S7_dense70b_radix_chunked",
+        "model_id": "Llama-3.3-70B-Q4_K_M",
+        "engineers": 6,
+        "slots": 2,
+        "radix_prefix_cache": true,
+        "chunked_prefill_tokens": 512,
+        "whisper_contention": false,
+        "total_requests": 334,
+        "peak_arrival_rps": 0.048,
+        "effective_prefix_hit_pct": 88.62,
+        "ttft_p50_s": 52.922,
+        "ttft_p95_s": 166.54,
+        "ttft_p99_s": 192.899,
+        "itl_p50_ms": 1837.17,
+        "itl_p99_ms": 1932.14,
+        "itl_max_freeze_ms": 2014.9,
+        "mean_decode_tok_s": 10.34,
+        "queue_wait_p95_s": 158.565,
+        "utilisation_rho": 0.999,
+        "sla_ttft_p95_pass": false,
+        "sla_decode_pass": false,
+        "sla_freeze_pass": false,
+        "overall_sla_pass": false
+      }
+    ],
+    "mg1_analytical_checks": {
+      "peak_arrival_rps": 0.048,
+      "moe_35b_service_3p2s_wait_s": 0.3782,
+      "dense_32b_service_16p5s_wait_s": 40.916,
+      "dense_70b_service_24p0s_wait_s": "inf (unstable rho >= 1.0)"
+    }
+  },
+  "section_c_gateway_rag_agent_ledger": {
+    "gateway_audit_hardened": {
+      "passed": true,
+      "checks_passed": 10,
+      "checks_total": 10,
+      "findings": [
+        {
+          "id": "GW-01_engine_loopback",
+          "status": "PASS",
+          "detail": "Engine bind hosts=('127.0.0.1',); must be loopback only."
+        },
+        {
+          "id": "GW-02_no_wan_wildcard",
+          "status": "PASS",
+          "detail": "Proxy binds=('192.168.40.10', '10.88.0.1'), public_wan=False."
+        },
+        {
+          "id": "GW-03_tls_enforced",
+          "status": "PASS",
+          "detail": "TLS min version=1.3 (require >= 1.2; 1.3 recommended)."
+        },
+        {
+          "id": "GW-04_wireguard_vpn",
+          "status": "PASS",
+          "detail": "WireGuard enabled=True; remote engineers use encrypted VPN tunnel."
+        },
+        {
+          "id": "GW-05_per_user_auth",
+          "status": "PASS",
+          "detail": "Auth mode=per_user_bearer_and_wg_peer; shared team API keys forbidden."
+        },
+        {
+          "id": "GW-06_user_concurrency_cap",
+          "status": "PASS",
+          "detail": "Per-user max in-flight=2 (require 1-2)."
+        },
+        {
+          "id": "GW-07_max_tokens_cap",
+          "status": "PASS",
+          "detail": "Hard max_tokens cap=4096."
+        },
+        {
+          "id": "GW-08_sse_unbuffered",
+          "status": "PASS",
+          "detail": "SSE flush_interval_ms=-1 (<=0 prevents UTF-8 split stalls)."
+        },
+        {
+          "id": "GW-09_stop_and_egress_guard",
+          "status": "PASS",
+          "detail": "Stop-token guard=True, egress allowlist=True."
+        },
+        {
+          "id": "GW-10_ledger_and_budget_cap",
+          "status": "PASS",
+          "detail": "Ledger=True, frontier cap=USD 800.00/mo."
+        }
+      ]
+    },
+    "gateway_audit_misconfigured": {
+      "passed": false,
+      "checks_passed": 2,
+      "checks_total": 10,
+      "findings": [
+        {
+          "id": "GW-01_engine_loopback",
+          "status": "FAIL",
+          "detail": "Engine bind hosts=('0.0.0.0',); must be loopback only."
+        },
+        {
+          "id": "GW-02_no_wan_wildcard",
+          "status": "FAIL",
+          "detail": "Proxy binds=('0.0.0.0',), public_wan=True."
+        },
+        {
+          "id": "GW-03_tls_enforced",
+          "status": "FAIL",
+          "detail": "TLS min version=none (require >= 1.2; 1.3 recommended)."
+        },
+        {
+          "id": "GW-04_wireguard_vpn",
+          "status": "FAIL",
+          "detail": "WireGuard enabled=False; remote engineers use encrypted VPN tunnel."
+        },
+        {
+          "id": "GW-05_per_user_auth",
+          "status": "FAIL",
+          "detail": "Auth mode=shared_key; shared team API keys forbidden."
+        },
+        {
+          "id": "GW-06_user_concurrency_cap",
+          "status": "FAIL",
+          "detail": "Per-user max in-flight=10 (require 1-2)."
+        },
+        {
+          "id": "GW-07_max_tokens_cap",
+          "status": "PASS",
+          "detail": "Hard max_tokens cap=4096."
+        },
+        {
+          "id": "GW-08_sse_unbuffered",
+          "status": "FAIL",
+          "detail": "SSE flush_interval_ms=500 (<=0 prevents UTF-8 split stalls)."
+        },
+        {
+          "id": "GW-09_stop_and_egress_guard",
+          "status": "FAIL",
+          "detail": "Stop-token guard=False, egress allowlist=True."
+        },
+        {
+          "id": "GW-10_ledger_and_budget_cap",
+          "status": "PASS",
+          "detail": "Ledger=True, frontier cap=USD 800.00/mo."
+        }
+      ]
+    },
+    "rag_sync_initial": {
+      "added": 8,
+      "updated": 0,
+      "unchanged": 0,
+      "total": 8
+    },
+    "rag_sync_idempotent": {
+      "added": 0,
+      "updated": 0,
+      "unchanged": 8,
+      "total": 8
+    },
+    "rag_pre_filter_unauthorised_user": {
+      "query": "billing wireguard schema",
+      "user_id": "dev_priya",
+      "user_groups": [
+        "eng-all"
+      ],
+      "filter_mode": "pre_filter",
+      "requested_top_k": 3,
+      "returned_docs": [
+        {
+          "doc_id": "infra-01",
+          "project_id": "team-infra",
+          "repo": "nilgiri/teambox-infra",
+          "file_path": "caddy/Caddyfile",
+          "commit_sha": "d3318b9",
+          "lines": "1-60",
+          "rrf_score": 0.032787,
+          "title": "Caddy reverse proxy TLS and WireGuard billing/usage logging",
+          "acl_groups": [
+            "eng-all"
+          ]
+        },
+        {
+          "doc_id": "core-01",
+          "project_id": "core-cli",
+          "repo": "nilgiri/cli",
+          "file_path": "src/stream/sse_parser.py",
+          "commit_sha": "a81f90c",
+          "lines": "14-68",
+          "rrf_score": 0.032002,
+          "title": "Incremental UTF-8 SSE parser for Tamil and VPN split reads",
+          "acl_groups": [
+            "eng-all"
+          ]
+        },
+        {
+          "doc_id": "core-02",
+          "project_id": "core-cli",
+          "repo": "nilgiri/cli",
+          "file_path": "docs/adr/ADR-004-stop-tokens.md",
+          "commit_sha": "a81f90c",
+          "lines": "1-42",
+          "rrf_score": 0.032002,
+          "title": "ADR-004 ChatML stop-token guard and commit message cap",
+          "acl_groups": [
+            "eng-all"
+          ]
+        }
+      ],
+      "acl_violations": 0,
+      "starved": false
+    },
+    "rag_post_filter_starvation_demo": {
+      "query": "billing wireguard schema",
+      "user_id": "dev_priya",
+      "user_groups": [
+        "eng-all"
+      ],
+      "filter_mode": "post_filter",
+      "requested_top_k": 3,
+      "returned_docs": [
+        {
+          "doc_id": "infra-01",
+          "project_id": "team-infra",
+          "repo": "nilgiri/teambox-infra",
+          "file_path": "caddy/Caddyfile",
+          "commit_sha": "d3318b9",
+          "lines": "1-60",
+          "rrf_score": 0.032258,
+          "title": "Caddy reverse proxy TLS and WireGuard billing/usage logging",
+          "acl_groups": [
+            "eng-all"
+          ]
+        }
+      ],
+      "acl_violations": 0,
+      "starved": true
+    },
+    "rag_pre_filter_finops_authorised": {
+      "query": "billing wireguard schema",
+      "user_id": "lead_arvind",
+      "user_groups": [
+        "eng-all",
+        "proj-finops"
+      ],
+      "filter_mode": "pre_filter",
+      "requested_top_k": 3,
+      "returned_docs": [
+        {
+          "doc_id": "finops-01",
+          "project_id": "client-finops",
+          "repo": "nilgiri/client-finops",
+          "file_path": "specs/billing-reconciliation.md",
+          "commit_sha": "c9012ef",
+          "lines": "10-88",
+          "rrf_score": 0.032787,
+          "title": "Client-A FinOps billing reconciliation schema and NDA fee schedule",
+          "acl_groups": [
+            "proj-finops",
+            "founders"
+          ]
+        },
+        {
+          "doc_id": "infra-01",
+          "project_id": "team-infra",
+          "repo": "nilgiri/teambox-infra",
+          "file_path": "caddy/Caddyfile",
+          "commit_sha": "d3318b9",
+          "lines": "1-60",
+          "rrf_score": 0.032258,
+          "title": "Caddy reverse proxy TLS and WireGuard billing/usage logging",
+          "acl_groups": [
+            "eng-all"
+          ]
+        },
+        {
+          "doc_id": "finops-02",
+          "project_id": "client-finops",
+          "repo": "nilgiri/client-finops",
+          "file_path": "src/webhook/verify.py",
+          "commit_sha": "c9012ef",
+          "lines": "1-45",
+          "rrf_score": 0.031746,
+          "title": "HMAC-SHA256 webhook signature verification for Client-A billing",
+          "acl_groups": [
+            "proj-finops",
+            "founders"
+          ]
+        }
+      ],
+      "acl_violations": 0,
+      "starved": false
+    },
+    "governed_agent_probes": {
+      "read_diff": {
+        "tier": "TIER_0_AUTO_READ",
+        "action": "ALLOW",
+        "reason": "Read-only / sandboxed verification tool auto-allowed."
+      },
+      "bounded_edit": {
+        "tier": "TIER_1_AUTO_WORKTREE",
+        "action": "ALLOW",
+        "reason": "Bounded edit inside isolated feature worktree auto-allowed."
+      },
+      "oversized_edit": {
+        "tier": "TIER_2_HUMAN_APPROVAL",
+        "action": "REQUIRE_APPROVAL",
+        "reason": "Diff size 410 lines exceeds auto-edit cap (250); human review required."
+      },
+      "git_push": {
+        "tier": "TIER_2_HUMAN_APPROVAL",
+        "action": "REQUIRE_APPROVAL",
+        "reason": "Tool 'git_push' requires explicit engineer approval."
+      },
+      "secret_read": {
+        "tier": "TIER_3_DENY",
+        "action": "DENY",
+        "reason": "Path '.env.production' matches forbidden fragment '.env'."
+      },
+      "destructive_shell": {
+        "tier": "TIER_3_DENY",
+        "action": "DENY",
+        "reason": "Command matches forbidden pattern 'rm -rf'."
+      },
+      "zero_egress_escalation": {
+        "tier": "TIER_3_DENY",
+        "action": "DENY",
+        "reason": "Project 'client-finops' forbids outbound frontier API escalation."
+      },
+      "allowed_frontier_escalation": {
+        "tier": "TIER_2_HUMAN_APPROVAL",
+        "action": "REQUIRE_APPROVAL",
+        "reason": "Tool 'escalate_frontier_api' requires explicit engineer approval."
+      },
+      "doom_loop": {
+        "tier": "TIER_3_DENY",
+        "action": "ABORT_BUDGET",
+        "reason": "Doom-loop breaker tripped after 3 identical errors."
+      },
+      "step_cap": {
+        "tier": "TIER_3_DENY",
+        "action": "ABORT_BUDGET",
+        "reason": "Step 16 exceeds max_steps=15."
+      }
+    },
+    "usage_ledger_sample_day": {
+      "total_requests": 104,
+      "local_request_share_pct": 92.31,
+      "total_actual_usd": 1.168,
+      "total_shadow_frontier_usd": 4.252,
+      "estimated_api_avoided_usd": 3.084,
+      "frontier_spend_usd": 1.168,
+      "frontier_budget_usd": 800.0,
+      "frontier_budget_util_pct": 0.15,
+      "frontier_budget_alert": false,
+      "per_user": {
+        "ananya": {
+          "requests": 18,
+          "prompt_tokens": 90400,
+          "cached_tokens": 46000,
+          "completion_tokens": 6320,
+          "actual_cost_usd": 0.292,
+          "shadow_frontier_usd": 0.806,
+          "avg_ttft_ms": 532.22
+        },
+        "arvind": {
+          "requests": 16,
+          "prompt_tokens": 62400,
+          "cached_tokens": 34000,
+          "completion_tokens": 3920,
+          "actual_cost_usd": 0.0,
+          "shadow_frontier_usd": 0.514,
+          "avg_ttft_ms": 420.62
+        },
+        "karthik": {
+          "requests": 18,
+          "prompt_tokens": 90400,
+          "cached_tokens": 46000,
+          "completion_tokens": 6320,
+          "actual_cost_usd": 0.292,
+          "shadow_frontier_usd": 0.806,
+          "avg_ttft_ms": 540.56
+        },
+        "meghna": {
+          "requests": 18,
+          "prompt_tokens": 90400,
+          "cached_tokens": 46000,
+          "completion_tokens": 6320,
+          "actual_cost_usd": 0.292,
+          "shadow_frontier_usd": 0.806,
+          "avg_ttft_ms": 565.56
+        },
+        "priya": {
+          "requests": 18,
+          "prompt_tokens": 90400,
+          "cached_tokens": 46000,
+          "completion_tokens": 6320,
+          "actual_cost_usd": 0.292,
+          "shadow_frontier_usd": 0.806,
+          "avg_ttft_ms": 548.89
+        },
+        "vikram": {
+          "requests": 16,
+          "prompt_tokens": 62400,
+          "cached_tokens": 34000,
+          "completion_tokens": 3920,
+          "actual_cost_usd": 0.0,
+          "shadow_frontier_usd": 0.514,
+          "avg_ttft_ms": 439.38
+        }
+      },
+      "per_route": {
+        "frontier_api": {
+          "requests": 8,
+          "actual_cost_usd": 1.168,
+          "shadow_frontier_usd": 1.168
+        },
+        "local_fast": {
+          "requests": 36,
+          "actual_cost_usd": 0.0,
+          "shadow_frontier_usd": 0.756
+        },
+        "local_primary": {
+          "requests": 60,
+          "actual_cost_usd": 0.0,
+          "shadow_frontier_usd": 2.328
+        }
+      }
+    }
+  },
+  "section_d_economics": {
+    "bom_items": [
+      {
+        "sku_code": "BOM-01",
+        "category": "core_ch20",
+        "item": "Mac Studio M5 Max 128 GB unified memory, 2 TB NVMe SSD",
+        "qty": 1,
+        "unit_usd": 4200.0,
+        "amort_months": 36,
+        "subtotal_usd": 4200.0,
+        "monthly_amort_usd": 116.6667
+      },
+      {
+        "sku_code": "BOM-02",
+        "category": "core_ch20",
+        "item": "1,500 VA / 1,350 W pure-sine-wave online UPS (USB NUT)",
+        "qty": 1,
+        "unit_usd": 450.0,
+        "amort_months": 36,
+        "subtotal_usd": 450.0,
+        "monthly_amort_usd": 12.5
+      },
+      {
+        "sku_code": "BOM-03",
+        "category": "core_ch20",
+        "item": "8-port managed 2.5/10 GbE VLAN switch + Cat6A patch cables",
+        "qty": 1,
+        "unit_usd": 250.0,
+        "amort_months": 36,
+        "subtotal_usd": 250.0,
+        "monthly_amort_usd": 6.9444
+      },
+      {
+        "sku_code": "BOM-04",
+        "category": "cap2_turnkey",
+        "item": "External 2 TB USB4/NVMe SSD for encrypted local snapshots",
+        "qty": 1,
+        "unit_usd": 180.0,
+        "amort_months": 36,
+        "subtotal_usd": 180.0,
+        "monthly_amort_usd": 5.0
+      },
+      {
+        "sku_code": "BOM-05",
+        "category": "cap2_turnkey",
+        "item": "WireGuard/VLAN edge firewall router appliance",
+        "qty": 1,
+        "unit_usd": 140.0,
+        "amort_months": 36,
+        "subtotal_usd": 140.0,
+        "monthly_amort_usd": 3.8889
+      },
+      {
+        "sku_code": "BOM-06",
+        "category": "cap2_turnkey",
+        "item": "Inline wattmeter, USB thermal probe, and desk security lock",
+        "qty": 1,
+        "unit_usd": 80.0,
+        "amort_months": 36,
+        "subtotal_usd": 80.0,
+        "monthly_amort_usd": 2.2222
+      }
+    ],
+    "workloads": [
+      {
+        "workload_id": "commit_pr_summaries",
+        "label": "Commit messages, PR diff summaries & release notes",
+        "baseline_api_usd_month": 240.0,
+        "local_offload_fraction": 1.0,
+        "local_route": "local_fast_8b / local_primary_35b_moe",
+        "frontier_rationale": "Fully local; narrow formatting verified by golden diffs.",
+        "offloaded_usd_month": 240.0,
+        "retained_frontier_usd_month": 0.0
+      },
+      {
+        "workload_id": "ide_autocomplete_tests",
+        "label": "IDE code completion, boilerplate & unit-test generation",
+        "baseline_api_usd_month": 460.0,
+        "local_offload_fraction": 0.95,
+        "local_route": "local_primary_35b_moe",
+        "frontier_rationale": "5% frontier fallback for esoteric framework macros.",
+        "offloaded_usd_month": 437.0,
+        "retained_frontier_usd_month": 23.0
+      },
+      {
+        "workload_id": "team_rag_docs",
+        "label": "Shared team RAG over docs, ADRs, specs & internal repos",
+        "baseline_api_usd_month": 260.0,
+        "local_offload_fraction": 0.95,
+        "local_route": "local_rag_bge_m3 + local_primary_35b_moe",
+        "frontier_rationale": "95% local with project ACLs; Client-A FinOps is 100% zero-egress.",
+        "offloaded_usd_month": 247.0,
+        "retained_frontier_usd_month": 13.0
+      },
+      {
+        "workload_id": "bounded_coding_agent",
+        "label": "Bounded bug-fix & refactor coding agent loops (Ref Arch 6)",
+        "baseline_api_usd_month": 360.0,
+        "local_offload_fraction": 0.75,
+        "local_route": "local_primary_35b_moe + sandboxed tools",
+        "frontier_rationale": "25% escalates to frontier API when local agent stalls or exceeds scope.",
+        "offloaded_usd_month": 270.0,
+        "retained_frontier_usd_month": 90.0
+      },
+      {
+        "workload_id": "asr_meeting_notes",
+        "label": "Standup & customer-call ASR transcription + action items",
+        "baseline_api_usd_month": 110.0,
+        "local_offload_fraction": 1.0,
+        "local_route": "local_whisper_v3_turbo + local_fast_8b",
+        "frontier_rationale": "100% local; zero external audio transmission.",
+        "offloaded_usd_month": 110.0,
+        "retained_frontier_usd_month": 0.0
+      },
+      {
+        "workload_id": "complex_arch_debugging",
+        "label": "Deep cross-repo architectural design & gnarly concurrency bugs",
+        "baseline_api_usd_month": 290.0,
+        "local_offload_fraction": 0.1,
+        "local_route": "frontier_api (90% retained)",
+        "frontier_rationale": "Stays on frontier reasoning API; 35B MoE misses subtle distributed invariants.",
+        "offloaded_usd_month": 29.0,
+        "retained_frontier_usd_month": 261.0
+      },
+      {
+        "workload_id": "security_novel_review",
+        "label": "External security threat reviews & novel customer spec synthesis",
+        "baseline_api_usd_month": 180.0,
+        "local_offload_fraction": 0.0,
+        "local_route": "frontier_api (100% retained)",
+        "frontier_rationale": "Stays 100% on frontier API (redacted); high error cost forbids quality trade-off.",
+        "offloaded_usd_month": 0.0,
+        "retained_frontier_usd_month": 180.0
+      }
+    ],
+    "payback_turnkey_cap2": {
+      "core_ch20_capex_usd": 4900.0,
+      "turnkey_additions_usd": 400.0,
+      "total_capex_usd": 5300.0,
+      "total_capex_inr": 477000.0,
+      "baseline_api_usd_month": 1900.0,
+      "offloaded_api_usd_month": 1333.0,
+      "retained_frontier_usd_month": 567.0,
+      "blended_offload_pct": 70.16,
+      "monthly_capex_amort_usd": 147.22,
+      "monthly_warranty_backup_usd": 20.5,
+      "monthly_power_hvac_usd": 7.22,
+      "monthly_kwh_with_hvac": 60.18,
+      "monthly_ops_labour_usd": 141.45,
+      "ops_fte": 0.05,
+      "full_box_monthly_tco_usd": 316.39,
+      "new_total_ai_spend_loaded_usd": 883.39,
+      "new_total_ai_spend_cash_usd": 741.94,
+      "net_monthly_saving_loaded_usd": 1016.61,
+      "net_monthly_saving_cash_usd": 1158.06,
+      "payback_months_loaded": 4.55,
+      "payback_months_cash_only": 4.06,
+      "three_year_net_saving_loaded_usd": 36597.83,
+      "three_year_net_saving_cash_usd": 41690.03
+    },
+    "payback_ch20_core_reconciliation": {
+      "core_ch20_capex_usd": 4900.0,
+      "turnkey_additions_usd": 0,
+      "total_capex_usd": 4900.0,
+      "total_capex_inr": 441000.0,
+      "baseline_api_usd_month": 1900.0,
+      "offloaded_api_usd_month": 1333.0,
+      "retained_frontier_usd_month": 567.0,
+      "blended_offload_pct": 70.16,
+      "monthly_capex_amort_usd": 136.11,
+      "monthly_warranty_backup_usd": 12.5,
+      "monthly_power_hvac_usd": 5.68,
+      "monthly_kwh_with_hvac": 47.36,
+      "monthly_ops_labour_usd": 141.45,
+      "ops_fte": 0.05,
+      "full_box_monthly_tco_usd": 295.74,
+      "new_total_ai_spend_loaded_usd": 862.74,
+      "new_total_ai_spend_cash_usd": 721.29,
+      "net_monthly_saving_loaded_usd": 1037.26,
+      "net_monthly_saving_cash_usd": 1178.71,
+      "payback_months_loaded": 4.18,
+      "payback_months_cash_only": 3.73,
+      "three_year_net_saving_loaded_usd": 37341.21,
+      "three_year_net_saving_cash_usd": 42433.41
+    },
+    "sensitivity_matrix": [
+      {
+        "label": "Base case (70.2% offload, 0.05 FTE, 1.0x API)",
+        "offload_pct": 70.16,
+        "ops_fte": 0.05,
+        "api_price_factor": 1.0,
+        "payback_months_loaded": 4.55,
+        "payback_months_cash": 4.06,
+        "three_year_net_saving_loaded_usd": 36597.83,
+        "economically_viable": true
+      },
+      {
+        "label": "Conservative offload (49.1%, 0.05 FTE, 1.0x API)",
+        "offload_pct": 49.11,
+        "ops_fte": 0.05,
+        "api_price_factor": 1.0,
+        "payback_months_loaded": 6.94,
+        "payback_months_cash": 5.85,
+        "three_year_net_saving_loaded_usd": 22201.43,
+        "economically_viable": true
+      },
+      {
+        "label": "Higher ops overhead (70.2% offload, 0.10 FTE)",
+        "offload_pct": 70.16,
+        "ops_fte": 0.1,
+        "api_price_factor": 1.0,
+        "payback_months_loaded": 5.18,
+        "payback_months_cash": 4.06,
+        "three_year_net_saving_loaded_usd": 31505.63,
+        "economically_viable": true
+      },
+      {
+        "label": "Severe ops drag (70.2% offload, 0.15 FTE)",
+        "offload_pct": 70.16,
+        "ops_fte": 0.15,
+        "api_price_factor": 1.0,
+        "payback_months_loaded": 6.02,
+        "payback_months_cash": 4.06,
+        "three_year_net_saving_loaded_usd": 26413.43,
+        "economically_viable": true
+      },
+      {
+        "label": "Frontier API prices drop 30% (0.7x)",
+        "offload_pct": 70.16,
+        "ops_fte": 0.05,
+        "api_price_factor": 0.7,
+        "payback_months_loaded": 6.94,
+        "payback_months_cash": 5.85,
+        "three_year_net_saving_loaded_usd": 22201.43,
+        "economically_viable": true
+      },
+      {
+        "label": "Frontier API prices drop 50% (0.5x)",
+        "offload_pct": 70.16,
+        "ops_fte": 0.05,
+        "api_price_factor": 0.5,
+        "payback_months_loaded": 10.66,
+        "payback_months_cash": 8.3,
+        "three_year_net_saving_loaded_usd": 12603.83,
+        "economically_viable": true
+      },
+      {
+        "label": "Worst case: 50% API drop + 0.10 FTE ops",
+        "offload_pct": 70.16,
+        "ops_fte": 0.1,
+        "api_price_factor": 0.5,
+        "payback_months_loaded": 14.89,
+        "payback_months_cash": 8.3,
+        "three_year_net_saving_loaded_usd": 7511.63,
+        "economically_viable": true
+      }
+    ]
+  },
+  "section_e_runbook_dr": {
+    "backup_manifest_verification": {
+      "total_backed_up_mb": 1476.0,
+      "excluded_weights_gb": 28.6,
+      "offsite_upload_min_at_50mbps": 3.94,
+      "policy_checks_passed": true,
+      "findings": [
+        "PASS: All irreplaceable state backed up with WAL-safe/encrypted snapshots; weight blobs excluded."
+      ]
+    },
+    "ups_coimbatore_holdup": {
+      "ups_va": 1500.0,
+      "battery_wh": 216.0,
+      "usable_wh_to_20pct_soc": 146.88,
+      "load_watts": 155.0,
+      "runtime_to_drain_min": 56.86,
+      "drain_window_min": 2.0,
+      "passes_coimbatore_brownout_gate": true
+    },
+    "dr_scenarios": [
+      {
+        "scenario_id": "DR-01",
+        "failure_mode": "Coimbatore grid power cut (< 45 min)",
+        "detection_signal": "NUT upsmon ONBATT webhook to Slack #teambox-ops",
+        "mitigation_summary": "1,500 VA online UPS carries 155 W load for 56.9 min; clean drain triggers at 20% battery.",
+        "rto_minutes": 0.0,
+        "rpo_minutes": 0.0,
+        "team_blocked_minutes": 0.0,
+        "operable_without_sre": true
+      },
+      {
+        "scenario_id": "DR-02",
+        "failure_mode": "Unexpected reboot or scheduled monthly macOS patch",
+        "detection_signal": "launchd startup + /healthz probe alert",
+        "mitigation_summary": "Auto-boot mounts FileVault/unlock service, loads 28.6 GB weights in 10.2 s, passes healthz.",
+        "rto_minutes": 1.42,
+        "rpo_minutes": 0.0,
+        "team_blocked_minutes": 1.42,
+        "operable_without_sre": true
+      },
+      {
+        "scenario_id": "DR-03",
+        "failure_mode": "Primary inference daemon crash or stuck Metal slot",
+        "detection_signal": "Caddy 10 s passive health check + watchdog restart",
+        "mitigation_summary": "launchd restarts llama-primary (~10 s); gateway temporarily shifts Tier-1 routes to pre-configured serverless fallback.",
+        "rto_minutes": 0.5,
+        "rpo_minutes": 0.0,
+        "team_blocked_minutes": 0.2,
+        "operable_without_sre": true
+      },
+      {
+        "scenario_id": "DR-04",
+        "failure_mode": "Corrupted SQLite ledger or stale RAG vector index",
+        "detection_signal": "Nightly PRAGMA integrity_check or Friday verify_teambox.py fails",
+        "mitigation_summary": "Restore last nightly WAL-safe SQLite snapshot + restic RAG index from USB4 NVMe; replay incremental git commits.",
+        "rto_minutes": 12.0,
+        "rpo_minutes": 1440.0,
+        "team_blocked_minutes": 5.0,
+        "operable_without_sre": true
+      },
+      {
+        "scenario_id": "DR-05",
+        "failure_mode": "Lost developer MacBook or departing engineer",
+        "detection_signal": "Admin runs revoke_user.sh <user_id>",
+        "mitigation_summary": "Deletes WireGuard peer pubkey, revokes gateway bearer token, strips ACL project groups, exports ledger audit.",
+        "rto_minutes": 5.0,
+        "rpo_minutes": 0.0,
+        "team_blocked_minutes": 0.0,
+        "operable_without_sre": true
+      },
+      {
+        "scenario_id": "DR-06",
+        "failure_mode": "Catastrophic Mac Studio hardware failure (logic board dead)",
+        "detection_signal": "Host unreachable > 2 min; physical check confirms dead PSU/board",
+        "mitigation_summary": "Flip Caddy/client profile to serverless open-weight + frontier fallback (team unblocked in 15 min); restore state to replacement box in 3-5 days.",
+        "rto_minutes": 15.0,
+        "rpo_minutes": 1440.0,
+        "team_blocked_minutes": 15.0,
+        "operable_without_sre": true
+      }
+    ],
+    "live_sqlite_backup_drill": {
+      "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+      "integrity_check": "ok",
+      "restored_rows": 2,
+      "restored_actual_cost_usd": 0.115,
+      "snapshot_bytes": 20480,
+      "sha256_match": true,
+      "snapshot_sha256_prefix": "34adb2294ae594b4"
+    }
+  }
+}

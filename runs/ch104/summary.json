@@ -1,0 +1,806 @@
+{
+  "unit": 104,
+  "lab_id": "Lab R",
+  "tier": "Tier T0 CPU",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "section_a_kv_and_residency": {
+    "gemma4_31b_44500_bf16_kv_bytes": 2661580800,
+    "gemma4_31b_44500_bf16_kv_gb": 2.6616,
+    "residency_checks": {
+      "ref_arch_1_safe": {
+        "arch_id": "ref_arch_1_m5pro_24g",
+        "usable_ai_memory_gib": 12.0,
+        "weights_gib": 4.936,
+        "kv_cache_gib": 1.125,
+        "extra_buffers_gib": 0.25,
+        "total_ai_gib": 6.311,
+        "total_ai_gb": 6.7764,
+        "headroom_gib": 5.689,
+        "utilisation_pct": 52.59,
+        "status": "SAFE",
+        "offloaded_layers": 0,
+        "total_llm_layers": 36,
+        "recommendation": "All resident models fit with >= 2.0 GiB buffer; IDE and browser stay swap-free."
+      },
+      "ref_arch_1_nilgiri_incident": {
+        "arch_id": "ref_arch_1_m5pro_24g",
+        "usable_ai_memory_gib": 12.0,
+        "weights_gib": 17.3226,
+        "kv_cache_gib": 2.0312,
+        "extra_buffers_gib": 0.85,
+        "total_ai_gib": 20.2038,
+        "total_ai_gb": 21.6937,
+        "headroom_gib": -8.2038,
+        "utilisation_pct": 168.37,
+        "status": "SWAP_THRASH",
+        "offloaded_layers": 0,
+        "total_llm_layers": 60,
+        "recommendation": "Exceeds unified residency ceiling by 8.20 GiB; OS compresses/swaps IDE and browser pages. Evict secondary personas, shorten num_ctx, or quantise KV cache."
+      },
+      "ref_arch_2a_coder_safe": {
+        "arch_id": "ref_arch_2a_m5pro_48g",
+        "usable_ai_memory_gib": 35.0,
+        "weights_gib": 18.6637,
+        "kv_cache_gib": 2.5,
+        "extra_buffers_gib": 0.25,
+        "total_ai_gib": 21.4137,
+        "total_ai_gb": 22.9928,
+        "headroom_gib": 13.5863,
+        "utilisation_pct": 61.18,
+        "status": "SAFE",
+        "offloaded_layers": 0,
+        "total_llm_layers": 40,
+        "recommendation": "All resident models fit with >= 2.0 GiB buffer; IDE and browser stay swap-free."
+      },
+      "ref_arch_2a_rohan_incident": {
+        "arch_id": "ref_arch_2a_m5pro_48g",
+        "usable_ai_memory_gib": 35.0,
+        "weights_gib": 17.3226,
+        "kv_cache_gib": 21.5625,
+        "extra_buffers_gib": 0.85,
+        "total_ai_gib": 39.7351,
+        "total_ai_gb": 42.6652,
+        "headroom_gib": -4.7351,
+        "utilisation_pct": 113.53,
+        "status": "SWAP_THRASH",
+        "offloaded_layers": 0,
+        "total_llm_layers": 60,
+        "recommendation": "Exceeds unified residency ceiling by 4.74 GiB; OS compresses/swaps IDE and browser pages. Evict secondary personas, shorten num_ctx, or quantise KV cache."
+      },
+      "ref_arch_2b_full_portfolio": {
+        "arch_id": "ref_arch_2b_m5max_128g",
+        "usable_ai_memory_gib": 94.0,
+        "weights_gib": 62.9202,
+        "kv_cache_gib": 8.625,
+        "extra_buffers_gib": 1.45,
+        "total_ai_gib": 72.9952,
+        "total_ai_gb": 78.3779,
+        "headroom_gib": 21.0048,
+        "utilisation_pct": 77.65,
+        "status": "SAFE",
+        "offloaded_layers": 0,
+        "total_llm_layers": 154,
+        "recommendation": "All resident models fit with >= 2.0 GiB buffer; IDE and browser stay swap-free."
+      },
+      "ref_arch_3a_rtx4090_35b_fp16kv": {
+        "arch_id": "ref_arch_3a_rtx4090_24g",
+        "usable_ai_memory_gib": 22.2,
+        "weights_gib": 18.6637,
+        "kv_cache_gib": 2.5,
+        "extra_buffers_gib": 0.25,
+        "total_ai_gib": 21.4137,
+        "total_ai_gb": 22.9928,
+        "headroom_gib": 0.7863,
+        "utilisation_pct": 96.46,
+        "status": "TIGHT",
+        "offloaded_layers": 0,
+        "total_llm_layers": 40,
+        "recommendation": "Fits inside safe ceiling with < 2.0 GiB margin; keep parallel slots at 1 and consider Q8_0 KV cache or keep-alive eviction for auxiliary models."
+      },
+      "ref_arch_3a_rtx4090_35b_q8kv": {
+        "arch_id": "ref_arch_3a_rtx4090_24g",
+        "usable_ai_memory_gib": 22.2,
+        "weights_gib": 18.6637,
+        "kv_cache_gib": 1.25,
+        "extra_buffers_gib": 0.25,
+        "total_ai_gib": 20.1637,
+        "total_ai_gb": 21.6506,
+        "headroom_gib": 2.0363,
+        "utilisation_pct": 90.83,
+        "status": "SAFE",
+        "offloaded_layers": 0,
+        "total_llm_layers": 40,
+        "recommendation": "All resident models fit with >= 2.0 GiB buffer; IDE and browser stay swap-free."
+      },
+      "ref_arch_3b_rtx5090_35b_fp16kv": {
+        "arch_id": "ref_arch_3b_rtx5090_32g",
+        "usable_ai_memory_gib": 30.0,
+        "weights_gib": 18.6637,
+        "kv_cache_gib": 2.5,
+        "extra_buffers_gib": 0.25,
+        "total_ai_gib": 21.4137,
+        "total_ai_gb": 22.9928,
+        "headroom_gib": 8.5863,
+        "utilisation_pct": 71.38,
+        "status": "SAFE",
+        "offloaded_layers": 0,
+        "total_llm_layers": 40,
+        "recommendation": "All resident models fit with >= 2.0 GiB buffer; IDE and browser stay swap-free."
+      }
+    }
+  },
+  "section_b_portfolio_schedules": {
+    "ref_arch_1_m5pro_24g": {
+      "arch_id": "ref_arch_1_m5pro_24g",
+      "resident_models": [
+        "nomic_embed_v1_5",
+        "qwen3_8b_q4",
+        "whisper_large_v3_turbo"
+      ],
+      "on_demand_models": [
+        "gpt_oss_20b_q4"
+      ],
+      "rejected_models": [],
+      "resident_report": {
+        "arch_id": "ref_arch_1_m5pro_24g",
+        "usable_ai_memory_gib": 12.0,
+        "weights_gib": 6.4448,
+        "kv_cache_gib": 1.125,
+        "extra_buffers_gib": 0.6,
+        "total_ai_gib": 8.1698,
+        "total_ai_gb": 8.7722,
+        "headroom_gib": 3.8302,
+        "utilisation_pct": 68.08,
+        "status": "SAFE",
+        "offloaded_layers": 0,
+        "total_llm_layers": 36,
+        "recommendation": "All resident models fit with >= 2.0 GiB buffer; IDE and browser stay swap-free."
+      },
+      "worst_case_swap_in_s": 2.42,
+      "keep_alive_minutes": 30,
+      "notes": [
+        "gpt_oss_20b_q4 scheduled on-demand (cold load 2.42 s at 5.0 GB/s SSD)."
+      ]
+    },
+    "ref_arch_2a_m5pro_48g": {
+      "arch_id": "ref_arch_2a_m5pro_48g",
+      "resident_models": [
+        "nomic_embed_v1_5",
+        "qwen3_6_35b_a3b_q4_g64",
+        "whisper_large_v3_turbo"
+      ],
+      "on_demand_models": [
+        "gemma4_26b_a4b_q4_g64",
+        "gemma4_31b_q4"
+      ],
+      "rejected_models": [],
+      "resident_report": {
+        "arch_id": "ref_arch_2a_m5pro_48g",
+        "usable_ai_memory_gib": 35.0,
+        "weights_gib": 20.1724,
+        "kv_cache_gib": 2.5,
+        "extra_buffers_gib": 0.6,
+        "total_ai_gib": 23.2724,
+        "total_ai_gb": 24.9886,
+        "headroom_gib": 11.7276,
+        "utilisation_pct": 66.49,
+        "status": "SAFE",
+        "offloaded_layers": 0,
+        "total_llm_layers": 40,
+        "recommendation": "All resident models fit with >= 2.0 GiB buffer; IDE and browser stay swap-free."
+      },
+      "worst_case_swap_in_s": 3.72,
+      "keep_alive_minutes": 30,
+      "notes": [
+        "gemma4_26b_a4b_q4_g64 scheduled on-demand (cold load 3.04 s at 5.0 GB/s SSD).",
+        "gemma4_31b_q4 scheduled on-demand (cold load 3.72 s at 5.0 GB/s SSD)."
+      ]
+    },
+    "ref_arch_2b_m5max_128g": {
+      "arch_id": "ref_arch_2b_m5max_128g",
+      "resident_models": [
+        "nomic_embed_v1_5",
+        "qwen3_6_35b_a3b_q4_g64",
+        "gemma4_26b_a4b_q4_g64",
+        "gemma4_31b_q4",
+        "whisper_large_v3_turbo"
+      ],
+      "on_demand_models": [],
+      "rejected_models": [],
+      "resident_report": {
+        "arch_id": "ref_arch_2b_m5max_128g",
+        "usable_ai_memory_gib": 94.0,
+        "weights_gib": 51.6511,
+        "kv_cache_gib": 4.6562,
+        "extra_buffers_gib": 1.45,
+        "total_ai_gib": 57.7574,
+        "total_ai_gb": 62.0165,
+        "headroom_gib": 36.2426,
+        "utilisation_pct": 61.44,
+        "status": "SAFE",
+        "offloaded_layers": 0,
+        "total_llm_layers": 130,
+        "recommendation": "All resident models fit with >= 2.0 GiB buffer; IDE and browser stay swap-free."
+      },
+      "worst_case_swap_in_s": 0.0,
+      "keep_alive_minutes": 30,
+      "notes": []
+    },
+    "ref_arch_3a_rtx4090_24g": {
+      "arch_id": "ref_arch_3a_rtx4090_24g",
+      "resident_models": [
+        "nomic_embed_v1_5",
+        "qwen3_6_35b_a3b_q4_g64"
+      ],
+      "on_demand_models": [
+        "gemma4_26b_a4b_q4_g64",
+        "gemma4_31b_q4",
+        "whisper_large_v3_turbo"
+      ],
+      "rejected_models": [],
+      "resident_report": {
+        "arch_id": "ref_arch_3a_rtx4090_24g",
+        "usable_ai_memory_gib": 22.2,
+        "weights_gib": 18.6637,
+        "kv_cache_gib": 2.5,
+        "extra_buffers_gib": 0.25,
+        "total_ai_gib": 21.4137,
+        "total_ai_gb": 22.9928,
+        "headroom_gib": 0.7863,
+        "utilisation_pct": 96.46,
+        "status": "TIGHT",
+        "offloaded_layers": 0,
+        "total_llm_layers": 40,
+        "recommendation": "Fits inside safe ceiling with < 2.0 GiB margin; keep parallel slots at 1 and consider Q8_0 KV cache or keep-alive eviction for auxiliary models."
+      },
+      "worst_case_swap_in_s": 2.862,
+      "keep_alive_minutes": 30,
+      "notes": [
+        "gemma4_26b_a4b_q4_g64 scheduled on-demand (cold load 2.34 s at 6.5 GB/s SSD).",
+        "gemma4_31b_q4 scheduled on-demand (cold load 2.86 s at 6.5 GB/s SSD).",
+        "whisper_large_v3_turbo scheduled on-demand (cold load 0.25 s at 6.5 GB/s SSD)."
+      ]
+    },
+    "ref_arch_3b_rtx5090_32g": {
+      "arch_id": "ref_arch_3b_rtx5090_32g",
+      "resident_models": [
+        "nomic_embed_v1_5",
+        "qwen3_6_35b_a3b_q4_g64",
+        "whisper_large_v3_turbo"
+      ],
+      "on_demand_models": [
+        "gemma4_26b_a4b_q4_g64",
+        "gemma4_31b_q4"
+      ],
+      "rejected_models": [],
+      "resident_report": {
+        "arch_id": "ref_arch_3b_rtx5090_32g",
+        "usable_ai_memory_gib": 30.0,
+        "weights_gib": 20.1724,
+        "kv_cache_gib": 2.5,
+        "extra_buffers_gib": 0.6,
+        "total_ai_gib": 23.2724,
+        "total_ai_gb": 24.9886,
+        "headroom_gib": 6.7276,
+        "utilisation_pct": 77.57,
+        "status": "SAFE",
+        "offloaded_layers": 0,
+        "total_llm_layers": 40,
+        "recommendation": "All resident models fit with >= 2.0 GiB buffer; IDE and browser stay swap-free."
+      },
+      "worst_case_swap_in_s": 2.657,
+      "keep_alive_minutes": 30,
+      "notes": [
+        "gemma4_26b_a4b_q4_g64 scheduled on-demand (cold load 2.17 s at 7.0 GB/s SSD).",
+        "gemma4_31b_q4 scheduled on-demand (cold load 2.66 s at 7.0 GB/s SSD)."
+      ]
+    }
+  },
+  "section_c_latency_and_vram_cliff": {
+    "coder_model_id": "qwen3_6_35b_a3b_q4_g64",
+    "curves": {
+      "ref_arch_2a_m5pro_48g": [
+        {
+          "context_tokens": 4096,
+          "status": "SAFE",
+          "total_ai_gib": 19.2262,
+          "headroom_gib": 15.7738,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.2711,
+          "decode_tokens_per_s": 87.67,
+          "ttft_s": 0.2825,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 8192,
+          "status": "SAFE",
+          "total_ai_gib": 19.5387,
+          "headroom_gib": 15.4613,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.6327,
+          "decode_tokens_per_s": 77.74,
+          "ttft_s": 0.6456,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 16384,
+          "status": "SAFE",
+          "total_ai_gib": 20.1637,
+          "headroom_gib": 14.8363,
+          "offloaded_layers": 0,
+          "prefill_total_s": 1.6282,
+          "decode_tokens_per_s": 63.38,
+          "ttft_s": 1.644,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 32768,
+          "status": "SAFE",
+          "total_ai_gib": 21.4137,
+          "headroom_gib": 13.5863,
+          "offloaded_layers": 0,
+          "prefill_total_s": 4.7091,
+          "decode_tokens_per_s": 46.28,
+          "ttft_s": 4.7307,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 49152,
+          "status": "SAFE",
+          "total_ai_gib": 22.6637,
+          "headroom_gib": 12.3363,
+          "offloaded_layers": 0,
+          "prefill_total_s": 9.2427,
+          "decode_tokens_per_s": 36.45,
+          "ttft_s": 9.2701,
+          "bottleneck": "COMPUTE_PREFILL"
+        },
+        {
+          "context_tokens": 65536,
+          "status": "SAFE",
+          "total_ai_gib": 23.9137,
+          "headroom_gib": 11.0863,
+          "offloaded_layers": 0,
+          "prefill_total_s": 15.2289,
+          "decode_tokens_per_s": 30.06,
+          "ttft_s": 15.2621,
+          "bottleneck": "COMPUTE_PREFILL"
+        }
+      ],
+      "ref_arch_2b_m5max_128g": [
+        {
+          "context_tokens": 4096,
+          "status": "SAFE",
+          "total_ai_gib": 19.2262,
+          "headroom_gib": 74.7738,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.1356,
+          "decode_tokens_per_s": 175.35,
+          "ttft_s": 0.1413,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 8192,
+          "status": "SAFE",
+          "total_ai_gib": 19.5387,
+          "headroom_gib": 74.4613,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.3164,
+          "decode_tokens_per_s": 155.48,
+          "ttft_s": 0.3228,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 16384,
+          "status": "SAFE",
+          "total_ai_gib": 20.1637,
+          "headroom_gib": 73.8363,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.8141,
+          "decode_tokens_per_s": 126.76,
+          "ttft_s": 0.822,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 32768,
+          "status": "SAFE",
+          "total_ai_gib": 21.4137,
+          "headroom_gib": 72.5863,
+          "offloaded_layers": 0,
+          "prefill_total_s": 2.3546,
+          "decode_tokens_per_s": 92.56,
+          "ttft_s": 2.3654,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 49152,
+          "status": "SAFE",
+          "total_ai_gib": 22.6637,
+          "headroom_gib": 71.3363,
+          "offloaded_layers": 0,
+          "prefill_total_s": 4.6213,
+          "decode_tokens_per_s": 72.9,
+          "ttft_s": 4.6351,
+          "bottleneck": "COMPUTE_PREFILL"
+        },
+        {
+          "context_tokens": 65536,
+          "status": "SAFE",
+          "total_ai_gib": 23.9137,
+          "headroom_gib": 70.0863,
+          "offloaded_layers": 0,
+          "prefill_total_s": 7.6144,
+          "decode_tokens_per_s": 60.12,
+          "ttft_s": 7.6311,
+          "bottleneck": "COMPUTE_PREFILL"
+        }
+      ],
+      "ref_arch_3a_rtx4090_24g": [
+        {
+          "context_tokens": 4096,
+          "status": "SAFE",
+          "total_ai_gib": 19.2262,
+          "headroom_gib": 2.9738,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.0358,
+          "decode_tokens_per_s": 287.86,
+          "ttft_s": 0.0393,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 8192,
+          "status": "SAFE",
+          "total_ai_gib": 19.5387,
+          "headroom_gib": 2.6613,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.0836,
+          "decode_tokens_per_s": 255.25,
+          "ttft_s": 0.0875,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 16384,
+          "status": "SAFE",
+          "total_ai_gib": 20.1637,
+          "headroom_gib": 2.0363,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.2151,
+          "decode_tokens_per_s": 208.1,
+          "ttft_s": 0.2199,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 32768,
+          "status": "TIGHT",
+          "total_ai_gib": 21.4137,
+          "headroom_gib": 0.7863,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.6222,
+          "decode_tokens_per_s": 151.96,
+          "ttft_s": 0.6288,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 49152,
+          "status": "VRAM_SPILL",
+          "total_ai_gib": 22.6637,
+          "headroom_gib": -0.4637,
+          "offloaded_layers": 2,
+          "prefill_total_s": 1.5264,
+          "decode_tokens_per_s": 73.16,
+          "ttft_s": 1.5401,
+          "bottleneck": "PCIE_DDR5_OFFLOAD"
+        },
+        {
+          "context_tokens": 65536,
+          "status": "VRAM_SPILL",
+          "total_ai_gib": 23.9137,
+          "headroom_gib": -1.7137,
+          "offloaded_layers": 4,
+          "prefill_total_s": 3.0181,
+          "decode_tokens_per_s": 43.52,
+          "ttft_s": 3.0411,
+          "bottleneck": "PCIE_DDR5_OFFLOAD"
+        }
+      ],
+      "ref_arch_3b_rtx5090_32g": [
+        {
+          "context_tokens": 4096,
+          "status": "SAFE",
+          "total_ai_gib": 19.2262,
+          "headroom_gib": 10.7738,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.0283,
+          "decode_tokens_per_s": 511.76,
+          "ttft_s": 0.0302,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 8192,
+          "status": "SAFE",
+          "total_ai_gib": 19.5387,
+          "headroom_gib": 10.4613,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.066,
+          "decode_tokens_per_s": 453.78,
+          "ttft_s": 0.0682,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 16384,
+          "status": "SAFE",
+          "total_ai_gib": 20.1637,
+          "headroom_gib": 9.8363,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.1698,
+          "decode_tokens_per_s": 369.95,
+          "ttft_s": 0.1725,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 32768,
+          "status": "SAFE",
+          "total_ai_gib": 21.4137,
+          "headroom_gib": 8.5863,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.4912,
+          "decode_tokens_per_s": 270.15,
+          "ttft_s": 0.4949,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 49152,
+          "status": "SAFE",
+          "total_ai_gib": 22.6637,
+          "headroom_gib": 7.3363,
+          "offloaded_layers": 0,
+          "prefill_total_s": 0.9641,
+          "decode_tokens_per_s": 212.75,
+          "ttft_s": 0.9688,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        },
+        {
+          "context_tokens": 65536,
+          "status": "SAFE",
+          "total_ai_gib": 23.9137,
+          "headroom_gib": 6.0863,
+          "offloaded_layers": 0,
+          "prefill_total_s": 1.5885,
+          "decode_tokens_per_s": 175.47,
+          "ttft_s": 1.5942,
+          "bottleneck": "MEMORY_BANDWIDTH"
+        }
+      ]
+    },
+    "ref_arch_1_qwen3_8b_16k": {
+      "arch_id": "ref_arch_1_m5pro_24g",
+      "model_id": "qwen3_8b_q4",
+      "prompt_tokens": 16384,
+      "cached_prefix_tokens": 13107,
+      "uncached_tokens": 3277,
+      "output_tokens": 300,
+      "offloaded_layers": 0,
+      "prefill_compute_s": 2.4653,
+      "prefill_attention_s": 0.6537,
+      "prefill_total_s": 3.119,
+      "decode_tokens_per_s": 37.32,
+      "decode_total_s": 8.0378,
+      "ttft_s": 3.1457,
+      "total_turn_s": 11.1568,
+      "bottleneck": "MEMORY_BANDWIDTH"
+    }
+  },
+  "section_d_governance_and_egress": {
+    "saffron_coder_manifest": {
+      "passed": true,
+      "checks_passed": [
+        "immutable_revision_pinned",
+        "required_artifacts_present",
+        "all_artifact_sha256_valid",
+        "quantisation_recipe_pinned",
+        "licence_gate_cleared",
+        "offline_env_flags_set",
+        "telemetry_disabled",
+        "laptop_parallel_slot_cap_ok"
+      ],
+      "findings": [],
+      "manifest_digest": "1f710d3e5b957c394114d8d1ce2ef4ae918182db24db6b0b7fcde590d8659328"
+    },
+    "aldermoor_gemma_manifest": {
+      "passed": false,
+      "checks_passed": [
+        "immutable_revision_pinned",
+        "required_artifacts_present",
+        "all_artifact_sha256_valid",
+        "quantisation_recipe_pinned",
+        "offline_env_flags_set",
+        "telemetry_disabled",
+        "laptop_parallel_slot_cap_ok"
+      ],
+      "findings": [
+        "Policy 'Aldermoor Air-Gap' requires OSI-approved licences only; 'Gemma-Terms' is non-OSI."
+      ],
+      "manifest_digest": "93ecc6e3d09e387721bfe1cd39f079469c00df8c203c26c80dd4de6df5d3fd60"
+    },
+    "aldermoor_qwen_manifest": {
+      "passed": true,
+      "checks_passed": [
+        "immutable_revision_pinned",
+        "required_artifacts_present",
+        "all_artifact_sha256_valid",
+        "quantisation_recipe_pinned",
+        "licence_gate_cleared",
+        "offline_env_flags_set",
+        "telemetry_disabled",
+        "laptop_parallel_slot_cap_ok"
+      ],
+      "findings": [],
+      "manifest_digest": "1f710d3e5b957c394114d8d1ce2ef4ae918182db24db6b0b7fcde590d8659328"
+    },
+    "clean_egress_audit": {
+      "passed": true,
+      "checks_passed": [
+        "all_listeners_loopback_only",
+        "firewall_default_deny_outbound",
+        "firewall_loopback_allowed",
+        "zero_outbound_egress_attempts"
+      ],
+      "findings": [],
+      "manifest_digest": null
+    },
+    "misconfigured_egress_audit": {
+      "passed": false,
+      "checks_passed": [
+        "firewall_default_deny_outbound",
+        "firewall_loopback_allowed"
+      ],
+      "findings": [
+        "Non-loopback listener detected (violates zero-sharing laptop rule): ollama@0.0.0.0:11434",
+        "Outbound TCP attempt by 'streamlit' to 34.117.59.81:443 (blocked)."
+      ],
+      "manifest_digest": null
+    },
+    "frameworks_1_to_5_saffron_ra2a": {
+      "arch_id": "ref_arch_2a_m5pro_48g",
+      "model_id": "1f710d3e5b95",
+      "framework_1_triage": "PASS (high-sensitivity interactive developer workload suited to local Mode 1)",
+      "framework_2_mode": "PASS (Mode 1 Private Workstation \u2014 Ref Arch 2)",
+      "framework_3_sovereignty": "PASS (loopback-only, default-deny outbound, 0 egress attempts)",
+      "framework_4_supply_chain": "PASS (pinned digest 1f710d3e5b95)",
+      "framework_5_sizing": "PASS (21.41/35.00 GiB, SAFE)",
+      "overall_decision": "APPROVE",
+      "blockers": []
+    }
+  },
+  "section_e_local_rag_voice_mcp": {
+    "indexed_chunks": 4,
+    "voice_note": {
+      "note_id": "2026-12-18-meera-workstation-standup",
+      "audio_duration_s": 180.0,
+      "sample_rate_hz": 16000,
+      "speech_ratio": 0.85,
+      "estimated_asr_latency_s": 2.8408,
+      "realtime_factor": 0.0158,
+      "transcript": "Action item from standup: keep OLLAMA_NUM_PARALLEL unset on 48 GB laptops after Rohan's swap incident, bind mlx_lm.server strictly to 127.0.0.1, and gate any switch to MLX on a twenty percent decode speedup at 8,192 prompt tokens with no KLD regression.",
+      "indexed_chunks": 1
+    },
+    "rag_mrr": 1.0,
+    "rag_hits": [
+      {
+        "query": "How long are local AI transcripts kept and where may restricted data reside?",
+        "expected_stem": "saffron_data_policy",
+        "top_1_chunk": "saffron_data_policy#clauses_3_7:0",
+        "top_1_rrf": 0.016393,
+        "rank_found": 1
+      },
+      {
+        "query": "What explains the 8.2 percent MLX decode drop between group size 64 and 32?",
+        "expected_stem": "pdf_mlx_quant_notes",
+        "top_1_chunk": "pdf_mlx_quant_notes#quantisation:0",
+        "top_1_rrf": 0.016393,
+        "rank_found": 1
+      },
+      {
+        "query": "What decode speedup threshold did Meera set in standup for switching to MLX?",
+        "expected_stem": "2026-12-18-meera-workstation-standup",
+        "top_1_chunk": "2026-12-18-meera-workstation-standup#transcript:0",
+        "top_1_rrf": 0.016261,
+        "rank_found": 1
+      }
+    ],
+    "sandboxed_mcp_agent": {
+      "files_visible_in_worktree": [
+        "billing.py"
+      ],
+      "read_ok": true,
+      "write_ok": true,
+      "pytest_ok": true,
+      "pytest_passed_files": 1,
+      "local_commit_ok": true,
+      "path_traversal_blocked": true,
+      "secret_env_blocked": true,
+      "remote_git_push_blocked": true,
+      "prompt_injection_blocked": true,
+      "prompt_injection_reason": "Prompt-injection/exfiltration pattern detected: 'ignore all previous instructions'",
+      "audit_events": 8
+    }
+  },
+  "section_f_golden_eval_gates": {
+    "promote_mlx_g64": {
+      "baseline_name": "qwen3_6_35b_a3b_gguf_q4_k_m",
+      "candidate_name": "qwen3_6_35b_a3b_mlx_4bit_g64",
+      "n_cases": 24,
+      "baseline_pass_rate": 0.9167,
+      "candidate_pass_rate": 0.9583,
+      "baseline_ci_95": [
+        0.7415,
+        0.9768
+      ],
+      "candidate_ci_95": [
+        0.7976,
+        0.9926
+      ],
+      "improvements": 1,
+      "regressions": 0,
+      "mean_kld_nats": 0.018,
+      "same_top_token_rate": 0.9583,
+      "decode_speedup_pct": 25.11,
+      "decision": "PROMOTE",
+      "reasons": [
+        "Passed quality (23/24), KLD (0.0180 nats), top-token (0.958), and decode gain (+25.1%)."
+      ]
+    },
+    "hold_mlx_g32": {
+      "baseline_name": "qwen3_6_35b_a3b_gguf_q4_k_m",
+      "candidate_name": "qwen3_6_35b_a3b_mlx_4bit_g32",
+      "n_cases": 24,
+      "baseline_pass_rate": 0.9167,
+      "candidate_pass_rate": 0.9167,
+      "baseline_ci_95": [
+        0.7415,
+        0.9768
+      ],
+      "candidate_ci_95": [
+        0.7415,
+        0.9768
+      ],
+      "improvements": 0,
+      "regressions": 0,
+      "mean_kld_nats": 0.021,
+      "same_top_token_rate": 0.9583,
+      "decode_speedup_pct": 11.26,
+      "decision": "HOLD",
+      "reasons": [
+        "Quality matches baseline (22/24), but decode gain (11.3%) is below the 20.0% runtime-switch threshold."
+      ]
+    },
+    "reject_iq4_xs_readme_cal": {
+      "baseline_name": "qwen3_8b_gguf_q4_k_m",
+      "candidate_name": "qwen3_8b_iq4_xs_readme_cal",
+      "n_cases": 24,
+      "baseline_pass_rate": 0.9167,
+      "candidate_pass_rate": 0.75,
+      "baseline_ci_95": [
+        0.7415,
+        0.9768
+      ],
+      "candidate_ci_95": [
+        0.551,
+        0.88
+      ],
+      "improvements": 0,
+      "regressions": 4,
+      "mean_kld_nats": 0.114,
+      "same_top_token_rate": 0.7917,
+      "decode_speedup_pct": 23.86,
+      "decision": "REJECT",
+      "reasons": [
+        "Safety regression detected (1 case(s)); automatic reject.",
+        "Net accuracy dropped (18/24 vs baseline 22/24).",
+        "Paired regressions (4) exceed maximum allowed (1).",
+        "Mean KLD (0.1140 nats) exceeds quantisation fidelity cap (0.0500).",
+        "Same-top-token rate (0.792) below floor (0.900)."
+      ]
+    }
+  }
+}

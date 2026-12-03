@@ -1,0 +1,4448 @@
+{
+  "meta": {
+    "unit": 103,
+    "consolidated_section": "Chapter 23 (23.8)",
+    "lab_id": "Lab P",
+    "title": "The inference platform team \u2014 staffing, on-call, TCO break-even & RACI audit",
+    "execution_tier": "Tier T0 CPU",
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "run_date": "2026-12-03",
+    "synthetic_case_disclaimer": "All organisations (Saffron Ledger Services, Nilgiri Labs, Aldermoor Health Data GmbH), staff names, compensation bands, and operational counts are synthetic planning models.",
+    "discipline_count": 5
+  },
+  "section_a_staffing_ladder": {
+    "profiles": {
+      "nilgiri_labs": {
+        "org_name": "Nilgiri Labs (Coimbatore, 6 staff)",
+        "scale_tier": "seed_startup",
+        "net_fte_by_discipline": {
+          "inference_engineer": 0.1,
+          "ml_platform_engineer": 0.1,
+          "ai_infra_sre": 0.05,
+          "evaluation_lead": 0.083,
+          "model_steward": 0.08
+        },
+        "gross_fte_by_discipline": {
+          "inference_engineer": 0.125,
+          "ml_platform_engineer": 0.125,
+          "ai_infra_sre": 0.062,
+          "evaluation_lead": 0.104,
+          "model_steward": 0.1
+        },
+        "total_workload_driven_fte": 0.516,
+        "oncall_floor_fte": 0,
+        "recommended_total_fte": 0.52,
+        "recommended_headcount_rounded": 0,
+        "effective_availability_factor": 0.8,
+        "gpus_per_total_fte": 1.92,
+        "endpoints_per_total_fte": 1.92,
+        "tenants_per_total_fte": 3.85,
+        "operating_mode": "serverless_and_local",
+        "role_merging_notes": [
+          "All five disciplines merge into <= 0.50 fractional FTE across product engineers; zero 24/7 paging."
+        ]
+      },
+      "saffron_stage1_lean": {
+        "org_name": "Saffron Ledger Services \u2014 Stage 1 Lean Hybrid Pod",
+        "scale_tier": "mid_enterprise",
+        "net_fte_by_discipline": {
+          "inference_engineer": 0.8,
+          "ml_platform_engineer": 0.7,
+          "ai_infra_sre": 0.333,
+          "evaluation_lead": 0.5,
+          "model_steward": 0.417
+        },
+        "gross_fte_by_discipline": {
+          "inference_engineer": 1.0,
+          "ml_platform_engineer": 0.875,
+          "ai_infra_sre": 0.416,
+          "evaluation_lead": 0.625,
+          "model_steward": 0.521
+        },
+        "total_workload_driven_fte": 3.437,
+        "oncall_floor_fte": 2,
+        "recommended_total_fte": 3.44,
+        "recommended_headcount_rounded": 4,
+        "effective_availability_factor": 0.8,
+        "gpus_per_total_fte": 2.33,
+        "endpoints_per_total_fte": 1.16,
+        "tenants_per_total_fte": 2.03,
+        "operating_mode": "business_hours_with_api_fallback",
+        "role_merging_notes": [
+          "Inference and ML Platform specialise; SRE shares rota; off-hours protected by commercial API fallback."
+        ]
+      },
+      "saffron_stage2_24x7": {
+        "org_name": "Saffron Ledger Services \u2014 Stage 2 Dedicated 24/7 Team",
+        "scale_tier": "mid_enterprise",
+        "net_fte_by_discipline": {
+          "inference_engineer": 1.75,
+          "ml_platform_engineer": 1.5,
+          "ai_infra_sre": 1.0,
+          "evaluation_lead": 1.25,
+          "model_steward": 0.8
+        },
+        "gross_fte_by_discipline": {
+          "inference_engineer": 2.188,
+          "ml_platform_engineer": 1.875,
+          "ai_infra_sre": 1.25,
+          "evaluation_lead": 1.562,
+          "model_steward": 1.0
+        },
+        "total_workload_driven_fte": 7.875,
+        "oncall_floor_fte": 6,
+        "recommended_total_fte": 8.56,
+        "recommended_headcount_rounded": 9,
+        "effective_availability_factor": 0.8,
+        "gpus_per_total_fte": 2.8,
+        "endpoints_per_total_fte": 0.82,
+        "tenants_per_total_fte": 1.4,
+        "operating_mode": "dedicated_24x7_single_site",
+        "role_merging_notes": [
+          "24/7 primary+secondary on-call floor (6 ops FTEs) exceeds raw workload demand (5.31 ops FTEs) by 0.69 FTEs.",
+          "Model Steward and Evaluation Lead remain structurally separate from Inference deployment rights."
+        ]
+      },
+      "aldermoor_airgap": {
+        "org_name": "Aldermoor Health Data GmbH (Leipzig, Air-Gapped)",
+        "scale_tier": "regulated_enterprise",
+        "net_fte_by_discipline": {
+          "inference_engineer": 0.75,
+          "ml_platform_engineer": 0.5,
+          "ai_infra_sre": 0.933,
+          "evaluation_lead": 0.75,
+          "model_steward": 1.0
+        },
+        "gross_fte_by_discipline": {
+          "inference_engineer": 0.938,
+          "ml_platform_engineer": 0.625,
+          "ai_infra_sre": 1.166,
+          "evaluation_lead": 0.938,
+          "model_steward": 1.25
+        },
+        "total_workload_driven_fte": 4.917,
+        "oncall_floor_fte": 4,
+        "recommended_total_fte": 6.19,
+        "recommended_headcount_rounded": 7,
+        "effective_availability_factor": 0.8,
+        "gpus_per_total_fte": 1.29,
+        "endpoints_per_total_fte": 0.48,
+        "tenants_per_total_fte": 0.65,
+        "operating_mode": "airgapped_shift_and_hot_standby",
+        "role_merging_notes": [
+          "Model Steward and Evaluation Lead remain structurally separate from Inference deployment rights."
+        ]
+      },
+      "enterprise_ai_factory": {
+        "org_name": "Reference Enterprise AI Factory (128 GPUs)",
+        "scale_tier": "ai_factory",
+        "net_fte_by_discipline": {
+          "inference_engineer": 4.0,
+          "ml_platform_engineer": 2.8,
+          "ai_infra_sre": 4.0,
+          "evaluation_lead": 3.0,
+          "model_steward": 1.8
+        },
+        "gross_fte_by_discipline": {
+          "inference_engineer": 5.0,
+          "ml_platform_engineer": 3.5,
+          "ai_infra_sre": 5.0,
+          "evaluation_lead": 3.75,
+          "model_steward": 2.25
+        },
+        "total_workload_driven_fte": 19.5,
+        "oncall_floor_fte": 6,
+        "recommended_total_fte": 19.5,
+        "recommended_headcount_rounded": 20,
+        "effective_availability_factor": 0.8,
+        "gpus_per_total_fte": 6.56,
+        "endpoints_per_total_fte": 1.23,
+        "tenants_per_total_fte": 1.44,
+        "operating_mode": "follow_the_sun_24x7",
+        "role_merging_notes": [
+          "Model Steward and Evaluation Lead remain structurally separate from Inference deployment rights."
+        ]
+      }
+    },
+    "telemetry_footprints": {
+      "saffron_stage1": {
+        "gpu_count": 8,
+        "requests_per_month": 1900000,
+        "retention_days": 30,
+        "raw_bytes_per_month": 37068800000,
+        "decimal_gb_per_month": 37.069,
+        "binary_gib_per_month": 34.523,
+        "retained_decimal_gb": 37.069,
+        "retained_binary_gib": 34.523,
+        "sustained_telemetry_mbps": 0.1144,
+        "sustained_telemetry_mebibytes_per_sec": 0.01364
+      },
+      "saffron_stage2": {
+        "gpu_count": 24,
+        "requests_per_month": 3500000,
+        "retention_days": 90,
+        "raw_bytes_per_month": 106700800000,
+        "decimal_gb_per_month": 106.701,
+        "binary_gib_per_month": 99.373,
+        "retained_decimal_gb": 320.102,
+        "retained_binary_gib": 298.119,
+        "sustained_telemetry_mbps": 0.3293,
+        "sustained_telemetry_mebibytes_per_sec": 0.03926
+      },
+      "aldermoor_airgap": {
+        "gpu_count": 8,
+        "requests_per_month": 450000,
+        "retention_days": 365,
+        "raw_bytes_per_month": 34099200000,
+        "decimal_gb_per_month": 34.099,
+        "binary_gib_per_month": 31.757,
+        "retained_decimal_gb": 414.874,
+        "retained_binary_gib": 386.381,
+        "sustained_telemetry_mbps": 0.1052,
+        "sustained_telemetry_mebibytes_per_sec": 0.01255
+      },
+      "enterprise_ai_factory": {
+        "gpu_count": 128,
+        "requests_per_month": 25000000,
+        "retention_days": 90,
+        "raw_bytes_per_month": 582041600000,
+        "decimal_gb_per_month": 582.042,
+        "binary_gib_per_month": 542.068,
+        "retained_decimal_gb": 1746.125,
+        "retained_binary_gib": 1626.205,
+        "sustained_telemetry_mbps": 1.7964,
+        "sustained_telemetry_mebibytes_per_sec": 0.21415
+      }
+    }
+  },
+  "section_b_oncall_math": {
+    "minimum_rosters": {
+      "primary_only_nominal_no_leave": 4,
+      "primary_only_with_17pct_leave": 5,
+      "primary_secondary_nominal_no_leave": 6,
+      "primary_secondary_with_17pct_leave_34pct_cap": 8,
+      "primary_secondary_with_17pct_leave_40pct_cap": 7,
+      "follow_the_sun_3_sites": 15
+    },
+    "primary_only_sweep": [
+      {
+        "roster_size": 1,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 0.83,
+        "primary_duty_fraction": 1.2048,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 1.2048,
+        "primary_weeks_per_year": 62.65,
+        "combined_weeks_per_year": 62.65,
+        "oncall_hours_per_engineer_week": 202.41,
+        "off_hours_per_engineer_week": 148.19,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 2.913,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 120.5% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 120.5% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 5
+      },
+      {
+        "roster_size": 2,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 1.66,
+        "primary_duty_fraction": 0.6024,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.6024,
+        "primary_weeks_per_year": 31.33,
+        "combined_weeks_per_year": 31.33,
+        "oncall_hours_per_engineer_week": 101.2,
+        "off_hours_per_engineer_week": 74.1,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 1.588,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 60.2% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 60.2% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 5
+      },
+      {
+        "roster_size": 3,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 2.49,
+        "primary_duty_fraction": 0.4016,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.4016,
+        "primary_weeks_per_year": 20.88,
+        "combined_weeks_per_year": 20.88,
+        "oncall_hours_per_engineer_week": 67.47,
+        "off_hours_per_engineer_week": 49.4,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 1.146,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 40.2% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 40.2% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 5
+      },
+      {
+        "roster_size": 4,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 3.32,
+        "primary_duty_fraction": 0.3012,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.3012,
+        "primary_weeks_per_year": 15.66,
+        "combined_weeks_per_year": 15.66,
+        "oncall_hours_per_engineer_week": 50.6,
+        "off_hours_per_engineer_week": 37.05,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.925,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 30.1% exceeds humane ceiling 25.0%"
+        ],
+        "recommended_min_roster": 5
+      },
+      {
+        "roster_size": 5,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 4.15,
+        "primary_duty_fraction": 0.241,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.241,
+        "primary_weeks_per_year": 12.53,
+        "combined_weeks_per_year": 12.53,
+        "oncall_hours_per_engineer_week": 40.48,
+        "off_hours_per_engineer_week": 29.64,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.793,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 5
+      },
+      {
+        "roster_size": 6,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 4.98,
+        "primary_duty_fraction": 0.2008,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.2008,
+        "primary_weeks_per_year": 10.44,
+        "combined_weeks_per_year": 10.44,
+        "oncall_hours_per_engineer_week": 33.73,
+        "off_hours_per_engineer_week": 24.7,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.704,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 5
+      },
+      {
+        "roster_size": 7,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 5.81,
+        "primary_duty_fraction": 0.1721,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.1721,
+        "primary_weeks_per_year": 8.95,
+        "combined_weeks_per_year": 8.95,
+        "oncall_hours_per_engineer_week": 28.92,
+        "off_hours_per_engineer_week": 21.17,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.641,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 5
+      },
+      {
+        "roster_size": 8,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 6.64,
+        "primary_duty_fraction": 0.1506,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.1506,
+        "primary_weeks_per_year": 7.83,
+        "combined_weeks_per_year": 7.83,
+        "oncall_hours_per_engineer_week": 25.3,
+        "off_hours_per_engineer_week": 18.52,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.594,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 5
+      },
+      {
+        "roster_size": 9,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 7.47,
+        "primary_duty_fraction": 0.1339,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.1339,
+        "primary_weeks_per_year": 6.96,
+        "combined_weeks_per_year": 6.96,
+        "oncall_hours_per_engineer_week": 22.49,
+        "off_hours_per_engineer_week": 16.47,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.557,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 5
+      },
+      {
+        "roster_size": 10,
+        "tier_mode": "primary_only",
+        "sites": 1,
+        "effective_roster_size": 8.3,
+        "primary_duty_fraction": 0.1205,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.1205,
+        "primary_weeks_per_year": 6.27,
+        "combined_weeks_per_year": 6.27,
+        "oncall_hours_per_engineer_week": 20.24,
+        "off_hours_per_engineer_week": 14.82,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.528,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 5
+      }
+    ],
+    "two_tier_sweep_17pct_leave": [
+      {
+        "roster_size": 1,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 0.83,
+        "primary_duty_fraction": 1.2048,
+        "secondary_duty_fraction": 1.2048,
+        "combined_duty_fraction": 2.4096,
+        "primary_weeks_per_year": 62.65,
+        "combined_weeks_per_year": 125.3,
+        "oncall_hours_per_engineer_week": 404.82,
+        "off_hours_per_engineer_week": 296.39,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 4.16,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Impossible two-tier rota: fewer than 2 engineers cannot fill primary and secondary",
+          "Primary duty share 120.5% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 241.0% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 8
+      },
+      {
+        "roster_size": 2,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 1.66,
+        "primary_duty_fraction": 0.6024,
+        "secondary_duty_fraction": 0.6024,
+        "combined_duty_fraction": 1.2048,
+        "primary_weeks_per_year": 31.33,
+        "combined_weeks_per_year": 62.65,
+        "oncall_hours_per_engineer_week": 202.41,
+        "off_hours_per_engineer_week": 148.19,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 2.211,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 60.2% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 120.5% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 8
+      },
+      {
+        "roster_size": 3,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 2.49,
+        "primary_duty_fraction": 0.4016,
+        "secondary_duty_fraction": 0.4016,
+        "combined_duty_fraction": 0.8032,
+        "primary_weeks_per_year": 20.88,
+        "combined_weeks_per_year": 41.77,
+        "oncall_hours_per_engineer_week": 134.94,
+        "off_hours_per_engineer_week": 98.8,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 1.562,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 40.2% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 80.3% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 8
+      },
+      {
+        "roster_size": 4,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 3.32,
+        "primary_duty_fraction": 0.3012,
+        "secondary_duty_fraction": 0.3012,
+        "combined_duty_fraction": 0.6024,
+        "primary_weeks_per_year": 15.66,
+        "combined_weeks_per_year": 31.33,
+        "oncall_hours_per_engineer_week": 101.2,
+        "off_hours_per_engineer_week": 74.1,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 1.237,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 30.1% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 60.2% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 8
+      },
+      {
+        "roster_size": 5,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 4.15,
+        "primary_duty_fraction": 0.241,
+        "secondary_duty_fraction": 0.241,
+        "combined_duty_fraction": 0.4819,
+        "primary_weeks_per_year": 12.53,
+        "combined_weeks_per_year": 25.06,
+        "oncall_hours_per_engineer_week": 80.96,
+        "off_hours_per_engineer_week": 59.28,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 1.042,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Combined on-call duty share 48.2% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 8
+      },
+      {
+        "roster_size": 6,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 4.98,
+        "primary_duty_fraction": 0.2008,
+        "secondary_duty_fraction": 0.2008,
+        "combined_duty_fraction": 0.4016,
+        "primary_weeks_per_year": 10.44,
+        "combined_weeks_per_year": 20.88,
+        "oncall_hours_per_engineer_week": 67.47,
+        "off_hours_per_engineer_week": 49.4,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.912,
+        "status": "strained",
+        "breached_guardrails": [
+          "Combined on-call duty share 40.2% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 8
+      },
+      {
+        "roster_size": 7,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 5.81,
+        "primary_duty_fraction": 0.1721,
+        "secondary_duty_fraction": 0.1721,
+        "combined_duty_fraction": 0.3442,
+        "primary_weeks_per_year": 8.95,
+        "combined_weeks_per_year": 17.9,
+        "oncall_hours_per_engineer_week": 57.83,
+        "off_hours_per_engineer_week": 42.34,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.819,
+        "status": "strained",
+        "breached_guardrails": [
+          "Combined on-call duty share 34.4% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 8
+      },
+      {
+        "roster_size": 8,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 6.64,
+        "primary_duty_fraction": 0.1506,
+        "secondary_duty_fraction": 0.1506,
+        "combined_duty_fraction": 0.3012,
+        "primary_weeks_per_year": 7.83,
+        "combined_weeks_per_year": 15.66,
+        "oncall_hours_per_engineer_week": 50.6,
+        "off_hours_per_engineer_week": 37.05,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.75,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 8
+      },
+      {
+        "roster_size": 9,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 7.47,
+        "primary_duty_fraction": 0.1339,
+        "secondary_duty_fraction": 0.1339,
+        "combined_duty_fraction": 0.2677,
+        "primary_weeks_per_year": 6.96,
+        "combined_weeks_per_year": 13.92,
+        "oncall_hours_per_engineer_week": 44.98,
+        "off_hours_per_engineer_week": 32.93,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.696,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 8
+      },
+      {
+        "roster_size": 10,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 8.3,
+        "primary_duty_fraction": 0.1205,
+        "secondary_duty_fraction": 0.1205,
+        "combined_duty_fraction": 0.241,
+        "primary_weeks_per_year": 6.27,
+        "combined_weeks_per_year": 12.53,
+        "oncall_hours_per_engineer_week": 40.48,
+        "off_hours_per_engineer_week": 29.64,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.652,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 8
+      }
+    ],
+    "two_tier_nominal_no_leave": [
+      {
+        "roster_size": 2,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 2.0,
+        "primary_duty_fraction": 0.5,
+        "secondary_duty_fraction": 0.5,
+        "combined_duty_fraction": 1.0,
+        "primary_weeks_per_year": 26.0,
+        "combined_weeks_per_year": 52.0,
+        "oncall_hours_per_engineer_week": 168.0,
+        "off_hours_per_engineer_week": 123.0,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 1.88,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 50.0% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 100.0% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 6
+      },
+      {
+        "roster_size": 3,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 3.0,
+        "primary_duty_fraction": 0.3333,
+        "secondary_duty_fraction": 0.3333,
+        "combined_duty_fraction": 0.6667,
+        "primary_weeks_per_year": 17.33,
+        "combined_weeks_per_year": 34.67,
+        "oncall_hours_per_engineer_week": 112.0,
+        "off_hours_per_engineer_week": 82.0,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 1.341,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 33.3% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 66.7% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 6
+      },
+      {
+        "roster_size": 4,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 4.0,
+        "primary_duty_fraction": 0.25,
+        "secondary_duty_fraction": 0.25,
+        "combined_duty_fraction": 0.5,
+        "primary_weeks_per_year": 13.0,
+        "combined_weeks_per_year": 26.0,
+        "oncall_hours_per_engineer_week": 84.0,
+        "off_hours_per_engineer_week": 61.5,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 1.071,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Combined on-call duty share 50.0% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 6
+      },
+      {
+        "roster_size": 5,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 5.0,
+        "primary_duty_fraction": 0.2,
+        "secondary_duty_fraction": 0.2,
+        "combined_duty_fraction": 0.4,
+        "primary_weeks_per_year": 10.4,
+        "combined_weeks_per_year": 20.8,
+        "oncall_hours_per_engineer_week": 67.2,
+        "off_hours_per_engineer_week": 49.2,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.91,
+        "status": "strained",
+        "breached_guardrails": [
+          "Combined on-call duty share 40.0% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 6
+      },
+      {
+        "roster_size": 6,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 6.0,
+        "primary_duty_fraction": 0.1667,
+        "secondary_duty_fraction": 0.1667,
+        "combined_duty_fraction": 0.3333,
+        "primary_weeks_per_year": 8.67,
+        "combined_weeks_per_year": 17.33,
+        "oncall_hours_per_engineer_week": 56.0,
+        "off_hours_per_engineer_week": 41.0,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.802,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 6
+      },
+      {
+        "roster_size": 7,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 7.0,
+        "primary_duty_fraction": 0.1429,
+        "secondary_duty_fraction": 0.1429,
+        "combined_duty_fraction": 0.2857,
+        "primary_weeks_per_year": 7.43,
+        "combined_weeks_per_year": 14.86,
+        "oncall_hours_per_engineer_week": 48.0,
+        "off_hours_per_engineer_week": 35.14,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.725,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 6
+      },
+      {
+        "roster_size": 8,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 8.0,
+        "primary_duty_fraction": 0.125,
+        "secondary_duty_fraction": 0.125,
+        "combined_duty_fraction": 0.25,
+        "primary_weeks_per_year": 6.5,
+        "combined_weeks_per_year": 13.0,
+        "oncall_hours_per_engineer_week": 42.0,
+        "off_hours_per_engineer_week": 30.75,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.667,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 6
+      },
+      {
+        "roster_size": 9,
+        "tier_mode": "primary_and_secondary",
+        "sites": 1,
+        "effective_roster_size": 9.0,
+        "primary_duty_fraction": 0.1111,
+        "secondary_duty_fraction": 0.1111,
+        "combined_duty_fraction": 0.2222,
+        "primary_weeks_per_year": 5.78,
+        "combined_weeks_per_year": 11.56,
+        "oncall_hours_per_engineer_week": 37.33,
+        "off_hours_per_engineer_week": 27.33,
+        "night_pages_per_shift_week": 1.5,
+        "interrupt_toil_fraction_on_shift": 0.1875,
+        "burnout_risk_score": 0.622,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 6
+      }
+    ],
+    "follow_the_sun": {
+      "two_site_6_eng": {
+        "roster_size": 6,
+        "tier_mode": "follow_the_sun",
+        "sites": 2,
+        "effective_roster_size": 4.98,
+        "primary_duty_fraction": 0.4016,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.4016,
+        "primary_weeks_per_year": 20.88,
+        "combined_weeks_per_year": 20.88,
+        "oncall_hours_per_engineer_week": 33.73,
+        "off_hours_per_engineer_week": 15.66,
+        "night_pages_per_shift_week": 0.3,
+        "interrupt_toil_fraction_on_shift": 0.0713,
+        "burnout_risk_score": 0.95,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 40.2% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 40.2% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 10
+      },
+      "two_site_8_eng": {
+        "roster_size": 8,
+        "tier_mode": "follow_the_sun",
+        "sites": 2,
+        "effective_roster_size": 6.64,
+        "primary_duty_fraction": 0.3012,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.3012,
+        "primary_weeks_per_year": 15.66,
+        "combined_weeks_per_year": 15.66,
+        "oncall_hours_per_engineer_week": 25.3,
+        "off_hours_per_engineer_week": 11.75,
+        "night_pages_per_shift_week": 0.3,
+        "interrupt_toil_fraction_on_shift": 0.0713,
+        "burnout_risk_score": 0.729,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 30.1% exceeds humane ceiling 25.0%"
+        ],
+        "recommended_min_roster": 10
+      },
+      "three_site_9_eng": {
+        "roster_size": 9,
+        "tier_mode": "follow_the_sun",
+        "sites": 3,
+        "effective_roster_size": 7.47,
+        "primary_duty_fraction": 0.4016,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.4016,
+        "primary_weeks_per_year": 20.88,
+        "combined_weeks_per_year": 20.88,
+        "oncall_hours_per_engineer_week": 22.49,
+        "off_hours_per_engineer_week": 4.42,
+        "night_pages_per_shift_week": 0.0,
+        "interrupt_toil_fraction_on_shift": 0.0375,
+        "burnout_risk_score": 0.899,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 40.2% exceeds humane ceiling 25.0%",
+          "Combined on-call duty share 40.2% exceeds humane ceiling 34.0%"
+        ],
+        "recommended_min_roster": 15
+      },
+      "three_site_12_eng": {
+        "roster_size": 12,
+        "tier_mode": "follow_the_sun",
+        "sites": 3,
+        "effective_roster_size": 9.96,
+        "primary_duty_fraction": 0.3012,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.3012,
+        "primary_weeks_per_year": 15.66,
+        "combined_weeks_per_year": 15.66,
+        "oncall_hours_per_engineer_week": 16.87,
+        "off_hours_per_engineer_week": 3.31,
+        "night_pages_per_shift_week": 0.0,
+        "interrupt_toil_fraction_on_shift": 0.0375,
+        "burnout_risk_score": 0.678,
+        "status": "unsustainable_burnout",
+        "breached_guardrails": [
+          "Primary duty share 30.1% exceeds humane ceiling 25.0%"
+        ],
+        "recommended_min_roster": 15
+      },
+      "three_site_15_eng": {
+        "roster_size": 15,
+        "tier_mode": "follow_the_sun",
+        "sites": 3,
+        "effective_roster_size": 12.45,
+        "primary_duty_fraction": 0.241,
+        "secondary_duty_fraction": 0.0,
+        "combined_duty_fraction": 0.241,
+        "primary_weeks_per_year": 12.53,
+        "combined_weeks_per_year": 12.53,
+        "oncall_hours_per_engineer_week": 13.49,
+        "off_hours_per_engineer_week": 2.65,
+        "night_pages_per_shift_week": 0.0,
+        "interrupt_toil_fraction_on_shift": 0.0375,
+        "burnout_risk_score": 0.545,
+        "status": "sustainable",
+        "breached_guardrails": [],
+        "recommended_min_roster": 15
+      }
+    }
+  },
+  "section_c_tco_breakeven": {
+    "scenarios": {
+      "nilgiri_hypothetical_2fte": {
+        "scenario_name": "Nilgiri Labs \u2014 Hypothetical 2-FTE Dedicated Team (Anti-Pattern)",
+        "team_cost": {
+          "scenario_name": "Nilgiri 2-FTE Team",
+          "fte_count": 2.0,
+          "direct_loaded_comp_monthly_usd": 5658.0,
+          "recruiting_amortised_monthly_usd": 278.55,
+          "ramp_loss_amortised_monthly_usd": 282.9,
+          "attrition_backfill_monthly_usd": 76.38,
+          "tooling_and_oncall_monthly_usd": 480.0,
+          "governance_and_mgmt_monthly_usd": 707.25,
+          "total_effective_monthly_usd": 7483.08,
+          "total_effective_annual_usd": 89796.97,
+          "total_effective_monthly_inr": 673477.26,
+          "effective_cost_per_fte_monthly_usd": 3741.54,
+          "hidden_overhead_multiplier": 1.323
+        },
+        "monthly_addressable_api_spend_usd": 1900.0,
+        "fixed_gpu_infra_monthly_usd": 1200.0,
+        "steady_state_self_hosted_monthly_usd": 8968.08,
+        "steady_state_api_monthly_usd": 2050.0,
+        "steady_state_monthly_savings_usd": -6918.08,
+        "breakeven_monthly_api_spend_usd": 10038.92,
+        "spend_coverage_ratio": 0.189,
+        "economically_viable_steady_state": false,
+        "payback_month": null,
+        "npv_36m_usd": -224295.28,
+        "verdict": "DO_NOT_BUILD_TEAM_ON_COST (stay on serverless/API or justify solely on sovereignty/compliance)"
+      },
+      "saffron_lean_3fte_hybrid": {
+        "scenario_name": "Saffron Ledger \u2014 Stage 1 Lean Hybrid Pod (3 FTEs, Business-Hours + Fallback)",
+        "team_cost": {
+          "scenario_name": "Saffron 3-FTE Lean Pod",
+          "fte_count": 3.0,
+          "direct_loaded_comp_monthly_usd": 8487.0,
+          "recruiting_amortised_monthly_usd": 417.82,
+          "ramp_loss_amortised_monthly_usd": 424.35,
+          "attrition_backfill_monthly_usd": 114.57,
+          "tooling_and_oncall_monthly_usd": 720.0,
+          "governance_and_mgmt_monthly_usd": 1968.44,
+          "total_effective_monthly_usd": 12132.19,
+          "total_effective_annual_usd": 145586.23,
+          "total_effective_monthly_inr": 1091896.74,
+          "effective_cost_per_fte_monthly_usd": 4044.06,
+          "hidden_overhead_multiplier": 1.43
+        },
+        "monthly_addressable_api_spend_usd": 44444.0,
+        "fixed_gpu_infra_monthly_usd": 11500.0,
+        "steady_state_self_hosted_monthly_usd": 31632.11,
+        "steady_state_api_monthly_usd": 45344.0,
+        "steady_state_monthly_savings_usd": 13711.89,
+        "breakeven_monthly_api_spend_usd": 27722.18,
+        "spend_coverage_ratio": 1.603,
+        "economically_viable_steady_state": true,
+        "payback_month": 9,
+        "npv_36m_usd": 316590.21,
+        "verdict": "STRONG_BUILD_CASE (positive 36m NPV and <= 18m payback)"
+      },
+      "saffron_dedicated_6fte_24x7": {
+        "scenario_name": "Saffron Ledger \u2014 Stage 2 Dedicated 24/7 Team (6 FTEs, India Senior-Blended)",
+        "team_cost": {
+          "scenario_name": "Saffron 6-FTE 24/7 Team",
+          "fte_count": 6.0,
+          "direct_loaded_comp_monthly_usd": 28080.0,
+          "recruiting_amortised_monthly_usd": 1851.43,
+          "ramp_loss_amortised_monthly_usd": 1930.5,
+          "attrition_backfill_monthly_usd": 526.5,
+          "tooling_and_oncall_monthly_usd": 3600.0,
+          "governance_and_mgmt_monthly_usd": 5401.2,
+          "total_effective_monthly_usd": 41389.63,
+          "total_effective_annual_usd": 496675.54,
+          "total_effective_monthly_inr": 3725066.57,
+          "effective_cost_per_fte_monthly_usd": 6898.27,
+          "hidden_overhead_multiplier": 1.474
+        },
+        "monthly_addressable_api_spend_usd": 54700.0,
+        "fixed_gpu_infra_monthly_usd": 18500.0,
+        "steady_state_self_hosted_monthly_usd": 67547.63,
+        "steady_state_api_monthly_usd": 55800.0,
+        "steady_state_monthly_savings_usd": -11747.63,
+        "breakeven_monthly_api_spend_usd": 68360.03,
+        "spend_coverage_ratio": 0.8,
+        "economically_viable_steady_state": false,
+        "payback_month": null,
+        "npv_36m_usd": -541342.12,
+        "verdict": "DO_NOT_BUILD_TEAM_ON_COST (stay on serverless/API or justify solely on sovereignty/compliance)"
+      },
+      "aldermoor_airgap_6fte_eu": {
+        "scenario_name": "Aldermoor Health Data \u2014 Air-Gapped Regulated Team (6 FTEs, EU Leipzig)",
+        "team_cost": {
+          "scenario_name": "Aldermoor 6-FTE Air-Gap Team",
+          "fte_count": 6.0,
+          "direct_loaded_comp_monthly_usd": 58320.0,
+          "recruiting_amortised_monthly_usd": 2880.0,
+          "ramp_loss_amortised_monthly_usd": 3564.0,
+          "attrition_backfill_monthly_usd": 787.32,
+          "tooling_and_oncall_monthly_usd": 4520.0,
+          "governance_and_mgmt_monthly_usd": 13608.0,
+          "total_effective_monthly_usd": 83679.32,
+          "total_effective_annual_usd": 1004151.84,
+          "total_effective_monthly_inr": 7531138.8,
+          "effective_cost_per_fte_monthly_usd": 13946.55,
+          "hidden_overhead_multiplier": 1.435
+        },
+        "monthly_addressable_api_spend_usd": 42000.0,
+        "fixed_gpu_infra_monthly_usd": 14000.0,
+        "steady_state_self_hosted_monthly_usd": 101039.32,
+        "steady_state_api_monthly_usd": 43500.0,
+        "steady_state_monthly_savings_usd": -57539.32,
+        "breakeven_monthly_api_spend_usd": 104542.74,
+        "spend_coverage_ratio": 0.402,
+        "economically_viable_steady_state": false,
+        "payback_month": null,
+        "npv_36m_usd": -1988369.7,
+        "verdict": "DO_NOT_BUILD_TEAM_ON_COST (stay on serverless/API or justify solely on sovereignty/compliance)"
+      },
+      "us_enterprise_6fte_24x7": {
+        "scenario_name": "Reference US Enterprise \u2014 Dedicated 24/7 Team (6 FTEs, US Market)",
+        "team_cost": {
+          "scenario_name": "US 6-FTE 24/7 Team",
+          "fte_count": 6.0,
+          "direct_loaded_comp_monthly_usd": 119040.0,
+          "recruiting_amortised_monthly_usd": 9443.08,
+          "ramp_loss_amortised_monthly_usd": 8813.54,
+          "attrition_backfill_monthly_usd": 2232.0,
+          "tooling_and_oncall_monthly_usd": 7800.0,
+          "governance_and_mgmt_monthly_usd": 25792.0,
+          "total_effective_monthly_usd": 173120.62,
+          "total_effective_annual_usd": 2077447.38,
+          "total_effective_monthly_inr": 15580855.38,
+          "effective_cost_per_fte_monthly_usd": 28853.44,
+          "hidden_overhead_multiplier": 1.454
+        },
+        "monthly_addressable_api_spend_usd": 350000.0,
+        "fixed_gpu_infra_monthly_usd": 42000.0,
+        "steady_state_self_hosted_monthly_usd": 267620.62,
+        "steady_state_api_monthly_usd": 352500.0,
+        "steady_state_monthly_savings_usd": 84879.38,
+        "breakeven_monthly_api_spend_usd": 250141.91,
+        "spend_coverage_ratio": 1.399,
+        "economically_viable_steady_state": true,
+        "payback_month": 13,
+        "npv_36m_usd": 1602697.33,
+        "verdict": "STRONG_BUILD_CASE (positive 36m NPV and <= 18m payback)"
+      }
+    },
+    "cashflow_curves": {
+      "nilgiri_hypothetical_2fte": [
+        {
+          "month": 1,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 15983.08,
+          "monthly_net_savings_usd": -13933.08,
+          "cumulative_net_savings_usd": -13933.08,
+          "discounted_cumulative_npv_usd": -13822.85
+        },
+        {
+          "month": 2,
+          "migrated_traffic_share": 0.333,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 10044.75,
+          "monthly_net_savings_usd": -7994.75,
+          "cumulative_net_savings_usd": -21927.83,
+          "discounted_cumulative_npv_usd": -21691.61
+        },
+        {
+          "month": 3,
+          "migrated_traffic_share": 0.667,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 9506.41,
+          "monthly_net_savings_usd": -7456.41,
+          "cumulative_net_savings_usd": -29384.24,
+          "discounted_cumulative_npv_usd": -28972.45
+        },
+        {
+          "month": 4,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -36302.32,
+          "discounted_cumulative_npv_usd": -35674.2
+        },
+        {
+          "month": 5,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -43220.4,
+          "discounted_cumulative_npv_usd": -42322.93
+        },
+        {
+          "month": 6,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -50138.48,
+          "discounted_cumulative_npv_usd": -48919.06
+        },
+        {
+          "month": 7,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -57056.56,
+          "discounted_cumulative_npv_usd": -55463.01
+        },
+        {
+          "month": 8,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -63974.64,
+          "discounted_cumulative_npv_usd": -61955.19
+        },
+        {
+          "month": 9,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -70892.72,
+          "discounted_cumulative_npv_usd": -68396.0
+        },
+        {
+          "month": 10,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -77810.8,
+          "discounted_cumulative_npv_usd": -74785.87
+        },
+        {
+          "month": 11,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -84728.88,
+          "discounted_cumulative_npv_usd": -81125.18
+        },
+        {
+          "month": 12,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -91646.96,
+          "discounted_cumulative_npv_usd": -87414.35
+        },
+        {
+          "month": 13,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -98565.04,
+          "discounted_cumulative_npv_usd": -93653.76
+        },
+        {
+          "month": 14,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -105483.12,
+          "discounted_cumulative_npv_usd": -99843.81
+        },
+        {
+          "month": 15,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -112401.2,
+          "discounted_cumulative_npv_usd": -105984.89
+        },
+        {
+          "month": 16,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -119319.28,
+          "discounted_cumulative_npv_usd": -112077.38
+        },
+        {
+          "month": 17,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -126237.36,
+          "discounted_cumulative_npv_usd": -118121.68
+        },
+        {
+          "month": 18,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -133155.44,
+          "discounted_cumulative_npv_usd": -124118.16
+        },
+        {
+          "month": 19,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -140073.52,
+          "discounted_cumulative_npv_usd": -130067.21
+        },
+        {
+          "month": 20,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -146991.6,
+          "discounted_cumulative_npv_usd": -135969.19
+        },
+        {
+          "month": 21,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -153909.68,
+          "discounted_cumulative_npv_usd": -141824.48
+        },
+        {
+          "month": 22,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -160827.76,
+          "discounted_cumulative_npv_usd": -147633.45
+        },
+        {
+          "month": 23,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -167745.84,
+          "discounted_cumulative_npv_usd": -153396.46
+        },
+        {
+          "month": 24,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -174663.92,
+          "discounted_cumulative_npv_usd": -159113.88
+        },
+        {
+          "month": 25,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -181582.0,
+          "discounted_cumulative_npv_usd": -164786.07
+        },
+        {
+          "month": 26,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -188500.08,
+          "discounted_cumulative_npv_usd": -170413.39
+        },
+        {
+          "month": 27,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -195418.16,
+          "discounted_cumulative_npv_usd": -175996.19
+        },
+        {
+          "month": 28,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -202336.24,
+          "discounted_cumulative_npv_usd": -181534.82
+        },
+        {
+          "month": 29,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -209254.32,
+          "discounted_cumulative_npv_usd": -187029.64
+        },
+        {
+          "month": 30,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -216172.4,
+          "discounted_cumulative_npv_usd": -192480.99
+        },
+        {
+          "month": 31,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -223090.48,
+          "discounted_cumulative_npv_usd": -197889.21
+        },
+        {
+          "month": 32,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -230008.56,
+          "discounted_cumulative_npv_usd": -203254.65
+        },
+        {
+          "month": 33,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -236926.64,
+          "discounted_cumulative_npv_usd": -208577.64
+        },
+        {
+          "month": 34,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -243844.72,
+          "discounted_cumulative_npv_usd": -213858.52
+        },
+        {
+          "month": 35,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -250762.8,
+          "discounted_cumulative_npv_usd": -219097.62
+        },
+        {
+          "month": 36,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 2050.0,
+          "self_hosted_total_cost_usd": 8968.08,
+          "monthly_net_savings_usd": -6918.08,
+          "cumulative_net_savings_usd": -257680.88,
+          "discounted_cumulative_npv_usd": -224295.28
+        }
+      ],
+      "saffron_lean_3fte_hybrid": [
+        {
+          "month": 1,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 77326.19,
+          "monthly_net_savings_usd": -31982.19,
+          "cumulative_net_savings_usd": -31982.19,
+          "discounted_cumulative_npv_usd": -31729.18
+        },
+        {
+          "month": 2,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 62326.19,
+          "monthly_net_savings_usd": -16982.19,
+          "cumulative_net_savings_usd": -48964.38,
+          "discounted_cumulative_npv_usd": -48443.74
+        },
+        {
+          "month": 3,
+          "migrated_traffic_share": 0.333,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 55928.16,
+          "monthly_net_savings_usd": -10584.16,
+          "cumulative_net_savings_usd": -59548.54,
+          "discounted_cumulative_npv_usd": -58778.69
+        },
+        {
+          "month": 4,
+          "migrated_traffic_share": 0.667,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 43780.14,
+          "monthly_net_savings_usd": 1563.86,
+          "cumulative_net_savings_usd": -57984.68,
+          "discounted_cumulative_npv_usd": -57263.73
+        },
+        {
+          "month": 5,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": -44272.79,
+          "discounted_cumulative_npv_usd": -44085.7
+        },
+        {
+          "month": 6,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": -30560.9,
+          "discounted_cumulative_npv_usd": -31011.92
+        },
+        {
+          "month": 7,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": -16849.01,
+          "discounted_cumulative_npv_usd": -18041.58
+        },
+        {
+          "month": 8,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": -3137.12,
+          "discounted_cumulative_npv_usd": -5173.84
+        },
+        {
+          "month": 9,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 10574.77,
+          "discounted_cumulative_npv_usd": 7592.1
+        },
+        {
+          "month": 10,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 24286.66,
+          "discounted_cumulative_npv_usd": 20257.05
+        },
+        {
+          "month": 11,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 37998.55,
+          "discounted_cumulative_npv_usd": 32821.8
+        },
+        {
+          "month": 12,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 51710.44,
+          "discounted_cumulative_npv_usd": 45287.16
+        },
+        {
+          "month": 13,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 65422.33,
+          "discounted_cumulative_npv_usd": 57653.9
+        },
+        {
+          "month": 14,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 79134.22,
+          "discounted_cumulative_npv_usd": 69922.8
+        },
+        {
+          "month": 15,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 92846.11,
+          "discounted_cumulative_npv_usd": 82094.65
+        },
+        {
+          "month": 16,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 106558.0,
+          "discounted_cumulative_npv_usd": 94170.21
+        },
+        {
+          "month": 17,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 120269.89,
+          "discounted_cumulative_npv_usd": 106150.23
+        },
+        {
+          "month": 18,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 133981.78,
+          "discounted_cumulative_npv_usd": 118035.48
+        },
+        {
+          "month": 19,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 147693.67,
+          "discounted_cumulative_npv_usd": 129826.7
+        },
+        {
+          "month": 20,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 161405.56,
+          "discounted_cumulative_npv_usd": 141524.65
+        },
+        {
+          "month": 21,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 175117.45,
+          "discounted_cumulative_npv_usd": 153130.05
+        },
+        {
+          "month": 22,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 188829.34,
+          "discounted_cumulative_npv_usd": 164643.64
+        },
+        {
+          "month": 23,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 202541.23,
+          "discounted_cumulative_npv_usd": 176066.14
+        },
+        {
+          "month": 24,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 216253.12,
+          "discounted_cumulative_npv_usd": 187398.28
+        },
+        {
+          "month": 25,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 229965.01,
+          "discounted_cumulative_npv_usd": 198640.77
+        },
+        {
+          "month": 26,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 243676.9,
+          "discounted_cumulative_npv_usd": 209794.32
+        },
+        {
+          "month": 27,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 257388.79,
+          "discounted_cumulative_npv_usd": 220859.64
+        },
+        {
+          "month": 28,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 271100.68,
+          "discounted_cumulative_npv_usd": 231837.41
+        },
+        {
+          "month": 29,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 284812.57,
+          "discounted_cumulative_npv_usd": 242728.35
+        },
+        {
+          "month": 30,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 298524.46,
+          "discounted_cumulative_npv_usd": 253533.12
+        },
+        {
+          "month": 31,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 312236.35,
+          "discounted_cumulative_npv_usd": 264252.41
+        },
+        {
+          "month": 32,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 325948.24,
+          "discounted_cumulative_npv_usd": 274886.91
+        },
+        {
+          "month": 33,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 339660.13,
+          "discounted_cumulative_npv_usd": 285437.27
+        },
+        {
+          "month": 34,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 353372.02,
+          "discounted_cumulative_npv_usd": 295904.17
+        },
+        {
+          "month": 35,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 367083.91,
+          "discounted_cumulative_npv_usd": 306288.26
+        },
+        {
+          "month": 36,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 45344.0,
+          "self_hosted_total_cost_usd": 31632.11,
+          "monthly_net_savings_usd": 13711.89,
+          "cumulative_net_savings_usd": 380795.8,
+          "discounted_cumulative_npv_usd": 316590.21
+        }
+      ],
+      "saffron_dedicated_6fte_24x7": [
+        {
+          "month": 1,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 137339.63,
+          "monthly_net_savings_usd": -81539.63,
+          "cumulative_net_savings_usd": -81539.63,
+          "discounted_cumulative_npv_usd": -80894.57
+        },
+        {
+          "month": 2,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 105339.63,
+          "monthly_net_savings_usd": -49539.63,
+          "cumulative_net_savings_usd": -131079.26,
+          "discounted_cumulative_npv_usd": -129653.47
+        },
+        {
+          "month": 3,
+          "migrated_traffic_share": 0.25,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 102829.13,
+          "monthly_net_savings_usd": -47029.13,
+          "cumulative_net_savings_usd": -178108.39,
+          "discounted_cumulative_npv_usd": -175575.26
+        },
+        {
+          "month": 4,
+          "migrated_traffic_share": 0.5,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 91068.63,
+          "monthly_net_savings_usd": -35268.63,
+          "cumulative_net_savings_usd": -213377.02,
+          "discounted_cumulative_npv_usd": -209741.02
+        },
+        {
+          "month": 5,
+          "migrated_traffic_share": 0.75,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 79308.13,
+          "monthly_net_savings_usd": -23508.13,
+          "cumulative_net_savings_usd": -236885.15,
+          "discounted_cumulative_npv_usd": -232333.87
+        },
+        {
+          "month": 6,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -248632.78,
+          "discounted_cumulative_npv_usd": -243534.8
+        },
+        {
+          "month": 7,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -260380.41,
+          "discounted_cumulative_npv_usd": -254647.11
+        },
+        {
+          "month": 8,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -272128.04,
+          "discounted_cumulative_npv_usd": -265671.52
+        },
+        {
+          "month": 9,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -283875.67,
+          "discounted_cumulative_npv_usd": -276608.71
+        },
+        {
+          "month": 10,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -295623.3,
+          "discounted_cumulative_npv_usd": -287459.37
+        },
+        {
+          "month": 11,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -307370.93,
+          "discounted_cumulative_npv_usd": -298224.2
+        },
+        {
+          "month": 12,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -319118.56,
+          "discounted_cumulative_npv_usd": -308903.86
+        },
+        {
+          "month": 13,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -330866.19,
+          "discounted_cumulative_npv_usd": -319499.04
+        },
+        {
+          "month": 14,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -342613.82,
+          "discounted_cumulative_npv_usd": -330010.39
+        },
+        {
+          "month": 15,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -354361.45,
+          "discounted_cumulative_npv_usd": -340438.59
+        },
+        {
+          "month": 16,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -366109.08,
+          "discounted_cumulative_npv_usd": -350784.3
+        },
+        {
+          "month": 17,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -377856.71,
+          "discounted_cumulative_npv_usd": -361048.16
+        },
+        {
+          "month": 18,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -389604.34,
+          "discounted_cumulative_npv_usd": -371230.81
+        },
+        {
+          "month": 19,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -401351.97,
+          "discounted_cumulative_npv_usd": -381332.92
+        },
+        {
+          "month": 20,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -413099.6,
+          "discounted_cumulative_npv_usd": -391355.1
+        },
+        {
+          "month": 21,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -424847.23,
+          "discounted_cumulative_npv_usd": -401298.0
+        },
+        {
+          "month": 22,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -436594.86,
+          "discounted_cumulative_npv_usd": -411162.25
+        },
+        {
+          "month": 23,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -448342.49,
+          "discounted_cumulative_npv_usd": -420948.45
+        },
+        {
+          "month": 24,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -460090.12,
+          "discounted_cumulative_npv_usd": -430657.23
+        },
+        {
+          "month": 25,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -471837.75,
+          "discounted_cumulative_npv_usd": -440289.21
+        },
+        {
+          "month": 26,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -483585.38,
+          "discounted_cumulative_npv_usd": -449844.99
+        },
+        {
+          "month": 27,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -495333.01,
+          "discounted_cumulative_npv_usd": -459325.18
+        },
+        {
+          "month": 28,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -507080.64,
+          "discounted_cumulative_npv_usd": -468730.36
+        },
+        {
+          "month": 29,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -518828.27,
+          "discounted_cumulative_npv_usd": -478061.14
+        },
+        {
+          "month": 30,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -530575.9,
+          "discounted_cumulative_npv_usd": -487318.1
+        },
+        {
+          "month": 31,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -542323.53,
+          "discounted_cumulative_npv_usd": -496501.83
+        },
+        {
+          "month": 32,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -554071.16,
+          "discounted_cumulative_npv_usd": -505612.91
+        },
+        {
+          "month": 33,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -565818.79,
+          "discounted_cumulative_npv_usd": -514651.91
+        },
+        {
+          "month": 34,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -577566.42,
+          "discounted_cumulative_npv_usd": -523619.4
+        },
+        {
+          "month": 35,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -589314.05,
+          "discounted_cumulative_npv_usd": -532515.95
+        },
+        {
+          "month": 36,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 55800.0,
+          "self_hosted_total_cost_usd": 67547.63,
+          "monthly_net_savings_usd": -11747.63,
+          "cumulative_net_savings_usd": -601061.68,
+          "discounted_cumulative_npv_usd": -541342.12
+        }
+      ],
+      "aldermoor_airgap_6fte_eu": [
+        {
+          "month": 1,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 177679.32,
+          "monthly_net_savings_usd": -134179.32,
+          "cumulative_net_savings_usd": -134179.32,
+          "discounted_cumulative_npv_usd": -133117.82
+        },
+        {
+          "month": 2,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 132679.32,
+          "monthly_net_savings_usd": -89179.32,
+          "cumulative_net_savings_usd": -223358.64,
+          "discounted_cumulative_npv_usd": -220891.72
+        },
+        {
+          "month": 3,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 132679.32,
+          "monthly_net_savings_usd": -89179.32,
+          "cumulative_net_savings_usd": -312537.96,
+          "discounted_cumulative_npv_usd": -307971.23
+        },
+        {
+          "month": 4,
+          "migrated_traffic_share": 0.25,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 130019.32,
+          "monthly_net_savings_usd": -86519.32,
+          "cumulative_net_savings_usd": -399057.28,
+          "discounted_cumulative_npv_usd": -391785.03
+        },
+        {
+          "month": 5,
+          "migrated_traffic_share": 0.5,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 120359.32,
+          "monthly_net_savings_usd": -76859.32,
+          "cumulative_net_savings_usd": -475916.6,
+          "discounted_cumulative_npv_usd": -465651.88
+        },
+        {
+          "month": 6,
+          "migrated_traffic_share": 0.75,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 110699.32,
+          "monthly_net_savings_usd": -67199.32,
+          "cumulative_net_savings_usd": -543115.92,
+          "discounted_cumulative_npv_usd": -529723.92
+        },
+        {
+          "month": 7,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -600655.24,
+          "discounted_cumulative_npv_usd": -584151.49
+        },
+        {
+          "month": 8,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -658194.56,
+          "discounted_cumulative_npv_usd": -638148.49
+        },
+        {
+          "month": 9,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -715733.88,
+          "discounted_cumulative_npv_usd": -691718.31
+        },
+        {
+          "month": 10,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -773273.2,
+          "discounted_cumulative_npv_usd": -744864.34
+        },
+        {
+          "month": 11,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -830812.52,
+          "discounted_cumulative_npv_usd": -797589.93
+        },
+        {
+          "month": 12,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -888351.84,
+          "discounted_cumulative_npv_usd": -849898.4
+        },
+        {
+          "month": 13,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -945891.16,
+          "discounted_cumulative_npv_usd": -901793.06
+        },
+        {
+          "month": 14,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1003430.48,
+          "discounted_cumulative_npv_usd": -953277.18
+        },
+        {
+          "month": 15,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1060969.8,
+          "discounted_cumulative_npv_usd": -1004354.0
+        },
+        {
+          "month": 16,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1118509.12,
+          "discounted_cumulative_npv_usd": -1055026.75
+        },
+        {
+          "month": 17,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1176048.44,
+          "discounted_cumulative_npv_usd": -1105298.62
+        },
+        {
+          "month": 18,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1233587.76,
+          "discounted_cumulative_npv_usd": -1155172.8
+        },
+        {
+          "month": 19,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1291127.08,
+          "discounted_cumulative_npv_usd": -1204652.41
+        },
+        {
+          "month": 20,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1348666.4,
+          "discounted_cumulative_npv_usd": -1253740.59
+        },
+        {
+          "month": 21,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1406205.72,
+          "discounted_cumulative_npv_usd": -1302440.43
+        },
+        {
+          "month": 22,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1463745.04,
+          "discounted_cumulative_npv_usd": -1350755.0
+        },
+        {
+          "month": 23,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1521284.36,
+          "discounted_cumulative_npv_usd": -1398687.35
+        },
+        {
+          "month": 24,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1578823.68,
+          "discounted_cumulative_npv_usd": -1446240.51
+        },
+        {
+          "month": 25,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1636363.0,
+          "discounted_cumulative_npv_usd": -1493417.47
+        },
+        {
+          "month": 26,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1693902.32,
+          "discounted_cumulative_npv_usd": -1540221.21
+        },
+        {
+          "month": 27,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1751441.64,
+          "discounted_cumulative_npv_usd": -1586654.69
+        },
+        {
+          "month": 28,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1808980.96,
+          "discounted_cumulative_npv_usd": -1632720.82
+        },
+        {
+          "month": 29,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1866520.28,
+          "discounted_cumulative_npv_usd": -1678422.53
+        },
+        {
+          "month": 30,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1924059.6,
+          "discounted_cumulative_npv_usd": -1723762.68
+        },
+        {
+          "month": 31,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -1981598.92,
+          "discounted_cumulative_npv_usd": -1768744.15
+        },
+        {
+          "month": 32,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -2039138.24,
+          "discounted_cumulative_npv_usd": -1813369.77
+        },
+        {
+          "month": 33,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -2096677.56,
+          "discounted_cumulative_npv_usd": -1857642.35
+        },
+        {
+          "month": 34,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -2154216.88,
+          "discounted_cumulative_npv_usd": -1901564.69
+        },
+        {
+          "month": 35,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -2211756.2,
+          "discounted_cumulative_npv_usd": -1945139.55
+        },
+        {
+          "month": 36,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 43500.0,
+          "self_hosted_total_cost_usd": 101039.32,
+          "monthly_net_savings_usd": -57539.32,
+          "cumulative_net_savings_usd": -2269295.52,
+          "discounted_cumulative_npv_usd": -1988369.7
+        }
+      ],
+      "us_enterprise_6fte_24x7": [
+        {
+          "month": 1,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 609120.62,
+          "monthly_net_savings_usd": -256620.62,
+          "cumulative_net_savings_usd": -256620.62,
+          "discounted_cumulative_npv_usd": -254590.48
+        },
+        {
+          "month": 2,
+          "migrated_traffic_share": 0.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 544120.62,
+          "monthly_net_savings_usd": -191620.62,
+          "cumulative_net_savings_usd": -448241.24,
+          "discounted_cumulative_npv_usd": -443191.25
+        },
+        {
+          "month": 3,
+          "migrated_traffic_share": 0.25,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 490745.62,
+          "monthly_net_savings_usd": -138245.62,
+          "cumulative_net_savings_usd": -586486.86,
+          "discounted_cumulative_npv_usd": -578181.75
+        },
+        {
+          "month": 4,
+          "migrated_traffic_share": 0.5,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 416370.62,
+          "monthly_net_savings_usd": -63870.62,
+          "cumulative_net_savings_usd": -650357.48,
+          "discounted_cumulative_npv_usd": -640055.09
+        },
+        {
+          "month": 5,
+          "migrated_traffic_share": 0.75,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 341995.62,
+          "monthly_net_savings_usd": 10504.38,
+          "cumulative_net_savings_usd": -639853.1,
+          "discounted_cumulative_npv_usd": -629959.69
+        },
+        {
+          "month": 6,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": -554973.72,
+          "discounted_cumulative_npv_usd": -549030.38
+        },
+        {
+          "month": 7,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": -470094.34,
+          "discounted_cumulative_npv_usd": -468741.3
+        },
+        {
+          "month": 8,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": -385214.96,
+          "discounted_cumulative_npv_usd": -389087.4
+        },
+        {
+          "month": 9,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": -300335.58,
+          "discounted_cumulative_npv_usd": -310063.64
+        },
+        {
+          "month": 10,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": -215456.2,
+          "discounted_cumulative_npv_usd": -231665.04
+        },
+        {
+          "month": 11,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": -130576.82,
+          "discounted_cumulative_npv_usd": -153886.66
+        },
+        {
+          "month": 12,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": -45697.44,
+          "discounted_cumulative_npv_usd": -76723.59
+        },
+        {
+          "month": 13,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 39181.94,
+          "discounted_cumulative_npv_usd": -170.95
+        },
+        {
+          "month": 14,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 124061.32,
+          "discounted_cumulative_npv_usd": 75776.06
+        },
+        {
+          "month": 15,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 208940.7,
+          "discounted_cumulative_npv_usd": 151122.26
+        },
+        {
+          "month": 16,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 293820.08,
+          "discounted_cumulative_npv_usd": 225872.39
+        },
+        {
+          "month": 17,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 378699.46,
+          "discounted_cumulative_npv_usd": 300031.17
+        },
+        {
+          "month": 18,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 463578.84,
+          "discounted_cumulative_npv_usd": 373603.27
+        },
+        {
+          "month": 19,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 548458.22,
+          "discounted_cumulative_npv_usd": 446593.34
+        },
+        {
+          "month": 20,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 633337.6,
+          "discounted_cumulative_npv_usd": 519005.98
+        },
+        {
+          "month": 21,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 718216.98,
+          "discounted_cumulative_npv_usd": 590845.77
+        },
+        {
+          "month": 22,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 803096.36,
+          "discounted_cumulative_npv_usd": 662117.22
+        },
+        {
+          "month": 23,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 887975.74,
+          "discounted_cumulative_npv_usd": 732824.84
+        },
+        {
+          "month": 24,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 972855.12,
+          "discounted_cumulative_npv_usd": 802973.09
+        },
+        {
+          "month": 25,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1057734.5,
+          "discounted_cumulative_npv_usd": 872566.39
+        },
+        {
+          "month": 26,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1142613.88,
+          "discounted_cumulative_npv_usd": 941609.13
+        },
+        {
+          "month": 27,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1227493.26,
+          "discounted_cumulative_npv_usd": 1010105.68
+        },
+        {
+          "month": 28,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1312372.64,
+          "discounted_cumulative_npv_usd": 1078060.34
+        },
+        {
+          "month": 29,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1397252.02,
+          "discounted_cumulative_npv_usd": 1145477.41
+        },
+        {
+          "month": 30,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1482131.4,
+          "discounted_cumulative_npv_usd": 1212361.14
+        },
+        {
+          "month": 31,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1567010.78,
+          "discounted_cumulative_npv_usd": 1278715.75
+        },
+        {
+          "month": 32,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1651890.16,
+          "discounted_cumulative_npv_usd": 1344545.42
+        },
+        {
+          "month": 33,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1736769.54,
+          "discounted_cumulative_npv_usd": 1409854.31
+        },
+        {
+          "month": 34,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1821648.92,
+          "discounted_cumulative_npv_usd": 1474646.54
+        },
+        {
+          "month": 35,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1906528.3,
+          "discounted_cumulative_npv_usd": 1538926.2
+        },
+        {
+          "month": 36,
+          "migrated_traffic_share": 1.0,
+          "api_status_quo_cost_usd": 352500.0,
+          "self_hosted_total_cost_usd": 267620.62,
+          "monthly_net_savings_usd": 84879.38,
+          "cumulative_net_savings_usd": 1991407.68,
+          "discounted_cumulative_npv_usd": 1602697.33
+        }
+      ]
+    },
+    "saffron_lean_sensitivity": [
+      {
+        "annual_attrition_rate": 0.1,
+        "onboarding_ramp_months": 2,
+        "effective_team_monthly_usd": 11589.45,
+        "breakeven_monthly_api_spend_usd": 27060.3,
+        "payback_month": 8,
+        "npv_36m_usd": 333516.35
+      },
+      {
+        "annual_attrition_rate": 0.1,
+        "onboarding_ramp_months": 3,
+        "effective_team_monthly_usd": 11660.18,
+        "breakeven_monthly_api_spend_usd": 27146.56,
+        "payback_month": 8,
+        "npv_36m_usd": 331310.53
+      },
+      {
+        "annual_attrition_rate": 0.1,
+        "onboarding_ramp_months": 5,
+        "effective_team_monthly_usd": 11801.63,
+        "breakeven_monthly_api_spend_usd": 27319.06,
+        "payback_month": 9,
+        "npv_36m_usd": 326899.21
+      },
+      {
+        "annual_attrition_rate": 0.18,
+        "onboarding_ramp_months": 2,
+        "effective_team_monthly_usd": 11640.38,
+        "breakeven_monthly_api_spend_usd": 27122.41,
+        "payback_month": 8,
+        "npv_36m_usd": 331928.02
+      },
+      {
+        "annual_attrition_rate": 0.18,
+        "onboarding_ramp_months": 3,
+        "effective_team_monthly_usd": 11711.1,
+        "breakeven_monthly_api_spend_usd": 27208.66,
+        "payback_month": 8,
+        "npv_36m_usd": 329722.52
+      },
+      {
+        "annual_attrition_rate": 0.18,
+        "onboarding_ramp_months": 5,
+        "effective_team_monthly_usd": 11852.55,
+        "breakeven_monthly_api_spend_usd": 27381.16,
+        "payback_month": 9,
+        "npv_36m_usd": 325311.19
+      },
+      {
+        "annual_attrition_rate": 0.3,
+        "onboarding_ramp_months": 2,
+        "effective_team_monthly_usd": 11891.94,
+        "breakeven_monthly_api_spend_usd": 27429.2,
+        "payback_month": 9,
+        "npv_36m_usd": 324082.76
+      },
+      {
+        "annual_attrition_rate": 0.3,
+        "onboarding_ramp_months": 3,
+        "effective_team_monthly_usd": 11998.03,
+        "breakeven_monthly_api_spend_usd": 27558.57,
+        "payback_month": 9,
+        "npv_36m_usd": 320774.19
+      },
+      {
+        "annual_attrition_rate": 0.3,
+        "onboarding_ramp_months": 5,
+        "effective_team_monthly_usd": 12210.2,
+        "breakeven_monthly_api_spend_usd": 27817.32,
+        "payback_month": 9,
+        "npv_36m_usd": 314157.35
+      }
+    ],
+    "saffron_24x7_sensitivity": [
+      {
+        "annual_attrition_rate": 0.1,
+        "onboarding_ramp_months": 2,
+        "effective_team_monthly_usd": 38723.25,
+        "breakeven_monthly_api_spend_usd": 65259.59,
+        "payback_month": null,
+        "npv_36m_usd": -458187.17
+      },
+      {
+        "annual_attrition_rate": 0.1,
+        "onboarding_ramp_months": 4,
+        "effective_team_monthly_usd": 39238.05,
+        "breakeven_monthly_api_spend_usd": 65858.2,
+        "payback_month": null,
+        "npv_36m_usd": -474241.96
+      },
+      {
+        "annual_attrition_rate": 0.1,
+        "onboarding_ramp_months": 6,
+        "effective_team_monthly_usd": 39752.85,
+        "breakeven_monthly_api_spend_usd": 66456.8,
+        "payback_month": null,
+        "npv_36m_usd": -490296.75
+      },
+      {
+        "annual_attrition_rate": 0.2,
+        "onboarding_ramp_months": 2,
+        "effective_team_monthly_usd": 38986.5,
+        "breakeven_monthly_api_spend_usd": 65565.7,
+        "payback_month": null,
+        "npv_36m_usd": -466397.01
+      },
+      {
+        "annual_attrition_rate": 0.2,
+        "onboarding_ramp_months": 4,
+        "effective_team_monthly_usd": 39501.3,
+        "breakeven_monthly_api_spend_usd": 66164.3,
+        "payback_month": null,
+        "npv_36m_usd": -482451.8
+      },
+      {
+        "annual_attrition_rate": 0.2,
+        "onboarding_ramp_months": 6,
+        "effective_team_monthly_usd": 40016.1,
+        "breakeven_monthly_api_spend_usd": 66762.91,
+        "payback_month": null,
+        "npv_36m_usd": -498506.59
+      },
+      {
+        "annual_attrition_rate": 0.3,
+        "onboarding_ramp_months": 2,
+        "effective_team_monthly_usd": 39939.15,
+        "breakeven_monthly_api_spend_usd": 66673.43,
+        "payback_month": null,
+        "npv_36m_usd": -496106.79
+      },
+      {
+        "annual_attrition_rate": 0.3,
+        "onboarding_ramp_months": 4,
+        "effective_team_monthly_usd": 40711.35,
+        "breakeven_monthly_api_spend_usd": 67571.34,
+        "payback_month": null,
+        "npv_36m_usd": -520188.97
+      },
+      {
+        "annual_attrition_rate": 0.3,
+        "onboarding_ramp_months": 6,
+        "effective_team_monthly_usd": 41483.55,
+        "breakeven_monthly_api_spend_usd": 68469.24,
+        "payback_month": null,
+        "npv_36m_usd": -544271.15
+      }
+    ]
+  },
+  "section_d_raci_and_charters": {
+    "saffron_pre_remediation": {
+      "charter": {
+        "org_name": "Saffron Ledger Services (Pre-Remediation SPOF)",
+        "effective_date": "2027-01-15",
+        "mission": "Operate Saffron Ledger's hybrid self-hosted and serverless inference gateway with verifiable cost discipline, EU/India compliance, and zero engineer burnout.",
+        "operating_mode_summary": "Stage 1 Lean Hybrid Pod (3.0 dedicated FTEs + 0.55 fractional governance); business-hours SLO with automated commercial API fallback.",
+        "slo_and_fallback_policy": "99.5% self-hosted availability during IST business hours (08:30-19:30 Mon-Fri); off-hours GPU faults automatically drain to zero-retention commercial/serverless API via gateway circuit-breaker; zero overnight waking pages until roster reaches >= 6 SRE/platform engineers.",
+        "in_scope": [
+          "Production AI gateway, tenant metering, and generation-profile registry",
+          "Self-hosted and serverless open-weight endpoints for tax-notice triage, invoice extraction, drafting, and policy assistant",
+          "ADR-0002 EU 30-day standby fallback readiness and quarterly failover verification",
+          "Golden-set release gating, quantisation pinning, and Model Card recertification"
+        ],
+        "explicit_non_goals": [
+          "24/7 overnight self-hosted GPU paging before headcount reaches >= 6 rostered engineers",
+          "Self-hosting frontier contract-review or coding-assistant workloads while API economics dominate",
+          "Bespoke application UI ownership (owned by product teams consuming the gateway)",
+          "Pre-training foundation models from scratch"
+        ],
+        "roster": [
+          {
+            "name": "Meera Iyer",
+            "title": "Principal Inference & Platform Lead",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "platform_lead",
+              "inference",
+              "platform",
+              "steward",
+              "steward_approver"
+            ],
+            "backup_roles": [],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Rohan Desai",
+            "title": "Platform / SRE Engineer",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "sre"
+            ],
+            "backup_roles": [],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Kavya Menon",
+            "title": "Evaluation & Quantisation Engineer",
+            "fte_allocation": 0.5,
+            "roles_held": [
+              "eval",
+              "eval_approver"
+            ],
+            "backup_roles": [],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Arjun Rao",
+            "title": "Head of Engineering",
+            "fte_allocation": 0.1,
+            "roles_held": [],
+            "backup_roles": [
+              "platform_lead"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Daniel Okafor",
+            "title": "CISO",
+            "fte_allocation": 0.1,
+            "roles_held": [
+              "infosec"
+            ],
+            "backup_roles": [],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Leena Kapoor",
+            "title": "Data Protection Officer",
+            "fte_allocation": 0.15,
+            "roles_held": [
+              "dpo"
+            ],
+            "backup_roles": [],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Farah Siddiqui",
+            "title": "CFO / FinOps Sponsor",
+            "fte_allocation": 0.05,
+            "roles_held": [
+              "finops"
+            ],
+            "backup_roles": [],
+            "oncall_eligible": false
+          }
+        ],
+        "interfaces": [
+          {
+            "domain": "information_security",
+            "counterpart_role": "CISO",
+            "counterpart_name": "Daniel Okafor",
+            "joint_artefacts": [
+              "Egress proof (Lab 4.2B)",
+              "Red-team clearance",
+              "Gateway authN & OLLAMA_NO_CLOUD policy"
+            ],
+            "review_sla_business_days": 5,
+            "emergency_escalation_hours": 2,
+            "veto_authority": "Unilateral production block on egress breach, expired red-team receipt, or unauthenticated endpoint",
+            "cadence": "Bi-weekly security sync + quarterly red-team recertification"
+          },
+          {
+            "domain": "data_protection_and_legal",
+            "counterpart_role": "Data Protection Officer",
+            "counterpart_name": "Leena Kapoor",
+            "joint_artefacts": [
+              "OSI/Custom Licence Register",
+              "EU Residency & Transfer Map (ADR-0002)",
+              "30-day Transcript Retention Policy"
+            ],
+            "review_sla_business_days": 5,
+            "emergency_escalation_hours": 4,
+            "veto_authority": "Mandatory sign-off on any non-OSI licence, new client-data processing path, or EU cross-border route",
+            "cadence": "Monthly governance review + pre-launch DPIA gate"
+          },
+          {
+            "domain": "finops_and_finance",
+            "counterpart_role": "Chief Financial Officer",
+            "counterpart_name": "Farah Siddiqui",
+            "joint_artefacts": [
+              "Monthly Token & GPU Chargeback Ledger",
+              "Team+GPU vs API Break-Even Tracker",
+              "Quarterly Capex/Reservation Review"
+            ],
+            "review_sla_business_days": 7,
+            "emergency_escalation_hours": 24,
+            "veto_authority": "Budget freeze if unapproved GPU expansion or fallback spend exceeds +15% monthly variance",
+            "cadence": "Monthly invoice reconciliation + quarterly TCO re-baseline"
+          }
+        ],
+        "raci_table": {
+          "ACT-01": {
+            "inference": "R",
+            "platform_lead": "A",
+            "sre": "C",
+            "eval": "C"
+          },
+          "ACT-02": {
+            "inference": "R",
+            "steward": "A",
+            "eval": "C",
+            "infosec": "I"
+          },
+          "ACT-03": {
+            "platform": "R",
+            "platform_lead": "A",
+            "infosec": "C",
+            "sre": "C"
+          },
+          "ACT-04": {
+            "sre": "R",
+            "platform_lead": "A",
+            "platform": "C",
+            "finops": "I"
+          },
+          "ACT-05": {
+            "sre": "R",
+            "platform_lead": "A",
+            "inference": "C"
+          },
+          "ACT-06": {
+            "sre": "R",
+            "platform_lead": "A",
+            "infosec": "C",
+            "dpo": "I"
+          },
+          "ACT-07": {
+            "sre": "R",
+            "platform_lead": "A",
+            "platform": "R",
+            "finops": "I"
+          },
+          "ACT-08": {
+            "eval": "R",
+            "eval_approver": "A",
+            "inference": "C",
+            "steward": "C"
+          },
+          "ACT-09": {
+            "eval": "R",
+            "platform_lead": "A",
+            "sre": "C",
+            "inference": "C"
+          },
+          "ACT-10": {
+            "steward": "R",
+            "steward_approver": "A",
+            "inference": "C",
+            "dpo": "C"
+          },
+          "ACT-11": {
+            "steward": "R",
+            "dpo": "A",
+            "infosec": "I"
+          },
+          "ACT-12": {
+            "infosec": "A",
+            "sre": "R",
+            "steward": "C",
+            "dpo": "I"
+          },
+          "ACT-13": {
+            "dpo": "A",
+            "steward": "R",
+            "infosec": "C",
+            "platform": "I"
+          },
+          "ACT-14": {
+            "finops": "A",
+            "platform_lead": "R",
+            "sre": "C",
+            "platform": "C"
+          },
+          "ACT-15": {
+            "steward": "R",
+            "platform_lead": "A",
+            "platform": "R",
+            "dpo": "I"
+          },
+          "ACT-16": {
+            "sre": "R",
+            "platform_lead": "A",
+            "finops": "I"
+          }
+        },
+        "raci_audit": {
+          "org_name": "Saffron Ledger Services (Pre-Remediation SPOF)",
+          "total_activities": 16,
+          "bus_factor_by_activity": {
+            "ACT-01": 1,
+            "ACT-02": 1,
+            "ACT-03": 1,
+            "ACT-04": 1,
+            "ACT-05": 1,
+            "ACT-06": 1,
+            "ACT-07": 2,
+            "ACT-08": 1,
+            "ACT-09": 1,
+            "ACT-10": 1,
+            "ACT-11": 1,
+            "ACT-12": 1,
+            "ACT-13": 1,
+            "ACT-14": 2,
+            "ACT-15": 1,
+            "ACT-16": 1
+          },
+          "min_bus_factor": 1,
+          "critical_bus_factor_one_count": 12,
+          "spof_concentration_by_person": {
+            "Meera Iyer": 0.5,
+            "Rohan Desai": 0.3333,
+            "Kavya Menon": 0.1667,
+            "Arjun Rao": 0.0,
+            "Daniel Okafor": 0.0,
+            "Leena Kapoor": 0.0,
+            "Farah Siddiqui": 0.0
+          },
+          "highest_concentration_person": "Meera Iyer",
+          "highest_concentration_share": 0.5,
+          "sod_violations": 2,
+          "structural_errors": 0,
+          "findings": [
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-01",
+              "message": "Serving engine tuning & KV-cache sizing: P0 activity has bus factor 1 (sole qualified engineer: Meera Iyer)"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-02",
+              "message": "Quantisation, calibration & weight pinning: P0 activity has bus factor 1 (sole qualified engineer: Meera Iyer)"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-03",
+              "message": "AI gateway routing, authN & fallback rules: P0 activity has bus factor 1 (sole qualified engineer: Meera Iyer)"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-04",
+              "message": "GPU cluster provisioning & Kubernetes upgrades: P0 activity has bus factor 1 (sole qualified engineer: Rohan Desai)"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-05",
+              "message": "DCGM/XID fault remediation & node cordoning: P0 activity has bus factor 1 (sole qualified engineer: Rohan Desai)"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-06",
+              "message": "Sev-1 incident command & post-mortem actions: P0 activity has bus factor 1 (sole qualified engineer: Rohan Desai)"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-08",
+              "message": "Golden-set curation & statistical parity gate: P0 activity has bus factor 1 (sole qualified engineer: Kavya Menon)"
+            },
+            {
+              "severity": "ERROR",
+              "code": "SOD_CONFLICT",
+              "activity_id": "ACT-08",
+              "message": "Golden-set curation & statistical parity gate: segregation-of-duties conflict \u2014 Kavya Menon holds both primary R and sole primary A"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-09",
+              "message": "Production drift monitoring & auto-demotion: P0 activity has bus factor 1 (sole qualified engineer: Kavya Menon)"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-10",
+              "message": "Model intake, SHA-256 manifest & Model Card: P0 activity has bus factor 1 (sole qualified engineer: Meera Iyer)"
+            },
+            {
+              "severity": "ERROR",
+              "code": "SOD_CONFLICT",
+              "activity_id": "ACT-10",
+              "message": "Model intake, SHA-256 manifest & Model Card: segregation-of-duties conflict \u2014 Meera Iyer holds both primary R and sole primary A"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-11",
+              "message": "OSI / custom licence review & legal clearance: P0 activity has bus factor 1 (sole qualified engineer: Meera Iyer)"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-12",
+              "message": "Red-team clearance & egress proof sign-off: P0 activity has bus factor 1 (sole qualified engineer: Rohan Desai)"
+            },
+            {
+              "severity": "WARNING",
+              "code": "BUS_FACTOR_ONE",
+              "activity_id": "ACT-13",
+              "message": "Data-residency, retention & DPIA approval: P0 activity has bus factor 1 (sole qualified engineer: Meera Iyer)"
+            }
+          ],
+          "departure_shocks": [
+            {
+              "departed_member": "Meera Iyer",
+              "orphaned_r_activities": [
+                "ACT-01",
+                "ACT-02",
+                "ACT-03",
+                "ACT-10",
+                "ACT-11",
+                "ACT-13",
+                "ACT-15"
+              ],
+              "orphaned_a_activities": [
+                "ACT-02",
+                "ACT-10"
+              ],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.5
+            },
+            {
+              "departed_member": "Rohan Desai",
+              "orphaned_r_activities": [
+                "ACT-04",
+                "ACT-05",
+                "ACT-06",
+                "ACT-12",
+                "ACT-16"
+              ],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.3333
+            },
+            {
+              "departed_member": "Kavya Menon",
+              "orphaned_r_activities": [
+                "ACT-08",
+                "ACT-09"
+              ],
+              "orphaned_a_activities": [
+                "ACT-08"
+              ],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.1667
+            },
+            {
+              "departed_member": "Arjun Rao",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Daniel Okafor",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [
+                "ACT-12"
+              ],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Leena Kapoor",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [
+                "ACT-11",
+                "ACT-13"
+              ],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Farah Siddiqui",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [
+                "ACT-14"
+              ],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            }
+          ],
+          "audit_passed": false
+        },
+        "quarterly_review_triggers": [
+          "Monthly addressable API + GPU spend changes by > 25% quarter-over-quarter",
+          "Operational SRE toil exceeds 40% for two consecutive sprints",
+          "Any P0 activity drops to bus factor 1 due to resignation or extended leave",
+          "Regulatory change alters data-residency, licence, or audit retention obligations"
+        ]
+      },
+      "markdown_lines": 31
+    },
+    "saffron_post_remediation": {
+      "charter": {
+        "org_name": "Saffron Ledger Services (Remediated Pod)",
+        "effective_date": "2027-01-15",
+        "mission": "Operate Saffron Ledger's hybrid self-hosted and serverless inference gateway with verifiable cost discipline, EU/India compliance, and zero engineer burnout.",
+        "operating_mode_summary": "Stage 1 Lean Hybrid Pod (3.0 dedicated FTEs + 0.55 fractional governance); business-hours SLO with automated commercial API fallback.",
+        "slo_and_fallback_policy": "99.5% self-hosted availability during IST business hours (08:30-19:30 Mon-Fri); off-hours GPU faults automatically drain to zero-retention commercial/serverless API via gateway circuit-breaker; zero overnight waking pages until roster reaches >= 6 SRE/platform engineers.",
+        "in_scope": [
+          "Production AI gateway, tenant metering, and generation-profile registry",
+          "Self-hosted and serverless open-weight endpoints for tax-notice triage, invoice extraction, drafting, and policy assistant",
+          "ADR-0002 EU 30-day standby fallback readiness and quarterly failover verification",
+          "Golden-set release gating, quantisation pinning, and Model Card recertification"
+        ],
+        "explicit_non_goals": [
+          "24/7 overnight self-hosted GPU paging before headcount reaches >= 6 rostered engineers",
+          "Self-hosting frontier contract-review or coding-assistant workloads while API economics dominate",
+          "Bespoke application UI ownership (owned by product teams consuming the gateway)",
+          "Pre-training foundation models from scratch"
+        ],
+        "roster": [
+          {
+            "name": "Meera Iyer",
+            "title": "Lead Inference & Platform Engineer",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "platform_lead",
+              "inference"
+            ],
+            "backup_roles": [
+              "platform",
+              "sre",
+              "steward"
+            ],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Rohan Desai",
+            "title": "ML Platform & AI Infra SRE",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "platform",
+              "sre"
+            ],
+            "backup_roles": [
+              "inference",
+              "platform_lead"
+            ],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Kavya Menon",
+            "title": "Inference & Evaluation Lead",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "eval",
+              "steward"
+            ],
+            "backup_roles": [
+              "inference",
+              "platform",
+              "sre"
+            ],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Arjun Rao",
+            "title": "Head of Engineering",
+            "fte_allocation": 0.15,
+            "roles_held": [
+              "eval_approver",
+              "steward_approver"
+            ],
+            "backup_roles": [
+              "platform_lead",
+              "eval",
+              "steward"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Daniel Okafor",
+            "title": "CISO",
+            "fte_allocation": 0.1,
+            "roles_held": [
+              "infosec"
+            ],
+            "backup_roles": [
+              "sre"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Priya Nair",
+            "title": "Security Engineering Lead (InfoSec Deputy)",
+            "fte_allocation": 0.1,
+            "roles_held": [],
+            "backup_roles": [
+              "infosec",
+              "steward"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Leena Kapoor",
+            "title": "Data Protection Officer",
+            "fte_allocation": 0.15,
+            "roles_held": [
+              "dpo"
+            ],
+            "backup_roles": [
+              "steward_approver"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Vikram Kulkarni",
+            "title": "Privacy Counsel (DPO Deputy)",
+            "fte_allocation": 0.05,
+            "roles_held": [],
+            "backup_roles": [
+              "dpo",
+              "eval_approver"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Farah Siddiqui",
+            "title": "CFO / FinOps Sponsor",
+            "fte_allocation": 0.05,
+            "roles_held": [
+              "finops"
+            ],
+            "backup_roles": [],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Neha Joshi",
+            "title": "Senior FinOps Analyst",
+            "fte_allocation": 0.1,
+            "roles_held": [],
+            "backup_roles": [
+              "finops",
+              "platform"
+            ],
+            "oncall_eligible": false
+          }
+        ],
+        "interfaces": [
+          {
+            "domain": "information_security",
+            "counterpart_role": "CISO",
+            "counterpart_name": "Daniel Okafor",
+            "joint_artefacts": [
+              "Egress proof (Lab 4.2B)",
+              "Red-team clearance",
+              "Gateway authN & OLLAMA_NO_CLOUD policy"
+            ],
+            "review_sla_business_days": 5,
+            "emergency_escalation_hours": 2,
+            "veto_authority": "Unilateral production block on egress breach, expired red-team receipt, or unauthenticated endpoint",
+            "cadence": "Bi-weekly security sync + quarterly red-team recertification"
+          },
+          {
+            "domain": "data_protection_and_legal",
+            "counterpart_role": "Data Protection Officer",
+            "counterpart_name": "Leena Kapoor",
+            "joint_artefacts": [
+              "OSI/Custom Licence Register",
+              "EU Residency & Transfer Map (ADR-0002)",
+              "30-day Transcript Retention Policy"
+            ],
+            "review_sla_business_days": 5,
+            "emergency_escalation_hours": 4,
+            "veto_authority": "Mandatory sign-off on any non-OSI licence, new client-data processing path, or EU cross-border route",
+            "cadence": "Monthly governance review + pre-launch DPIA gate"
+          },
+          {
+            "domain": "finops_and_finance",
+            "counterpart_role": "Chief Financial Officer",
+            "counterpart_name": "Farah Siddiqui",
+            "joint_artefacts": [
+              "Monthly Token & GPU Chargeback Ledger",
+              "Team+GPU vs API Break-Even Tracker",
+              "Quarterly Capex/Reservation Review"
+            ],
+            "review_sla_business_days": 7,
+            "emergency_escalation_hours": 24,
+            "veto_authority": "Budget freeze if unapproved GPU expansion or fallback spend exceeds +15% monthly variance",
+            "cadence": "Monthly invoice reconciliation + quarterly TCO re-baseline"
+          }
+        ],
+        "raci_table": {
+          "ACT-01": {
+            "inference": "R",
+            "platform_lead": "A",
+            "sre": "C",
+            "eval": "C"
+          },
+          "ACT-02": {
+            "inference": "R",
+            "steward": "A",
+            "eval": "C",
+            "infosec": "I"
+          },
+          "ACT-03": {
+            "platform": "R",
+            "platform_lead": "A",
+            "infosec": "C",
+            "sre": "C"
+          },
+          "ACT-04": {
+            "sre": "R",
+            "platform_lead": "A",
+            "platform": "C",
+            "finops": "I"
+          },
+          "ACT-05": {
+            "sre": "R",
+            "platform_lead": "A",
+            "inference": "C"
+          },
+          "ACT-06": {
+            "sre": "R",
+            "platform_lead": "A",
+            "infosec": "C",
+            "dpo": "I"
+          },
+          "ACT-07": {
+            "sre": "R",
+            "platform_lead": "A",
+            "platform": "R",
+            "finops": "I"
+          },
+          "ACT-08": {
+            "eval": "R",
+            "eval_approver": "A",
+            "inference": "C",
+            "steward": "C"
+          },
+          "ACT-09": {
+            "eval": "R",
+            "platform_lead": "A",
+            "sre": "C",
+            "inference": "C"
+          },
+          "ACT-10": {
+            "steward": "R",
+            "steward_approver": "A",
+            "inference": "C",
+            "dpo": "C"
+          },
+          "ACT-11": {
+            "steward": "R",
+            "dpo": "A",
+            "infosec": "I"
+          },
+          "ACT-12": {
+            "infosec": "A",
+            "sre": "R",
+            "steward": "C",
+            "dpo": "I"
+          },
+          "ACT-13": {
+            "dpo": "A",
+            "steward": "R",
+            "infosec": "C",
+            "platform": "I"
+          },
+          "ACT-14": {
+            "finops": "A",
+            "platform_lead": "R",
+            "sre": "C",
+            "platform": "C"
+          },
+          "ACT-15": {
+            "steward": "R",
+            "platform_lead": "A",
+            "platform": "R",
+            "dpo": "I"
+          },
+          "ACT-16": {
+            "sre": "R",
+            "platform_lead": "A",
+            "finops": "I"
+          }
+        },
+        "raci_audit": {
+          "org_name": "Saffron Ledger Services (Remediated Pod)",
+          "total_activities": 16,
+          "bus_factor_by_activity": {
+            "ACT-01": 3,
+            "ACT-02": 3,
+            "ACT-03": 4,
+            "ACT-04": 4,
+            "ACT-05": 4,
+            "ACT-06": 4,
+            "ACT-07": 5,
+            "ACT-08": 2,
+            "ACT-09": 2,
+            "ACT-10": 4,
+            "ACT-11": 4,
+            "ACT-12": 4,
+            "ACT-13": 4,
+            "ACT-14": 3,
+            "ACT-15": 6,
+            "ACT-16": 4
+          },
+          "min_bus_factor": 2,
+          "critical_bus_factor_one_count": 0,
+          "spof_concentration_by_person": {
+            "Meera Iyer": 0.0,
+            "Rohan Desai": 0.0,
+            "Kavya Menon": 0.0,
+            "Arjun Rao": 0.0,
+            "Daniel Okafor": 0.0,
+            "Priya Nair": 0.0,
+            "Leena Kapoor": 0.0,
+            "Vikram Kulkarni": 0.0,
+            "Farah Siddiqui": 0.0,
+            "Neha Joshi": 0.0
+          },
+          "highest_concentration_person": "none",
+          "highest_concentration_share": 0.0,
+          "sod_violations": 0,
+          "structural_errors": 0,
+          "findings": [],
+          "departure_shocks": [
+            {
+              "departed_member": "Meera Iyer",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Rohan Desai",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Kavya Menon",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [
+                "ACT-08",
+                "ACT-09"
+              ],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Arjun Rao",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [
+                "ACT-08",
+                "ACT-09"
+              ],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Daniel Okafor",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Priya Nair",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Leena Kapoor",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Vikram Kulkarni",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Farah Siddiqui",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Neha Joshi",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            }
+          ],
+          "audit_passed": true
+        },
+        "quarterly_review_triggers": [
+          "Monthly addressable API + GPU spend changes by > 25% quarter-over-quarter",
+          "Operational SRE toil exceeds 40% for two consecutive sprints",
+          "Any P0 activity drops to bus factor 1 due to resignation or extended leave",
+          "Regulatory change alters data-residency, licence, or audit retention obligations"
+        ]
+      },
+      "markdown_lines": 31
+    },
+    "nilgiri_labs": {
+      "charter": {
+        "org_name": "Nilgiri Labs (Coimbatore, 6-Person Startup)",
+        "effective_date": "2027-01-15",
+        "mission": "Deliver low-cost coding-agent and diff-summary inference using serverless open-weight APIs and one desk-side 128 GB box without diverting product engineering into 24/7 infrastructure ops.",
+        "operating_mode_summary": "Fractional Platform Ownership (0.35 combined FTE across 2 founders/senior engineers); serverless-first with local desk-side dev box.",
+        "slo_and_fallback_policy": "Best-effort business-hours support on desk-side 128 GB box; production customer traffic routed through managed serverless open-weight endpoints with commercial API fallback; strictly zero 24/7 on-call rotation.",
+        "in_scope": [
+          "Serverless open-weight routing for narrow coding subtasks (commit messages, diff summaries)",
+          "Desk-side 128 GB box maintenance, Friday cache cleanup, and OSI-only model shortlist",
+          "Held-out diff regression test and streaming UTF-8 parser checks"
+        ],
+        "explicit_non_goals": [
+          "Hiring dedicated SRE or Inference Engineers while API spend remains below USD 15,000/month",
+          "Operating dedicated cloud H100 nodes or a 24/7 paging rota",
+          "Custom non-OSI model licence negotiations"
+        ],
+        "roster": [
+          {
+            "name": "Karthik Subramanian",
+            "title": "CTO & Founding Engineer",
+            "fte_allocation": 0.2,
+            "roles_held": [
+              "platform_lead",
+              "inference",
+              "steward",
+              "dpo",
+              "finops",
+              "steward_approver"
+            ],
+            "backup_roles": [
+              "platform",
+              "sre",
+              "eval",
+              "infosec"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Ananya Krishnan",
+            "title": "Senior Product & ML Engineer",
+            "fte_allocation": 0.15,
+            "roles_held": [
+              "platform",
+              "sre",
+              "eval",
+              "eval_approver",
+              "infosec"
+            ],
+            "backup_roles": [
+              "inference",
+              "platform_lead",
+              "steward",
+              "dpo",
+              "finops"
+            ],
+            "oncall_eligible": false
+          }
+        ],
+        "interfaces": [
+          {
+            "domain": "information_security",
+            "counterpart_role": "CTO (Merged Security Hat)",
+            "counterpart_name": "Karthik Subramanian",
+            "joint_artefacts": [
+              "Localhost binding check",
+              "API key rotation",
+              "Stop-token regression test"
+            ],
+            "review_sla_business_days": 2,
+            "emergency_escalation_hours": 4,
+            "veto_authority": "Blocks release if desktop tool leaks keys or breaks streaming parser",
+            "cadence": "Weekly Friday engineering checklist (with disk cache_report.py)"
+          },
+          {
+            "domain": "data_protection_and_legal",
+            "counterpart_role": "External Startup Counsel (On-Demand)",
+            "counterpart_name": "Retained Legal Counsel",
+            "joint_artefacts": [
+              "OSI-only model shortlist",
+              "Hosted API customer ToS"
+            ],
+            "review_sla_business_days": 5,
+            "emergency_escalation_hours": 24,
+            "veto_authority": "Blocks non-OSI weights in commercial desktop/MaaS products",
+            "cadence": "Per new commercial model family or revenue threshold check"
+          },
+          {
+            "domain": "finops_and_finance",
+            "counterpart_role": "CEO / Co-Founder",
+            "counterpart_name": "Founding Team",
+            "joint_artefacts": [
+              "Monthly USD 1,900 API invoice tracker",
+              "IndiaAI compute grant application"
+            ],
+            "review_sla_business_days": 3,
+            "emergency_escalation_hours": 24,
+            "veto_authority": "Hard cap at USD 3,000/month API spend before re-evaluating routing",
+            "cadence": "Monthly burn-rate review"
+          }
+        ],
+        "raci_table": {
+          "ACT-01": {
+            "inference": "R",
+            "platform_lead": "A",
+            "sre": "C",
+            "eval": "C"
+          },
+          "ACT-02": {
+            "inference": "R",
+            "steward": "A",
+            "eval": "C",
+            "infosec": "I"
+          },
+          "ACT-03": {
+            "platform": "R",
+            "platform_lead": "A",
+            "infosec": "C",
+            "sre": "C"
+          },
+          "ACT-04": {
+            "sre": "R",
+            "platform_lead": "A",
+            "platform": "C",
+            "finops": "I"
+          },
+          "ACT-05": {
+            "sre": "R",
+            "platform_lead": "A",
+            "inference": "C"
+          },
+          "ACT-06": {
+            "sre": "R",
+            "platform_lead": "A",
+            "infosec": "C",
+            "dpo": "I"
+          },
+          "ACT-07": {
+            "sre": "R",
+            "platform_lead": "A",
+            "platform": "R",
+            "finops": "I"
+          },
+          "ACT-08": {
+            "eval": "R",
+            "eval_approver": "A",
+            "inference": "C",
+            "steward": "C"
+          },
+          "ACT-09": {
+            "eval": "R",
+            "platform_lead": "A",
+            "sre": "C",
+            "inference": "C"
+          },
+          "ACT-10": {
+            "steward": "R",
+            "steward_approver": "A",
+            "inference": "C",
+            "dpo": "C"
+          },
+          "ACT-11": {
+            "steward": "R",
+            "dpo": "A",
+            "infosec": "I"
+          },
+          "ACT-12": {
+            "infosec": "A",
+            "sre": "R",
+            "steward": "C",
+            "dpo": "I"
+          },
+          "ACT-13": {
+            "dpo": "A",
+            "steward": "R",
+            "infosec": "C",
+            "platform": "I"
+          },
+          "ACT-14": {
+            "finops": "A",
+            "platform_lead": "R",
+            "sre": "C",
+            "platform": "C"
+          },
+          "ACT-15": {
+            "steward": "R",
+            "platform_lead": "A",
+            "platform": "R",
+            "dpo": "I"
+          },
+          "ACT-16": {
+            "sre": "R",
+            "platform_lead": "A",
+            "finops": "I"
+          }
+        },
+        "raci_audit": {
+          "org_name": "Nilgiri Labs (Coimbatore, 6-Person Startup)",
+          "total_activities": 16,
+          "bus_factor_by_activity": {
+            "ACT-01": 2,
+            "ACT-02": 2,
+            "ACT-03": 2,
+            "ACT-04": 2,
+            "ACT-05": 2,
+            "ACT-06": 2,
+            "ACT-07": 2,
+            "ACT-08": 2,
+            "ACT-09": 2,
+            "ACT-10": 2,
+            "ACT-11": 2,
+            "ACT-12": 2,
+            "ACT-13": 2,
+            "ACT-14": 2,
+            "ACT-15": 2,
+            "ACT-16": 2
+          },
+          "min_bus_factor": 2,
+          "critical_bus_factor_one_count": 0,
+          "spof_concentration_by_person": {
+            "Karthik Subramanian": 0.0,
+            "Ananya Krishnan": 0.0
+          },
+          "highest_concentration_person": "none",
+          "highest_concentration_share": 0.0,
+          "sod_violations": 0,
+          "structural_errors": 0,
+          "findings": [],
+          "departure_shocks": [
+            {
+              "departed_member": "Karthik Subramanian",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [
+                "ACT-10"
+              ],
+              "degraded_to_bus_factor_one": [
+                "ACT-01",
+                "ACT-02",
+                "ACT-03",
+                "ACT-04",
+                "ACT-05",
+                "ACT-06",
+                "ACT-08",
+                "ACT-09",
+                "ACT-10",
+                "ACT-11",
+                "ACT-12",
+                "ACT-13"
+              ],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Ananya Krishnan",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [
+                "ACT-08"
+              ],
+              "degraded_to_bus_factor_one": [
+                "ACT-01",
+                "ACT-02",
+                "ACT-03",
+                "ACT-04",
+                "ACT-05",
+                "ACT-06",
+                "ACT-08",
+                "ACT-09",
+                "ACT-10",
+                "ACT-11",
+                "ACT-12",
+                "ACT-13"
+              ],
+              "critical_outage_fraction": 0.0
+            }
+          ],
+          "audit_passed": true
+        },
+        "quarterly_review_triggers": [
+          "Monthly addressable API + GPU spend changes by > 25% quarter-over-quarter",
+          "Operational SRE toil exceeds 40% for two consecutive sprints",
+          "Any P0 activity drops to bus factor 1 due to resignation or extended leave",
+          "Regulatory change alters data-residency, licence, or audit retention obligations"
+        ]
+      },
+      "markdown_lines": 29
+    },
+    "aldermoor_airgap": {
+      "charter": {
+        "org_name": "Aldermoor Health Data GmbH (Leipzig, Air-Gapped Regulated Estate)",
+        "effective_date": "2027-01-15",
+        "mission": "Operate air-gapped EU clinical records summarisation with strict segregation of duties, cryptographic provenance, OSI-only licensing, and audit-grade reproducibility.",
+        "operating_mode_summary": "Regulated Segregated Team (6.5+ FTEs across five distinct disciplines + independent Change Board); clinical-shift support with local 2x4-GPU replica hot-standby.",
+        "slo_and_fallback_policy": "99.9% clinical-window availability (06:00-22:00 CET) backed by 2 active 4-GPU replicas on the 8x H100 air-gapped node; overnight batch queue drains automatically if one replica degrades; zero external API fallback permitted inside the air gap.",
+        "in_scope": [
+          "Air-gapped 8x H100 serving node (2x4-GPU HA replicas) and offline Python wheelhouse",
+          "One-way signed manifest ingestion of weights, tokenisers, templates, and OSI LICENSE files",
+          "Nightly vLLM batch-invariant replay verification (2% output sample)",
+          "Sovereign-cloud partition governance for pseudonymised clinical-coding hints (60-day exit SLA)"
+        ],
+        "explicit_non_goals": [
+          "Any external API fallback or internet egress from the air-gapped clinical segment",
+          "Custom non-OSI model licences inside the air gap",
+          "Self-approval of model promotions by the engineer who built or quantised the artefact"
+        ],
+        "roster": [
+          {
+            "name": "Dr. Lukas Weber",
+            "title": "Head of AI Infrastructure & Platform Lead",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "platform_lead"
+            ],
+            "backup_roles": [
+              "sre",
+              "platform"
+            ],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Hannah Lindner",
+            "title": "Lead Inference Engineer",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "inference"
+            ],
+            "backup_roles": [
+              "platform"
+            ],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Tobias Brandt",
+            "title": "Inference & ML Platform Engineer",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "platform"
+            ],
+            "backup_roles": [
+              "inference",
+              "sre"
+            ],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Katrin Vogel",
+            "title": "Senior AI Infrastructure SRE",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "sre"
+            ],
+            "backup_roles": [
+              "platform",
+              "platform_lead"
+            ],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Stefan Richter",
+            "title": "AI Infrastructure SRE",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "sre"
+            ],
+            "backup_roles": [
+              "inference"
+            ],
+            "oncall_eligible": true
+          },
+          {
+            "name": "Dr. Miriam Hoffmann",
+            "title": "Independent Evaluation Lead",
+            "fte_allocation": 0.75,
+            "roles_held": [
+              "eval"
+            ],
+            "backup_roles": [
+              "steward"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Jonas Becker",
+            "title": "Clinical Validation Chair (Evaluation Approver)",
+            "fte_allocation": 0.25,
+            "roles_held": [
+              "eval_approver"
+            ],
+            "backup_roles": [
+              "eval"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Clara Neumann",
+            "title": "Dedicated Model Steward",
+            "fte_allocation": 1.0,
+            "roles_held": [
+              "steward"
+            ],
+            "backup_roles": [
+              "eval"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Dr. Martin Schulz",
+            "title": "Change Board Chair (Steward Approver)",
+            "fte_allocation": 0.25,
+            "roles_held": [
+              "steward_approver"
+            ],
+            "backup_roles": [
+              "dpo"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Anja Krause",
+            "title": "Chief Information Security Officer",
+            "fte_allocation": 0.25,
+            "roles_held": [
+              "infosec"
+            ],
+            "backup_roles": [
+              "steward_approver"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Dr. Felix Wagner",
+            "title": "Data Protection Officer (GDPR / EU AI Act)",
+            "fte_allocation": 0.25,
+            "roles_held": [
+              "dpo"
+            ],
+            "backup_roles": [
+              "infosec"
+            ],
+            "oncall_eligible": false
+          },
+          {
+            "name": "Sabine Albrecht",
+            "title": "Head of Finance & Controlling",
+            "fte_allocation": 0.15,
+            "roles_held": [
+              "finops"
+            ],
+            "backup_roles": [
+              "platform_lead"
+            ],
+            "oncall_eligible": false
+          }
+        ],
+        "interfaces": [
+          {
+            "domain": "information_security",
+            "counterpart_role": "CISO & Air-Gap Security Officer",
+            "counterpart_name": "Anja Krause",
+            "joint_artefacts": [
+              "Signed SHA-256 One-Way Transfer Manifest",
+              "Zero-Egress Firewall Proof",
+              "Offline Wheelhouse Digest"
+            ],
+            "review_sla_business_days": 5,
+            "emergency_escalation_hours": 1,
+            "veto_authority": "Absolute block on any unverified binary, outbound connection attempt, or unpinned dependency",
+            "cadence": "Every air-gap transfer window + monthly firewall audit"
+          },
+          {
+            "domain": "data_protection_and_legal",
+            "counterpart_role": "EU Data Protection Officer",
+            "counterpart_name": "Dr. Felix Wagner",
+            "joint_artefacts": [
+              "Strict OSI-Only Licence Proof",
+              "GDPR Art. 35 DPIA",
+              "EU AI Act Technical File & Nightly Replay Audit"
+            ],
+            "review_sla_business_days": 10,
+            "emergency_escalation_hours": 2,
+            "veto_authority": "Absolute block on any custom/non-OSI licence inside the air gap or unapproved cross-border transfer",
+            "cadence": "Monthly Change Board session + semi-annual regulatory audit"
+          },
+          {
+            "domain": "finops_and_finance",
+            "counterpart_role": "Head of Finance & Controlling",
+            "counterpart_name": "Sabine Albrecht",
+            "joint_artefacts": [
+              "Air-Gap Node 36-Month Capex Depreciation Schedule",
+              "Sovereign Partition Exit-Cost Reserve"
+            ],
+            "review_sla_business_days": 10,
+            "emergency_escalation_hours": 24,
+            "veto_authority": "Approves hardware refresh cycles and sovereign-cloud capacity commitments",
+            "cadence": "Quarterly capital & compliance budget review"
+          }
+        ],
+        "raci_table": {
+          "ACT-01": {
+            "inference": "R",
+            "platform_lead": "A",
+            "sre": "C",
+            "eval": "C"
+          },
+          "ACT-02": {
+            "inference": "R",
+            "steward": "A",
+            "eval": "C",
+            "infosec": "I"
+          },
+          "ACT-03": {
+            "platform": "R",
+            "platform_lead": "A",
+            "infosec": "C",
+            "sre": "C"
+          },
+          "ACT-04": {
+            "sre": "R",
+            "platform_lead": "A",
+            "platform": "C",
+            "finops": "I"
+          },
+          "ACT-05": {
+            "sre": "R",
+            "platform_lead": "A",
+            "inference": "C"
+          },
+          "ACT-06": {
+            "sre": "R",
+            "platform_lead": "A",
+            "infosec": "C",
+            "dpo": "I"
+          },
+          "ACT-07": {
+            "sre": "R",
+            "platform_lead": "A",
+            "platform": "R",
+            "finops": "I"
+          },
+          "ACT-08": {
+            "eval": "R",
+            "eval_approver": "A",
+            "inference": "C",
+            "steward": "C"
+          },
+          "ACT-09": {
+            "eval": "R",
+            "platform_lead": "A",
+            "sre": "C",
+            "inference": "C"
+          },
+          "ACT-10": {
+            "steward": "R",
+            "steward_approver": "A",
+            "inference": "C",
+            "dpo": "C"
+          },
+          "ACT-11": {
+            "steward": "R",
+            "dpo": "A",
+            "infosec": "I"
+          },
+          "ACT-12": {
+            "infosec": "A",
+            "sre": "R",
+            "steward": "C",
+            "dpo": "I"
+          },
+          "ACT-13": {
+            "dpo": "A",
+            "steward": "R",
+            "infosec": "C",
+            "platform": "I"
+          },
+          "ACT-14": {
+            "finops": "A",
+            "platform_lead": "R",
+            "sre": "C",
+            "platform": "C"
+          },
+          "ACT-15": {
+            "steward": "R",
+            "platform_lead": "A",
+            "platform": "R",
+            "dpo": "I"
+          },
+          "ACT-16": {
+            "sre": "R",
+            "platform_lead": "A",
+            "finops": "I"
+          }
+        },
+        "raci_audit": {
+          "org_name": "Aldermoor Health Data GmbH (Leipzig, Air-Gapped Regulated Estate)",
+          "total_activities": 16,
+          "bus_factor_by_activity": {
+            "ACT-01": 3,
+            "ACT-02": 3,
+            "ACT-03": 4,
+            "ACT-04": 4,
+            "ACT-05": 4,
+            "ACT-06": 4,
+            "ACT-07": 5,
+            "ACT-08": 3,
+            "ACT-09": 3,
+            "ACT-10": 2,
+            "ACT-11": 2,
+            "ACT-12": 4,
+            "ACT-13": 2,
+            "ACT-14": 3,
+            "ACT-15": 6,
+            "ACT-16": 4
+          },
+          "min_bus_factor": 2,
+          "critical_bus_factor_one_count": 0,
+          "spof_concentration_by_person": {
+            "Dr. Lukas Weber": 0.0,
+            "Hannah Lindner": 0.0,
+            "Tobias Brandt": 0.0,
+            "Katrin Vogel": 0.0,
+            "Stefan Richter": 0.0,
+            "Dr. Miriam Hoffmann": 0.0,
+            "Jonas Becker": 0.0,
+            "Clara Neumann": 0.0,
+            "Dr. Martin Schulz": 0.0,
+            "Anja Krause": 0.0,
+            "Dr. Felix Wagner": 0.0,
+            "Sabine Albrecht": 0.0
+          },
+          "highest_concentration_person": "none",
+          "highest_concentration_share": 0.0,
+          "sod_violations": 0,
+          "structural_errors": 0,
+          "findings": [],
+          "departure_shocks": [
+            {
+              "departed_member": "Dr. Lukas Weber",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Hannah Lindner",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Tobias Brandt",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Katrin Vogel",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Stefan Richter",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Dr. Miriam Hoffmann",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [
+                "ACT-10",
+                "ACT-11",
+                "ACT-13"
+              ],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Jonas Becker",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [
+                "ACT-08"
+              ],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Clara Neumann",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [
+                "ACT-10",
+                "ACT-11",
+                "ACT-13"
+              ],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Dr. Martin Schulz",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Anja Krause",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Dr. Felix Wagner",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            },
+            {
+              "departed_member": "Sabine Albrecht",
+              "orphaned_r_activities": [],
+              "orphaned_a_activities": [
+                "ACT-14"
+              ],
+              "degraded_to_bus_factor_one": [],
+              "critical_outage_fraction": 0.0
+            }
+          ],
+          "audit_passed": true
+        },
+        "quarterly_review_triggers": [
+          "Monthly addressable API + GPU spend changes by > 25% quarter-over-quarter",
+          "Operational SRE toil exceeds 40% for two consecutive sprints",
+          "Any P0 activity drops to bus factor 1 due to resignation or extended leave",
+          "Regulatory change alters data-residency, licence, or audit retention obligations"
+        ]
+      },
+      "markdown_lines": 30
+    }
+  }
+}
