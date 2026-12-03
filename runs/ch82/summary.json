@@ -1,0 +1,809 @@
+{
+  "unit": 82,
+  "title": "Multi-tenancy without leaks",
+  "consolidated_section": "21.1",
+  "lab_id": "Lab O",
+  "execution_tier": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "simulation_tier": "SIMULATED (Tier T0)",
+  "engine_profile": {
+    "name": "H100-class 32B FP8 replica (synthetic)",
+    "prefill_tok_per_s": 22000.0,
+    "attention_quad_s_per_tok2": 4e-10,
+    "kv_bytes_per_token": 131072,
+    "hbm_bandwidth_gb_per_s": 2400.0,
+    "block_size_tokens": 16,
+    "base_overhead_ms": 22.0,
+    "jitter_hit_ms": 4.5,
+    "jitter_miss_ms": 6.5
+  },
+  "analytical_timing_calm": [
+    {
+      "prefix_tokens": 128,
+      "suffix_tokens": 32,
+      "total_tokens": 160,
+      "aligned_hit_tokens": 128,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 29.283,
+      "ttft_hit_ms": 23.4652,
+      "delta_ttft_ms": 5.8177,
+      "kv_read_overhead_ms": 0.007,
+      "speedup_ratio": 1.2479,
+      "cohens_d": 1.0407,
+      "analytical_roc_auc": 0.769102,
+      "min_probes_per_arm": 31,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 256,
+      "suffix_tokens": 32,
+      "total_tokens": 288,
+      "aligned_hit_tokens": 256,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 35.1241,
+      "ttft_hit_ms": 23.4755,
+      "delta_ttft_ms": 11.6486,
+      "kv_read_overhead_ms": 0.014,
+      "speedup_ratio": 1.4962,
+      "cohens_d": 2.0838,
+      "analytical_roc_auc": 0.929684,
+      "min_probes_per_arm": 9,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 512,
+      "suffix_tokens": 32,
+      "total_tokens": 544,
+      "aligned_hit_tokens": 512,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 46.8456,
+      "ttft_hit_ms": 23.496,
+      "delta_ttft_ms": 23.3496,
+      "kv_read_overhead_ms": 0.028,
+      "speedup_ratio": 1.9938,
+      "cohens_d": 4.1769,
+      "analytical_roc_auc": 0.998429,
+      "min_probes_per_arm": 4,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 1024,
+      "suffix_tokens": 32,
+      "total_tokens": 1056,
+      "aligned_hit_tokens": 1024,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 70.4461,
+      "ttft_hit_ms": 23.5371,
+      "delta_ttft_ms": 46.909,
+      "kv_read_overhead_ms": 0.0559,
+      "speedup_ratio": 2.993,
+      "cohens_d": 8.3913,
+      "analytical_roc_auc": 1.0,
+      "min_probes_per_arm": 3,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 2048,
+      "suffix_tokens": 32,
+      "total_tokens": 2080,
+      "aligned_hit_tokens": 2048,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 118.276,
+      "ttft_hit_ms": 23.6192,
+      "delta_ttft_ms": 94.6568,
+      "kv_read_overhead_ms": 0.1118,
+      "speedup_ratio": 5.0076,
+      "cohens_d": 16.9327,
+      "analytical_roc_auc": 1.0,
+      "min_probes_per_arm": 2,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 4096,
+      "suffix_tokens": 32,
+      "total_tokens": 4128,
+      "aligned_hit_tokens": 4096,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 216.4525,
+      "ttft_hit_ms": 23.7835,
+      "delta_ttft_ms": 192.669,
+      "kv_read_overhead_ms": 0.2237,
+      "speedup_ratio": 9.1009,
+      "cohens_d": 34.4657,
+      "analytical_roc_auc": 1.0,
+      "min_probes_per_arm": 2,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    }
+  ],
+  "analytical_timing_busy": [
+    {
+      "prefix_tokens": 128,
+      "suffix_tokens": 32,
+      "total_tokens": 160,
+      "aligned_hit_tokens": 128,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 29.283,
+      "ttft_hit_ms": 23.4652,
+      "delta_ttft_ms": 5.8177,
+      "kv_read_overhead_ms": 0.007,
+      "speedup_ratio": 1.2479,
+      "cohens_d": 0.4163,
+      "analytical_roc_auc": 0.615758,
+      "min_probes_per_arm": 184,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 256,
+      "suffix_tokens": 32,
+      "total_tokens": 288,
+      "aligned_hit_tokens": 256,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 35.1241,
+      "ttft_hit_ms": 23.4755,
+      "delta_ttft_ms": 11.6486,
+      "kv_read_overhead_ms": 0.014,
+      "speedup_ratio": 1.4962,
+      "cohens_d": 0.8335,
+      "analytical_roc_auc": 0.722196,
+      "min_probes_per_arm": 47,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 512,
+      "suffix_tokens": 32,
+      "total_tokens": 544,
+      "aligned_hit_tokens": 512,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 46.8456,
+      "ttft_hit_ms": 23.496,
+      "delta_ttft_ms": 23.3496,
+      "kv_read_overhead_ms": 0.028,
+      "speedup_ratio": 1.9938,
+      "cohens_d": 1.6708,
+      "analytical_roc_auc": 0.88128,
+      "min_probes_per_arm": 13,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 1024,
+      "suffix_tokens": 32,
+      "total_tokens": 1056,
+      "aligned_hit_tokens": 1024,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 70.4461,
+      "ttft_hit_ms": 23.5371,
+      "delta_ttft_ms": 46.909,
+      "kv_read_overhead_ms": 0.0559,
+      "speedup_ratio": 2.993,
+      "cohens_d": 3.3565,
+      "analytical_roc_auc": 0.991188,
+      "min_probes_per_arm": 5,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 2048,
+      "suffix_tokens": 32,
+      "total_tokens": 2080,
+      "aligned_hit_tokens": 2048,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 118.276,
+      "ttft_hit_ms": 23.6192,
+      "delta_ttft_ms": 94.6568,
+      "kv_read_overhead_ms": 0.1118,
+      "speedup_ratio": 5.0076,
+      "cohens_d": 6.7731,
+      "analytical_roc_auc": 0.999999,
+      "min_probes_per_arm": 3,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    },
+    {
+      "prefix_tokens": 4096,
+      "suffix_tokens": 32,
+      "total_tokens": 4128,
+      "aligned_hit_tokens": 4096,
+      "uncached_tokens_on_hit": 32,
+      "ttft_miss_ms": 216.4525,
+      "ttft_hit_ms": 23.7835,
+      "delta_ttft_ms": 192.669,
+      "kv_read_overhead_ms": 0.2237,
+      "speedup_ratio": 9.1009,
+      "cohens_d": 13.7863,
+      "analytical_roc_auc": 1.0,
+      "min_probes_per_arm": 3,
+      "alpha_fpr": 0.01,
+      "target_power": 0.95
+    }
+  ],
+  "monte_carlo_attacks": {
+    "short_patient_id_256tok_calm_n5": {
+      "prefix_tokens": 256,
+      "suffix_tokens": 32,
+      "probes_per_arm": 5,
+      "trials": 400,
+      "jitter_scale": 1.0,
+      "mean_hit_ms": 23.389,
+      "mean_miss_ms": 35.0867,
+      "mean_delta_ms": 11.6977,
+      "mean_welch_t": 3.587,
+      "median_p_value": 0.00780634,
+      "empirical_roc_auc": 0.93725,
+      "detection_rate_at_alpha": 0.5875,
+      "false_positive_rate": 0.005,
+      "alpha_fpr": 0.01
+    },
+    "ma_term_sheet_512tok_calm_n3": {
+      "prefix_tokens": 512,
+      "suffix_tokens": 32,
+      "probes_per_arm": 3,
+      "trials": 400,
+      "jitter_scale": 1.0,
+      "mean_hit_ms": 23.54,
+      "mean_miss_ms": 46.6907,
+      "mean_delta_ms": 23.1507,
+      "mean_welch_t": 6.3126,
+      "median_p_value": 0.00606685,
+      "empirical_roc_auc": 0.998713,
+      "detection_rate_at_alpha": 0.6375,
+      "false_positive_rate": 0.0075,
+      "alpha_fpr": 0.01
+    },
+    "ma_term_sheet_1024tok_calm_n2": {
+      "prefix_tokens": 1024,
+      "suffix_tokens": 32,
+      "probes_per_arm": 2,
+      "trials": 400,
+      "jitter_scale": 1.0,
+      "mean_hit_ms": 23.4345,
+      "mean_miss_ms": 70.4779,
+      "mean_delta_ms": 47.0433,
+      "mean_welch_t": 14.7937,
+      "median_p_value": 0.015256,
+      "empirical_roc_auc": 1.0,
+      "detection_rate_at_alpha": 0.34,
+      "false_positive_rate": 0.005,
+      "alpha_fpr": 0.01
+    },
+    "ma_term_sheet_1024tok_calm_n3": {
+      "prefix_tokens": 1024,
+      "suffix_tokens": 32,
+      "probes_per_arm": 3,
+      "trials": 400,
+      "jitter_scale": 1.0,
+      "mean_hit_ms": 23.4591,
+      "mean_miss_ms": 70.307,
+      "mean_delta_ms": 46.8479,
+      "mean_welch_t": 13.6516,
+      "median_p_value": 0.000654073,
+      "empirical_roc_auc": 1.0,
+      "detection_rate_at_alpha": 0.9925,
+      "false_positive_rate": 0.005,
+      "alpha_fpr": 0.01
+    },
+    "ma_term_sheet_1024tok_busy_n5": {
+      "prefix_tokens": 1024,
+      "suffix_tokens": 32,
+      "probes_per_arm": 5,
+      "trials": 400,
+      "jitter_scale": 2.5,
+      "mean_hit_ms": 23.6996,
+      "mean_miss_ms": 70.1157,
+      "mean_delta_ms": 46.4161,
+      "mean_welch_t": 5.8898,
+      "median_p_value": 0.000647606,
+      "empirical_roc_auc": 0.989481,
+      "detection_rate_at_alpha": 0.94,
+      "false_positive_rate": 0.005,
+      "alpha_fpr": 0.01
+    },
+    "contract_clause_2048tok_busy_n3": {
+      "prefix_tokens": 2048,
+      "suffix_tokens": 32,
+      "probes_per_arm": 3,
+      "trials": 400,
+      "jitter_scale": 2.5,
+      "mean_hit_ms": 24.0293,
+      "mean_miss_ms": 117.4501,
+      "mean_delta_ms": 93.4207,
+      "mean_welch_t": 10.1158,
+      "median_p_value": 0.00148325,
+      "empirical_roc_auc": 1.0,
+      "detection_rate_at_alpha": 0.9375,
+      "false_positive_rate": 0.0075,
+      "alpha_fpr": 0.01
+    }
+  },
+  "padding_tradeoffs": {
+    "full_constant_time_4096": {
+      "strategy": "constant_time_ceiling_4096tok",
+      "padding_ceiling_tokens": 4096,
+      "bucket_ms": null,
+      "mean_unpadded_ttft_ms": 35.2644,
+      "mean_padded_ttft_ms": 214.8927,
+      "latency_inflation_factor": 6.0938,
+      "wasted_wait_ms_per_req": 179.6284,
+      "effective_cache_saving_retained_pct": 0.0,
+      "residual_max_delta_ms": 0.0,
+      "residual_roc_auc": 0.5
+    },
+    "full_constant_time_8192": {
+      "strategy": "constant_time_ceiling_8192tok",
+      "padding_ceiling_tokens": 8192,
+      "bucket_ms": null,
+      "mean_unpadded_ttft_ms": 35.2644,
+      "mean_padded_ttft_ms": 421.2072,
+      "latency_inflation_factor": 11.9443,
+      "wasted_wait_ms_per_req": 385.9428,
+      "effective_cache_saving_retained_pct": 0.0,
+      "residual_max_delta_ms": 0.0,
+      "residual_roc_auc": 0.5
+    },
+    "bucketed_50ms": {
+      "strategy": "bucketed_padding_50ms",
+      "padding_ceiling_tokens": 4096,
+      "bucket_ms": 50.0,
+      "mean_unpadded_ttft_ms": 35.2644,
+      "mean_padded_ttft_ms": 62.5,
+      "latency_inflation_factor": 1.7723,
+      "wasted_wait_ms_per_req": 27.2356,
+      "effective_cache_saving_retained_pct": 22.59,
+      "residual_max_delta_ms": 50.0,
+      "residual_roc_auc": 1.0
+    },
+    "bucketed_100ms": {
+      "strategy": "bucketed_padding_100ms",
+      "padding_ceiling_tokens": 4096,
+      "bucket_ms": 100.0,
+      "mean_unpadded_ttft_ms": 35.2644,
+      "mean_padded_ttft_ms": 100.0,
+      "latency_inflation_factor": 2.8357,
+      "wasted_wait_ms_per_req": 64.7356,
+      "effective_cache_saving_retained_pct": 0.0,
+      "residual_max_delta_ms": 0.0,
+      "residual_roc_auc": 0.5
+    }
+  },
+  "cache_isolation_audits": {
+    "shared_unkeyed": {
+      "mode": "shared_unkeyed",
+      "cross_tenant_content_hits": 64,
+      "cross_tenant_content_leak_detected": true,
+      "same_tenant_hit_rate": 1.0,
+      "eviction_sidechannel_blocks_displaced": 64,
+      "occupancy_sidechannel_detected": true,
+      "physical_zeroing_verified": true,
+      "total_blocks_allocated": 288
+    },
+    "tenant_salted": {
+      "mode": "tenant_salted",
+      "cross_tenant_content_hits": 0,
+      "cross_tenant_content_leak_detected": false,
+      "same_tenant_hit_rate": 1.0,
+      "eviction_sidechannel_blocks_displaced": 64,
+      "occupancy_sidechannel_detected": true,
+      "physical_zeroing_verified": true,
+      "total_blocks_allocated": 352
+    },
+    "tenant_partitioned_quota": {
+      "mode": "tenant_partitioned_quota",
+      "cross_tenant_content_hits": 0,
+      "cross_tenant_content_leak_detected": false,
+      "same_tenant_hit_rate": 1.0,
+      "eviction_sidechannel_blocks_displaced": 0,
+      "occupancy_sidechannel_detected": false,
+      "physical_zeroing_verified": true,
+      "total_blocks_allocated": 288
+    },
+    "dedicated_pool": {
+      "mode": "dedicated_pool",
+      "cross_tenant_content_hits": 0,
+      "cross_tenant_content_leak_detected": false,
+      "same_tenant_hit_rate": 1.0,
+      "eviction_sidechannel_blocks_displaced": 0,
+      "occupancy_sidechannel_detected": false,
+      "physical_zeroing_verified": true,
+      "total_blocks_allocated": 288
+    }
+  },
+  "dirty_eviction_audit": {
+    "mode": "tenant_salted",
+    "cross_tenant_content_hits": 0,
+    "cross_tenant_content_leak_detected": false,
+    "same_tenant_hit_rate": 1.0,
+    "eviction_sidechannel_blocks_displaced": 64,
+    "occupancy_sidechannel_detected": true,
+    "physical_zeroing_verified": false,
+    "total_blocks_allocated": 352
+  },
+  "rag_bm25_idf_leak": {
+    "term": "project_helios",
+    "shared_idf_before": 8.805,
+    "shared_idf_after": 6.6089,
+    "shared_idf_relative_shift_pct": 24.94,
+    "isolated_idf_before": 8.805,
+    "isolated_idf_after": 8.805,
+    "isolated_idf_relative_shift_pct": 0.0,
+    "leak_detected_in_shared": true
+  },
+  "gpu_isolation_recommendations": [
+    {
+      "tenant_name": "Nilgiri Labs internal dev sandboxes",
+      "recommended_tier": "time_slicing",
+      "spec": {
+        "tier": "time_slicing",
+        "rank": 1,
+        "memory_fault_isolation": "none (shared context fault domain, no HBM cap)",
+        "hbm_l2_bandwidth_isolation": "none",
+        "compute_sm_isolation": "temporal coarse-grained only",
+        "pcie_host_nic_isolation": "shared",
+        "control_plane_isolation": "shared",
+        "relative_cost_multiplier": 1.0,
+        "max_tenants_per_gpu": 4.0,
+        "k8s_mechanism": "NVIDIA Device Plugin time-slicing replicas"
+      },
+      "required_prefix_cache_mode": "tenant_salted",
+      "required_rag_isolation": "shared_index_with_metadata_filter",
+      "mig_profile_hint": null,
+      "rationale": [
+        "Trusted internal dev/test workload tolerates time-slicing for maximum hardware utilisation."
+      ]
+    },
+    {
+      "tenant_name": "Saffron Ledger internal triage + policy pilot",
+      "recommended_tier": "mps",
+      "spec": {
+        "tier": "mps",
+        "rank": 2,
+        "memory_fault_isolation": "weak (shared MPS server fault domain; soft mem pin)",
+        "hbm_l2_bandwidth_isolation": "none (shared L2 & HBM controllers)",
+        "compute_sm_isolation": "spatial SM% cap (CUDA_MPS_ACTIVE_THREAD_PERCENTAGE)",
+        "pcie_host_nic_isolation": "shared",
+        "control_plane_isolation": "shared",
+        "relative_cost_multiplier": 1.15,
+        "max_tenants_per_gpu": 4.0,
+        "k8s_mechanism": "NVIDIA GPU Operator MPS sharing + ResourceQuota"
+      },
+      "required_prefix_cache_mode": "tenant_salted",
+      "required_rag_isolation": "per_tenant_namespace_with_acl",
+      "mig_profile_hint": null,
+      "rationale": [
+        "Trusted internal production workloads with small footprints can share a GPU via MPS SM caps."
+      ]
+    },
+    {
+      "tenant_name": "Saffron Ledger ERP Extraction API (multi-tenant B2B, 8B-14B model)",
+      "recommended_tier": "mig",
+      "spec": {
+        "tier": "mig",
+        "rank": 3,
+        "memory_fault_isolation": "hardware-enforced (dedicated HBM + error containment)",
+        "hbm_l2_bandwidth_isolation": "hardware-enforced (dedicated L2 slices & mem controllers)",
+        "compute_sm_isolation": "hardware-enforced (dedicated SMs & crossbar)",
+        "pcie_host_nic_isolation": "shared (host CPU, PCIe root, NIC)",
+        "control_plane_isolation": "shared",
+        "relative_cost_multiplier": 1.45,
+        "max_tenants_per_gpu": 7.0,
+        "k8s_mechanism": "MIG mixed/single strategy (nvidia.com/mig-3g.40gb) + NetworkPolicy"
+      },
+      "required_prefix_cache_mode": "tenant_partitioned_quota",
+      "required_rag_isolation": "per_tenant_collection_or_namespace",
+      "mig_profile_hint": "3g.40gb",
+      "rationale": [
+        "Model footprint (28.0 GiB) fits in a hardware MIG slice (<= 34.3 GiB usable), delivering HBM/L2/SM isolation at lower cost."
+      ]
+    },
+    {
+      "tenant_name": "Saffron Ledger ERP Extraction API (Gemma 4 31B FP8 + KV)",
+      "recommended_tier": "whole_gpu",
+      "spec": {
+        "tier": "whole_gpu",
+        "rank": 4,
+        "memory_fault_isolation": "hardware-enforced (exclusive physical GPU)",
+        "hbm_l2_bandwidth_isolation": "hardware-enforced (100% GPU HBM & L2)",
+        "compute_sm_isolation": "hardware-enforced (100% GPU SMs)",
+        "pcie_host_nic_isolation": "shared (host CPU, PCIe switch, NIC)",
+        "control_plane_isolation": "shared",
+        "relative_cost_multiplier": 2.2,
+        "max_tenants_per_gpu": 1.0,
+        "k8s_mechanism": "Exclusive nvidia.com/gpu: 1 + per-tenant InferencePool"
+      },
+      "required_prefix_cache_mode": "tenant_partitioned_quota",
+      "required_rag_isolation": "per_tenant_collection_or_namespace",
+      "mig_profile_hint": null,
+      "rationale": [
+        "Model footprint (52.0 GiB) exceeds a practical MIG partition or hardware lacks MIG; exclusive whole-GPU allocation is required for hardware fault isolation."
+      ]
+    },
+    {
+      "tenant_name": "Saffron Ledger EU Client Contract Review (Tomas Ferreira tenant)",
+      "recommended_tier": "dedicated_node",
+      "spec": {
+        "tier": "dedicated_node",
+        "rank": 5,
+        "memory_fault_isolation": "hardware-enforced (exclusive physical node)",
+        "hbm_l2_bandwidth_isolation": "hardware-enforced",
+        "compute_sm_isolation": "hardware-enforced",
+        "pcie_host_nic_isolation": "hardware-enforced (dedicated PCIe, DRAM, NVMe, NIC)",
+        "control_plane_isolation": "shared (K8s API server / etcd)",
+        "relative_cost_multiplier": 3.5,
+        "max_tenants_per_gpu": 0.125,
+        "k8s_mechanism": "Node taints/tolerations + tenant nodeAffinity + dedicated VPC subnet"
+      },
+      "required_prefix_cache_mode": "dedicated_pool",
+      "required_rag_isolation": "dedicated_instance_per_tenant",
+      "mig_profile_hint": null,
+      "rationale": [
+        "Regulated PII / contractual PCIe and host-memory separation requires a dedicated node."
+      ]
+    },
+    {
+      "tenant_name": "Aldermoor Health Data GmbH (air-gapped Leipzig records)",
+      "recommended_tier": "dedicated_cluster",
+      "spec": {
+        "tier": "dedicated_cluster",
+        "rank": 6,
+        "memory_fault_isolation": "physical air-gap / dedicated enclave",
+        "hbm_l2_bandwidth_isolation": "physical isolation",
+        "compute_sm_isolation": "physical isolation",
+        "pcie_host_nic_isolation": "physical isolation",
+        "control_plane_isolation": "dedicated K8s control plane, etcd, KMS & IAM",
+        "relative_cost_multiplier": 5.5,
+        "max_tenants_per_gpu": 0.125,
+        "k8s_mechanism": "Separate K8s cluster / air-gapped sovereign segment"
+      },
+      "required_prefix_cache_mode": "dedicated_pool",
+      "required_rag_isolation": "dedicated_airgapped_index",
+      "mig_profile_hint": null,
+      "rationale": [
+        "Control-plane sovereignty or air-gapped regulatory boundary mandates a dedicated cluster."
+      ]
+    }
+  ],
+  "five_axis_contention": {
+    "hbm_capacity_utilisation_pct": 89.91,
+    "hbm_bw_decode_slowdown_factor": 1.7755,
+    "prefill_hol_block_ms": 1321.31,
+    "pcie_lora_swap_stall_ms": 21.33,
+    "nic_egress_utilisation_pct": 0.0449,
+    "dominant_bottleneck": "gpu_compute_hol"
+  },
+  "noisy_neighbour_scheduling": {
+    "fifo": {
+      "policy": "fifo",
+      "horizon_s": 60.0,
+      "burst_window_s": [
+        18.0,
+        38.0
+      ],
+      "total_requests": 903,
+      "total_shed": 0,
+      "jains_fairness_throughput": 0.4209,
+      "jains_fairness_slo": 0.9295,
+      "per_tenant": {
+        "tenant_a_interactive": {
+          "tenant_id": "tenant_a_interactive",
+          "priority_class": "tenant-critical",
+          "requests_submitted": 546,
+          "requests_completed": 546,
+          "requests_shed": 0,
+          "tokens_served": 1098555,
+          "p50_ttft_ms": 10158.59,
+          "p95_ttft_ms": 23623.62,
+          "p99_ttft_ms": 24825.3,
+          "max_ttft_ms": 25216.34,
+          "slo_attainment_pct": 27.84,
+          "kv_preemptions": 79,
+          "max_starvation_gap_ms": 1169.25
+        },
+        "tenant_b_standard_triage": {
+          "tenant_id": "tenant_b_standard_triage",
+          "priority_class": "tenant-standard",
+          "requests_submitted": 252,
+          "requests_completed": 252,
+          "requests_shed": 0,
+          "tokens_served": 339852,
+          "p50_ttft_ms": 11188.88,
+          "p95_ttft_ms": 24464.03,
+          "p99_ttft_ms": 25028.62,
+          "max_ttft_ms": 25160.96,
+          "slo_attainment_pct": 30.95,
+          "kv_preemptions": 35,
+          "max_starvation_gap_ms": 2192.14
+        },
+        "tenant_c_noisy_batch": {
+          "tenant_id": "tenant_c_noisy_batch",
+          "priority_class": "tenant-batch",
+          "requests_submitted": 105,
+          "requests_completed": 105,
+          "requests_shed": 0,
+          "tokens_served": 1771252,
+          "p50_ttft_ms": 12964.31,
+          "p95_ttft_ms": 24132.52,
+          "p99_ttft_ms": 25380.26,
+          "max_ttft_ms": 25737.53,
+          "slo_attainment_pct": 15.24,
+          "kv_preemptions": 52,
+          "max_starvation_gap_ms": 2372.26
+        }
+      },
+      "window_p95_ttft_ms": {
+        "tenant_a_interactive": {
+          "pre_burst": 139.49,
+          "burst": 23213.87,
+          "post_burst": 24736.49
+        },
+        "tenant_b_standard_triage": {
+          "pre_burst": 149.86,
+          "burst": 22493.86,
+          "post_burst": 24879.2
+        },
+        "tenant_c_noisy_batch": {
+          "pre_burst": 1106.83,
+          "burst": 24100.41,
+          "post_burst": 24643.9
+        }
+      }
+    },
+    "strict_priority": {
+      "policy": "strict_priority",
+      "horizon_s": 60.0,
+      "burst_window_s": [
+        18.0,
+        38.0
+      ],
+      "total_requests": 903,
+      "total_shed": 0,
+      "jains_fairness_throughput": 0.4209,
+      "jains_fairness_slo": 0.7821,
+      "per_tenant": {
+        "tenant_a_interactive": {
+          "tenant_id": "tenant_a_interactive",
+          "priority_class": "tenant-critical",
+          "requests_submitted": 546,
+          "requests_completed": 546,
+          "requests_shed": 0,
+          "tokens_served": 1098555,
+          "p50_ttft_ms": 254.11,
+          "p95_ttft_ms": 1116.99,
+          "p99_ttft_ms": 1222.48,
+          "max_ttft_ms": 1449.5,
+          "slo_attainment_pct": 79.3,
+          "kv_preemptions": 26,
+          "max_starvation_gap_ms": 1215.05
+        },
+        "tenant_b_standard_triage": {
+          "tenant_id": "tenant_b_standard_triage",
+          "priority_class": "tenant-standard",
+          "requests_submitted": 252,
+          "requests_completed": 252,
+          "requests_shed": 0,
+          "tokens_served": 339852,
+          "p50_ttft_ms": 445.24,
+          "p95_ttft_ms": 1710.51,
+          "p99_ttft_ms": 1871.84,
+          "max_ttft_ms": 1938.4,
+          "slo_attainment_pct": 74.21,
+          "kv_preemptions": 10,
+          "max_starvation_gap_ms": 2416.49
+        },
+        "tenant_c_noisy_batch": {
+          "tenant_id": "tenant_c_noisy_batch",
+          "priority_class": "tenant-batch",
+          "requests_submitted": 105,
+          "requests_completed": 105,
+          "requests_shed": 0,
+          "tokens_served": 1771252,
+          "p50_ttft_ms": 18904.26,
+          "p95_ttft_ms": 30287.26,
+          "p99_ttft_ms": 30803.85,
+          "max_ttft_ms": 31033.79,
+          "slo_attainment_pct": 14.29,
+          "kv_preemptions": 49,
+          "max_starvation_gap_ms": 2624.53
+        }
+      },
+      "window_p95_ttft_ms": {
+        "tenant_a_interactive": {
+          "pre_burst": 139.49,
+          "burst": 1156.51,
+          "post_burst": 1019.64
+        },
+        "tenant_b_standard_triage": {
+          "pre_burst": 149.86,
+          "burst": 1856.5,
+          "post_burst": 1405.17
+        },
+        "tenant_c_noisy_batch": {
+          "pre_burst": 1106.83,
+          "burst": 30218.94,
+          "post_burst": 28585.57
+        }
+      }
+    },
+    "token_drr": {
+      "policy": "token_drr",
+      "horizon_s": 60.0,
+      "burst_window_s": [
+        18.0,
+        38.0
+      ],
+      "total_requests": 903,
+      "total_shed": 63,
+      "jains_fairness_throughput": 0.5496,
+      "jains_fairness_slo": 0.897,
+      "per_tenant": {
+        "tenant_a_interactive": {
+          "tenant_id": "tenant_a_interactive",
+          "priority_class": "tenant-critical",
+          "requests_submitted": 546,
+          "requests_completed": 546,
+          "requests_shed": 0,
+          "tokens_served": 1098555,
+          "p50_ttft_ms": 142.19,
+          "p95_ttft_ms": 835.43,
+          "p99_ttft_ms": 1106.79,
+          "max_ttft_ms": 1215.56,
+          "slo_attainment_pct": 87.55,
+          "kv_preemptions": 9,
+          "max_starvation_gap_ms": 1025.42
+        },
+        "tenant_b_standard_triage": {
+          "tenant_id": "tenant_b_standard_triage",
+          "priority_class": "tenant-standard",
+          "requests_submitted": 252,
+          "requests_completed": 252,
+          "requests_shed": 0,
+          "tokens_served": 339852,
+          "p50_ttft_ms": 94.08,
+          "p95_ttft_ms": 622.84,
+          "p99_ttft_ms": 810.71,
+          "max_ttft_ms": 1000.87,
+          "slo_attainment_pct": 99.21,
+          "kv_preemptions": 0,
+          "max_starvation_gap_ms": 1475.07
+        },
+        "tenant_c_noisy_batch": {
+          "tenant_id": "tenant_c_noisy_batch",
+          "priority_class": "tenant-batch",
+          "requests_submitted": 105,
+          "requests_completed": 42,
+          "requests_shed": 63,
+          "tokens_served": 715076,
+          "p50_ttft_ms": 1277.14,
+          "p95_ttft_ms": 2661.31,
+          "p99_ttft_ms": 2839.82,
+          "max_ttft_ms": 2883.22,
+          "slo_attainment_pct": 40.0,
+          "kv_preemptions": 5,
+          "max_starvation_gap_ms": 2372.26
+        }
+      },
+      "window_p95_ttft_ms": {
+        "tenant_a_interactive": {
+          "pre_burst": 139.49,
+          "burst": 1015.48,
+          "post_burst": 250.6
+        },
+        "tenant_b_standard_triage": {
+          "pre_burst": 149.86,
+          "burst": 762.27,
+          "post_burst": 210.5
+        },
+        "tenant_c_noisy_batch": {
+          "pre_burst": 1106.83,
+          "burst": 2725.18,
+          "post_burst": 1090.78
+        }
+      }
+    }
+  }
+}

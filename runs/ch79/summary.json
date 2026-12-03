@@ -1,0 +1,715 @@
+{
+  "lab_id": "Lab N / Lab 79.1",
+  "section_a_latency_budgets": {
+    "corridor_physics": {
+      "bengaluru_to_mumbai": {
+        "fibre_km": 1140.8,
+        "great_circle_km": 845.0,
+        "rtt_lower_bound_ms": 13.91
+      },
+      "leipzig_to_frankfurt": {
+        "fibre_km": 398.2,
+        "great_circle_km": 295.0,
+        "rtt_lower_bound_ms": 5.48
+      },
+      "mumbai_to_frankfurt": {
+        "fibre_km": 9526.5,
+        "great_circle_km": 6570.0,
+        "rtt_lower_bound_ms": 107.27
+      },
+      "mumbai_to_us_east": {
+        "fibre_km": 17556.0,
+        "great_circle_km": 12540.0,
+        "rtt_lower_bound_ms": 190.56
+      },
+      "pune_to_mumbai": {
+        "fibre_km": 162.0,
+        "great_circle_km": 120.0,
+        "rtt_lower_bound_ms": 3.12
+      }
+    },
+    "scenarios": {
+      "cold_mumbai_to_frankfurt_triage": {
+        "decode_ms": 11203.5,
+        "dns_ms": 22.0,
+        "e2e_ms": 11739.679,
+        "gateway_ms": 13.0,
+        "prefill_ms": 42.857,
+        "queue_ms": 72.321,
+        "tcp_tls_ms": 256.0,
+        "ttft_ms": 534.179,
+        "uncached_prompt_tokens": 600,
+        "wan_rtt_ms": 128.0
+      },
+      "warm_frankfurt_eu_contract": {
+        "decode_ms": 43732.5,
+        "dns_ms": 0.0,
+        "e2e_ms": 49417.667,
+        "gateway_ms": 13.0,
+        "prefill_ms": 2666.667,
+        "queue_ms": 3000.0,
+        "tcp_tls_ms": 0.0,
+        "ttft_ms": 5683.167,
+        "uncached_prompt_tokens": 36000,
+        "wan_rtt_ms": 3.5
+      },
+      "warm_mumbai_to_frankfurt_triage": {
+        "decode_ms": 11203.5,
+        "dns_ms": 0.0,
+        "e2e_ms": 11461.679,
+        "gateway_ms": 13.0,
+        "prefill_ms": 42.857,
+        "queue_ms": 72.321,
+        "tcp_tls_ms": 0.0,
+        "ttft_ms": 256.179,
+        "uncached_prompt_tokens": 600,
+        "wan_rtt_ms": 128.0
+      },
+      "warm_mumbai_to_us_east_triage": {
+        "decode_ms": 9506.0,
+        "dns_ms": 0.0,
+        "e2e_ms": 9780.708,
+        "gateway_ms": 18.0,
+        "prefill_ms": 33.333,
+        "queue_ms": 9.375,
+        "tcp_tls_ms": 0.0,
+        "ttft_ms": 272.708,
+        "uncached_prompt_tokens": 600,
+        "wan_rtt_ms": 212.0
+      },
+      "warm_pune_to_mumbai_triage": {
+        "decode_ms": 11203.5,
+        "dns_ms": 0.0,
+        "e2e_ms": 11336.879,
+        "gateway_ms": 11.0,
+        "prefill_ms": 42.857,
+        "queue_ms": 72.321,
+        "tcp_tls_ms": 0.0,
+        "ttft_ms": 131.379,
+        "uncached_prompt_tokens": 600,
+        "wan_rtt_ms": 5.2
+      }
+    }
+  },
+  "section_b_routing_simulation": {
+    "eu_frankfurt_outage_fail_closed": {
+      "blocked_requests": 40,
+      "burst_share": 0.0,
+      "e2e_slo_pass_rate": 1.0,
+      "p50_ttft_ms": 182.07,
+      "p95_e2e_ms": 11710.37,
+      "p95_ttft_ms": 2522.65,
+      "p99_ttft_ms": 2522.65,
+      "requests_by_cluster": {
+        "eu-leipzig-airgap": 15,
+        "in-mumbai-k8s": 22,
+        "in-pune-k8s": 23,
+        "nilgiri-coimbatore-128g": 10,
+        "saffron-m5pro-48g-local": 10
+      },
+      "residency_violations": 0,
+      "routed_requests": 80,
+      "total_requests": 120,
+      "ttft_slo_pass_rate": 1.0
+    },
+    "month_end_india_burst": {
+      "blocked_requests": 0,
+      "burst_share": 0.375,
+      "e2e_slo_pass_rate": 1.0,
+      "p50_ttft_ms": 850.04,
+      "p95_e2e_ms": 49590.82,
+      "p95_ttft_ms": 5856.31,
+      "p99_ttft_ms": 5856.31,
+      "requests_by_cluster": {
+        "eu-frankfurt-sovereign": 40,
+        "eu-leipzig-airgap": 15,
+        "in-neocloud-burst": 45,
+        "nilgiri-coimbatore-128g": 10,
+        "saffron-m5pro-48g-local": 10
+      },
+      "residency_violations": 0,
+      "routed_requests": 120,
+      "total_requests": 120,
+      "ttft_slo_pass_rate": 1.0
+    },
+    "steady_state": {
+      "blocked_requests": 0,
+      "burst_share": 0.0,
+      "e2e_slo_pass_rate": 1.0,
+      "p50_ttft_ms": 850.04,
+      "p95_e2e_ms": 49590.82,
+      "p95_ttft_ms": 5856.31,
+      "p99_ttft_ms": 5856.31,
+      "requests_by_cluster": {
+        "eu-frankfurt-sovereign": 40,
+        "eu-leipzig-airgap": 15,
+        "in-mumbai-k8s": 22,
+        "in-pune-k8s": 23,
+        "nilgiri-coimbatore-128g": 10,
+        "saffron-m5pro-48g-local": 10
+      },
+      "residency_violations": 0,
+      "routed_requests": 120,
+      "total_requests": 120,
+      "ttft_slo_pass_rate": 1.0
+    }
+  },
+  "section_c_failover_sizing": {
+    "cold_cache_mult_60pct_hit": 1.525,
+    "eu_2_region_sizing": {
+      "baseline_no_failover_gpus": 6,
+      "cold_cache_multiplier": 1.2455,
+      "cold_cache_peak_util": 0.8303,
+      "cold_cache_safe": true,
+      "headroom_gpus": 2,
+      "headroom_pct": 33.33,
+      "jurisdiction": "EU",
+      "per_region_gpus": {
+        "eu-amsterdam-standby": 4,
+        "eu-frankfurt-sovereign": 4
+      },
+      "surviving_util_steady": 0.6667,
+      "total_gpus": 8,
+      "worst_case_outage_region": "eu-frankfurt-sovereign"
+    },
+    "india_2_region_sizing": {
+      "baseline_no_failover_gpus": 14,
+      "cold_cache_multiplier": 1.35,
+      "cold_cache_peak_util": 1.134,
+      "cold_cache_safe": false,
+      "headroom_gpus": 6,
+      "headroom_pct": 42.86,
+      "jurisdiction": "IN",
+      "per_region_gpus": {
+        "in-mumbai-k8s": 10,
+        "in-pune-k8s": 10
+      },
+      "surviving_util_steady": 0.84,
+      "total_gpus": 20,
+      "worst_case_outage_region": "in-mumbai-k8s"
+    },
+    "india_3_region_sizing": {
+      "baseline_no_failover_gpus": 15,
+      "cold_cache_multiplier": 1.25,
+      "cold_cache_peak_util": 1.05,
+      "cold_cache_safe": false,
+      "headroom_gpus": 2,
+      "headroom_pct": 13.33,
+      "jurisdiction": "IN",
+      "per_region_gpus": {
+        "in-hyderabad-k8s": 5,
+        "in-mumbai-k8s": 7,
+        "in-pune-k8s": 5
+      },
+      "surviving_util_steady": 0.84,
+      "total_gpus": 17,
+      "worst_case_outage_region": "in-mumbai-k8s"
+    },
+    "mumbai_outage_peak_minute": {
+      "effective_prefix_hit_rate": 0.4111,
+      "effective_util": 0.9789,
+      "estimated_p95_ttft_ms": 1189.05,
+      "minute": 5,
+      "phase": "prefix_cache_warmup",
+      "slo_breached": true,
+      "surviving_load_tps": 21000.0
+    },
+    "mumbai_outage_slo_breach_minutes": 4,
+    "mumbai_outage_timeline": [
+      {
+        "effective_prefix_hit_rate": 0.6,
+        "effective_util": 0.28,
+        "estimated_p95_ttft_ms": 178.86,
+        "minute": 0,
+        "phase": "steady_state",
+        "slo_breached": false,
+        "surviving_load_tps": 7000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.6,
+        "effective_util": 0.28,
+        "estimated_p95_ttft_ms": 178.86,
+        "minute": 1,
+        "phase": "steady_state",
+        "slo_breached": false,
+        "surviving_load_tps": 7000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.6,
+        "effective_util": 0.28,
+        "estimated_p95_ttft_ms": 178.86,
+        "minute": 2,
+        "phase": "steady_state",
+        "slo_breached": false,
+        "surviving_load_tps": 7000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.4131,
+        "effective_util": 0.543,
+        "estimated_p95_ttft_ms": 241.26,
+        "minute": 3,
+        "phase": "dns_drain_and_cold_surge",
+        "slo_breached": false,
+        "surviving_load_tps": 11666.67
+      },
+      {
+        "effective_prefix_hit_rate": 0.392,
+        "effective_util": 0.7722,
+        "estimated_p95_ttft_ms": 337.83,
+        "minute": 4,
+        "phase": "dns_drain_and_cold_surge",
+        "slo_breached": false,
+        "surviving_load_tps": 16333.33
+      },
+      {
+        "effective_prefix_hit_rate": 0.4111,
+        "effective_util": 0.9789,
+        "estimated_p95_ttft_ms": 1189.05,
+        "minute": 5,
+        "phase": "prefix_cache_warmup",
+        "slo_breached": true,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.4528,
+        "effective_util": 0.9482,
+        "estimated_p95_ttft_ms": 921.99,
+        "minute": 6,
+        "phase": "prefix_cache_warmup",
+        "slo_breached": true,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.4854,
+        "effective_util": 0.9242,
+        "estimated_p95_ttft_ms": 659.89,
+        "minute": 7,
+        "phase": "prefix_cache_warmup",
+        "slo_breached": true,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5107,
+        "effective_util": 0.9056,
+        "estimated_p95_ttft_ms": 546.49,
+        "minute": 8,
+        "phase": "prefix_cache_warmup",
+        "slo_breached": true,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5305,
+        "effective_util": 0.8911,
+        "estimated_p95_ttft_ms": 484.37,
+        "minute": 9,
+        "phase": "prefix_cache_warmup",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5459,
+        "effective_util": 0.8798,
+        "estimated_p95_ttft_ms": 446.01,
+        "minute": 10,
+        "phase": "prefix_cache_warmup",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5578,
+        "effective_util": 0.871,
+        "estimated_p95_ttft_ms": 420.57,
+        "minute": 11,
+        "phase": "prefix_cache_warmup",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5672,
+        "effective_util": 0.8641,
+        "estimated_p95_ttft_ms": 402.93,
+        "minute": 12,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5744,
+        "effective_util": 0.8588,
+        "estimated_p95_ttft_ms": 390.3,
+        "minute": 13,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5801,
+        "effective_util": 0.8546,
+        "estimated_p95_ttft_ms": 381.07,
+        "minute": 14,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5845,
+        "effective_util": 0.8514,
+        "estimated_p95_ttft_ms": 374.21,
+        "minute": 15,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5879,
+        "effective_util": 0.8489,
+        "estimated_p95_ttft_ms": 369.06,
+        "minute": 16,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5906,
+        "effective_util": 0.8469,
+        "estimated_p95_ttft_ms": 365.15,
+        "minute": 17,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5927,
+        "effective_util": 0.8454,
+        "estimated_p95_ttft_ms": 362.17,
+        "minute": 18,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5943,
+        "effective_util": 0.8442,
+        "estimated_p95_ttft_ms": 359.89,
+        "minute": 19,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5956,
+        "effective_util": 0.8433,
+        "estimated_p95_ttft_ms": 358.14,
+        "minute": 20,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5965,
+        "effective_util": 0.8425,
+        "estimated_p95_ttft_ms": 356.79,
+        "minute": 21,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5973,
+        "effective_util": 0.842,
+        "estimated_p95_ttft_ms": 355.74,
+        "minute": 22,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5979,
+        "effective_util": 0.8415,
+        "estimated_p95_ttft_ms": 354.93,
+        "minute": 23,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      },
+      {
+        "effective_prefix_hit_rate": 0.5984,
+        "effective_util": 0.8412,
+        "estimated_p95_ttft_ms": 354.3,
+        "minute": 24,
+        "phase": "stabilised_failover",
+        "slo_breached": false,
+        "surviving_load_tps": 21000.0
+      }
+    ],
+    "symmetric_overhead_pct_by_regions": {
+      "2": 52.94,
+      "3": 14.71,
+      "4": 1.96,
+      "5": 0.0,
+      "6": 0.0
+    }
+  },
+  "section_d_burst_economics": {
+    "duty_cycle_sweep": [
+      {
+        "burst_total_monthly_usd": 0.0,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 0.0,
+        "peak_hours": 0,
+        "savings_usd": 7600.0
+      },
+      {
+        "burst_total_monthly_usd": 896.4,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 6.6,
+        "peak_hours": 48,
+        "savings_usd": 6703.6
+      },
+      {
+        "burst_total_monthly_usd": 1764.0,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 13.2,
+        "peak_hours": 96,
+        "savings_usd": 5836.0
+      },
+      {
+        "burst_total_monthly_usd": 2631.6,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 19.7,
+        "peak_hours": 144,
+        "savings_usd": 4968.4
+      },
+      {
+        "burst_total_monthly_usd": 3499.2,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 26.3,
+        "peak_hours": 192,
+        "savings_usd": 4100.8
+      },
+      {
+        "burst_total_monthly_usd": 4366.8,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 32.9,
+        "peak_hours": 240,
+        "savings_usd": 3233.2
+      },
+      {
+        "burst_total_monthly_usd": 5306.7,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 40.0,
+        "peak_hours": 292,
+        "savings_usd": 2293.3
+      },
+      {
+        "burst_total_monthly_usd": 6626.18,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 50.0,
+        "peak_hours": 365,
+        "savings_usd": 973.82
+      },
+      {
+        "burst_total_monthly_usd": 7620.3,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 57.5,
+        "peak_hours": 420,
+        "savings_usd": -20.3
+      },
+      {
+        "burst_total_monthly_usd": 9265.12,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 70.0,
+        "peak_hours": 511,
+        "savings_usd": -1665.12
+      },
+      {
+        "burst_total_monthly_usd": 10584.6,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 80.0,
+        "peak_hours": 584,
+        "savings_usd": -2984.6
+      },
+      {
+        "burst_total_monthly_usd": 13223.55,
+        "dedicated_monthly_usd": 7600.0,
+        "duty_cycle_pct": 100.0,
+        "peak_hours": 730,
+        "savings_usd": -5623.55
+      }
+    ],
+    "saffron_month_end_spike": {
+      "breakeven_hours_per_month": 420.02,
+      "breakeven_utilisation": 0.5754,
+      "burst_cold_start_usd": 28.8,
+      "burst_compute_usd": 2592.0,
+      "burst_egress_usd": 10.8,
+      "burst_total_monthly_usd": 2631.6,
+      "dedicated_monthly_usd": 7600.0,
+      "effective_burst_hourly_usd": 4.5688,
+      "monthly_savings_inr": 447156.0,
+      "monthly_savings_usd": 4968.4,
+      "recommendation": "burst_to_neocloud"
+    },
+    "sustained_70pct_duty_cycle": {
+      "breakeven_hours_per_month": 416.1,
+      "breakeven_utilisation": 0.57,
+      "burst_cold_start_usd": 72.0,
+      "burst_compute_usd": 9198.0,
+      "burst_egress_usd": 38.25,
+      "burst_total_monthly_usd": 9308.25,
+      "dedicated_monthly_usd": 7600.0,
+      "effective_burst_hourly_usd": 4.5539,
+      "monthly_savings_inr": -153742.5,
+      "monthly_savings_usd": -1708.25,
+      "recommendation": "provision_dedicated_gpus"
+    }
+  },
+  "section_e_drift_and_transfer": {
+    "canonical_manifest_sha256": "0cb52e61701a1bbd651a216f154a26bc7d0a6a51f0373ffdbd17ad8ebda3243f",
+    "clean_audit": {
+      "airgap_compliant": true,
+      "canonical_bundle_id": "saffron-gemma4-31b-fp8-v2",
+      "canonical_manifest_sha256": "0cb52e61701a1bbd651a216f154a26bc7d0a6a51f0373ffdbd17ad8ebda3243f",
+      "compliant_nodes": 7,
+      "critical_findings": 0,
+      "drifted_nodes": 0,
+      "findings": [],
+      "high_findings": 0,
+      "medium_findings": 0,
+      "promotion_gate_pass": true,
+      "total_nodes": 7
+    },
+    "drifted_audit": {
+      "airgap_compliant": false,
+      "canonical_bundle_id": "saffron-gemma4-31b-fp8-v2",
+      "canonical_manifest_sha256": "0cb52e61701a1bbd651a216f154a26bc7d0a6a51f0373ffdbd17ad8ebda3243f",
+      "compliant_nodes": 3,
+      "critical_findings": 3,
+      "drifted_nodes": 4,
+      "findings": [
+        {
+          "actual": "mutable :latest or floating branch tag",
+          "expected": "sha256 digest pin",
+          "field": "unpinned_tag",
+          "node_id": "in-neocloud-burst-01",
+          "remediation": "Replace mutable tag with immutable OCI/blob sha256 digest in GitOps manifest.",
+          "severity": "CRITICAL",
+          "site": "Mumbai-Neo",
+          "tier": "neocloud_burst"
+        },
+        {
+          "actual": "MRL-Custom (non-OSI)",
+          "expected": "OSI-approved licence",
+          "field": "airgap_osi_licence",
+          "node_id": "eu-leipzig-airgap-01",
+          "remediation": "Block transfer at change board; only OSI-approved models may enter air gap.",
+          "severity": "CRITICAL",
+          "site": "Leipzig",
+          "tier": "airgap_node"
+        },
+        {
+          "actual": "sha256:deadbeef0000000000000000000000000000000000000000000000000000dead",
+          "expected": "sha256:aa11bb22cc33dd44ee55ff6600112233445566778899aabbccddeeff00112233",
+          "field": "chat_template_sha256",
+          "node_id": "nilgiri-deskside-128g",
+          "remediation": "Pin chat template and stop-token markers; assert zero special-token leakage.",
+          "severity": "CRITICAL",
+          "site": "Coimbatore",
+          "tier": "deskside"
+        },
+        {
+          "actual": "1420s",
+          "expected": "<= 900s",
+          "field": "telemetry_lag_s",
+          "node_id": "nilgiri-deskside-128g",
+          "remediation": "Inspect OpenTelemetry collector / store-and-forward ring buffer flush.",
+          "severity": "MEDIUM",
+          "site": "Coimbatore",
+          "tier": "deskside"
+        },
+        {
+          "actual": "32",
+          "expected": "64",
+          "field": "quant_group_size",
+          "node_id": "kavya-m5max-128g",
+          "remediation": "Pin quantisation recipe and group size in model lock; re-run golden set.",
+          "severity": "HIGH",
+          "site": "Bengaluru",
+          "tier": "laptop"
+        }
+      ],
+      "high_findings": 1,
+      "medium_findings": 1,
+      "promotion_gate_pass": false,
+      "total_nodes": 7
+    },
+    "promotion_waves": [
+      {
+        "canary_burn_in_hours": 24.0,
+        "name": "Wave 0: Canary Laptop & Desk-side Lab",
+        "required_golden_pass_rate": 0.99,
+        "rollback_trigger_ttft_ms": 650.0,
+        "target_nodes": [
+          "kavya-m5max-128g",
+          "nilgiri-deskside-128g"
+        ],
+        "wave_index": 0
+      },
+      {
+        "canary_burn_in_hours": 24.0,
+        "name": "Wave 1: Internal Regional Cluster (Pune)",
+        "required_golden_pass_rate": 0.99,
+        "rollback_trigger_ttft_ms": 450.0,
+        "target_nodes": [
+          "in-pune-k8s-01"
+        ],
+        "wave_index": 1
+      },
+      {
+        "canary_burn_in_hours": 48.0,
+        "name": "Wave 2: Primary Production Region (Mumbai)",
+        "required_golden_pass_rate": 0.995,
+        "rollback_trigger_ttft_ms": 450.0,
+        "target_nodes": [
+          "in-mumbai-k8s-01",
+          "in-neocloud-burst-01"
+        ],
+        "wave_index": 2
+      },
+      {
+        "canary_burn_in_hours": 48.0,
+        "name": "Wave 3: Sovereign EU Cluster (Frankfurt)",
+        "required_golden_pass_rate": 0.995,
+        "rollback_trigger_ttft_ms": 500.0,
+        "target_nodes": [
+          "eu-frankfurt-k8s-01"
+        ],
+        "wave_index": 3
+      },
+      {
+        "canary_burn_in_hours": 72.0,
+        "name": "Wave 4: Air-Gapped Enclave Transfer (Leipzig)",
+        "required_golden_pass_rate": 1.0,
+        "rollback_trigger_ttft_ms": 600.0,
+        "target_nodes": [
+          "eu-leipzig-airgap-01"
+        ],
+        "wave_index": 4
+      }
+    ],
+    "transfer_budget_30_7_gib": {
+      "effective_link_gbps": 1.7,
+      "effective_link_mb_per_s": 212.5,
+      "naive_hub_pull_seconds": 3723.0,
+      "regional_mirror_p2p_seconds": 510.4,
+      "size_binary_gib": 30.7,
+      "size_decimal_gb": 32.964,
+      "speedup_factor": 7.29,
+      "weight_bytes": 32963870720
+    }
+  },
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "synthetic_disclaimer": "All organisations (Saffron Ledger Services, Aldermoor Health Data GmbH, Nilgiri Labs), traffic traces, RTT corridors, and GPU prices are synthetic case assumptions for Tier T0 verification.",
+  "tier": "T0 (CPU simulated)",
+  "unit": 79
+}

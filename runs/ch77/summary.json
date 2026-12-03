@@ -1,0 +1,2221 @@
+{
+  "unit": 77,
+  "consolidated_chapter": "19.6",
+  "title": "Choosing the control plane",
+  "execution_status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "simulation_disclaimer": "All organisational profiles (Saffron Ledger Services, Aldermoor Health Data GmbH, Nilgiri Labs, Reference 128-GPU NVIDIA Factory), capability scores, licensing bands, and 3-year exit costs are explicitly synthetic Tier T0 models.",
+  "constants": {
+    "gib_to_gb": 1.073741824,
+    "cognitive_load_coeffs": {
+      "f_base": 0.14,
+      "f_crd": 0.022,
+      "f_comp": 0.018,
+      "f_skew": 0.09,
+      "f_gpu": 0.025
+    },
+    "criteria_keys": [
+      "prefix_kv_routing",
+      "lora_multiplexing",
+      "disaggregated_pd",
+      "multinode_orchestration",
+      "scale_to_zero",
+      "hardware_portability",
+      "vendor_independence",
+      "operational_simplicity",
+      "airgap_sovereignty"
+    ],
+    "criteria_labels": {
+      "prefix_kv_routing": "Prefix-cache & KV-aware routing",
+      "lora_multiplexing": "Multi-LoRA adapter multiplexing",
+      "disaggregated_pd": "Disaggregated P/D support",
+      "multinode_orchestration": "Multi-node TP/PP/EP orchestration",
+      "scale_to_zero": "Scale-to-zero & burst elasticity",
+      "hardware_portability": "Accelerator portability (NVIDIA/AMD/Gaudi)",
+      "vendor_independence": "Open governance & low lock-in",
+      "operational_simplicity": "Low CRD footprint & cognitive load",
+      "airgap_sovereignty": "Air-gap & OSI-only sovereignty"
+    }
+  },
+  "control_plane_matrix": {
+    "raw_k8s_lws": {
+      "name": "Raw Kubernetes Deployments / LeaderWorkerSet",
+      "short_name": "Raw K8s + LWS",
+      "licence_class": "osi_pure",
+      "osi_only_compliant": true,
+      "airgap_clean": true,
+      "crd_count": 1,
+      "control_plane_components": 2,
+      "control_plane_ram_gib": 0.45,
+      "control_plane_ram_gb_dec": 0.4832,
+      "control_plane_vcpu": 0.5,
+      "upgrade_skew_coupling": 0.15,
+      "scale_to_zero_cp_overhead_s": 5.5,
+      "scale_to_zero_31b_fp8_nvme_s": 24.52,
+      "supports_nvidia_cuda": true,
+      "supports_amd_rocm": true,
+      "supports_intel_gaudi": true,
+      "silicon_arbitrage_capture": 0.95,
+      "licence_usd_per_gpu_year": 0.0,
+      "cognitive_load_fte_by_gpus": {
+        "1": 0.2365,
+        "4": 0.2615,
+        "8": 0.2865,
+        "16": 0.3115,
+        "64": 0.3615,
+        "128": 0.3865
+      },
+      "scores": {
+        "prefix_kv_routing": 1.5,
+        "lora_multiplexing": 3.5,
+        "disaggregated_pd": 2.0,
+        "multinode_orchestration": 7.5,
+        "scale_to_zero": 4.0,
+        "hardware_portability": 9.6,
+        "vendor_independence": 9.8,
+        "operational_simplicity": 9.4,
+        "airgap_sovereignty": 9.8
+      }
+    },
+    "llmd_gaie": {
+      "name": "llm-d (Kubernetes GAIE + vLLM P/D + NIXL + LWS)",
+      "short_name": "llm-d + GAIE",
+      "licence_class": "osi_pure",
+      "osi_only_compliant": true,
+      "airgap_clean": true,
+      "crd_count": 4,
+      "control_plane_components": 5,
+      "control_plane_ram_gib": 1.85,
+      "control_plane_ram_gb_dec": 1.9864,
+      "control_plane_vcpu": 2.0,
+      "upgrade_skew_coupling": 0.4,
+      "scale_to_zero_cp_overhead_s": 4.0,
+      "scale_to_zero_31b_fp8_nvme_s": 23.02,
+      "supports_nvidia_cuda": true,
+      "supports_amd_rocm": true,
+      "supports_intel_gaudi": true,
+      "silicon_arbitrage_capture": 0.88,
+      "licence_usd_per_gpu_year": 0.0,
+      "cognitive_load_fte_by_gpus": {
+        "1": 0.379,
+        "4": 0.404,
+        "8": 0.429,
+        "16": 0.454,
+        "64": 0.504,
+        "128": 0.529
+      },
+      "scores": {
+        "prefix_kv_routing": 9.2,
+        "lora_multiplexing": 9.0,
+        "disaggregated_pd": 9.0,
+        "multinode_orchestration": 9.2,
+        "scale_to_zero": 5.8,
+        "hardware_portability": 8.8,
+        "vendor_independence": 9.1,
+        "operational_simplicity": 7.1,
+        "airgap_sovereignty": 8.9
+      }
+    },
+    "kserve": {
+      "name": "KServe (RawDeployment / Knative / ModelMesh / InferenceGraph)",
+      "short_name": "KServe",
+      "licence_class": "osi_pure",
+      "osi_only_compliant": true,
+      "airgap_clean": true,
+      "crd_count": 7,
+      "control_plane_components": 8,
+      "control_plane_ram_gib": 3.4,
+      "control_plane_ram_gb_dec": 3.6507,
+      "control_plane_vcpu": 3.5,
+      "upgrade_skew_coupling": 0.7,
+      "scale_to_zero_cp_overhead_s": 2.2,
+      "scale_to_zero_31b_fp8_nvme_s": 21.22,
+      "supports_nvidia_cuda": true,
+      "supports_amd_rocm": true,
+      "supports_intel_gaudi": true,
+      "silicon_arbitrage_capture": 0.85,
+      "licence_usd_per_gpu_year": 0.0,
+      "cognitive_load_fte_by_gpus": {
+        "1": 0.526,
+        "4": 0.551,
+        "8": 0.576,
+        "16": 0.601,
+        "64": 0.651,
+        "128": 0.676
+      },
+      "scores": {
+        "prefix_kv_routing": 6.0,
+        "lora_multiplexing": 7.4,
+        "disaggregated_pd": 5.5,
+        "multinode_orchestration": 6.8,
+        "scale_to_zero": 9.2,
+        "hardware_portability": 8.6,
+        "vendor_independence": 8.8,
+        "operational_simplicity": 5.4,
+        "airgap_sovereignty": 8.2
+      }
+    },
+    "ray_serve_llm": {
+      "name": "Ray Serve LLM (KubeRay + Actor Scheduling & Autoscaling)",
+      "short_name": "Ray Serve LLM",
+      "licence_class": "osi_pure",
+      "osi_only_compliant": true,
+      "airgap_clean": true,
+      "crd_count": 3,
+      "control_plane_components": 6,
+      "control_plane_ram_gib": 4.2,
+      "control_plane_ram_gb_dec": 4.5097,
+      "control_plane_vcpu": 4.0,
+      "upgrade_skew_coupling": 0.6,
+      "scale_to_zero_cp_overhead_s": 7.8,
+      "scale_to_zero_31b_fp8_nvme_s": 26.82,
+      "supports_nvidia_cuda": true,
+      "supports_amd_rocm": true,
+      "supports_intel_gaudi": true,
+      "silicon_arbitrage_capture": 0.82,
+      "licence_usd_per_gpu_year": 0.0,
+      "cognitive_load_fte_by_gpus": {
+        "1": 0.393,
+        "4": 0.418,
+        "8": 0.443,
+        "16": 0.468,
+        "64": 0.518,
+        "128": 0.543
+      },
+      "scores": {
+        "prefix_kv_routing": 7.6,
+        "lora_multiplexing": 8.5,
+        "disaggregated_pd": 7.5,
+        "multinode_orchestration": 8.8,
+        "scale_to_zero": 6.8,
+        "hardware_portability": 8.2,
+        "vendor_independence": 8.0,
+        "operational_simplicity": 5.8,
+        "airgap_sovereignty": 7.8
+      }
+    },
+    "nvidia_dynamo": {
+      "name": "NVIDIA Dynamo (Disaggregated Planner, KV Router & NIXL)",
+      "short_name": "NVIDIA Dynamo",
+      "licence_class": "osi_control_cuda_coupled",
+      "osi_only_compliant": true,
+      "airgap_clean": true,
+      "crd_count": 5,
+      "control_plane_components": 9,
+      "control_plane_ram_gib": 3.9,
+      "control_plane_ram_gb_dec": 4.1876,
+      "control_plane_vcpu": 4.0,
+      "upgrade_skew_coupling": 0.75,
+      "scale_to_zero_cp_overhead_s": 6.0,
+      "scale_to_zero_31b_fp8_nvme_s": 25.02,
+      "supports_nvidia_cuda": true,
+      "supports_amd_rocm": false,
+      "supports_intel_gaudi": false,
+      "silicon_arbitrage_capture": 0.15,
+      "licence_usd_per_gpu_year": 0.0,
+      "cognitive_load_fte_by_gpus": {
+        "1": 0.5045,
+        "4": 0.5295,
+        "8": 0.5545,
+        "16": 0.5795,
+        "64": 0.6295,
+        "128": 0.6545
+      },
+      "scores": {
+        "prefix_kv_routing": 9.6,
+        "lora_multiplexing": 7.0,
+        "disaggregated_pd": 9.7,
+        "multinode_orchestration": 9.5,
+        "scale_to_zero": 5.2,
+        "hardware_portability": 2.2,
+        "vendor_independence": 4.8,
+        "operational_simplicity": 4.7,
+        "airgap_sovereignty": 6.8
+      }
+    },
+    "vendor_managed": {
+      "name": "Vendor Microservices & Managed Endpoints (NVIDIA NIM / Cloud Managed)",
+      "short_name": "Vendor NIM / Managed",
+      "licence_class": "proprietary_vendor",
+      "osi_only_compliant": false,
+      "airgap_clean": false,
+      "crd_count": 4,
+      "control_plane_components": 4,
+      "control_plane_ram_gib": 2.1,
+      "control_plane_ram_gb_dec": 2.2549,
+      "control_plane_vcpu": 2.0,
+      "upgrade_skew_coupling": 0.55,
+      "scale_to_zero_cp_overhead_s": 3.2,
+      "scale_to_zero_31b_fp8_nvme_s": 22.22,
+      "supports_nvidia_cuda": true,
+      "supports_amd_rocm": false,
+      "supports_intel_gaudi": false,
+      "silicon_arbitrage_capture": 0.05,
+      "licence_usd_per_gpu_year": 4500.0,
+      "cognitive_load_fte_by_gpus": {
+        "1": 0.3745,
+        "4": 0.3995,
+        "8": 0.4245,
+        "16": 0.4495,
+        "64": 0.4995,
+        "128": 0.5245
+      },
+      "scores": {
+        "prefix_kv_routing": 6.5,
+        "lora_multiplexing": 6.5,
+        "disaggregated_pd": 5.0,
+        "multinode_orchestration": 7.0,
+        "scale_to_zero": 7.8,
+        "hardware_portability": 1.2,
+        "vendor_independence": 1.5,
+        "operational_simplicity": 8.0,
+        "airgap_sovereignty": 1.5
+      }
+    }
+  },
+  "adrs": {
+    "saffron": {
+      "adr_id": "ADR-0077-SL",
+      "organisation": "Saffron Ledger Services (Pune & Bengaluru \u2014 synthetic)",
+      "gpu_count": 16,
+      "winner_key": "llmd_gaie",
+      "runner_up_key": "ray_serve_llm",
+      "margin_top2": 0.94,
+      "normalised_weights": {
+        "prefix_kv_routing": 0.2,
+        "lora_multiplexing": 0.14,
+        "disaggregated_pd": 0.12,
+        "multinode_orchestration": 0.1,
+        "scale_to_zero": 0.06,
+        "hardware_portability": 0.1,
+        "vendor_independence": 0.11,
+        "operational_simplicity": 0.11,
+        "airgap_sovereignty": 0.06
+      },
+      "evaluations": [
+        {
+          "key": "llmd_gaie",
+          "short_name": "llm-d + GAIE",
+          "eligible": true,
+          "rank": 1,
+          "weighted_score": 8.644,
+          "ops_fte": 0.454,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 1.84,
+            "lora_multiplexing": 1.26,
+            "disaggregated_pd": 1.08,
+            "multinode_orchestration": 0.92,
+            "scale_to_zero": 0.348,
+            "hardware_portability": 0.88,
+            "vendor_independence": 1.001,
+            "operational_simplicity": 0.781,
+            "airgap_sovereignty": 0.534
+          }
+        },
+        {
+          "key": "ray_serve_llm",
+          "short_name": "Ray Serve LLM",
+          "eligible": true,
+          "rank": 2,
+          "weighted_score": 7.704,
+          "ops_fte": 0.468,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 1.52,
+            "lora_multiplexing": 1.19,
+            "disaggregated_pd": 0.9,
+            "multinode_orchestration": 0.88,
+            "scale_to_zero": 0.408,
+            "hardware_portability": 0.82,
+            "vendor_independence": 0.88,
+            "operational_simplicity": 0.638,
+            "airgap_sovereignty": 0.468
+          }
+        },
+        {
+          "key": "kserve",
+          "short_name": "KServe",
+          "eligible": true,
+          "rank": 3,
+          "weighted_score": 7.042,
+          "ops_fte": 0.601,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 1.2,
+            "lora_multiplexing": 1.036,
+            "disaggregated_pd": 0.66,
+            "multinode_orchestration": 0.68,
+            "scale_to_zero": 0.552,
+            "hardware_portability": 0.86,
+            "vendor_independence": 0.968,
+            "operational_simplicity": 0.594,
+            "airgap_sovereignty": 0.492
+          }
+        },
+        {
+          "key": "raw_k8s_lws",
+          "short_name": "Raw K8s + LWS",
+          "eligible": true,
+          "rank": 4,
+          "weighted_score": 5.68,
+          "ops_fte": 0.3115,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 0.3,
+            "lora_multiplexing": 0.49,
+            "disaggregated_pd": 0.24,
+            "multinode_orchestration": 0.75,
+            "scale_to_zero": 0.24,
+            "hardware_portability": 0.96,
+            "vendor_independence": 1.078,
+            "operational_simplicity": 1.034,
+            "airgap_sovereignty": 0.588
+          }
+        },
+        {
+          "key": "nvidia_dynamo",
+          "short_name": "NVIDIA Dynamo",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 6.999,
+          "ops_fte": 0.5795,
+          "failed_gates": [
+            "Exceeds contractual exit limit (32.0 d > 30.0 d)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 1.92,
+            "lora_multiplexing": 0.98,
+            "disaggregated_pd": 1.164,
+            "multinode_orchestration": 0.95,
+            "scale_to_zero": 0.312,
+            "hardware_portability": 0.22,
+            "vendor_independence": 0.528,
+            "operational_simplicity": 0.517,
+            "airgap_sovereignty": 0.408
+          }
+        },
+        {
+          "key": "vendor_managed",
+          "short_name": "Vendor NIM / Managed",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 5.233,
+          "ops_fte": 0.4495,
+          "failed_gates": [
+            "Exceeds contractual exit limit (55.0 d > 30.0 d)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 1.3,
+            "lora_multiplexing": 0.91,
+            "disaggregated_pd": 0.6,
+            "multinode_orchestration": 0.7,
+            "scale_to_zero": 0.468,
+            "hardware_portability": 0.12,
+            "vendor_independence": 0.165,
+            "operational_simplicity": 0.88,
+            "airgap_sovereignty": 0.09
+          }
+        }
+      ],
+      "oat_thresholds": [
+        {
+          "criterion": "prefix_kv_routing",
+          "nominal_weight": 0.2,
+          "critical_weight": null,
+          "overtaking_candidate": null,
+          "delta_weight": null,
+          "direction": "invariant"
+        },
+        {
+          "criterion": "lora_multiplexing",
+          "nominal_weight": 0.14,
+          "critical_weight": null,
+          "overtaking_candidate": null,
+          "delta_weight": null,
+          "direction": "invariant"
+        },
+        {
+          "criterion": "disaggregated_pd",
+          "nominal_weight": 0.12,
+          "critical_weight": null,
+          "overtaking_candidate": null,
+          "delta_weight": null,
+          "direction": "invariant"
+        },
+        {
+          "criterion": "multinode_orchestration",
+          "nominal_weight": 0.1,
+          "critical_weight": null,
+          "overtaking_candidate": null,
+          "delta_weight": null,
+          "direction": "invariant"
+        },
+        {
+          "criterion": "scale_to_zero",
+          "nominal_weight": 0.06,
+          "critical_weight": 0.3611,
+          "overtaking_candidate": "kserve",
+          "delta_weight": 0.3011,
+          "direction": "increase"
+        },
+        {
+          "criterion": "hardware_portability",
+          "nominal_weight": 0.1,
+          "critical_weight": 0.8087,
+          "overtaking_candidate": "raw_k8s_lws",
+          "delta_weight": 0.7087,
+          "direction": "increase"
+        },
+        {
+          "criterion": "vendor_independence",
+          "nominal_weight": 0.11,
+          "critical_weight": 0.83,
+          "overtaking_candidate": "raw_k8s_lws",
+          "delta_weight": 0.72,
+          "direction": "increase"
+        },
+        {
+          "criterion": "operational_simplicity",
+          "nominal_weight": 0.11,
+          "critical_weight": 0.6111,
+          "overtaking_candidate": "raw_k8s_lws",
+          "delta_weight": 0.5011,
+          "direction": "increase"
+        },
+        {
+          "criterion": "airgap_sovereignty",
+          "nominal_weight": 0.06,
+          "critical_weight": 0.7811,
+          "overtaking_candidate": "raw_k8s_lws",
+          "delta_weight": 0.7211,
+          "direction": "increase"
+        }
+      ],
+      "perturbations": [
+        {
+          "epsilon": 0.1,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": "llmd_gaie",
+          "winner_win_rate": 1.0,
+          "win_counts": {
+            "raw_k8s_lws": 0,
+            "llmd_gaie": 2000,
+            "kserve": 0,
+            "ray_serve_llm": 0
+          },
+          "mean_margin_top2": 0.9401
+        },
+        {
+          "epsilon": 0.25,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": "llmd_gaie",
+          "winner_win_rate": 1.0,
+          "win_counts": {
+            "raw_k8s_lws": 0,
+            "llmd_gaie": 2000,
+            "kserve": 0,
+            "ray_serve_llm": 0
+          },
+          "mean_margin_top2": 0.9401
+        },
+        {
+          "epsilon": 0.4,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": "llmd_gaie",
+          "winner_win_rate": 1.0,
+          "win_counts": {
+            "raw_k8s_lws": 0,
+            "llmd_gaie": 2000,
+            "kserve": 0,
+            "ray_serve_llm": 0
+          },
+          "mean_margin_top2": 0.9398
+        }
+      ],
+      "tco_3yr": {
+        "raw_k8s_lws": {
+          "ops_fte": 0.3115,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 1218.6,
+          "ops_labour_3yr_usd": 31724.41,
+          "k8s_upgrade_3yr_usd": 1424.6,
+          "base_cp_tco_3yr_usd": 34367.61,
+          "silicon_arbitrage_penalty_usd": 8208.0,
+          "exit_cost_usd": 6473.97,
+          "exit_duration_working_days": 9.5,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 404.14,
+            "adapter_plumbing_usd": 269.43,
+            "golden_qualification_usd": 538.86,
+            "dual_run_gpu_usd": 5261.54,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 9.0
+          },
+          "risk_adjusted_3yr_usd": 44841.5,
+          "risk_adjusted_3yr_inr_lakhs": 40.36
+        },
+        "llmd_gaie": {
+          "ops_fte": 0.454,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 4897.8,
+          "ops_labour_3yr_usd": 46237.18,
+          "k8s_upgrade_3yr_usd": 3273.56,
+          "base_cp_tco_3yr_usd": 54408.53,
+          "silicon_arbitrage_penalty_usd": 19699.2,
+          "exit_cost_usd": 10047.74,
+          "exit_duration_working_days": 15.5,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 808.29,
+            "adapter_plumbing_usd": 538.86,
+            "golden_qualification_usd": 808.29,
+            "dual_run_gpu_usd": 7892.31,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 16.0
+          },
+          "risk_adjusted_3yr_usd": 77624.44,
+          "risk_adjusted_3yr_inr_lakhs": 69.86
+        },
+        "kserve": {
+          "ops_fte": 0.601,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 8647.2,
+          "ops_labour_3yr_usd": 61208.24,
+          "k8s_upgrade_3yr_usd": 5274.06,
+          "base_cp_tco_3yr_usd": 75129.51,
+          "silicon_arbitrage_penalty_usd": 24624.0,
+          "exit_cost_usd": 14160.36,
+          "exit_duration_working_days": 23.5,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 1616.57,
+            "adapter_plumbing_usd": 1077.71,
+            "golden_qualification_usd": 943.0,
+            "dual_run_gpu_usd": 10523.08,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 27.0
+          },
+          "risk_adjusted_3yr_usd": 104709.64,
+          "risk_adjusted_3yr_inr_lakhs": 94.24
+        },
+        "ray_serve_llm": {
+          "ops_fte": 0.468,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 10029.6,
+          "ops_labour_3yr_usd": 47662.99,
+          "k8s_upgrade_3yr_usd": 3516.04,
+          "base_cp_tco_3yr_usd": 61208.63,
+          "silicon_arbitrage_penalty_usd": 29548.8,
+          "exit_cost_usd": 17329.99,
+          "exit_duration_working_days": 28.0,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 1481.86,
+            "adapter_plumbing_usd": 1616.57,
+            "golden_qualification_usd": 1077.71,
+            "dual_run_gpu_usd": 13153.85,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 31.0
+          },
+          "risk_adjusted_3yr_usd": 96822.93,
+          "risk_adjusted_3yr_inr_lakhs": 87.14
+        },
+        "nvidia_dynamo": {
+          "ops_fte": 0.5795,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 9889.2,
+          "ops_labour_3yr_usd": 59018.6,
+          "k8s_upgrade_3yr_usd": 4698.16,
+          "base_cp_tco_3yr_usd": 73605.96,
+          "silicon_arbitrage_penalty_usd": 139536.0,
+          "exit_cost_usd": 20364.9,
+          "exit_duration_working_days": 32.0,
+          "passes_exit_clause": false,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 1886.0,
+            "adapter_plumbing_usd": 1481.86,
+            "golden_qualification_usd": 1212.43,
+            "dual_run_gpu_usd": 15784.62,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 34.0
+          },
+          "risk_adjusted_3yr_usd": 220269.67,
+          "risk_adjusted_3yr_inr_lakhs": 198.24
+        },
+        "vendor_managed": {
+          "ops_fte": 0.4495,
+          "licence_3yr_usd": 216000.0,
+          "cp_compute_3yr_usd": 5014.8,
+          "ops_labour_3yr_usd": 45778.88,
+          "k8s_upgrade_3yr_usd": 3728.22,
+          "base_cp_tco_3yr_usd": 270521.9,
+          "silicon_arbitrage_penalty_usd": 155952.0,
+          "exit_cost_usd": 44434.73,
+          "exit_duration_working_days": 55.0,
+          "passes_exit_clause": false,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 2155.43,
+            "adapter_plumbing_usd": 1886.0,
+            "golden_qualification_usd": 1347.14,
+            "dual_run_gpu_usd": 21046.15,
+            "contract_friction_usd": 18000.0,
+            "engineering_days_total": 40.0
+          },
+          "risk_adjusted_3yr_usd": 442026.05,
+          "risk_adjusted_3yr_inr_lakhs": 397.82
+        }
+      },
+      "adr_markdown": "# ADR-0077-SL: Kubernetes Inference Control-Plane Selection\n- **Organisation:** Saffron Ledger Services (Pune & Bengaluru \u2014 synthetic)\n- **Date:** 2027-04-18\n- **Owner:** Meera Iyer (Platform Technical Owner)\n- **Reviewers:** Arjun Rao (Head of Eng), Farah Siddiqui (CFO), Daniel Okafor (CISO), Leena Kapoor (DPO)\n- **Decision:** ADOPT llm-d (Kubernetes GAIE + vLLM P/D + NIXL + LWS) (Score 8.64/10.00; Ops 0.454 FTE; 3-yr Risk-Adjusted TCO USD 77,624)\n\n## 1. Context\n16-GPU Kubernetes horizon across Pune production, Bengaluru staging, and EU contract-review standby; seven workloads including interactive multi-turn coding_assistant and knowledge_assistant (four shared LoRA adapters), 2.2x month-end tax_notice_triage surges, 45 engineers, USD 2,829/FTE-month, and a contractual 30-working-day EU continuity exit clause.\n\n## 2. Candidate Evaluation & Hard-Gate Audit\n| Control Plane | Status | Rank | Weighted Score | Ops FTE | Exit Days | 3-Yr Risk-Adj USD |\n|---|---|---:|---:|---:|---:|---:|\n| llm-d + GAIE | ELIGIBLE | 1 | 8.64 | 0.454 | 15.5 | 77,624 |\n| Ray Serve LLM | ELIGIBLE | 2 | 7.70 | 0.468 | 28.0 | 96,823 |\n| KServe | ELIGIBLE | 3 | 7.04 | 0.601 | 23.5 | 104,710 |\n| Raw K8s + LWS | ELIGIBLE | 4 | 5.68 | 0.311 | 9.5 | 44,841 |\n| NVIDIA Dynamo | DISQUALIFIED (Exceeds contractual exit limit (32.0 d > 30.0 d)) | - | 7.00 | 0.580 | 32.0 | 220,270 |\n| Vendor NIM / Managed | DISQUALIFIED (Exceeds contractual exit limit (55.0 d > 30.0 d)) | - | 5.23 | 0.450 | 55.0 | 442,026 |\n\n## 3. Sensitivity & Rank-Reversal Boundaries\n- Perturbation +/-10% (2000 trials, seed 20261203): winner `llmd_gaie` holds rank #1 in 100.0% of trials (mean top-2 margin 0.940).\n- Perturbation +/-25% (2000 trials, seed 20261203): winner `llmd_gaie` holds rank #1 in 100.0% of trials (mean top-2 margin 0.940).\n- Perturbation +/-40% (2000 trials, seed 20261203): winner `llmd_gaie` holds rank #1 in 100.0% of trials (mean top-2 margin 0.940).\n\nCritical single-criterion OAT flip thresholds:\n- Prefix-cache & KV-aware routing (nominal 0.20): rank-invariant across [0.00, 1.00].\n- Multi-LoRA adapter multiplexing (nominal 0.14): rank-invariant across [0.00, 1.00].\n- Disaggregated P/D support (nominal 0.12): rank-invariant across [0.00, 1.00].\n- Multi-node TP/PP/EP orchestration (nominal 0.10): rank-invariant across [0.00, 1.00].\n- Scale-to-zero & burst elasticity (nominal 0.06): flips to `kserve` at weight 0.361 (increase of 0.301).\n- Accelerator portability (NVIDIA/AMD/Gaudi) (nominal 0.10): flips to `raw_k8s_lws` at weight 0.809 (increase of 0.709).\n- Open governance & low lock-in (nominal 0.11): flips to `raw_k8s_lws` at weight 0.830 (increase of 0.720).\n- Low CRD footprint & cognitive load (nominal 0.11): flips to `raw_k8s_lws` at weight 0.611 (increase of 0.501).\n- Air-gap & OSI-only sovereignty (nominal 0.06): flips to `raw_k8s_lws` at weight 0.781 (increase of 0.721).\n\n## 4. Re-Evaluation Triggers\n- Fleet grows past 64 homogeneous NVIDIA GPUs with >40% long-context (>32k) traffic where Dynamo's SLA P/D planner justifies NATS+etcd overhead.\n- Saffron adds >=10 non-LLM tabular/vision ML models requiring unified ModelMesh/InferenceGraph pipelines (re-evaluate KServe).\n- LLM workloads expand into complex stateful Python multi-agent DAGs co-scheduled with RLVR training on the same GPU pool (re-evaluate Ray Serve LLM).\n- Exit rehearsal time exceeds 22 working days (>73% of the 30-day EU continuity ceiling).\n"
+    },
+    "aldermoor": {
+      "adr_id": "ADR-0077-AH",
+      "organisation": "Aldermoor Health Data GmbH (Leipzig EU Air-Gap \u2014 synthetic)",
+      "gpu_count": 8,
+      "winner_key": "raw_k8s_lws",
+      "runner_up_key": "llmd_gaie",
+      "margin_top2": 0.628,
+      "normalised_weights": {
+        "prefix_kv_routing": 0.05,
+        "lora_multiplexing": 0.01,
+        "disaggregated_pd": 0.01,
+        "multinode_orchestration": 0.04,
+        "scale_to_zero": 0.01,
+        "hardware_portability": 0.12,
+        "vendor_independence": 0.16,
+        "operational_simplicity": 0.34,
+        "airgap_sovereignty": 0.26
+      },
+      "evaluations": [
+        {
+          "key": "raw_k8s_lws",
+          "short_name": "Raw K8s + LWS",
+          "eligible": true,
+          "rank": 1,
+          "weighted_score": 8.934,
+          "ops_fte": 0.2865,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 0.075,
+            "lora_multiplexing": 0.035,
+            "disaggregated_pd": 0.02,
+            "multinode_orchestration": 0.3,
+            "scale_to_zero": 0.04,
+            "hardware_portability": 1.152,
+            "vendor_independence": 1.568,
+            "operational_simplicity": 3.196,
+            "airgap_sovereignty": 2.548
+          }
+        },
+        {
+          "key": "llmd_gaie",
+          "short_name": "llm-d + GAIE",
+          "eligible": true,
+          "rank": 2,
+          "weighted_score": 8.306,
+          "ops_fte": 0.429,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 0.46,
+            "lora_multiplexing": 0.09,
+            "disaggregated_pd": 0.09,
+            "multinode_orchestration": 0.368,
+            "scale_to_zero": 0.058,
+            "hardware_portability": 1.056,
+            "vendor_independence": 1.456,
+            "operational_simplicity": 2.414,
+            "airgap_sovereignty": 2.314
+          }
+        },
+        {
+          "key": "ray_serve_llm",
+          "short_name": "Ray Serve LLM",
+          "eligible": true,
+          "rank": 3,
+          "weighted_score": 7.224,
+          "ops_fte": 0.443,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 0.38,
+            "lora_multiplexing": 0.085,
+            "disaggregated_pd": 0.075,
+            "multinode_orchestration": 0.352,
+            "scale_to_zero": 0.068,
+            "hardware_portability": 0.984,
+            "vendor_independence": 1.28,
+            "operational_simplicity": 1.972,
+            "airgap_sovereignty": 2.028
+          }
+        },
+        {
+          "key": "kserve",
+          "short_name": "KServe",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 7.201,
+          "ops_fte": 0.576,
+          "failed_gates": [
+            "Exceeds operating-capacity gate (0.576 FTE > 0.450 FTE)",
+            "Exceeds CRD ceiling (7 CRDs > 4 max)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 0.3,
+            "lora_multiplexing": 0.074,
+            "disaggregated_pd": 0.055,
+            "multinode_orchestration": 0.272,
+            "scale_to_zero": 0.092,
+            "hardware_portability": 1.032,
+            "vendor_independence": 1.408,
+            "operational_simplicity": 1.836,
+            "airgap_sovereignty": 2.132
+          }
+        },
+        {
+          "key": "nvidia_dynamo",
+          "short_name": "NVIDIA Dynamo",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 5.477,
+          "ops_fte": 0.5545,
+          "failed_gates": [
+            "Exceeds operating-capacity gate (0.554 FTE > 0.450 FTE)",
+            "Exceeds CRD ceiling (5 CRDs > 4 max)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 0.48,
+            "lora_multiplexing": 0.07,
+            "disaggregated_pd": 0.097,
+            "multinode_orchestration": 0.38,
+            "scale_to_zero": 0.052,
+            "hardware_portability": 0.264,
+            "vendor_independence": 0.768,
+            "operational_simplicity": 1.598,
+            "airgap_sovereignty": 1.768
+          }
+        },
+        {
+          "key": "vendor_managed",
+          "short_name": "Vendor NIM / Managed",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 4.292,
+          "ops_fte": 0.4245,
+          "failed_gates": [
+            "Fails OSI-only licence gate (licence_class=proprietary_vendor)",
+            "Fails zero-egress air-gap gate (requires vendor entitlement/telemetry)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 0.325,
+            "lora_multiplexing": 0.065,
+            "disaggregated_pd": 0.05,
+            "multinode_orchestration": 0.28,
+            "scale_to_zero": 0.078,
+            "hardware_portability": 0.144,
+            "vendor_independence": 0.24,
+            "operational_simplicity": 2.72,
+            "airgap_sovereignty": 0.39
+          }
+        }
+      ],
+      "oat_thresholds": [
+        {
+          "criterion": "prefix_kv_routing",
+          "nominal_weight": 0.05,
+          "critical_weight": 0.1216,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.0716,
+          "direction": "increase"
+        },
+        {
+          "criterion": "lora_multiplexing",
+          "nominal_weight": 0.01,
+          "critical_weight": 0.1115,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.1015,
+          "direction": "increase"
+        },
+        {
+          "criterion": "disaggregated_pd",
+          "nominal_weight": 0.01,
+          "critical_weight": 0.0915,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.0815,
+          "direction": "increase"
+        },
+        {
+          "criterion": "multinode_orchestration",
+          "nominal_weight": 0.04,
+          "critical_weight": 0.299,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.259,
+          "direction": "increase"
+        },
+        {
+          "criterion": "scale_to_zero",
+          "nominal_weight": 0.01,
+          "critical_weight": 0.2661,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.2561,
+          "direction": "increase"
+        },
+        {
+          "criterion": "hardware_portability",
+          "nominal_weight": 0.12,
+          "critical_weight": null,
+          "overtaking_candidate": null,
+          "delta_weight": null,
+          "direction": "invariant"
+        },
+        {
+          "criterion": "vendor_independence",
+          "nominal_weight": 0.16,
+          "critical_weight": null,
+          "overtaking_candidate": null,
+          "delta_weight": null,
+          "direction": "invariant"
+        },
+        {
+          "criterion": "operational_simplicity",
+          "nominal_weight": 0.34,
+          "critical_weight": 0.0921,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": -0.2479,
+          "direction": "decrease"
+        },
+        {
+          "criterion": "airgap_sovereignty",
+          "nominal_weight": 0.26,
+          "critical_weight": null,
+          "overtaking_candidate": null,
+          "delta_weight": null,
+          "direction": "invariant"
+        }
+      ],
+      "perturbations": [
+        {
+          "epsilon": 0.1,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": "raw_k8s_lws",
+          "winner_win_rate": 1.0,
+          "win_counts": {
+            "raw_k8s_lws": 2000,
+            "llmd_gaie": 0,
+            "ray_serve_llm": 0
+          },
+          "mean_margin_top2": 0.6253
+        },
+        {
+          "epsilon": 0.25,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": "raw_k8s_lws",
+          "winner_win_rate": 1.0,
+          "win_counts": {
+            "raw_k8s_lws": 2000,
+            "llmd_gaie": 0,
+            "ray_serve_llm": 0
+          },
+          "mean_margin_top2": 0.6189
+        },
+        {
+          "epsilon": 0.4,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": "raw_k8s_lws",
+          "winner_win_rate": 1.0,
+          "win_counts": {
+            "raw_k8s_lws": 2000,
+            "llmd_gaie": 0,
+            "ray_serve_llm": 0
+          },
+          "mean_margin_top2": 0.6094
+        }
+      ],
+      "tco_3yr": {
+        "raw_k8s_lws": {
+          "ops_fte": 0.2865,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 609.3,
+          "ops_labour_3yr_usd": 97983.0,
+          "k8s_upgrade_3yr_usd": 4783.93,
+          "base_cp_tco_3yr_usd": 103376.23,
+          "silicon_arbitrage_penalty_usd": 3072.0,
+          "exit_cost_usd": 5548.35,
+          "exit_duration_working_days": 10.33,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 1357.14,
+            "adapter_plumbing_usd": 904.76,
+            "golden_qualification_usd": 1809.52,
+            "dual_run_gpu_usd": 1476.92,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 9.0
+          },
+          "risk_adjusted_3yr_usd": 107557.9,
+          "risk_adjusted_3yr_inr_lakhs": 96.8
+        },
+        "llmd_gaie": {
+          "ops_fte": 0.429,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 4897.8,
+          "ops_labour_3yr_usd": 146718.0,
+          "k8s_upgrade_3yr_usd": 10992.86,
+          "base_cp_tco_3yr_usd": 162608.66,
+          "silicon_arbitrage_penalty_usd": 7372.8,
+          "exit_cost_usd": 9453.48,
+          "exit_duration_working_days": 17.17,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 2714.29,
+            "adapter_plumbing_usd": 1809.52,
+            "golden_qualification_usd": 2714.29,
+            "dual_run_gpu_usd": 2215.38,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 16.0
+          },
+          "risk_adjusted_3yr_usd": 171872.15,
+          "risk_adjusted_3yr_inr_lakhs": 154.68
+        },
+        "kserve": {
+          "ops_fte": 0.576,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 8647.2,
+          "ops_labour_3yr_usd": 196992.0,
+          "k8s_upgrade_3yr_usd": 17710.71,
+          "base_cp_tco_3yr_usd": 223349.91,
+          "silicon_arbitrage_penalty_usd": 9216.0,
+          "exit_cost_usd": 15168.13,
+          "exit_duration_working_days": 26.83,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 5428.57,
+            "adapter_plumbing_usd": 3619.05,
+            "golden_qualification_usd": 3166.67,
+            "dual_run_gpu_usd": 2953.85,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 27.0
+          },
+          "risk_adjusted_3yr_usd": 235599.54,
+          "risk_adjusted_3yr_inr_lakhs": 212.04
+        },
+        "ray_serve_llm": {
+          "ops_fte": 0.443,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 10029.6,
+          "ops_labour_3yr_usd": 151506.0,
+          "k8s_upgrade_3yr_usd": 11807.14,
+          "base_cp_tco_3yr_usd": 173342.74,
+          "silicon_arbitrage_penalty_usd": 11059.2,
+          "exit_cost_usd": 17716.12,
+          "exit_duration_working_days": 31.83,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 4976.19,
+            "adapter_plumbing_usd": 5428.57,
+            "golden_qualification_usd": 3619.05,
+            "dual_run_gpu_usd": 3692.31,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 31.0
+          },
+          "risk_adjusted_3yr_usd": 187945.17,
+          "risk_adjusted_3yr_inr_lakhs": 169.15
+        },
+        "nvidia_dynamo": {
+          "ops_fte": 0.5545,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 9889.2,
+          "ops_labour_3yr_usd": 189639.0,
+          "k8s_upgrade_3yr_usd": 15776.79,
+          "base_cp_tco_3yr_usd": 215304.99,
+          "silicon_arbitrage_penalty_usd": 52224.0,
+          "exit_cost_usd": 19811.72,
+          "exit_duration_working_days": 36.17,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 6333.33,
+            "adapter_plumbing_usd": 4976.19,
+            "golden_qualification_usd": 4071.43,
+            "dual_run_gpu_usd": 4430.77,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 34.0
+          },
+          "risk_adjusted_3yr_usd": 271491.33,
+          "risk_adjusted_3yr_inr_lakhs": 244.34
+        },
+        "vendor_managed": {
+          "ops_fte": 0.4245,
+          "licence_3yr_usd": 108000.0,
+          "cp_compute_3yr_usd": 5014.8,
+          "ops_labour_3yr_usd": 145179.0,
+          "k8s_upgrade_3yr_usd": 12519.64,
+          "base_cp_tco_3yr_usd": 270713.44,
+          "silicon_arbitrage_penalty_usd": 58368.0,
+          "exit_cost_usd": 42002.93,
+          "exit_duration_working_days": 55.0,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 7238.1,
+            "adapter_plumbing_usd": 6333.33,
+            "golden_qualification_usd": 4523.81,
+            "dual_run_gpu_usd": 5907.69,
+            "contract_friction_usd": 18000.0,
+            "engineering_days_total": 40.0
+          },
+          "risk_adjusted_3yr_usd": 337482.03,
+          "risk_adjusted_3yr_inr_lakhs": 303.73
+        }
+      },
+      "adr_markdown": "# ADR-0077-AH: Kubernetes Inference Control-Plane Selection\n- **Organisation:** Aldermoor Health Data GmbH (Leipzig EU Air-Gap \u2014 synthetic)\n- **Date:** 2027-04-20\n- **Owner:** Air-Gap Platform Lead & Change Control Board\n- **Reviewers:** Clinical Data Protection Officer, Security Architecture Board\n- **Decision:** ADOPT Raw Kubernetes Deployments / LeaderWorkerSet (Score 8.93/10.00; Ops 0.287 FTE; 3-yr Risk-Adjusted TCO USD 107,558)\n\n## 1. Context\nSingle air-gapped 8x H100-class node running two static 4-GPU replicas of gpt-oss-120b for health-records summarisation; strict OSI-only licence rule, zero outbound egress verified by firewall proof, signed SHA-256 weight and container manifests, conservative change board, and 60-working-day exit limit.\n\n## 2. Candidate Evaluation & Hard-Gate Audit\n| Control Plane | Status | Rank | Weighted Score | Ops FTE | Exit Days | 3-Yr Risk-Adj USD |\n|---|---|---:|---:|---:|---:|---:|\n| Raw K8s + LWS | ELIGIBLE | 1 | 8.93 | 0.287 | 10.3 | 107,558 |\n| llm-d + GAIE | ELIGIBLE | 2 | 8.31 | 0.429 | 17.2 | 171,872 |\n| Ray Serve LLM | ELIGIBLE | 3 | 7.22 | 0.443 | 31.8 | 187,945 |\n| KServe | DISQUALIFIED (Exceeds operating-capacity gate (0.576 FTE > 0.450 FTE); Exceeds CRD ceiling (7 CRDs > 4 max)) | - | 7.20 | 0.576 | 26.8 | 235,600 |\n| NVIDIA Dynamo | DISQUALIFIED (Exceeds operating-capacity gate (0.554 FTE > 0.450 FTE); Exceeds CRD ceiling (5 CRDs > 4 max)) | - | 5.48 | 0.554 | 36.2 | 271,491 |\n| Vendor NIM / Managed | DISQUALIFIED (Fails OSI-only licence gate (licence_class=proprietary_vendor); Fails zero-egress air-gap gate (requires vendor entitlement/telemetry)) | - | 4.29 | 0.424 | 55.0 | 337,482 |\n\n## 3. Sensitivity & Rank-Reversal Boundaries\n- Perturbation +/-10% (2000 trials, seed 20261203): winner `raw_k8s_lws` holds rank #1 in 100.0% of trials (mean top-2 margin 0.625).\n- Perturbation +/-25% (2000 trials, seed 20261203): winner `raw_k8s_lws` holds rank #1 in 100.0% of trials (mean top-2 margin 0.619).\n- Perturbation +/-40% (2000 trials, seed 20261203): winner `raw_k8s_lws` holds rank #1 in 100.0% of trials (mean top-2 margin 0.609).\n\nCritical single-criterion OAT flip thresholds:\n- Prefix-cache & KV-aware routing (nominal 0.05): flips to `llmd_gaie` at weight 0.122 (increase of 0.072).\n- Multi-LoRA adapter multiplexing (nominal 0.01): flips to `llmd_gaie` at weight 0.111 (increase of 0.101).\n- Disaggregated P/D support (nominal 0.01): flips to `llmd_gaie` at weight 0.092 (increase of 0.082).\n- Multi-node TP/PP/EP orchestration (nominal 0.04): flips to `llmd_gaie` at weight 0.299 (increase of 0.259).\n- Scale-to-zero & burst elasticity (nominal 0.01): flips to `llmd_gaie` at weight 0.266 (increase of 0.256).\n- Accelerator portability (NVIDIA/AMD/Gaudi) (nominal 0.12): rank-invariant across [0.00, 1.00].\n- Open governance & low lock-in (nominal 0.16): rank-invariant across [0.00, 1.00].\n- Low CRD footprint & cognitive load (nominal 0.34): flips to `llmd_gaie` at weight 0.092 (decrease of 0.248).\n- Air-gap & OSI-only sovereignty (nominal 0.26): rank-invariant across [0.00, 1.00].\n\n## 4. Re-Evaluation Triggers\n- Air-gapped estate expands to >=2 nodes (>=4 replicas) and multi-turn analyst chat causes >25% wasted prefill FLOPs -> promote to llm-d Path 1 (GAIE EPP only).\n- Change board approves a second sovereign cluster on AMD ROCm hardware -> validate OCI images and LWS manifests remain hardware-agnostic.\n- Any upstream Kubernetes minor release deprecates LeaderWorkerSet API versions without an OSI-compatible migration path.\n"
+    },
+    "nilgiri": {
+      "adr_id": "ADR-0077-NL",
+      "organisation": "Nilgiri Labs (Coimbatore Startup \u2014 synthetic)",
+      "gpu_count": 1,
+      "winner_key": null,
+      "runner_up_key": null,
+      "margin_top2": null,
+      "normalised_weights": {
+        "prefix_kv_routing": 0.12,
+        "lora_multiplexing": 0.08,
+        "disaggregated_pd": 0.04,
+        "multinode_orchestration": 0.04,
+        "scale_to_zero": 0.14,
+        "hardware_portability": 0.12,
+        "vendor_independence": 0.12,
+        "operational_simplicity": 0.3,
+        "airgap_sovereignty": 0.04
+      },
+      "evaluations": [
+        {
+          "key": "llmd_gaie",
+          "short_name": "llm-d + GAIE",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 7.998,
+          "ops_fte": 0.379,
+          "failed_gates": [
+            "Exceeds operating-capacity gate (0.379 FTE > 0.150 FTE)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 1.104,
+            "lora_multiplexing": 0.72,
+            "disaggregated_pd": 0.36,
+            "multinode_orchestration": 0.368,
+            "scale_to_zero": 0.812,
+            "hardware_portability": 1.056,
+            "vendor_independence": 1.092,
+            "operational_simplicity": 2.13,
+            "airgap_sovereignty": 0.356
+          }
+        },
+        {
+          "key": "ray_serve_llm",
+          "short_name": "Ray Serve LLM",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 7.192,
+          "ops_fte": 0.393,
+          "failed_gates": [
+            "Exceeds operating-capacity gate (0.393 FTE > 0.150 FTE)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 0.912,
+            "lora_multiplexing": 0.68,
+            "disaggregated_pd": 0.3,
+            "multinode_orchestration": 0.352,
+            "scale_to_zero": 0.952,
+            "hardware_portability": 0.984,
+            "vendor_independence": 0.96,
+            "operational_simplicity": 1.74,
+            "airgap_sovereignty": 0.312
+          }
+        },
+        {
+          "key": "kserve",
+          "short_name": "KServe",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 7.128,
+          "ops_fte": 0.526,
+          "failed_gates": [
+            "Exceeds operating-capacity gate (0.526 FTE > 0.150 FTE)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 0.72,
+            "lora_multiplexing": 0.592,
+            "disaggregated_pd": 0.22,
+            "multinode_orchestration": 0.272,
+            "scale_to_zero": 1.288,
+            "hardware_portability": 1.032,
+            "vendor_independence": 1.056,
+            "operational_simplicity": 1.62,
+            "airgap_sovereignty": 0.328
+          }
+        },
+        {
+          "key": "raw_k8s_lws",
+          "short_name": "Raw K8s + LWS",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 6.94,
+          "ops_fte": 0.2365,
+          "failed_gates": [
+            "Exceeds operating-capacity gate (0.237 FTE > 0.150 FTE)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 0.18,
+            "lora_multiplexing": 0.28,
+            "disaggregated_pd": 0.08,
+            "multinode_orchestration": 0.3,
+            "scale_to_zero": 0.56,
+            "hardware_portability": 1.152,
+            "vendor_independence": 1.176,
+            "operational_simplicity": 2.82,
+            "airgap_sovereignty": 0.392
+          }
+        },
+        {
+          "key": "nvidia_dynamo",
+          "short_name": "NVIDIA Dynamo",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 5.73,
+          "ops_fte": 0.5045,
+          "failed_gates": [
+            "Exceeds operating-capacity gate (0.504 FTE > 0.150 FTE)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 1.152,
+            "lora_multiplexing": 0.56,
+            "disaggregated_pd": 0.388,
+            "multinode_orchestration": 0.38,
+            "scale_to_zero": 0.728,
+            "hardware_portability": 0.264,
+            "vendor_independence": 0.576,
+            "operational_simplicity": 1.41,
+            "airgap_sovereignty": 0.272
+          }
+        },
+        {
+          "key": "vendor_managed",
+          "short_name": "Vendor NIM / Managed",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 5.656,
+          "ops_fte": 0.3745,
+          "failed_gates": [
+            "Exceeds operating-capacity gate (0.374 FTE > 0.150 FTE)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 0.78,
+            "lora_multiplexing": 0.52,
+            "disaggregated_pd": 0.2,
+            "multinode_orchestration": 0.28,
+            "scale_to_zero": 1.092,
+            "hardware_portability": 0.144,
+            "vendor_independence": 0.18,
+            "operational_simplicity": 2.4,
+            "airgap_sovereignty": 0.06
+          }
+        }
+      ],
+      "oat_thresholds": [],
+      "perturbations": [
+        {
+          "epsilon": 0.1,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": null,
+          "winner_win_rate": 0.0,
+          "win_counts": {},
+          "mean_margin_top2": 0.0
+        },
+        {
+          "epsilon": 0.25,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": null,
+          "winner_win_rate": 0.0,
+          "win_counts": {},
+          "mean_margin_top2": 0.0
+        },
+        {
+          "epsilon": 0.4,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": null,
+          "winner_win_rate": 0.0,
+          "win_counts": {},
+          "mean_margin_top2": 0.0
+        }
+      ],
+      "tco_3yr": {
+        "raw_k8s_lws": {
+          "ops_fte": 0.2365,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 609.3,
+          "ops_labour_3yr_usd": 24086.11,
+          "k8s_upgrade_3yr_usd": 1424.6,
+          "base_cp_tco_3yr_usd": 26120.01,
+          "silicon_arbitrage_penalty_usd": 324.0,
+          "exit_cost_usd": 1420.12,
+          "exit_duration_working_days": 12.0,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 404.14,
+            "adapter_plumbing_usd": 269.43,
+            "golden_qualification_usd": 538.86,
+            "dual_run_gpu_usd": 207.69,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 9.0
+          },
+          "risk_adjusted_3yr_usd": 27154.07,
+          "risk_adjusted_3yr_inr_lakhs": 24.44
+        },
+        "llmd_gaie": {
+          "ops_fte": 0.379,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 4897.8,
+          "ops_labour_3yr_usd": 38598.88,
+          "k8s_upgrade_3yr_usd": 3273.56,
+          "base_cp_tco_3yr_usd": 46770.23,
+          "silicon_arbitrage_penalty_usd": 777.6,
+          "exit_cost_usd": 2466.97,
+          "exit_duration_working_days": 20.5,
+          "passes_exit_clause": false,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 808.29,
+            "adapter_plumbing_usd": 538.86,
+            "golden_qualification_usd": 808.29,
+            "dual_run_gpu_usd": 311.54,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 16.0
+          },
+          "risk_adjusted_3yr_usd": 48781.32,
+          "risk_adjusted_3yr_inr_lakhs": 43.9
+        },
+        "kserve": {
+          "ops_fte": 0.526,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 8647.2,
+          "ops_labour_3yr_usd": 53569.94,
+          "k8s_upgrade_3yr_usd": 5274.06,
+          "base_cp_tco_3yr_usd": 67491.21,
+          "silicon_arbitrage_penalty_usd": 972.0,
+          "exit_cost_usd": 4052.67,
+          "exit_duration_working_days": 33.5,
+          "passes_exit_clause": false,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 1616.57,
+            "adapter_plumbing_usd": 1077.71,
+            "golden_qualification_usd": 943.0,
+            "dual_run_gpu_usd": 415.38,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 27.0
+          },
+          "risk_adjusted_3yr_usd": 70489.54,
+          "risk_adjusted_3yr_inr_lakhs": 63.44
+        },
+        "ray_serve_llm": {
+          "ops_fte": 0.393,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 10029.6,
+          "ops_labour_3yr_usd": 40024.69,
+          "k8s_upgrade_3yr_usd": 3516.04,
+          "base_cp_tco_3yr_usd": 53570.33,
+          "silicon_arbitrage_penalty_usd": 1166.4,
+          "exit_cost_usd": 4695.37,
+          "exit_duration_working_days": 39.5,
+          "passes_exit_clause": false,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 1481.86,
+            "adapter_plumbing_usd": 1616.57,
+            "golden_qualification_usd": 1077.71,
+            "dual_run_gpu_usd": 519.23,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 31.0
+          },
+          "risk_adjusted_3yr_usd": 57084.42,
+          "risk_adjusted_3yr_inr_lakhs": 51.38
+        },
+        "nvidia_dynamo": {
+          "ops_fte": 0.5045,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 9889.2,
+          "ops_labour_3yr_usd": 51380.3,
+          "k8s_upgrade_3yr_usd": 4698.16,
+          "base_cp_tco_3yr_usd": 65967.66,
+          "silicon_arbitrage_penalty_usd": 5508.0,
+          "exit_cost_usd": 5203.36,
+          "exit_duration_working_days": 44.5,
+          "passes_exit_clause": false,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 1886.0,
+            "adapter_plumbing_usd": 1481.86,
+            "golden_qualification_usd": 1212.43,
+            "dual_run_gpu_usd": 623.08,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 34.0
+          },
+          "risk_adjusted_3yr_usd": 74077.34,
+          "risk_adjusted_3yr_inr_lakhs": 66.67
+        },
+        "vendor_managed": {
+          "ops_fte": 0.3745,
+          "licence_3yr_usd": 13500.0,
+          "cp_compute_3yr_usd": 5014.8,
+          "ops_labour_3yr_usd": 38140.58,
+          "k8s_upgrade_3yr_usd": 3728.22,
+          "base_cp_tco_3yr_usd": 60383.6,
+          "silicon_arbitrage_penalty_usd": 6156.0,
+          "exit_cost_usd": 24219.34,
+          "exit_duration_working_days": 55.0,
+          "passes_exit_clause": false,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 2155.43,
+            "adapter_plumbing_usd": 1886.0,
+            "golden_qualification_usd": 1347.14,
+            "dual_run_gpu_usd": 830.77,
+            "contract_friction_usd": 18000.0,
+            "engineering_days_total": 40.0
+          },
+          "risk_adjusted_3yr_usd": 78649.27,
+          "risk_adjusted_3yr_inr_lakhs": 70.78
+        }
+      },
+      "adr_markdown": "# ADR-0077-NL: Kubernetes Inference Control-Plane Selection\n- **Organisation:** Nilgiri Labs (Coimbatore Startup \u2014 synthetic)\n- **Date:** 2027-04-21\n- **Owner:** Co-founder / Lead Engineer\n- **Reviewers:** Engineering Team (6 staff total)\n- **Decision:** NO KUBERNETES CONTROL PLANE (All candidates disqualified by hard gates; remain on single-node systemd / managed serverless)\n\n## 1. Context\nSix-person developer-tools startup running four MacBook Pro M5 Pro 24 GB laptops, one desk-side 128 GB unified-memory box, and USD 1,900/month API spend. Operating-capacity gate caps inference platform ops at 0.15 FTE (no dedicated platform engineer, no 4-person Kubernetes on-call rota).\n\n## 2. Candidate Evaluation & Hard-Gate Audit\n| Control Plane | Status | Rank | Weighted Score | Ops FTE | Exit Days | 3-Yr Risk-Adj USD |\n|---|---|---:|---:|---:|---:|---:|\n| llm-d + GAIE | DISQUALIFIED (Exceeds operating-capacity gate (0.379 FTE > 0.150 FTE)) | - | 8.00 | 0.379 | 20.5 | 48,781 |\n| Ray Serve LLM | DISQUALIFIED (Exceeds operating-capacity gate (0.393 FTE > 0.150 FTE)) | - | 7.19 | 0.393 | 39.5 | 57,084 |\n| KServe | DISQUALIFIED (Exceeds operating-capacity gate (0.526 FTE > 0.150 FTE)) | - | 7.13 | 0.526 | 33.5 | 70,490 |\n| Raw K8s + LWS | DISQUALIFIED (Exceeds operating-capacity gate (0.237 FTE > 0.150 FTE)) | - | 6.94 | 0.237 | 12.0 | 27,154 |\n| NVIDIA Dynamo | DISQUALIFIED (Exceeds operating-capacity gate (0.504 FTE > 0.150 FTE)) | - | 5.73 | 0.504 | 44.5 | 74,077 |\n| Vendor NIM / Managed | DISQUALIFIED (Exceeds operating-capacity gate (0.374 FTE > 0.150 FTE)) | - | 5.66 | 0.374 | 55.0 | 78,649 |\n\n## 4. Re-Evaluation Triggers\n- Monthly self-hosted + API inference spend exceeds USD 15,000/month AND team grows past 18 engineers with >=2 dedicated infrastructure owners.\n- Enterprise customers mandate multi-replica SLA >=99.9% with isolated per-tenant LoRA serving on dedicated GPUs.\n"
+    },
+    "nv_factory": {
+      "adr_id": "ADR-0077-NV128",
+      "organisation": "Reference 128-GPU Homogeneous NVIDIA Factory (synthetic benchmark)",
+      "gpu_count": 128,
+      "winner_key": "nvidia_dynamo",
+      "runner_up_key": "llmd_gaie",
+      "margin_top2": 0.2085,
+      "normalised_weights": {
+        "prefix_kv_routing": 0.3,
+        "lora_multiplexing": 0.01,
+        "disaggregated_pd": 0.4,
+        "multinode_orchestration": 0.22,
+        "scale_to_zero": 0.005,
+        "hardware_portability": 0.01,
+        "vendor_independence": 0.02,
+        "operational_simplicity": 0.03,
+        "airgap_sovereignty": 0.005
+      },
+      "evaluations": [
+        {
+          "key": "nvidia_dynamo",
+          "short_name": "NVIDIA Dynamo",
+          "eligible": true,
+          "rank": 1,
+          "weighted_score": 9.239,
+          "ops_fte": 0.6545,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 2.88,
+            "lora_multiplexing": 0.07,
+            "disaggregated_pd": 3.88,
+            "multinode_orchestration": 2.09,
+            "scale_to_zero": 0.026,
+            "hardware_portability": 0.022,
+            "vendor_independence": 0.096,
+            "operational_simplicity": 0.141,
+            "airgap_sovereignty": 0.034
+          }
+        },
+        {
+          "key": "llmd_gaie",
+          "short_name": "llm-d + GAIE",
+          "eligible": true,
+          "rank": 2,
+          "weighted_score": 9.0305,
+          "ops_fte": 0.529,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 2.76,
+            "lora_multiplexing": 0.09,
+            "disaggregated_pd": 3.6,
+            "multinode_orchestration": 2.024,
+            "scale_to_zero": 0.029,
+            "hardware_portability": 0.088,
+            "vendor_independence": 0.182,
+            "operational_simplicity": 0.213,
+            "airgap_sovereignty": 0.0445
+          }
+        },
+        {
+          "key": "ray_serve_llm",
+          "short_name": "Ray Serve LLM",
+          "eligible": true,
+          "rank": 3,
+          "weighted_score": 7.79,
+          "ops_fte": 0.543,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 2.28,
+            "lora_multiplexing": 0.085,
+            "disaggregated_pd": 3.0,
+            "multinode_orchestration": 1.936,
+            "scale_to_zero": 0.034,
+            "hardware_portability": 0.082,
+            "vendor_independence": 0.16,
+            "operational_simplicity": 0.174,
+            "airgap_sovereignty": 0.039
+          }
+        },
+        {
+          "key": "kserve",
+          "short_name": "KServe",
+          "eligible": true,
+          "rank": 4,
+          "weighted_score": 6.081,
+          "ops_fte": 0.676,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 1.8,
+            "lora_multiplexing": 0.074,
+            "disaggregated_pd": 2.2,
+            "multinode_orchestration": 1.496,
+            "scale_to_zero": 0.046,
+            "hardware_portability": 0.086,
+            "vendor_independence": 0.176,
+            "operational_simplicity": 0.162,
+            "airgap_sovereignty": 0.041
+          }
+        },
+        {
+          "key": "raw_k8s_lws",
+          "short_name": "Raw K8s + LWS",
+          "eligible": true,
+          "rank": 5,
+          "weighted_score": 3.578,
+          "ops_fte": 0.3865,
+          "failed_gates": [],
+          "contributions": {
+            "prefix_kv_routing": 0.45,
+            "lora_multiplexing": 0.035,
+            "disaggregated_pd": 0.8,
+            "multinode_orchestration": 1.65,
+            "scale_to_zero": 0.02,
+            "hardware_portability": 0.096,
+            "vendor_independence": 0.196,
+            "operational_simplicity": 0.282,
+            "airgap_sovereignty": 0.049
+          }
+        },
+        {
+          "key": "vendor_managed",
+          "short_name": "Vendor NIM / Managed",
+          "eligible": false,
+          "rank": null,
+          "weighted_score": 5.8835,
+          "ops_fte": 0.5245,
+          "failed_gates": [
+            "Fails OSI-only licence gate (licence_class=proprietary_vendor)"
+          ],
+          "contributions": {
+            "prefix_kv_routing": 1.95,
+            "lora_multiplexing": 0.065,
+            "disaggregated_pd": 2.0,
+            "multinode_orchestration": 1.54,
+            "scale_to_zero": 0.039,
+            "hardware_portability": 0.012,
+            "vendor_independence": 0.03,
+            "operational_simplicity": 0.24,
+            "airgap_sovereignty": 0.0075
+          }
+        }
+      ],
+      "oat_thresholds": [
+        {
+          "criterion": "prefix_kv_routing",
+          "nominal_weight": 0.3,
+          "critical_weight": null,
+          "overtaking_candidate": null,
+          "delta_weight": null,
+          "direction": "invariant"
+        },
+        {
+          "criterion": "lora_multiplexing",
+          "nominal_weight": 0.01,
+          "critical_weight": 0.1035,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.0935,
+          "direction": "increase"
+        },
+        {
+          "criterion": "disaggregated_pd",
+          "nominal_weight": 0.4,
+          "critical_weight": 0.1455,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": -0.2545,
+          "direction": "decrease"
+        },
+        {
+          "criterion": "multinode_orchestration",
+          "nominal_weight": 0.22,
+          "critical_weight": null,
+          "overtaking_candidate": null,
+          "delta_weight": null,
+          "direction": "invariant"
+        },
+        {
+          "criterion": "scale_to_zero",
+          "nominal_weight": 0.005,
+          "critical_weight": 0.2616,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.2566,
+          "direction": "increase"
+        },
+        {
+          "criterion": "hardware_portability",
+          "nominal_weight": 0.01,
+          "critical_weight": 0.0403,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.0303,
+          "direction": "increase"
+        },
+        {
+          "criterion": "vendor_independence",
+          "nominal_weight": 0.02,
+          "critical_weight": 0.0653,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.0453,
+          "direction": "increase"
+        },
+        {
+          "criterion": "operational_simplicity",
+          "nominal_weight": 0.03,
+          "critical_weight": 0.1075,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.0775,
+          "direction": "increase"
+        },
+        {
+          "criterion": "airgap_sovereignty",
+          "nominal_weight": 0.005,
+          "critical_weight": 0.0949,
+          "overtaking_candidate": "llmd_gaie",
+          "delta_weight": 0.0899,
+          "direction": "increase"
+        }
+      ],
+      "perturbations": [
+        {
+          "epsilon": 0.1,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": "nvidia_dynamo",
+          "winner_win_rate": 1.0,
+          "win_counts": {
+            "raw_k8s_lws": 0,
+            "llmd_gaie": 0,
+            "kserve": 0,
+            "ray_serve_llm": 0,
+            "nvidia_dynamo": 2000
+          },
+          "mean_margin_top2": 0.209
+        },
+        {
+          "epsilon": 0.25,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": "nvidia_dynamo",
+          "winner_win_rate": 1.0,
+          "win_counts": {
+            "raw_k8s_lws": 0,
+            "llmd_gaie": 0,
+            "kserve": 0,
+            "ray_serve_llm": 0,
+            "nvidia_dynamo": 2000
+          },
+          "mean_margin_top2": 0.2084
+        },
+        {
+          "epsilon": 0.4,
+          "trials": 2000,
+          "seed": 20261203,
+          "nominal_winner": "nvidia_dynamo",
+          "winner_win_rate": 1.0,
+          "win_counts": {
+            "raw_k8s_lws": 0,
+            "llmd_gaie": 0,
+            "kserve": 0,
+            "ray_serve_llm": 0,
+            "nvidia_dynamo": 2000
+          },
+          "mean_margin_top2": 0.2063
+        }
+      ],
+      "tco_3yr": {
+        "raw_k8s_lws": {
+          "ops_fte": 0.3865,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 1218.6,
+          "ops_labour_3yr_usd": 166968.0,
+          "k8s_upgrade_3yr_usd": 6042.86,
+          "base_cp_tco_3yr_usd": 174229.46,
+          "silicon_arbitrage_penalty_usd": 19968.0,
+          "exit_cost_usd": 24342.86,
+          "exit_duration_working_days": 8.25,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 1714.29,
+            "adapter_plumbing_usd": 1142.86,
+            "golden_qualification_usd": 2285.71,
+            "dual_run_gpu_usd": 19200.0,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 9.0
+          },
+          "risk_adjusted_3yr_usd": 199066.03,
+          "risk_adjusted_3yr_inr_lakhs": 179.16
+        },
+        "llmd_gaie": {
+          "ops_fte": 0.529,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 4897.8,
+          "ops_labour_3yr_usd": 228528.0,
+          "k8s_upgrade_3yr_usd": 13885.71,
+          "base_cp_tco_3yr_usd": 247311.51,
+          "silicon_arbitrage_penalty_usd": 47923.2,
+          "exit_cost_usd": 37942.86,
+          "exit_duration_working_days": 13.0,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 3428.57,
+            "adapter_plumbing_usd": 2285.71,
+            "golden_qualification_usd": 3428.57,
+            "dual_run_gpu_usd": 28800.0,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 16.0
+          },
+          "risk_adjusted_3yr_usd": 302823.29,
+          "risk_adjusted_3yr_inr_lakhs": 272.54
+        },
+        "kserve": {
+          "ops_fte": 0.676,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 8647.2,
+          "ops_labour_3yr_usd": 292032.0,
+          "k8s_upgrade_3yr_usd": 22371.43,
+          "base_cp_tco_3yr_usd": 323050.63,
+          "silicon_arbitrage_penalty_usd": 59904.0,
+          "exit_cost_usd": 53828.57,
+          "exit_duration_working_days": 18.5,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 6857.14,
+            "adapter_plumbing_usd": 4571.43,
+            "golden_qualification_usd": 4000.0,
+            "dual_run_gpu_usd": 38400.0,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 27.0
+          },
+          "risk_adjusted_3yr_usd": 393720.34,
+          "risk_adjusted_3yr_inr_lakhs": 354.35
+        },
+        "ray_serve_llm": {
+          "ops_fte": 0.543,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 10029.6,
+          "ops_labour_3yr_usd": 234576.0,
+          "k8s_upgrade_3yr_usd": 14914.29,
+          "base_cp_tco_3yr_usd": 259519.89,
+          "silicon_arbitrage_penalty_usd": 71884.8,
+          "exit_cost_usd": 65714.29,
+          "exit_duration_working_days": 22.25,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 6285.71,
+            "adapter_plumbing_usd": 6857.14,
+            "golden_qualification_usd": 4571.43,
+            "dual_run_gpu_usd": 48000.0,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 31.0
+          },
+          "risk_adjusted_3yr_usd": 344547.54,
+          "risk_adjusted_3yr_inr_lakhs": 310.09
+        },
+        "nvidia_dynamo": {
+          "ops_fte": 0.6545,
+          "licence_3yr_usd": 0.0,
+          "cp_compute_3yr_usd": 9889.2,
+          "ops_labour_3yr_usd": 282744.0,
+          "k8s_upgrade_3yr_usd": 19928.57,
+          "base_cp_tco_3yr_usd": 312561.77,
+          "silicon_arbitrage_penalty_usd": 339456.0,
+          "exit_cost_usd": 77028.57,
+          "exit_duration_working_days": 25.75,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 8000.0,
+            "adapter_plumbing_usd": 6285.71,
+            "golden_qualification_usd": 5142.86,
+            "dual_run_gpu_usd": 57600.0,
+            "contract_friction_usd": 0.0,
+            "engineering_days_total": 34.0
+          },
+          "risk_adjusted_3yr_usd": 667423.49,
+          "risk_adjusted_3yr_inr_lakhs": 600.68
+        },
+        "vendor_managed": {
+          "ops_fte": 0.5245,
+          "licence_3yr_usd": 1728000.0,
+          "cp_compute_3yr_usd": 5014.8,
+          "ops_labour_3yr_usd": 226584.0,
+          "k8s_upgrade_3yr_usd": 15814.29,
+          "base_cp_tco_3yr_usd": 1975413.09,
+          "silicon_arbitrage_penalty_usd": 379392.0,
+          "exit_cost_usd": 117657.14,
+          "exit_duration_working_days": 55.0,
+          "passes_exit_clause": true,
+          "exit_breakdown": {
+            "manifest_rewrite_usd": 9142.86,
+            "adapter_plumbing_usd": 8000.0,
+            "golden_qualification_usd": 5714.29,
+            "dual_run_gpu_usd": 76800.0,
+            "contract_friction_usd": 18000.0,
+            "engineering_days_total": 40.0
+          },
+          "risk_adjusted_3yr_usd": 2378336.51,
+          "risk_adjusted_3yr_inr_lakhs": 2140.5
+        }
+      },
+      "adr_markdown": "# ADR-0077-NV128: Kubernetes Inference Control-Plane Selection\n- **Organisation:** Reference 128-GPU Homogeneous NVIDIA Factory (synthetic benchmark)\n- **Date:** 2027-04-22\n- **Owner:** Inference Infrastructure Architect\n- **Reviewers:** Fleet Capacity & GPU Efficiency Committee\n- **Decision:** ADOPT NVIDIA Dynamo (Disaggregated Planner, KV Router & NIXL) (Score 9.24/10.00; Ops 0.654 FTE; 3-yr Risk-Adjusted TCO USD 667,423)\n\n## 1. Context\n128-GPU homogeneous NVIDIA Hopper/Blackwell RDMA cluster serving ultra-long context (>32k) and wide-EP MoE models with a dedicated 8-engineer platform team where disaggregated P/D throughput per GPU-dollar outweighs multi-silicon portability.\n\n## 2. Candidate Evaluation & Hard-Gate Audit\n| Control Plane | Status | Rank | Weighted Score | Ops FTE | Exit Days | 3-Yr Risk-Adj USD |\n|---|---|---:|---:|---:|---:|---:|\n| NVIDIA Dynamo | ELIGIBLE | 1 | 9.24 | 0.654 | 25.8 | 667,423 |\n| llm-d + GAIE | ELIGIBLE | 2 | 9.03 | 0.529 | 13.0 | 302,823 |\n| Ray Serve LLM | ELIGIBLE | 3 | 7.79 | 0.543 | 22.2 | 344,548 |\n| KServe | ELIGIBLE | 4 | 6.08 | 0.676 | 18.5 | 393,720 |\n| Raw K8s + LWS | ELIGIBLE | 5 | 3.58 | 0.387 | 8.2 | 199,066 |\n| Vendor NIM / Managed | DISQUALIFIED (Fails OSI-only licence gate (licence_class=proprietary_vendor)) | - | 5.88 | 0.524 | 55.0 | 2,378,337 |\n\n## 3. Sensitivity & Rank-Reversal Boundaries\n- Perturbation +/-10% (2000 trials, seed 20261203): winner `nvidia_dynamo` holds rank #1 in 100.0% of trials (mean top-2 margin 0.209).\n- Perturbation +/-25% (2000 trials, seed 20261203): winner `nvidia_dynamo` holds rank #1 in 100.0% of trials (mean top-2 margin 0.208).\n- Perturbation +/-40% (2000 trials, seed 20261203): winner `nvidia_dynamo` holds rank #1 in 100.0% of trials (mean top-2 margin 0.206).\n\nCritical single-criterion OAT flip thresholds:\n- Prefix-cache & KV-aware routing (nominal 0.30): rank-invariant across [0.00, 1.00].\n- Multi-LoRA adapter multiplexing (nominal 0.01): flips to `llmd_gaie` at weight 0.103 (increase of 0.093).\n- Disaggregated P/D support (nominal 0.40): flips to `llmd_gaie` at weight 0.145 (decrease of 0.255).\n- Multi-node TP/PP/EP orchestration (nominal 0.22): rank-invariant across [0.00, 1.00].\n- Scale-to-zero & burst elasticity (nominal 0.01): flips to `llmd_gaie` at weight 0.262 (increase of 0.257).\n- Accelerator portability (NVIDIA/AMD/Gaudi) (nominal 0.01): flips to `llmd_gaie` at weight 0.040 (increase of 0.030).\n- Open governance & low lock-in (nominal 0.02): flips to `llmd_gaie` at weight 0.065 (increase of 0.045).\n- Low CRD footprint & cognitive load (nominal 0.03): flips to `llmd_gaie` at weight 0.108 (increase of 0.078).\n- Air-gap & OSI-only sovereignty (nominal 0.01): flips to `llmd_gaie` at weight 0.095 (increase of 0.090).\n\n## 4. Re-Evaluation Triggers\n- Corporate procurement mandates multi-vendor silicon (>=25% AMD Instinct or custom ASIC capacity).\n- NATS/etcd control-plane incident rate exceeds 2 Sev-2 events per quarter.\n"
+    }
+  },
+  "sensitivity_grids": {
+    "saffron": [
+      {
+        "exit_probability": 0.0,
+        "silicon_discount_yr2_3": 0.0,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 34367.61,
+          "llmd_gaie": 54408.53,
+          "kserve": 75129.51,
+          "ray_serve_llm": 61208.63,
+          "nvidia_dynamo": 73605.96,
+          "vendor_managed": 270521.9
+        }
+      },
+      {
+        "exit_probability": 0.0,
+        "silicon_discount_yr2_3": 0.1,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 39839.61,
+          "llmd_gaie": 67541.33,
+          "kserve": 91545.51,
+          "ray_serve_llm": 80907.83,
+          "nvidia_dynamo": 166629.96,
+          "vendor_managed": 374489.9
+        }
+      },
+      {
+        "exit_probability": 0.0,
+        "silicon_discount_yr2_3": 0.15,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 42575.61,
+          "llmd_gaie": 74107.73,
+          "kserve": 99753.51,
+          "ray_serve_llm": 90757.43,
+          "nvidia_dynamo": 213141.96,
+          "vendor_managed": 426473.9
+        }
+      },
+      {
+        "exit_probability": 0.0,
+        "silicon_discount_yr2_3": 0.25,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 48047.61,
+          "llmd_gaie": 87240.53,
+          "kserve": 116169.51,
+          "ray_serve_llm": 110456.63,
+          "nvidia_dynamo": 306165.96,
+          "vendor_managed": 530441.9
+        }
+      },
+      {
+        "exit_probability": 0.25,
+        "silicon_discount_yr2_3": 0.0,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 35986.1,
+          "llmd_gaie": 56920.47,
+          "kserve": 78669.6,
+          "ray_serve_llm": 65541.13,
+          "nvidia_dynamo": 78697.18,
+          "vendor_managed": 281630.58
+        }
+      },
+      {
+        "exit_probability": 0.25,
+        "silicon_discount_yr2_3": 0.1,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 41458.1,
+          "llmd_gaie": 70053.27,
+          "kserve": 95085.6,
+          "ray_serve_llm": 85240.33,
+          "nvidia_dynamo": 171721.18,
+          "vendor_managed": 385598.58
+        }
+      },
+      {
+        "exit_probability": 0.25,
+        "silicon_discount_yr2_3": 0.15,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 44194.1,
+          "llmd_gaie": 76619.67,
+          "kserve": 103293.6,
+          "ray_serve_llm": 95089.93,
+          "nvidia_dynamo": 218233.18,
+          "vendor_managed": 437582.58
+        }
+      },
+      {
+        "exit_probability": 0.25,
+        "silicon_discount_yr2_3": 0.25,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 49666.1,
+          "llmd_gaie": 89752.47,
+          "kserve": 119709.6,
+          "ray_serve_llm": 114789.13,
+          "nvidia_dynamo": 311257.18,
+          "vendor_managed": 541550.58
+        }
+      },
+      {
+        "exit_probability": 0.35,
+        "silicon_discount_yr2_3": 0.0,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 36633.5,
+          "llmd_gaie": 57925.24,
+          "kserve": 80085.64,
+          "ray_serve_llm": 67274.13,
+          "nvidia_dynamo": 80733.67,
+          "vendor_managed": 286074.05
+        }
+      },
+      {
+        "exit_probability": 0.35,
+        "silicon_discount_yr2_3": 0.1,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 42105.5,
+          "llmd_gaie": 71058.04,
+          "kserve": 96501.64,
+          "ray_serve_llm": 86973.33,
+          "nvidia_dynamo": 173757.67,
+          "vendor_managed": 390042.05
+        }
+      },
+      {
+        "exit_probability": 0.35,
+        "silicon_discount_yr2_3": 0.15,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 44841.5,
+          "llmd_gaie": 77624.44,
+          "kserve": 104709.64,
+          "ray_serve_llm": 96822.93,
+          "nvidia_dynamo": 220269.67,
+          "vendor_managed": 442026.05
+        }
+      },
+      {
+        "exit_probability": 0.35,
+        "silicon_discount_yr2_3": 0.25,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 50313.5,
+          "llmd_gaie": 90757.24,
+          "kserve": 121125.64,
+          "ray_serve_llm": 116522.13,
+          "nvidia_dynamo": 313293.67,
+          "vendor_managed": 545994.05
+        }
+      },
+      {
+        "exit_probability": 0.5,
+        "silicon_discount_yr2_3": 0.0,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 37604.59,
+          "llmd_gaie": 59432.4,
+          "kserve": 82209.69,
+          "ray_serve_llm": 69873.63,
+          "nvidia_dynamo": 83788.41,
+          "vendor_managed": 292739.26
+        }
+      },
+      {
+        "exit_probability": 0.5,
+        "silicon_discount_yr2_3": 0.1,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 43076.59,
+          "llmd_gaie": 72565.2,
+          "kserve": 98625.69,
+          "ray_serve_llm": 89572.83,
+          "nvidia_dynamo": 176812.41,
+          "vendor_managed": 396707.26
+        }
+      },
+      {
+        "exit_probability": 0.5,
+        "silicon_discount_yr2_3": 0.15,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 45812.59,
+          "llmd_gaie": 79131.6,
+          "kserve": 106833.69,
+          "ray_serve_llm": 99422.43,
+          "nvidia_dynamo": 223324.41,
+          "vendor_managed": 448691.26
+        }
+      },
+      {
+        "exit_probability": 0.5,
+        "silicon_discount_yr2_3": 0.25,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 51284.59,
+          "llmd_gaie": 92264.4,
+          "kserve": 123249.69,
+          "ray_serve_llm": 119121.63,
+          "nvidia_dynamo": 316348.41,
+          "vendor_managed": 552659.26
+        }
+      },
+      {
+        "exit_probability": 1.0,
+        "silicon_discount_yr2_3": 0.0,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 40841.58,
+          "llmd_gaie": 64456.27,
+          "kserve": 89289.87,
+          "ray_serve_llm": 78538.62,
+          "nvidia_dynamo": 93970.86,
+          "vendor_managed": 314956.62
+        }
+      },
+      {
+        "exit_probability": 1.0,
+        "silicon_discount_yr2_3": 0.1,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 46313.58,
+          "llmd_gaie": 77589.07,
+          "kserve": 105705.87,
+          "ray_serve_llm": 98237.82,
+          "nvidia_dynamo": 186994.86,
+          "vendor_managed": 418924.62
+        }
+      },
+      {
+        "exit_probability": 1.0,
+        "silicon_discount_yr2_3": 0.15,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 49049.58,
+          "llmd_gaie": 84155.47,
+          "kserve": 113913.87,
+          "ray_serve_llm": 108087.42,
+          "nvidia_dynamo": 233506.86,
+          "vendor_managed": 470908.62
+        }
+      },
+      {
+        "exit_probability": 1.0,
+        "silicon_discount_yr2_3": 0.25,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 54521.58,
+          "llmd_gaie": 97288.27,
+          "kserve": 130329.87,
+          "ray_serve_llm": 127786.62,
+          "nvidia_dynamo": 326530.86,
+          "vendor_managed": 574876.62
+        }
+      }
+    ],
+    "aldermoor": [
+      {
+        "exit_probability": 0.0,
+        "silicon_discount_yr2_3": 0.0,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 103376.23,
+          "llmd_gaie": 162608.66,
+          "kserve": 223349.91,
+          "ray_serve_llm": 173342.74,
+          "nvidia_dynamo": 215304.99,
+          "vendor_managed": 270713.44
+        }
+      },
+      {
+        "exit_probability": 0.0,
+        "silicon_discount_yr2_3": 0.1,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 106448.23,
+          "llmd_gaie": 169981.46,
+          "kserve": 232565.91,
+          "ray_serve_llm": 184401.94,
+          "nvidia_dynamo": 267528.99,
+          "vendor_managed": 329081.44
+        }
+      },
+      {
+        "exit_probability": 0.0,
+        "silicon_discount_yr2_3": 0.2,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 109520.23,
+          "llmd_gaie": 177354.26,
+          "kserve": 241781.91,
+          "ray_serve_llm": 195461.14,
+          "nvidia_dynamo": 319752.99,
+          "vendor_managed": 387449.44
+        }
+      },
+      {
+        "exit_probability": 0.2,
+        "silicon_discount_yr2_3": 0.0,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 104485.9,
+          "llmd_gaie": 164499.35,
+          "kserve": 226383.54,
+          "ray_serve_llm": 176885.97,
+          "nvidia_dynamo": 219267.33,
+          "vendor_managed": 279114.03
+        }
+      },
+      {
+        "exit_probability": 0.2,
+        "silicon_discount_yr2_3": 0.1,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 107557.9,
+          "llmd_gaie": 171872.15,
+          "kserve": 235599.54,
+          "ray_serve_llm": 187945.17,
+          "nvidia_dynamo": 271491.33,
+          "vendor_managed": 337482.03
+        }
+      },
+      {
+        "exit_probability": 0.2,
+        "silicon_discount_yr2_3": 0.2,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 110629.9,
+          "llmd_gaie": 179244.95,
+          "kserve": 244815.54,
+          "ray_serve_llm": 199004.37,
+          "nvidia_dynamo": 323715.33,
+          "vendor_managed": 395850.03
+        }
+      },
+      {
+        "exit_probability": 0.5,
+        "silicon_discount_yr2_3": 0.0,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 106150.4,
+          "llmd_gaie": 167335.4,
+          "kserve": 230933.98,
+          "ray_serve_llm": 182200.8,
+          "nvidia_dynamo": 225210.85,
+          "vendor_managed": 291714.91
+        }
+      },
+      {
+        "exit_probability": 0.5,
+        "silicon_discount_yr2_3": 0.1,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 109222.4,
+          "llmd_gaie": 174708.2,
+          "kserve": 240149.98,
+          "ray_serve_llm": 193260.0,
+          "nvidia_dynamo": 277434.85,
+          "vendor_managed": 350082.91
+        }
+      },
+      {
+        "exit_probability": 0.5,
+        "silicon_discount_yr2_3": 0.2,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 112294.4,
+          "llmd_gaie": 182081.0,
+          "kserve": 249365.98,
+          "ray_serve_llm": 204319.2,
+          "nvidia_dynamo": 329658.85,
+          "vendor_managed": 408450.91
+        }
+      },
+      {
+        "exit_probability": 1.0,
+        "silicon_discount_yr2_3": 0.0,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 108924.58,
+          "llmd_gaie": 172062.14,
+          "kserve": 238518.05,
+          "ray_serve_llm": 191058.86,
+          "nvidia_dynamo": 235116.71,
+          "vendor_managed": 312716.37
+        }
+      },
+      {
+        "exit_probability": 1.0,
+        "silicon_discount_yr2_3": 0.1,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 111996.58,
+          "llmd_gaie": 179434.94,
+          "kserve": 247734.05,
+          "ray_serve_llm": 202118.06,
+          "nvidia_dynamo": 287340.71,
+          "vendor_managed": 371084.37
+        }
+      },
+      {
+        "exit_probability": 1.0,
+        "silicon_discount_yr2_3": 0.2,
+        "cheapest_control_plane": "raw_k8s_lws",
+        "costs_3yr_usd": {
+          "raw_k8s_lws": 115068.58,
+          "llmd_gaie": 186807.74,
+          "kserve": 256950.05,
+          "ray_serve_llm": 213177.26,
+          "nvidia_dynamo": 339564.71,
+          "vendor_managed": 429452.37
+        }
+      }
+    ]
+  },
+  "worked_problem_checks": {
+    "saffron_llmd_vs_nim_3yr_saving_usd": 364401.61,
+    "saffron_llmd_vs_dynamo_3yr_saving_usd": 142645.23,
+    "saffron_llmd_exit_days": 15.5,
+    "saffron_nim_exit_days": 55.0,
+    "aldermoor_raw_lws_exit_days": 10.33
+  }
+}

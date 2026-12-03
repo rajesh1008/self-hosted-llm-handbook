@@ -1,0 +1,2224 @@
+{
+  "unit": 80,
+  "consolidated_chapter": "20.3-20.4",
+  "expansion": "E5.13",
+  "lab_id": "Lab N",
+  "execution_tier": "T0_CPU",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "part_a_providers": {
+    "saffron_base_8gpu": [
+      {
+        "provider_id": "bare_talos",
+        "display_name": "Bare Metal: Talos Linux (Immutable API-Driven K8s)",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_talos",
+          "display_name": "Bare Metal: Talos Linux (Immutable API-Driven K8s)",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 440.0,
+          "network_egress_monthly_usd": 20.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 2404.65,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 13925.76,
+          "total_36m_usd": 501327.4,
+          "effective_usd_per_gpu_hour": 2.3845,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "bare_talos",
+          "display_name": "Bare Metal: Talos Linux (Immutable API-Driven K8s)",
+          "manifest_portability_index": 0.8868,
+          "provider_coupled_fraction": 0.1132,
+          "exit_migration_eng_days": 5.0,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ],
+          "coupled_layers": []
+        }
+      },
+      {
+        "provider_id": "bare_rke2",
+        "display_name": "Bare Metal: SUSE RKE2 (FIPS-140-3 Hardened)",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_rke2",
+          "display_name": "Bare Metal: SUSE RKE2 (FIPS-140-3 Hardened)",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 440.0,
+          "network_egress_monthly_usd": 20.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 2970.45,
+          "licence_monthly_usd": 180.0,
+          "total_monthly_usd": 14671.56,
+          "total_36m_usd": 528176.2,
+          "effective_usd_per_gpu_hour": 2.5123,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "bare_rke2",
+          "display_name": "Bare Metal: SUSE RKE2 (FIPS-140-3 Hardened)",
+          "manifest_portability_index": 0.872,
+          "provider_coupled_fraction": 0.128,
+          "exit_migration_eng_days": 5.5,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "iam_secrets_identity"
+          ],
+          "coupled_layers": [
+            "autoscaling_nodepool",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "bare_openshift",
+        "display_name": "Bare Metal: Red Hat OpenShift Platform Plus",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_openshift",
+          "display_name": "Bare Metal: Red Hat OpenShift Platform Plus",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 440.0,
+          "network_egress_monthly_usd": 20.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 2687.55,
+          "licence_monthly_usd": 650.0,
+          "total_monthly_usd": 14858.66,
+          "total_36m_usd": 534911.8,
+          "effective_usd_per_gpu_hour": 2.5443,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "bare_openshift",
+          "display_name": "Bare Metal: Red Hat OpenShift Platform Plus",
+          "manifest_portability_index": 0.7642,
+          "provider_coupled_fraction": 0.2358,
+          "exit_migration_eng_days": 9.5,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi"
+          ],
+          "coupled_layers": [
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "bare_kubeadm",
+        "display_name": "Bare Metal: Ubuntu/RHEL + kubeadm",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_kubeadm",
+          "display_name": "Bare Metal: Ubuntu/RHEL + kubeadm",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 440.0,
+          "network_egress_monthly_usd": 20.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 3819.15,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 15340.26,
+          "total_36m_usd": 552249.4,
+          "effective_usd_per_gpu_hour": 2.6268,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "bare_kubeadm",
+          "display_name": "Bare Metal: Ubuntu/RHEL + kubeadm",
+          "manifest_portability_index": 0.8804,
+          "provider_coupled_fraction": 0.1196,
+          "exit_migration_eng_days": 5.5,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity"
+          ],
+          "coupled_layers": [
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "lambda_k8s",
+        "display_name": "Lambda Managed K8s (1-Click / Private Cloud)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "lambda_k8s",
+          "display_name": "Lambda Managed K8s (1-Click / Private Cloud)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 14308.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 1400.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 1555.95,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 17263.95,
+          "total_36m_usd": 621502.2,
+          "effective_usd_per_gpu_hour": 2.9562,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "lambda_k8s",
+          "display_name": "Lambda Managed K8s (1-Click / Private Cloud)",
+          "manifest_portability_index": 0.7788,
+          "provider_coupled_fraction": 0.2212,
+          "exit_migration_eng_days": 6.5,
+          "quota_lead_days": 2,
+          "total_exit_working_days": 6.9,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "nebius_mk8s",
+        "display_name": "Nebius Managed Kubernetes (EU Sovereign + IB NDR)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "nebius_mk8s",
+          "display_name": "Nebius Managed Kubernetes (EU Sovereign + IB NDR)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 14892.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 1500.0,
+          "network_egress_monthly_usd": 50.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 1131.6,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 17573.6,
+          "total_36m_usd": 632649.6,
+          "effective_usd_per_gpu_hour": 3.0092,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "nebius_mk8s",
+          "display_name": "Nebius Managed Kubernetes (EU Sovereign + IB NDR)",
+          "manifest_portability_index": 0.7445,
+          "provider_coupled_fraction": 0.2555,
+          "exit_migration_eng_days": 7.0,
+          "quota_lead_days": 3,
+          "total_exit_working_days": 7.2,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "crusoe_cmk",
+        "display_name": "Crusoe Managed Kubernetes (Clean-Energy IB NDR)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "crusoe_cmk",
+          "display_name": "Crusoe Managed Kubernetes (Clean-Energy IB NDR)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 15184.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 1500.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 1273.05,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 17957.05,
+          "total_36m_usd": 646453.8,
+          "effective_usd_per_gpu_hour": 3.0748,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "crusoe_cmk",
+          "display_name": "Crusoe Managed Kubernetes (Clean-Energy IB NDR)",
+          "manifest_portability_index": 0.7485,
+          "provider_coupled_fraction": 0.2515,
+          "exit_migration_eng_days": 7.5,
+          "quota_lead_days": 4,
+          "total_exit_working_days": 7.5,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "coreweave_cks",
+        "display_name": "CoreWeave CKS (Bare-Metal K8s + InfiniBand NDR)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "coreweave_cks",
+          "display_name": "CoreWeave CKS (Bare-Metal K8s + InfiniBand NDR)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 15476.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 1600.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 990.15,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 18066.15,
+          "total_36m_usd": 650381.4,
+          "effective_usd_per_gpu_hour": 3.0935,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "coreweave_cks",
+          "display_name": "CoreWeave CKS (Bare-Metal K8s + InfiniBand NDR)",
+          "manifest_portability_index": 0.7521,
+          "provider_coupled_fraction": 0.2479,
+          "exit_migration_eng_days": 7.5,
+          "quota_lead_days": 3,
+          "total_exit_working_days": 7.5,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "gcp_gke",
+        "display_name": "Google GKE (A3 Mega/Ultra + GPUDirect-RDMA)",
+        "tier": "hyperscaler",
+        "tco": {
+          "provider_id": "gcp_gke",
+          "display_name": "Google GKE (A3 Mega/Ultra + GPUDirect-RDMA)",
+          "tier": "hyperscaler",
+          "compute_monthly_usd": 25988.0,
+          "control_plane_monthly_usd": 74.4,
+          "storage_monthly_usd": 2600.0,
+          "network_egress_monthly_usd": 425.0,
+          "inter_az_monthly_usd": 150.0,
+          "ops_labour_monthly_usd": 1131.6,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 30369.0,
+          "total_36m_usd": 1093284.0,
+          "effective_usd_per_gpu_hour": 5.2002,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "gcp_gke",
+          "display_name": "Google GKE (A3 Mega/Ultra + GPUDirect-RDMA)",
+          "manifest_portability_index": 0.6424,
+          "provider_coupled_fraction": 0.3576,
+          "exit_migration_eng_days": 12.5,
+          "quota_lead_days": 10,
+          "total_exit_working_days": 13.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "aws_eks",
+        "display_name": "AWS EKS (p5/p5e + EFAv3)",
+        "tier": "hyperscaler",
+        "tco": {
+          "provider_id": "aws_eks",
+          "display_name": "AWS EKS (p5/p5e + EFAv3)",
+          "tier": "hyperscaler",
+          "compute_monthly_usd": 27156.0,
+          "control_plane_monthly_usd": 73.0,
+          "storage_monthly_usd": 2900.0,
+          "network_egress_monthly_usd": 450.0,
+          "inter_az_monthly_usd": 300.0,
+          "ops_labour_monthly_usd": 1273.05,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 32152.05,
+          "total_36m_usd": 1157473.8,
+          "effective_usd_per_gpu_hour": 5.5055,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "aws_eks",
+          "display_name": "AWS EKS (p5/p5e + EFAv3)",
+          "manifest_portability_index": 0.609,
+          "provider_coupled_fraction": 0.391,
+          "exit_migration_eng_days": 14.0,
+          "quota_lead_days": 12,
+          "total_exit_working_days": 15.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "azure_aks",
+        "display_name": "Azure AKS (ND H100/H200 v5 + InfiniBand NDR)",
+        "tier": "hyperscaler",
+        "tco": {
+          "provider_id": "azure_aks",
+          "display_name": "Azure AKS (ND H100/H200 v5 + InfiniBand NDR)",
+          "tier": "hyperscaler",
+          "compute_monthly_usd": 27740.0,
+          "control_plane_monthly_usd": 73.0,
+          "storage_monthly_usd": 3000.0,
+          "network_egress_monthly_usd": 435.0,
+          "inter_az_monthly_usd": 300.0,
+          "ops_labour_monthly_usd": 1414.5,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 32962.5,
+          "total_36m_usd": 1186650.0,
+          "effective_usd_per_gpu_hour": 5.6443,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "azure_aks",
+          "display_name": "Azure AKS (ND H100/H200 v5 + InfiniBand NDR)",
+          "manifest_portability_index": 0.6115,
+          "provider_coupled_fraction": 0.3885,
+          "exit_migration_eng_days": 14.5,
+          "quota_lead_days": 14,
+          "total_exit_working_days": 17.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      }
+    ],
+    "saffron_eu_adr0002_8gpu": [
+      {
+        "provider_id": "nebius_mk8s",
+        "display_name": "Nebius Managed Kubernetes (EU Sovereign + IB NDR)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "nebius_mk8s",
+          "display_name": "Nebius Managed Kubernetes (EU Sovereign + IB NDR)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 14892.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 1500.0,
+          "network_egress_monthly_usd": 50.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 1131.6,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 17573.6,
+          "total_36m_usd": 632649.6,
+          "effective_usd_per_gpu_hour": 3.0092,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "nebius_mk8s",
+          "display_name": "Nebius Managed Kubernetes (EU Sovereign + IB NDR)",
+          "manifest_portability_index": 0.7445,
+          "provider_coupled_fraction": 0.2555,
+          "exit_migration_eng_days": 7.0,
+          "quota_lead_days": 3,
+          "total_exit_working_days": 7.2,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "bare_talos",
+        "display_name": "Bare Metal: Talos Linux (Immutable API-Driven K8s)",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_talos",
+          "display_name": "Bare Metal: Talos Linux (Immutable API-Driven K8s)",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 440.0,
+          "network_egress_monthly_usd": 20.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 2404.65,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 13925.76,
+          "total_36m_usd": 501327.4,
+          "effective_usd_per_gpu_hour": 2.3845,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "exit_days>30"
+          ]
+        },
+        "portability": {
+          "provider_id": "bare_talos",
+          "display_name": "Bare Metal: Talos Linux (Immutable API-Driven K8s)",
+          "manifest_portability_index": 0.8868,
+          "provider_coupled_fraction": 0.1132,
+          "exit_migration_eng_days": 5.0,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ],
+          "coupled_layers": []
+        }
+      },
+      {
+        "provider_id": "bare_rke2",
+        "display_name": "Bare Metal: SUSE RKE2 (FIPS-140-3 Hardened)",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_rke2",
+          "display_name": "Bare Metal: SUSE RKE2 (FIPS-140-3 Hardened)",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 440.0,
+          "network_egress_monthly_usd": 20.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 2970.45,
+          "licence_monthly_usd": 180.0,
+          "total_monthly_usd": 14671.56,
+          "total_36m_usd": 528176.2,
+          "effective_usd_per_gpu_hour": 2.5123,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "exit_days>30"
+          ]
+        },
+        "portability": {
+          "provider_id": "bare_rke2",
+          "display_name": "Bare Metal: SUSE RKE2 (FIPS-140-3 Hardened)",
+          "manifest_portability_index": 0.872,
+          "provider_coupled_fraction": 0.128,
+          "exit_migration_eng_days": 5.5,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "iam_secrets_identity"
+          ],
+          "coupled_layers": [
+            "autoscaling_nodepool",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "bare_openshift",
+        "display_name": "Bare Metal: Red Hat OpenShift Platform Plus",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_openshift",
+          "display_name": "Bare Metal: Red Hat OpenShift Platform Plus",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 440.0,
+          "network_egress_monthly_usd": 20.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 2687.55,
+          "licence_monthly_usd": 650.0,
+          "total_monthly_usd": 14858.66,
+          "total_36m_usd": 534911.8,
+          "effective_usd_per_gpu_hour": 2.5443,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "exit_days>30"
+          ]
+        },
+        "portability": {
+          "provider_id": "bare_openshift",
+          "display_name": "Bare Metal: Red Hat OpenShift Platform Plus",
+          "manifest_portability_index": 0.7642,
+          "provider_coupled_fraction": 0.2358,
+          "exit_migration_eng_days": 9.5,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi"
+          ],
+          "coupled_layers": [
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "bare_kubeadm",
+        "display_name": "Bare Metal: Ubuntu/RHEL + kubeadm",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_kubeadm",
+          "display_name": "Bare Metal: Ubuntu/RHEL + kubeadm",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 440.0,
+          "network_egress_monthly_usd": 20.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 3819.15,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 15340.26,
+          "total_36m_usd": 552249.4,
+          "effective_usd_per_gpu_hour": 2.6268,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "exit_days>30"
+          ]
+        },
+        "portability": {
+          "provider_id": "bare_kubeadm",
+          "display_name": "Bare Metal: Ubuntu/RHEL + kubeadm",
+          "manifest_portability_index": 0.8804,
+          "provider_coupled_fraction": 0.1196,
+          "exit_migration_eng_days": 5.5,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity"
+          ],
+          "coupled_layers": [
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "lambda_k8s",
+        "display_name": "Lambda Managed K8s (1-Click / Private Cloud)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "lambda_k8s",
+          "display_name": "Lambda Managed K8s (1-Click / Private Cloud)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 14308.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 1400.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 1555.95,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 17263.95,
+          "total_36m_usd": 621502.2,
+          "effective_usd_per_gpu_hour": 2.9562,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach"
+          ]
+        },
+        "portability": {
+          "provider_id": "lambda_k8s",
+          "display_name": "Lambda Managed K8s (1-Click / Private Cloud)",
+          "manifest_portability_index": 0.7788,
+          "provider_coupled_fraction": 0.2212,
+          "exit_migration_eng_days": 6.5,
+          "quota_lead_days": 2,
+          "total_exit_working_days": 6.9,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "crusoe_cmk",
+        "display_name": "Crusoe Managed Kubernetes (Clean-Energy IB NDR)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "crusoe_cmk",
+          "display_name": "Crusoe Managed Kubernetes (Clean-Energy IB NDR)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 15184.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 1500.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 1273.05,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 17957.05,
+          "total_36m_usd": 646453.8,
+          "effective_usd_per_gpu_hour": 3.0748,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach"
+          ]
+        },
+        "portability": {
+          "provider_id": "crusoe_cmk",
+          "display_name": "Crusoe Managed Kubernetes (Clean-Energy IB NDR)",
+          "manifest_portability_index": 0.7485,
+          "provider_coupled_fraction": 0.2515,
+          "exit_migration_eng_days": 7.5,
+          "quota_lead_days": 4,
+          "total_exit_working_days": 7.5,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "coreweave_cks",
+        "display_name": "CoreWeave CKS (Bare-Metal K8s + InfiniBand NDR)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "coreweave_cks",
+          "display_name": "CoreWeave CKS (Bare-Metal K8s + InfiniBand NDR)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 15476.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 1600.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 990.15,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 18066.15,
+          "total_36m_usd": 650381.4,
+          "effective_usd_per_gpu_hour": 3.0935,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach"
+          ]
+        },
+        "portability": {
+          "provider_id": "coreweave_cks",
+          "display_name": "CoreWeave CKS (Bare-Metal K8s + InfiniBand NDR)",
+          "manifest_portability_index": 0.7521,
+          "provider_coupled_fraction": 0.2479,
+          "exit_migration_eng_days": 7.5,
+          "quota_lead_days": 3,
+          "total_exit_working_days": 7.5,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "gcp_gke",
+        "display_name": "Google GKE (A3 Mega/Ultra + GPUDirect-RDMA)",
+        "tier": "hyperscaler",
+        "tco": {
+          "provider_id": "gcp_gke",
+          "display_name": "Google GKE (A3 Mega/Ultra + GPUDirect-RDMA)",
+          "tier": "hyperscaler",
+          "compute_monthly_usd": 25988.0,
+          "control_plane_monthly_usd": 74.4,
+          "storage_monthly_usd": 2600.0,
+          "network_egress_monthly_usd": 425.0,
+          "inter_az_monthly_usd": 150.0,
+          "ops_labour_monthly_usd": 1131.6,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 30369.0,
+          "total_36m_usd": 1093284.0,
+          "effective_usd_per_gpu_hour": 5.2002,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach"
+          ]
+        },
+        "portability": {
+          "provider_id": "gcp_gke",
+          "display_name": "Google GKE (A3 Mega/Ultra + GPUDirect-RDMA)",
+          "manifest_portability_index": 0.6424,
+          "provider_coupled_fraction": 0.3576,
+          "exit_migration_eng_days": 12.5,
+          "quota_lead_days": 10,
+          "total_exit_working_days": 13.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "aws_eks",
+        "display_name": "AWS EKS (p5/p5e + EFAv3)",
+        "tier": "hyperscaler",
+        "tco": {
+          "provider_id": "aws_eks",
+          "display_name": "AWS EKS (p5/p5e + EFAv3)",
+          "tier": "hyperscaler",
+          "compute_monthly_usd": 27156.0,
+          "control_plane_monthly_usd": 73.0,
+          "storage_monthly_usd": 2900.0,
+          "network_egress_monthly_usd": 450.0,
+          "inter_az_monthly_usd": 300.0,
+          "ops_labour_monthly_usd": 1273.05,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 32152.05,
+          "total_36m_usd": 1157473.8,
+          "effective_usd_per_gpu_hour": 5.5055,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach"
+          ]
+        },
+        "portability": {
+          "provider_id": "aws_eks",
+          "display_name": "AWS EKS (p5/p5e + EFAv3)",
+          "manifest_portability_index": 0.609,
+          "provider_coupled_fraction": 0.391,
+          "exit_migration_eng_days": 14.0,
+          "quota_lead_days": 12,
+          "total_exit_working_days": 15.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "azure_aks",
+        "display_name": "Azure AKS (ND H100/H200 v5 + InfiniBand NDR)",
+        "tier": "hyperscaler",
+        "tco": {
+          "provider_id": "azure_aks",
+          "display_name": "Azure AKS (ND H100/H200 v5 + InfiniBand NDR)",
+          "tier": "hyperscaler",
+          "compute_monthly_usd": 27740.0,
+          "control_plane_monthly_usd": 73.0,
+          "storage_monthly_usd": 3000.0,
+          "network_egress_monthly_usd": 435.0,
+          "inter_az_monthly_usd": 300.0,
+          "ops_labour_monthly_usd": 1414.5,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 32962.5,
+          "total_36m_usd": 1186650.0,
+          "effective_usd_per_gpu_hour": 5.6443,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach"
+          ]
+        },
+        "portability": {
+          "provider_id": "azure_aks",
+          "display_name": "Azure AKS (ND H100/H200 v5 + InfiniBand NDR)",
+          "manifest_portability_index": 0.6115,
+          "provider_coupled_fraction": 0.3885,
+          "exit_migration_eng_days": 14.5,
+          "quota_lead_days": 14,
+          "total_exit_working_days": 17.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      }
+    ],
+    "aldermoor_airgap_8gpu": [
+      {
+        "provider_id": "bare_talos",
+        "display_name": "Bare Metal: Talos Linux (Immutable API-Driven K8s)",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_talos",
+          "display_name": "Bare Metal: Talos Linux (Immutable API-Driven K8s)",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 880.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 8075.0,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 20016.11,
+          "total_36m_usd": 720580.0,
+          "effective_usd_per_gpu_hour": 3.4274,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "bare_talos",
+          "display_name": "Bare Metal: Talos Linux (Immutable API-Driven K8s)",
+          "manifest_portability_index": 0.8868,
+          "provider_coupled_fraction": 0.1132,
+          "exit_migration_eng_days": 5.0,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ],
+          "coupled_layers": []
+        }
+      },
+      {
+        "provider_id": "bare_openshift",
+        "display_name": "Bare Metal: Red Hat OpenShift Platform Plus",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_openshift",
+          "display_name": "Bare Metal: Red Hat OpenShift Platform Plus",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 880.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 9025.0,
+          "licence_monthly_usd": 650.0,
+          "total_monthly_usd": 21616.11,
+          "total_36m_usd": 778180.0,
+          "effective_usd_per_gpu_hour": 3.7014,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "bare_openshift",
+          "display_name": "Bare Metal: Red Hat OpenShift Platform Plus",
+          "manifest_portability_index": 0.7642,
+          "provider_coupled_fraction": 0.2358,
+          "exit_migration_eng_days": 9.5,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi"
+          ],
+          "coupled_layers": [
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "bare_rke2",
+        "display_name": "Bare Metal: SUSE RKE2 (FIPS-140-3 Hardened)",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_rke2",
+          "display_name": "Bare Metal: SUSE RKE2 (FIPS-140-3 Hardened)",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 880.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 9975.0,
+          "licence_monthly_usd": 180.0,
+          "total_monthly_usd": 22096.11,
+          "total_36m_usd": 795460.0,
+          "effective_usd_per_gpu_hour": 3.7836,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "bare_rke2",
+          "display_name": "Bare Metal: SUSE RKE2 (FIPS-140-3 Hardened)",
+          "manifest_portability_index": 0.872,
+          "provider_coupled_fraction": 0.128,
+          "exit_migration_eng_days": 5.5,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "iam_secrets_identity"
+          ],
+          "coupled_layers": [
+            "autoscaling_nodepool",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "bare_kubeadm",
+        "display_name": "Bare Metal: Ubuntu/RHEL + kubeadm",
+        "tier": "bare_metal",
+        "tco": {
+          "provider_id": "bare_kubeadm",
+          "display_name": "Bare Metal: Ubuntu/RHEL + kubeadm",
+          "tier": "bare_metal",
+          "compute_monthly_usd": 11061.11,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 880.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 12825.0,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 24766.11,
+          "total_36m_usd": 891580.0,
+          "effective_usd_per_gpu_hour": 4.2408,
+          "passes_policy_gates": true,
+          "failed_gates": []
+        },
+        "portability": {
+          "provider_id": "bare_kubeadm",
+          "display_name": "Bare Metal: Ubuntu/RHEL + kubeadm",
+          "manifest_portability_index": 0.8804,
+          "provider_coupled_fraction": 0.1196,
+          "exit_migration_eng_days": 5.5,
+          "quota_lead_days": 45,
+          "total_exit_working_days": 48.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity"
+          ],
+          "coupled_layers": [
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "nebius_mk8s",
+        "display_name": "Nebius Managed Kubernetes (EU Sovereign + IB NDR)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "nebius_mk8s",
+          "display_name": "Nebius Managed Kubernetes (EU Sovereign + IB NDR)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 14892.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 3000.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 3800.0,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 21692.0,
+          "total_36m_usd": 780912.0,
+          "effective_usd_per_gpu_hour": 3.7144,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "air_gap_capable",
+            "osi_only_control_plane"
+          ]
+        },
+        "portability": {
+          "provider_id": "nebius_mk8s",
+          "display_name": "Nebius Managed Kubernetes (EU Sovereign + IB NDR)",
+          "manifest_portability_index": 0.7445,
+          "provider_coupled_fraction": 0.2555,
+          "exit_migration_eng_days": 7.0,
+          "quota_lead_days": 3,
+          "total_exit_working_days": 7.2,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "coreweave_cks",
+        "display_name": "CoreWeave CKS (Bare-Metal K8s + InfiniBand NDR)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "coreweave_cks",
+          "display_name": "CoreWeave CKS (Bare-Metal K8s + InfiniBand NDR)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 15476.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 3200.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 3325.0,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 22001.0,
+          "total_36m_usd": 792036.0,
+          "effective_usd_per_gpu_hour": 3.7673,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach",
+            "air_gap_capable",
+            "osi_only_control_plane"
+          ]
+        },
+        "portability": {
+          "provider_id": "coreweave_cks",
+          "display_name": "CoreWeave CKS (Bare-Metal K8s + InfiniBand NDR)",
+          "manifest_portability_index": 0.7521,
+          "provider_coupled_fraction": 0.2479,
+          "exit_migration_eng_days": 7.5,
+          "quota_lead_days": 3,
+          "total_exit_working_days": 7.5,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "lambda_k8s",
+        "display_name": "Lambda Managed K8s (1-Click / Private Cloud)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "lambda_k8s",
+          "display_name": "Lambda Managed K8s (1-Click / Private Cloud)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 14308.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 2800.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 5225.0,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 22333.0,
+          "total_36m_usd": 803988.0,
+          "effective_usd_per_gpu_hour": 3.8241,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach",
+            "air_gap_capable"
+          ]
+        },
+        "portability": {
+          "provider_id": "lambda_k8s",
+          "display_name": "Lambda Managed K8s (1-Click / Private Cloud)",
+          "manifest_portability_index": 0.7788,
+          "provider_coupled_fraction": 0.2212,
+          "exit_migration_eng_days": 6.5,
+          "quota_lead_days": 2,
+          "total_exit_working_days": 6.9,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "crusoe_cmk",
+        "display_name": "Crusoe Managed Kubernetes (Clean-Energy IB NDR)",
+        "tier": "neocloud",
+        "tco": {
+          "provider_id": "crusoe_cmk",
+          "display_name": "Crusoe Managed Kubernetes (Clean-Energy IB NDR)",
+          "tier": "neocloud",
+          "compute_monthly_usd": 15184.0,
+          "control_plane_monthly_usd": 0.0,
+          "storage_monthly_usd": 3000.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 4275.0,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 22459.0,
+          "total_36m_usd": 808524.0,
+          "effective_usd_per_gpu_hour": 3.8457,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach",
+            "air_gap_capable",
+            "osi_only_control_plane"
+          ]
+        },
+        "portability": {
+          "provider_id": "crusoe_cmk",
+          "display_name": "Crusoe Managed Kubernetes (Clean-Energy IB NDR)",
+          "manifest_portability_index": 0.7485,
+          "provider_coupled_fraction": 0.2515,
+          "exit_migration_eng_days": 7.5,
+          "quota_lead_days": 4,
+          "total_exit_working_days": 7.5,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra",
+            "ingress_gateway"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "gcp_gke",
+        "display_name": "Google GKE (A3 Mega/Ultra + GPUDirect-RDMA)",
+        "tier": "hyperscaler",
+        "tco": {
+          "provider_id": "gcp_gke",
+          "display_name": "Google GKE (A3 Mega/Ultra + GPUDirect-RDMA)",
+          "tier": "hyperscaler",
+          "compute_monthly_usd": 25988.0,
+          "control_plane_monthly_usd": 74.4,
+          "storage_monthly_usd": 5200.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 3800.0,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 35062.4,
+          "total_36m_usd": 1262246.4,
+          "effective_usd_per_gpu_hour": 6.0038,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach",
+            "air_gap_capable",
+            "osi_only_control_plane"
+          ]
+        },
+        "portability": {
+          "provider_id": "gcp_gke",
+          "display_name": "Google GKE (A3 Mega/Ultra + GPUDirect-RDMA)",
+          "manifest_portability_index": 0.6424,
+          "provider_coupled_fraction": 0.3576,
+          "exit_migration_eng_days": 12.5,
+          "quota_lead_days": 10,
+          "total_exit_working_days": 13.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "aws_eks",
+        "display_name": "AWS EKS (p5/p5e + EFAv3)",
+        "tier": "hyperscaler",
+        "tco": {
+          "provider_id": "aws_eks",
+          "display_name": "AWS EKS (p5/p5e + EFAv3)",
+          "tier": "hyperscaler",
+          "compute_monthly_usd": 27156.0,
+          "control_plane_monthly_usd": 73.0,
+          "storage_monthly_usd": 5800.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 4275.0,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 37304.0,
+          "total_36m_usd": 1342944.0,
+          "effective_usd_per_gpu_hour": 6.3877,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach",
+            "air_gap_capable",
+            "osi_only_control_plane"
+          ]
+        },
+        "portability": {
+          "provider_id": "aws_eks",
+          "display_name": "AWS EKS (p5/p5e + EFAv3)",
+          "manifest_portability_index": 0.609,
+          "provider_coupled_fraction": 0.391,
+          "exit_migration_eng_days": 14.0,
+          "quota_lead_days": 12,
+          "total_exit_working_days": 15.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      },
+      {
+        "provider_id": "azure_aks",
+        "display_name": "Azure AKS (ND H100/H200 v5 + InfiniBand NDR)",
+        "tier": "hyperscaler",
+        "tco": {
+          "provider_id": "azure_aks",
+          "display_name": "Azure AKS (ND H100/H200 v5 + InfiniBand NDR)",
+          "tier": "hyperscaler",
+          "compute_monthly_usd": 27740.0,
+          "control_plane_monthly_usd": 73.0,
+          "storage_monthly_usd": 6000.0,
+          "network_egress_monthly_usd": 0.0,
+          "inter_az_monthly_usd": 0.0,
+          "ops_labour_monthly_usd": 4750.0,
+          "licence_monthly_usd": 0.0,
+          "total_monthly_usd": 38563.0,
+          "total_36m_usd": 1388268.0,
+          "effective_usd_per_gpu_hour": 6.6033,
+          "passes_policy_gates": false,
+          "failed_gates": [
+            "eu_sovereign_no_us_reach",
+            "air_gap_capable",
+            "osi_only_control_plane"
+          ]
+        },
+        "portability": {
+          "provider_id": "azure_aks",
+          "display_name": "Azure AKS (ND H100/H200 v5 + InfiniBand NDR)",
+          "manifest_portability_index": 0.6115,
+          "provider_coupled_fraction": 0.3885,
+          "exit_migration_eng_days": 14.5,
+          "quota_lead_days": 14,
+          "total_exit_working_days": 17.0,
+          "portable_layers": [
+            "workload_manifests",
+            "gpu_scheduling_dra"
+          ],
+          "coupled_layers": [
+            "network_cni_rdma",
+            "storage_csi",
+            "ingress_gateway",
+            "autoscaling_nodepool",
+            "iam_secrets_identity",
+            "bootstrap_iac_layer"
+          ]
+        }
+      }
+    ],
+    "utilisation_sweep_8gpu": [
+      {
+        "utilisation_pct": 20,
+        "hours_per_month": 146.0,
+        "aws_eks_ondemand": 13031.89,
+        "aws_eks_reserved": 32152.05,
+        "nebius_ondemand": 6652.8,
+        "nebius_reserved": 17573.6,
+        "bare_talos": 13925.76
+      },
+      {
+        "utilisation_pct": 40,
+        "hours_per_month": 292.0,
+        "aws_eks_ondemand": 21067.73,
+        "aws_eks_reserved": 32152.05,
+        "nebius_ondemand": 10624.0,
+        "nebius_reserved": 17573.6,
+        "bare_talos": 13925.76
+      },
+      {
+        "utilisation_pct": 60,
+        "hours_per_month": 438.0,
+        "aws_eks_ondemand": 29103.57,
+        "aws_eks_reserved": 32152.05,
+        "nebius_ondemand": 14595.2,
+        "nebius_reserved": 17573.6,
+        "bare_talos": 13925.76
+      },
+      {
+        "utilisation_pct": 80,
+        "hours_per_month": 584.0,
+        "aws_eks_ondemand": 37139.41,
+        "aws_eks_reserved": 32152.05,
+        "nebius_ondemand": 18566.4,
+        "nebius_reserved": 17573.6,
+        "bare_talos": 13925.76
+      },
+      {
+        "utilisation_pct": 100,
+        "hours_per_month": 730.0,
+        "aws_eks_ondemand": 45175.25,
+        "aws_eks_reserved": 32152.05,
+        "nebius_ondemand": 22537.6,
+        "nebius_reserved": 17573.6,
+        "bare_talos": 13925.76
+      }
+    ]
+  },
+  "part_b_iac_linter": {
+    "insecure_monolith": {
+      "passed": false,
+      "files_scanned": 1,
+      "finding_counts": {
+        "CRITICAL": 4,
+        "HIGH": 7,
+        "MEDIUM": 2,
+        "LOW": 0
+      },
+      "total_findings": 13,
+      "findings": [
+        {
+          "rule_id": "IAC-004",
+          "severity": "CRITICAL",
+          "file_path": "monolith/main.tf",
+          "line": 63,
+          "message": "Potential hardcoded secret detected (Hugging Face Token).",
+          "remediation": "Remove literal credential from HCL; inject via KMS/ESO/Vault or OIDC workload identity."
+        },
+        {
+          "rule_id": "IAC-001",
+          "severity": "CRITICAL",
+          "file_path": "monolith/main.tf",
+          "line": 3,
+          "message": "Local state backend (\"local\") is forbidden for shared or production clusters.",
+          "remediation": "Migrate state to encrypted S3/GCS/Azure Blob or OpenTofu client-side state encryption."
+        },
+        {
+          "rule_id": "IAC-003",
+          "severity": "HIGH",
+          "file_path": "monolith/main.tf",
+          "line": 2,
+          "message": "Missing required_version constraint in terraform{} block.",
+          "remediation": "Pin OpenTofu/Terraform version with pessimistic constraint, e.g. required_version = \"~> 1.9.0\"."
+        },
+        {
+          "rule_id": "IAC-003",
+          "severity": "HIGH",
+          "file_path": "monolith/main.tf",
+          "line": 9,
+          "message": "Unbounded provider version constraint \">= 5.0\".",
+          "remediation": "Use pessimistic constraint (e.g. \"~> 5.80\") or explicit upper bound to prevent silent breaking upgrades."
+        },
+        {
+          "rule_id": "IAC-005",
+          "severity": "HIGH",
+          "file_path": "monolith/main.tf",
+          "line": 14,
+          "message": "Monolithic state detected spanning 3 layers: ['L1_network', 'L2_cluster', 'L5_inference_workloads'].",
+          "remediation": "Split root modules into isolated state layers (L1_network -> L2_cluster -> L3_gpu_nodepools -> L4_platform_addons -> L5_inference_workloads)."
+        },
+        {
+          "rule_id": "IAC-006",
+          "severity": "CRITICAL",
+          "file_path": "monolith/main.tf",
+          "line": 29,
+          "message": "Kubernetes API endpoint is publicly accessible from 0.0.0.0/0.",
+          "remediation": "Set endpoint_public_access = false and endpoint_private_access = true (access via VPN/bastion/Tailscale/Zero-Trust)."
+        },
+        {
+          "rule_id": "IAC-007",
+          "severity": "CRITICAL",
+          "file_path": "monolith/main.tf",
+          "line": 24,
+          "message": "Cluster resource aws_eks_cluster lacks KMS envelope encryption for etcd secrets.",
+          "remediation": "Enable encryption_config / database_encryption backed by a customer-managed KMS key."
+        },
+        {
+          "rule_id": "IAC-008",
+          "severity": "HIGH",
+          "file_path": "monolith/main.tf",
+          "line": 39,
+          "message": "Mutable provisioner \"remote-exec\" causes configuration drift across GPU nodes.",
+          "remediation": "Bake CUDA drivers, containerd, and kubelet into immutable golden images (Packer/ImageBuilder/Talos)."
+        },
+        {
+          "rule_id": "IAC-008",
+          "severity": "HIGH",
+          "file_path": "monolith/main.tf",
+          "line": 38,
+          "message": "Unpinned mutable image tag \"ami-ubuntu-gpu-latest\".",
+          "remediation": "Pin immutable image digest or versioned AMI ID built by CI."
+        },
+        {
+          "rule_id": "IAC-009",
+          "severity": "HIGH",
+          "file_path": "monolith/main.tf",
+          "line": 21,
+          "message": "Public IP auto-assignment (map_public_ip_on_launch = true) forbidden on inference/GPU subnets.",
+          "remediation": "Deploy GPU nodes in private subnets with NAT/VPC endpoints or air-gap mirror routing."
+        },
+        {
+          "rule_id": "IAC-010",
+          "severity": "MEDIUM",
+          "file_path": "monolith/main.tf",
+          "line": 36,
+          "message": "Compute launch template does not enforce IMDSv2 (http_tokens = \"required\").",
+          "remediation": "Add metadata_options { http_tokens = \"required\"; http_put_response_hop_limit = 1 }."
+        },
+        {
+          "rule_id": "IAC-011",
+          "severity": "HIGH",
+          "file_path": "monolith/main.tf",
+          "line": 46,
+          "message": "Ingress rule exposes sensitive port 8000 to 0.0.0.0/0.",
+          "remediation": "Restrict ingress CIDRs to private VPC/gateway security groups; terminate TLS at gateway."
+        },
+        {
+          "rule_id": "IAC-012",
+          "severity": "MEDIUM",
+          "file_path": "monolith/main.tf",
+          "line": 31,
+          "message": "Resource tags missing mandatory keys: ['cost_centre', 'data_classification', 'owner'].",
+          "remediation": "Include all mandatory FinOps/governance tags: ['cost_centre', 'data_classification', 'environment', 'owner']."
+        }
+      ]
+    },
+    "hardened_layered": {
+      "passed": true,
+      "files_scanned": 3,
+      "finding_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0
+      },
+      "total_findings": 0,
+      "findings": []
+    },
+    "canonical_dag": {
+      "valid": true,
+      "ordered_layers": [
+        "L1_network",
+        "L2_cluster",
+        "L3_gpu_nodepools",
+        "L4_platform_addons",
+        "L5_inference_workloads"
+      ],
+      "cycles": [],
+      "reverse_edges": [],
+      "blast_radius_by_layer": {
+        "L1_network": 5,
+        "L2_cluster": 4,
+        "L3_gpu_nodepools": 3,
+        "L4_platform_addons": 2,
+        "L5_inference_workloads": 1
+      }
+    },
+    "broken_dag": {
+      "valid": false,
+      "ordered_layers": [],
+      "cycles": [
+        [
+          "L1_network",
+          "L4_platform_addons",
+          "L2_cluster",
+          "L1_network"
+        ]
+      ],
+      "reverse_edges": [
+        [
+          "L1_network",
+          "L4_platform_addons"
+        ]
+      ],
+      "blast_radius_by_layer": {
+        "L1_network": 3,
+        "L2_cluster": 3,
+        "L4_platform_addons": 3
+      }
+    }
+  },
+  "part_c_security_drift": {
+    "mutable_drift_90d_sweep": [
+      {
+        "fleet_nodes": 1,
+        "daily_manual_touch_rate": 0.015,
+        "horizon_days": 90,
+        "prob_zero_drift_fleet": 0.25924,
+        "expected_drifted_nodes": 0.741,
+        "expected_drifted_fraction": 0.74076,
+        "mutable_node_mttr_min": 38.0,
+        "immutable_node_mttr_min": 4.5,
+        "mttr_speedup_ratio": 8.44
+      },
+      {
+        "fleet_nodes": 4,
+        "daily_manual_touch_rate": 0.015,
+        "horizon_days": 90,
+        "prob_zero_drift_fleet": 0.004517,
+        "expected_drifted_nodes": 2.963,
+        "expected_drifted_fraction": 0.74076,
+        "mutable_node_mttr_min": 38.0,
+        "immutable_node_mttr_min": 4.5,
+        "mttr_speedup_ratio": 8.44
+      },
+      {
+        "fleet_nodes": 8,
+        "daily_manual_touch_rate": 0.015,
+        "horizon_days": 90,
+        "prob_zero_drift_fleet": 2e-05,
+        "expected_drifted_nodes": 5.926,
+        "expected_drifted_fraction": 0.74076,
+        "mutable_node_mttr_min": 38.0,
+        "immutable_node_mttr_min": 4.5,
+        "mttr_speedup_ratio": 8.44
+      },
+      {
+        "fleet_nodes": 16,
+        "daily_manual_touch_rate": 0.015,
+        "horizon_days": 90,
+        "prob_zero_drift_fleet": 0.0,
+        "expected_drifted_nodes": 11.852,
+        "expected_drifted_fraction": 0.74076,
+        "mutable_node_mttr_min": 38.0,
+        "immutable_node_mttr_min": 4.5,
+        "mttr_speedup_ratio": 8.44
+      },
+      {
+        "fleet_nodes": 32,
+        "daily_manual_touch_rate": 0.015,
+        "horizon_days": 90,
+        "prob_zero_drift_fleet": 0.0,
+        "expected_drifted_nodes": 23.704,
+        "expected_drifted_fraction": 0.74076,
+        "mutable_node_mttr_min": 38.0,
+        "immutable_node_mttr_min": 4.5,
+        "mttr_speedup_ratio": 8.44
+      },
+      {
+        "fleet_nodes": 64,
+        "daily_manual_touch_rate": 0.015,
+        "horizon_days": 90,
+        "prob_zero_drift_fleet": 0.0,
+        "expected_drifted_nodes": 47.409,
+        "expected_drifted_fraction": 0.74076,
+        "mutable_node_mttr_min": 38.0,
+        "immutable_node_mttr_min": 4.5,
+        "mttr_speedup_ratio": 8.44
+      }
+    ],
+    "immutable_drift_90d_ref": {
+      "fleet_nodes": 16,
+      "daily_manual_touch_rate": 0.0,
+      "horizon_days": 90,
+      "prob_zero_drift_fleet": 1.0,
+      "expected_drifted_nodes": 0.0,
+      "expected_drifted_fraction": 0.0,
+      "mutable_node_mttr_min": 38.0,
+      "immutable_node_mttr_min": 4.5,
+      "mttr_speedup_ratio": 8.44
+    },
+    "cert_rotation_analyses": [
+      {
+        "scheme_name": "Static Manual Cert (365d, 10% renew)",
+        "cert_ttl_hours": 8760.0,
+        "renew_before_fraction": 0.9,
+        "ca_outage_hours": 4.0,
+        "renewal_window_hours": 876.0,
+        "safety_margin_hours": 872.0,
+        "survives_outage": true,
+        "max_compromise_exposure_hours": 8760.0
+      },
+      {
+        "scheme_name": "cert-manager Short Leaf (72h, 2/3 renew)",
+        "cert_ttl_hours": 72.0,
+        "renew_before_fraction": 0.6666666666666666,
+        "ca_outage_hours": 4.0,
+        "renewal_window_hours": 24.0,
+        "safety_margin_hours": 20.0,
+        "survives_outage": true,
+        "max_compromise_exposure_hours": 72.0
+      },
+      {
+        "scheme_name": "SPIFFE/SPIRE SVID (4h, 50% renew)",
+        "cert_ttl_hours": 4.0,
+        "renew_before_fraction": 0.5,
+        "ca_outage_hours": 4.0,
+        "renewal_window_hours": 2.0,
+        "safety_margin_hours": -2.0,
+        "survives_outage": false,
+        "max_compromise_exposure_hours": 4.0
+      },
+      {
+        "scheme_name": "SPIFFE/SPIRE SVID (24h, 50% renew)",
+        "cert_ttl_hours": 24.0,
+        "renew_before_fraction": 0.5,
+        "ca_outage_hours": 4.0,
+        "renewal_window_hours": 12.0,
+        "safety_margin_hours": 8.0,
+        "survives_outage": true,
+        "max_compromise_exposure_hours": 24.0
+      },
+      {
+        "scheme_name": "SPIFFE/SPIRE Ultra-Short (1h, 50% renew)",
+        "cert_ttl_hours": 1.0,
+        "renew_before_fraction": 0.5,
+        "ca_outage_hours": 4.0,
+        "renewal_window_hours": 0.5,
+        "safety_margin_hours": -3.5,
+        "survives_outage": false,
+        "max_compromise_exposure_hours": 1.0
+      }
+    ],
+    "readiness_reports": {
+      "saffron_v0_prototype": {
+        "cluster_name": "Saffron EU v0 (Prototype Monolith)",
+        "score_out_of_100": 0,
+        "grade": "BLOCKED",
+        "passed_controls": [],
+        "failed_controls": [
+          "etcd_kms_envelope_encryption",
+          "external_secrets_operator",
+          "short_lived_workload_identity",
+          "secret_lease_ttl_bounded",
+          "zero_secrets_in_git_and_env",
+          "split_horizon_private_dns",
+          "strict_internal_mtls",
+          "immutable_node_os"
+        ],
+        "blocking_gaps": [
+          "etcd_kms_envelope_encryption",
+          "zero_secrets_in_git_and_env",
+          "strict_internal_mtls"
+        ]
+      },
+      "saffron_v1_hardened": {
+        "cluster_name": "Saffron EU v1 (Nebius MK8s + OpenTofu 5-Layer)",
+        "score_out_of_100": 100,
+        "grade": "PRODUCTION_READY",
+        "passed_controls": [
+          "etcd_kms_envelope_encryption",
+          "external_secrets_operator",
+          "short_lived_workload_identity",
+          "secret_lease_ttl_bounded",
+          "zero_secrets_in_git_and_env",
+          "split_horizon_private_dns",
+          "strict_internal_mtls",
+          "immutable_node_os"
+        ],
+        "failed_controls": [],
+        "blocking_gaps": []
+      },
+      "aldermoor_airgap_talos": {
+        "cluster_name": "Aldermoor Leipzig Air-Gap (Talos + OpenBao + SPIRE)",
+        "score_out_of_100": 100,
+        "grade": "PRODUCTION_READY",
+        "passed_controls": [
+          "etcd_kms_envelope_encryption",
+          "external_secrets_operator",
+          "short_lived_workload_identity",
+          "secret_lease_ttl_bounded",
+          "zero_secrets_in_git_and_env",
+          "split_horizon_private_dns",
+          "strict_internal_mtls",
+          "immutable_node_os"
+        ],
+        "failed_controls": [],
+        "blocking_gaps": []
+      },
+      "nilgiri_single_box": {
+        "cluster_name": "Nilgiri Labs Minimalist Host (TLS + Local Encrypted Env)",
+        "score_out_of_100": 70,
+        "grade": "PILOT_ONLY",
+        "passed_controls": [
+          "etcd_kms_envelope_encryption",
+          "secret_lease_ttl_bounded",
+          "zero_secrets_in_git_and_env",
+          "split_horizon_private_dns",
+          "strict_internal_mtls",
+          "immutable_node_os"
+        ],
+        "failed_controls": [
+          "external_secrets_operator",
+          "short_lived_workload_identity"
+        ],
+        "blocking_gaps": []
+      }
+    }
+  },
+  "part_d_net_storage": {
+    "kv_transfer_gemma4_2_662gb": [
+      {
+        "fabric_id": "vpc_tcp_25g",
+        "payload_gb": 2.662,
+        "payload_gib": 2.4792,
+        "effective_gb_per_s": 2.25,
+        "effective_gib_per_s": 2.095,
+        "transfer_time_ms": 1183.196,
+        "rdma_enabled": false
+      },
+      {
+        "fabric_id": "vpc_tcp_100g",
+        "payload_gb": 2.662,
+        "payload_gib": 2.4792,
+        "effective_gb_per_s": 9.5,
+        "effective_gib_per_s": 8.848,
+        "transfer_time_ms": 280.266,
+        "rdma_enabled": false
+      },
+      {
+        "fabric_id": "aws_efav3_400g",
+        "payload_gb": 2.662,
+        "payload_gib": 2.4792,
+        "effective_gb_per_s": 42.0,
+        "effective_gib_per_s": 39.116,
+        "transfer_time_ms": 63.395,
+        "rdma_enabled": true
+      },
+      {
+        "fabric_id": "rocev2_400g",
+        "payload_gb": 2.662,
+        "payload_gib": 2.4792,
+        "effective_gb_per_s": 44.0,
+        "effective_gib_per_s": 40.978,
+        "transfer_time_ms": 60.507,
+        "rdma_enabled": true
+      },
+      {
+        "fabric_id": "ib_ndr_400g",
+        "payload_gb": 2.662,
+        "payload_gib": 2.4792,
+        "effective_gb_per_s": 46.0,
+        "effective_gib_per_s": 42.841,
+        "transfer_time_ms": 57.872,
+        "rdma_enabled": true
+      }
+    ],
+    "allreduce_tp8_80layers": {
+      "vpc_tcp_25g": {
+        "payload_mb_per_collective": 0.5243,
+        "ring_volume_mb_per_collective": 0.9175,
+        "total_ring_volume_mb": 146.8006,
+        "latency_component_ms": 190.4,
+        "bandwidth_component_ms": 65.2447,
+        "total_comm_ms": 255.6447
+      },
+      "vpc_tcp_100g": {
+        "payload_mb_per_collective": 0.5243,
+        "ring_volume_mb_per_collective": 0.9175,
+        "total_ring_volume_mb": 146.8006,
+        "latency_component_ms": 123.2,
+        "bandwidth_component_ms": 15.4527,
+        "total_comm_ms": 138.6527
+      },
+      "aws_efav3_400g": {
+        "payload_mb_per_collective": 0.5243,
+        "ring_volume_mb_per_collective": 0.9175,
+        "total_ring_volume_mb": 146.8006,
+        "latency_component_ms": 31.36,
+        "bandwidth_component_ms": 3.4953,
+        "total_comm_ms": 34.8553
+      },
+      "rocev2_400g": {
+        "payload_mb_per_collective": 0.5243,
+        "ring_volume_mb_per_collective": 0.9175,
+        "total_ring_volume_mb": 146.8006,
+        "latency_component_ms": 14.56,
+        "bandwidth_component_ms": 3.3364,
+        "total_comm_ms": 17.8964
+      },
+      "ib_ndr_400g": {
+        "payload_mb_per_collective": 0.5243,
+        "ring_volume_mb_per_collective": 0.9175,
+        "total_ring_volume_mb": 146.8006,
+        "latency_component_ms": 6.272,
+        "bandwidth_component_ms": 3.1913,
+        "total_comm_ms": 9.4633
+      }
+    },
+    "cold_start_single_pod": {
+      "gemma4_31b_fp8": [
+        {
+          "tier_id": "nvme_raid0_8x",
+          "model_size_gb": 30.7,
+          "model_size_gib": 28.592,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 28.0,
+          "weight_load_seconds": 1.1,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 19.1
+        },
+        {
+          "tier_id": "parallel_fs_lustre",
+          "model_size_gb": 30.7,
+          "model_size_gib": 28.592,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 12.0,
+          "weight_load_seconds": 2.56,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 20.56
+        },
+        {
+          "tier_id": "object_s3_streamer",
+          "model_size_gb": 30.7,
+          "model_size_gib": 28.592,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 8.5,
+          "weight_load_seconds": 3.61,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 21.61
+        },
+        {
+          "tier_id": "block_csi_gp3",
+          "model_size_gb": 30.7,
+          "model_size_gib": 28.592,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 1.0,
+          "weight_load_seconds": 30.7,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 48.7
+        }
+      ],
+      "gpt_oss_120b_mxfp4": [
+        {
+          "tier_id": "nvme_raid0_8x",
+          "model_size_gb": 69.6,
+          "model_size_gib": 64.82,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 28.0,
+          "weight_load_seconds": 2.49,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 20.49
+        },
+        {
+          "tier_id": "parallel_fs_lustre",
+          "model_size_gb": 69.6,
+          "model_size_gib": 64.82,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 12.0,
+          "weight_load_seconds": 5.8,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 23.8
+        },
+        {
+          "tier_id": "object_s3_streamer",
+          "model_size_gb": 69.6,
+          "model_size_gib": 64.82,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 8.5,
+          "weight_load_seconds": 8.19,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 26.19
+        },
+        {
+          "tier_id": "block_csi_gp3",
+          "model_size_gb": 69.6,
+          "model_size_gib": 64.82,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 1.0,
+          "weight_load_seconds": 69.6,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 87.6
+        }
+      ],
+      "llama_405b_fp8": [
+        {
+          "tier_id": "nvme_raid0_8x",
+          "model_size_gb": 405.0,
+          "model_size_gib": 377.186,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 28.0,
+          "weight_load_seconds": 14.46,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 32.46
+        },
+        {
+          "tier_id": "parallel_fs_lustre",
+          "model_size_gb": 405.0,
+          "model_size_gib": 377.186,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 12.0,
+          "weight_load_seconds": 33.75,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 51.75
+        },
+        {
+          "tier_id": "object_s3_streamer",
+          "model_size_gb": 405.0,
+          "model_size_gib": 377.186,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 8.5,
+          "weight_load_seconds": 47.65,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 65.65
+        },
+        {
+          "tier_id": "block_csi_gp3",
+          "model_size_gb": 405.0,
+          "model_size_gib": 377.186,
+          "concurrent_pods": 1,
+          "effective_per_pod_gb_s": 1.0,
+          "weight_load_seconds": 405.0,
+          "engine_init_overhead_seconds": 18.0,
+          "total_ready_seconds": 423.0
+        }
+      ]
+    },
+    "cold_start_8pods_gpt_oss_120b": [
+      {
+        "tier_id": "nvme_raid0_8x",
+        "model_size_gb": 69.6,
+        "model_size_gib": 64.82,
+        "concurrent_pods": 8,
+        "effective_per_pod_gb_s": 28.0,
+        "weight_load_seconds": 2.49,
+        "engine_init_overhead_seconds": 18.0,
+        "total_ready_seconds": 20.49
+      },
+      {
+        "tier_id": "parallel_fs_lustre",
+        "model_size_gb": 69.6,
+        "model_size_gib": 64.82,
+        "concurrent_pods": 8,
+        "effective_per_pod_gb_s": 5.0,
+        "weight_load_seconds": 13.92,
+        "engine_init_overhead_seconds": 18.0,
+        "total_ready_seconds": 31.92
+      },
+      {
+        "tier_id": "object_s3_streamer",
+        "model_size_gb": 69.6,
+        "model_size_gib": 64.82,
+        "concurrent_pods": 8,
+        "effective_per_pod_gb_s": 8.5,
+        "weight_load_seconds": 8.19,
+        "engine_init_overhead_seconds": 18.0,
+        "total_ready_seconds": 26.19
+      },
+      {
+        "tier_id": "block_csi_gp3",
+        "model_size_gb": 69.6,
+        "model_size_gib": 64.82,
+        "concurrent_pods": 8,
+        "effective_per_pod_gb_s": 1.0,
+        "weight_load_seconds": 69.6,
+        "engine_init_overhead_seconds": 18.0,
+        "total_ready_seconds": 87.6
+      }
+    ],
+    "raid0_annual_failure_prob": {
+      "1_drives_afr_0.8pct": 0.008,
+      "2_drives_afr_0.8pct": 0.015936,
+      "4_drives_afr_0.8pct": 0.031618,
+      "8_drives_afr_0.8pct": 0.062236,
+      "16_drives_afr_0.8pct": 0.120599
+    },
+    "cidr_plans": {
+      "aws_vpc_cni_16nodes_30pods": {
+        "cni_mode": "vpc_routable",
+        "num_nodes": 16,
+        "max_pods_per_node": 30,
+        "service_count": 128,
+        "node_ips_required": 39,
+        "pod_ips_required": 720,
+        "total_vpc_routable_ips_required": 791,
+        "recommended_vpc_prefix": 22,
+        "vpc_usable_ips": 1019,
+        "fits_slash_24": false
+      },
+      "cilium_overlay_16nodes_30pods": {
+        "cni_mode": "overlay",
+        "num_nodes": 16,
+        "max_pods_per_node": 30,
+        "service_count": 128,
+        "node_ips_required": 39,
+        "pod_ips_required": 720,
+        "total_vpc_routable_ips_required": 71,
+        "recommended_vpc_prefix": 25,
+        "vpc_usable_ips": 123,
+        "fits_slash_24": true
+      },
+      "aws_vpc_cni_64nodes_40pods": {
+        "cni_mode": "vpc_routable",
+        "num_nodes": 64,
+        "max_pods_per_node": 40,
+        "service_count": 128,
+        "node_ips_required": 111,
+        "pod_ips_required": 3840,
+        "total_vpc_routable_ips_required": 3983,
+        "recommended_vpc_prefix": 20,
+        "vpc_usable_ips": 4091,
+        "fits_slash_24": false
+      },
+      "cilium_overlay_64nodes_40pods": {
+        "cni_mode": "overlay",
+        "num_nodes": 64,
+        "max_pods_per_node": 40,
+        "service_count": 128,
+        "node_ips_required": 111,
+        "pod_ips_required": 3840,
+        "total_vpc_routable_ips_required": 143,
+        "recommended_vpc_prefix": 24,
+        "vpc_usable_ips": 251,
+        "fits_slash_24": true
+      }
+    }
+  }
+}

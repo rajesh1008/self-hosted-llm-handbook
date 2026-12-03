@@ -1,0 +1,227 @@
+{
+  "unit": 81,
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "case": "Saffron Ledger Services (synthetic)",
+  "section_a_facade": {
+    "triage_visible_models": [
+      "saffron/embed:v1",
+      "saffron/triage:v1",
+      "saffron/triage:v2"
+    ],
+    "eu_visible_models": [
+      "saffron/contracts-eu:v1"
+    ],
+    "chat_status": 200,
+    "chat_backend": "llamacpp-pune-policy-20b",
+    "embed_status": 200,
+    "embed_vector_len": 8,
+    "responses_status": 200,
+    "responses_object": "response",
+    "stream_vllm_frames": 7,
+    "stream_llamacpp_frames": 5,
+    "asgi_streaming": {
+      "asgi_status": 200,
+      "sse_frame_count": 5,
+      "ends_with_done": true
+    }
+  },
+  "section_b_traffic_split": {
+    "total_requests": 200,
+    "backend_counts": {
+      "vllm-pune-triage-a": 180,
+      "sglang-pune-triage-b": 20
+    },
+    "primary_share_pct": 90.0,
+    "canary_share_pct": 10.0,
+    "shadow_calls_fired": 49,
+    "deprecation_redirect_status": 200,
+    "deprecation_headers": {
+      "Deprecation": "true",
+      "Sunset": "2027-03-31",
+      "X-Gateway-Redirected-To": "saffron/triage:v2"
+    }
+  },
+  "section_c_policy_hooks": {
+    "max_context_status": 400,
+    "max_context_code": "max_context_guard",
+    "injection_status": 400,
+    "injection_code": "prompt_injection_prefilter",
+    "pii_outage_fail_closed_status": 503,
+    "pii_outage_fail_closed_code": "backend_unavailable",
+    "pii_policy_denied_status": 403,
+    "pii_policy_denied_code": "policy_egress_denied",
+    "clean_failover_status": 200,
+    "clean_failover_backend": "commercial-us-mid-zr",
+    "eu_failover_status": 200,
+    "eu_failover_backend": "vllm-eu-frankfurt-gemma4-31b"
+  },
+  "section_d_tpm_reconciliation": {
+    "analytical": {
+      "reserved_tokens_per_req": 3148.0,
+      "actual_tokens_per_req": 1780,
+      "over_reservation_ratio": 1.7685,
+      "rpm_without_reconciliation": 285.9,
+      "rpm_with_reconciliation": 505.62,
+      "wasted_tpm_fraction": 0.4346
+    },
+    "sim_600s_admitted_naive_total": 3144,
+    "sim_600s_admitted_reconciled_total": 5560,
+    "sim_steady_state_min10_rpm_naive": 286,
+    "sim_steady_state_min10_rpm_reconciled": 506,
+    "sim_reconciled_stats": {
+      "rpm_remaining": 10000.0,
+      "tpm_remaining": 3200.0,
+      "active_streams": 0,
+      "total_reserved_tokens": 17502880,
+      "total_actual_tokens": 9896800,
+      "total_refunded_tokens": 7606080,
+      "total_debt_tokens": 0
+    }
+  },
+  "section_e_hard_budget": {
+    "analytical_max_overshoot_usd": 16.0,
+    "no_reservation_snapshot": {
+      "tenant_id": "t-eu",
+      "hard_limit_usd": 10.0,
+      "settled_usd": 23.9,
+      "reserved_usd": 0.0,
+      "remaining_usd": 0.0,
+      "overshoot_usd": 13.9,
+      "soft_alert_triggered": true,
+      "denied_requests": 0
+    },
+    "with_reservation_snapshot": {
+      "tenant_id": "t-eu",
+      "hard_limit_usd": 10.0,
+      "settled_usd": 9.5,
+      "reserved_usd": 0.0,
+      "remaining_usd": 0.5,
+      "overshoot_usd": 0.0,
+      "soft_alert_triggered": false,
+      "denied_requests": 20
+    },
+    "live_eval_statuses": [
+      200,
+      200,
+      402,
+      402,
+      402,
+      402
+    ],
+    "live_eval_budget_snapshot": {
+      "tenant_id": "tenant-eval-sandbox",
+      "hard_limit_usd": 0.05,
+      "settled_usd": 0.02261,
+      "reserved_usd": 0.0,
+      "remaining_usd": 0.02739,
+      "overshoot_usd": 0.0,
+      "soft_alert_triggered": false,
+      "denied_requests": 4
+    }
+  },
+  "section_f_backpressure": {
+    "producer_bytes_per_sec": 13200.0,
+    "client_drain_bytes_per_sec": 4096.0,
+    "net_buffer_growth_bytes_per_sec": 9104.0,
+    "time_to_buffer_full_s": 230.355,
+    "worst_case_buffered_ram_mib": 1211.25,
+    "zero_copy_ram_mib": 195.62,
+    "ram_ratio_buffered_vs_zerocopy": 6.19
+  },
+  "section_g_comparison_and_availability": {
+    "gateways": [
+      {
+        "name": "Envoy AI Gateway",
+        "lang": "C++ (Envoy) + Go (ext_proc)",
+        "p50_ms": 1.4,
+        "p99_ms": 4.8,
+        "per_chunk_cpu_us": 22.0,
+        "max_streams_per_vcpu": 707.1,
+        "base_ram_mib": 180.0,
+        "k8s_gateway_api_native": true
+      },
+      {
+        "name": "Bifrost (Go)",
+        "lang": "Go",
+        "p50_ms": 0.8,
+        "p99_ms": 2.6,
+        "per_chunk_cpu_us": 14.0,
+        "max_streams_per_vcpu": 1111.1,
+        "base_ram_mib": 95.0,
+        "k8s_gateway_api_native": false
+      },
+      {
+        "name": "Custom Rust (Axum/Pingora)",
+        "lang": "Rust",
+        "p50_ms": 0.5,
+        "p99_ms": 1.7,
+        "per_chunk_cpu_us": 9.0,
+        "max_streams_per_vcpu": 1728.4,
+        "base_ram_mib": 48.0,
+        "k8s_gateway_api_native": false
+      },
+      {
+        "name": "Kong AI Gateway",
+        "lang": "C (OpenResty) + LuaJIT",
+        "p50_ms": 2.1,
+        "p99_ms": 7.5,
+        "per_chunk_cpu_us": 35.0,
+        "max_streams_per_vcpu": 444.4,
+        "base_ram_mib": 260.0,
+        "k8s_gateway_api_native": true
+      },
+      {
+        "name": "LiteLLM Proxy",
+        "lang": "Python (FastAPI / Uvicorn)",
+        "p50_ms": 5.8,
+        "p99_ms": 24.5,
+        "per_chunk_cpu_us": 115.0,
+        "max_streams_per_vcpu": 135.3,
+        "base_ram_mib": 340.0,
+        "k8s_gateway_api_native": false
+      },
+      {
+        "name": "Portkey Gateway",
+        "lang": "TypeScript / Rust edge worker",
+        "p50_ms": 2.5,
+        "p99_ms": 9.2,
+        "per_chunk_cpu_us": 30.0,
+        "max_streams_per_vcpu": 518.5,
+        "base_ram_mib": 160.0,
+        "k8s_gateway_api_native": false
+      },
+      {
+        "name": "Custom FastAPI Gateway",
+        "lang": "Python (FastAPI / httpx)",
+        "p50_ms": 4.2,
+        "p99_ms": 18.0,
+        "per_chunk_cpu_us": 95.0,
+        "max_streams_per_vcpu": 163.7,
+        "base_ram_mib": 190.0,
+        "k8s_gateway_api_native": false
+      }
+    ],
+    "availability_with_local_fallback": {
+      "single_gateway_system_availability": 0.9985005,
+      "single_gateway_downtime_min_per_year": 788.14,
+      "ha_gateway_availability": 0.999999,
+      "ha_system_availability": 0.999499,
+      "ha_downtime_min_per_year": 263.33,
+      "downtime_saved_min_per_year": 524.81
+    },
+    "availability_without_local_fallback": {
+      "single_gateway_system_availability": 0.9985005,
+      "single_gateway_downtime_min_per_year": 788.14,
+      "ha_gateway_availability": 0.999899,
+      "ha_system_availability": 0.9993991,
+      "ha_downtime_min_per_year": 315.86,
+      "downtime_saved_min_per_year": 472.28
+    }
+  },
+  "section_h_audit_chain": {
+    "event_count": 8,
+    "chain_verified": true,
+    "first_bad_seq": null,
+    "last_event_hash_prefix": "d545e6ac0954e03c"
+  }
+}

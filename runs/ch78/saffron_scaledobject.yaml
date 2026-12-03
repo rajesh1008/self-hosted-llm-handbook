@@ -1,0 +1,85 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: saffron-31b-fp8-scaler
+  namespace: inference-prod
+  labels:
+    app.kubernetes.io/part-of: saffron-llm-serving
+    shlh.handbook/unit: ch78
+  annotations:
+    shlh.handbook/expected-tau-boot-seconds: '150'
+    shlh.handbook/hysteresis-deadband: 0.46-0.84
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: vllm-saffron-31b-fp8
+  pollingInterval: 15
+  cooldownPeriod: 600
+  minReplicaCount: 2
+  maxReplicaCount: 8
+  fallback:
+    failureThreshold: 3
+    replicas: 4
+  advanced:
+    restoreToOriginalReplicaCount: false
+    horizontalPodAutoscalerConfig:
+      name: keda-hpa-saffron-31b-fp8-scaler
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 30
+          selectPolicy: Max
+          policies:
+          - type: Pods
+            value: 2
+            periodSeconds: 60
+          - type: Percent
+            value: 50
+            periodSeconds: 60
+        scaleDown:
+          stabilizationWindowSeconds: 600
+          selectPolicy: Min
+          policies:
+          - type: Pods
+            value: 1
+            periodSeconds: 180
+  triggers:
+  - type: prometheus
+    name: vllm-kv-cache-occupancy
+    metricType: AverageValue
+    metadata:
+      serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+      query: avg(avg_over_time(vllm:kv_cache_usage_perc{namespace="inference-prod",model_name="saffron-31b-fp8"}[2m]))
+      threshold: '0.72'
+      activationThreshold: '0.47'
+  - type: prometheus
+    name: vllm-waiting-requests
+    metricType: AverageValue
+    metadata:
+      serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+      query: avg(avg_over_time(vllm:num_requests_waiting{namespace="inference-prod",model_name="saffron-31b-fp8"}[1m]))
+      threshold: '4.0'
+      activationThreshold: '1.0'
+  - type: prometheus
+    name: vllm-queued-prompt-tokens
+    metricType: AverageValue
+    metadata:
+      serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+      query: avg(avg_over_time(vllm:num_requests_waiting{namespace="inference-prod",model_name="saffron-31b-fp8"}[1m]))
+        * 2400
+      threshold: '12000'
+      activationThreshold: '2400'
+  - type: cron
+    name: diurnal-prewarm-1
+    metadata:
+      timezone: Asia/Kolkata
+      start: 18 8 * * 1-5
+      end: 06 19 * * 1-5
+      desiredReplicas: '4'
+  - type: cron
+    name: diurnal-prewarm-2
+    metadata:
+      timezone: Asia/Kolkata
+      start: 03 14 * * 1-5
+      end: 12 17 * * 1-5
+      desiredReplicas: '6'
