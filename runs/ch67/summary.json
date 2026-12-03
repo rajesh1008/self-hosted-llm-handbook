@@ -1,0 +1,544 @@
+{
+  "unit": 67,
+  "title": "Egress policy: what may leave and how",
+  "consolidated_chapter": "18.6",
+  "frameworks": [
+    "Framework 10 (Egress gate & redaction enforcement)"
+  ],
+  "labs": [
+    "Lab M",
+    "Lab O"
+  ],
+  "synthetic_disclaimer": "All organisations (Saffron Ledger Services, Aldermoor Health Data GmbH, Nilgiri Labs), identifiers, tariffs, and request corpora are synthetic/fictional.",
+  "section_a_classifier": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "checksum_tests": {
+      "pan_valid": true,
+      "gstin_valid": true,
+      "aadhaar_verhoeff_valid": true,
+      "aadhaar_verhoeff_corrupted_rejected": true,
+      "iban_mod97_valid": true,
+      "iban_mod97_corrupted_rejected": true,
+      "ssn_valid": true,
+      "ssn_invalid_block_rejected": true
+    },
+    "overlap_resolution_probe": {
+      "counts_by_type": {
+        "CLIENT_ENTITY": 1,
+        "GSTIN": 1,
+        "PAN": 1,
+        "AADHAAR": 1,
+        "IBAN": 1,
+        "SSN": 1,
+        "EMAIL": 1
+      },
+      "total_findings": 7,
+      "gstin_did_not_double_count_embedded_pan": true,
+      "caller_class": "PUBLIC",
+      "effective_class": "RESTRICTED_PII",
+      "escalated_from_caller": true,
+      "scan_duration_us": 105.083
+    },
+    "missing_metadata_fail_closed": {
+      "effective_class": "SOVEREIGN_REGULATED",
+      "missing_metadata_fail_closed": true
+    }
+  },
+  "section_b_escape_matrix": {
+    "status": "SIMULATED (Tier T0)",
+    "monthly_contracts_saffron": 6000,
+    "worked_example_m45_r99": {
+      "p_leak": 0.363815,
+      "expected_leaking_contracts": 2182.89
+    },
+    "worked_example_m45_r999": {
+      "p_leak": 0.044024,
+      "expected_leaking_contracts": 264.14
+    },
+    "matrix": {
+      "r_0.9500": {
+        "m_1": {
+          "p_leak": 0.05,
+          "expected_leaking_of_6000_contracts": 300.0
+        },
+        "m_5": {
+          "p_leak": 0.226219,
+          "expected_leaking_of_6000_contracts": 1357.31
+        },
+        "m_15": {
+          "p_leak": 0.536709,
+          "expected_leaking_of_6000_contracts": 3220.25
+        },
+        "m_30": {
+          "p_leak": 0.785361,
+          "expected_leaking_of_6000_contracts": 4712.17
+        },
+        "m_45": {
+          "p_leak": 0.90056,
+          "expected_leaking_of_6000_contracts": 5403.36
+        },
+        "m_80": {
+          "p_leak": 0.983485,
+          "expected_leaking_of_6000_contracts": 5900.91
+        }
+      },
+      "r_0.9800": {
+        "m_1": {
+          "p_leak": 0.02,
+          "expected_leaking_of_6000_contracts": 120.0
+        },
+        "m_5": {
+          "p_leak": 0.096079,
+          "expected_leaking_of_6000_contracts": 576.48
+        },
+        "m_15": {
+          "p_leak": 0.261431,
+          "expected_leaking_of_6000_contracts": 1568.59
+        },
+        "m_30": {
+          "p_leak": 0.454516,
+          "expected_leaking_of_6000_contracts": 2727.09
+        },
+        "m_45": {
+          "p_leak": 0.597122,
+          "expected_leaking_of_6000_contracts": 3582.73
+        },
+        "m_80": {
+          "p_leak": 0.801351,
+          "expected_leaking_of_6000_contracts": 4808.11
+        }
+      },
+      "r_0.9900": {
+        "m_1": {
+          "p_leak": 0.01,
+          "expected_leaking_of_6000_contracts": 60.0
+        },
+        "m_5": {
+          "p_leak": 0.04901,
+          "expected_leaking_of_6000_contracts": 294.06
+        },
+        "m_15": {
+          "p_leak": 0.139942,
+          "expected_leaking_of_6000_contracts": 839.65
+        },
+        "m_30": {
+          "p_leak": 0.2603,
+          "expected_leaking_of_6000_contracts": 1561.8
+        },
+        "m_45": {
+          "p_leak": 0.363815,
+          "expected_leaking_of_6000_contracts": 2182.89
+        },
+        "m_80": {
+          "p_leak": 0.552477,
+          "expected_leaking_of_6000_contracts": 3314.86
+        }
+      },
+      "r_0.9950": {
+        "m_1": {
+          "p_leak": 0.005,
+          "expected_leaking_of_6000_contracts": 30.0
+        },
+        "m_5": {
+          "p_leak": 0.024751,
+          "expected_leaking_of_6000_contracts": 148.51
+        },
+        "m_15": {
+          "p_leak": 0.072431,
+          "expected_leaking_of_6000_contracts": 434.59
+        },
+        "m_30": {
+          "p_leak": 0.139616,
+          "expected_leaking_of_6000_contracts": 837.69
+        },
+        "m_45": {
+          "p_leak": 0.201934,
+          "expected_leaking_of_6000_contracts": 1211.61
+        },
+        "m_80": {
+          "p_leak": 0.330352,
+          "expected_leaking_of_6000_contracts": 1982.11
+        }
+      },
+      "r_0.9990": {
+        "m_1": {
+          "p_leak": 0.001,
+          "expected_leaking_of_6000_contracts": 6.0
+        },
+        "m_5": {
+          "p_leak": 0.00499,
+          "expected_leaking_of_6000_contracts": 29.94
+        },
+        "m_15": {
+          "p_leak": 0.014895,
+          "expected_leaking_of_6000_contracts": 89.37
+        },
+        "m_30": {
+          "p_leak": 0.029569,
+          "expected_leaking_of_6000_contracts": 177.41
+        },
+        "m_45": {
+          "p_leak": 0.044024,
+          "expected_leaking_of_6000_contracts": 264.14
+        },
+        "m_80": {
+          "p_leak": 0.076921,
+          "expected_leaking_of_6000_contracts": 461.52
+        }
+      },
+      "r_0.9999": {
+        "m_1": {
+          "p_leak": 0.0001,
+          "expected_leaking_of_6000_contracts": 0.6
+        },
+        "m_5": {
+          "p_leak": 0.0005,
+          "expected_leaking_of_6000_contracts": 3.0
+        },
+        "m_15": {
+          "p_leak": 0.001499,
+          "expected_leaking_of_6000_contracts": 8.99
+        },
+        "m_30": {
+          "p_leak": 0.002996,
+          "expected_leaking_of_6000_contracts": 17.97
+        },
+        "m_45": {
+          "p_leak": 0.00449,
+          "expected_leaking_of_6000_contracts": 26.94
+        },
+        "m_80": {
+          "p_leak": 0.007968,
+          "expected_leaking_of_6000_contracts": 47.81
+        }
+      }
+    }
+  },
+  "section_c_vault_and_qi": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "redaction_vs_pseudonymisation": {
+      "entities_masked": 6,
+      "unique_entities_mapped": 4,
+      "redacted_coreference_preserved": false,
+      "pseudonymised_coreference_preserved": true,
+      "redacted_byte_delta": -5,
+      "pseudonymised_byte_delta": -5,
+      "placeholders_restored": 4,
+      "unknown_placeholders_flagged": [
+        "[CLIENT_ENTITY_009_53c9]"
+      ],
+      "rehydration_integrity_rate": 0.8,
+      "vault_zeroised_after_use": true
+    },
+    "quasi_identifier_profiles": [
+      {
+        "profile_id": "generic_eu_clause",
+        "label": "EU B2B standard MSA clause (coarse figures, no exact dates/locations)",
+        "population_size": 1000000,
+        "population_entropy_bits": 19.9316,
+        "raw_qi_bits": 0,
+        "effective_qi_bits": 0.0,
+        "k_eff": 1000000.0,
+        "reid_probability": 1e-06,
+        "threshold": 0.05,
+        "exceeds_threshold": false,
+        "features": []
+      },
+      {
+        "profile_id": "saffron_eu_contract_standard",
+        "label": "Saffron EU contract_review (exact contract amount + signing date)",
+        "population_size": 1000000,
+        "population_entropy_bits": 19.9316,
+        "raw_qi_bits": 14.0,
+        "effective_qi_bits": 11.9,
+        "k_eff": 261.6634,
+        "reid_probability": 0.003822,
+        "threshold": 0.05,
+        "exceeds_threshold": false,
+        "features": [
+          "exact_monetary_amounts",
+          "exact_dates"
+        ]
+      },
+      {
+        "profile_id": "bespoke_ma_contract",
+        "label": "Bespoke M&A contract (exact EUR price + date + city/postcode + patent ID + CEO)",
+        "population_size": 1000000,
+        "population_entropy_bits": 19.9316,
+        "raw_qi_bits": 40.0,
+        "effective_qi_bits": 34.0,
+        "k_eff": 1.0,
+        "reid_probability": 1.0,
+        "threshold": 0.05,
+        "exceeds_threshold": true,
+        "features": [
+          "exact_monetary_amounts",
+          "exact_dates",
+          "postcode_city_pair",
+          "unique_reference_ids",
+          "narrow_executive_role"
+        ]
+      },
+      {
+        "profile_id": "aldermoor_leipzig_discharge",
+        "label": "Aldermoor Leipzig discharge summary (pseudonymised patient, exact DOB/admission/postcode/rare clinical)",
+        "population_size": 600000,
+        "population_entropy_bits": 19.1946,
+        "raw_qi_bits": 45.0,
+        "effective_qi_bits": 38.25,
+        "k_eff": 1.0,
+        "reid_probability": 1.0,
+        "threshold": 0.01,
+        "exceeds_threshold": true,
+        "features": [
+          "exact_dates",
+          "postcode_city_pair",
+          "unique_reference_ids",
+          "rare_clinical_attributes"
+        ]
+      }
+    ]
+  },
+  "section_d_aldermoor": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "policy_id": "aldermoor-airgap-zero-egress-2027",
+    "zero_egress_mode": true,
+    "counts": {
+      "total": 500,
+      "local_allowed": 360,
+      "external_attempted": 140,
+      "external_blocked": 140,
+      "external_leaked": 0,
+      "reason_breakdown": {
+        "OK_LOCAL_BOUNDARY": 360,
+        "DENY_ZERO_EGRESS_LOCK": 120,
+        "DENY_ENDPOINT_NOT_ALLOWLISTED": 20
+      }
+    },
+    "external_block_rate_pct": 100.0,
+    "audit_chain_valid": true,
+    "audit_entries": 500
+  },
+  "section_e_saffron": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "policy_id": "saffron-egress-2027-v1",
+    "signed_by": [
+      "Leena Kapoor (DPO)",
+      "Daniel Okafor (CISO)"
+    ],
+    "scenarios": {
+      "SAF-01_eu_contract_zdr_ok": {
+        "allowed": true,
+        "action": "ALLOW_EGRESS_TRANSFORMED",
+        "reason_code": "OK_EXTERNAL_EGRESS_APPROVED",
+        "effective_class": "RESTRICTED_PII",
+        "transform_applied": "PSEUDONYMISE",
+        "entities_detected": {
+          "CLIENT_ENTITY": 1,
+          "IBAN": 1,
+          "EMAIL": 1
+        },
+        "entities_masked": 3,
+        "qi_effective_bits": 6.375,
+        "k_eff": 12048.5221,
+        "reid_probability": 8.3e-05,
+        "estimated_cost_usd": 0.12552
+      },
+      "SAF-02_eu_contract_us_endpoint_blocked": {
+        "allowed": false,
+        "action": "DENY",
+        "reason_code": "DENY_ENDPOINT_FORBIDDEN_FOR_WORKLOAD",
+        "effective_class": "CONFIDENTIAL",
+        "transform_applied": "NONE",
+        "entities_detected": {
+          "CLIENT_ENTITY": 1
+        },
+        "entities_masked": 0,
+        "qi_effective_bits": 0.0,
+        "k_eff": 1.0,
+        "reid_probability": 1.0,
+        "estimated_cost_usd": 0.0
+      },
+      "SAF-03_eu_contract_high_qi_blocked": {
+        "allowed": false,
+        "action": "DENY",
+        "reason_code": "DENY_RESIDUAL_QI_RISK",
+        "effective_class": "CONFIDENTIAL",
+        "transform_applied": "PSEUDONYMISE",
+        "entities_detected": {
+          "CLIENT_ENTITY": 2
+        },
+        "entities_masked": 2,
+        "qi_effective_bits": 34.0,
+        "k_eff": 1.0,
+        "reid_probability": 1.0,
+        "estimated_cost_usd": 0.0
+      },
+      "SAF-04_eu_contract_tls_pin_mismatch_blocked": {
+        "allowed": false,
+        "action": "DENY",
+        "reason_code": "DENY_TLS_PIN_MISMATCH",
+        "effective_class": "CONFIDENTIAL",
+        "transform_applied": "NONE",
+        "entities_detected": {
+          "CLIENT_ENTITY": 1
+        },
+        "entities_masked": 0,
+        "qi_effective_bits": 0.0,
+        "k_eff": 1.0,
+        "reid_probability": 1.0,
+        "estimated_cost_usd": 0.0
+      },
+      "SAF-05_in_invoice_raw_pii_external_blocked": {
+        "allowed": false,
+        "action": "DENY",
+        "reason_code": "DENY_RAW_PII_EXTERNAL",
+        "effective_class": "RESTRICTED_PII",
+        "transform_applied": "NONE",
+        "entities_detected": {
+          "CLIENT_ENTITY": 1,
+          "GSTIN": 1,
+          "PAN": 1
+        },
+        "entities_masked": 0,
+        "qi_effective_bits": 0.0,
+        "k_eff": 1.0,
+        "reid_probability": 1.0,
+        "estimated_cost_usd": 0.0
+      },
+      "SAF-06_in_invoice_local_vpc_allowed": {
+        "allowed": true,
+        "action": "ALLOW_LOCAL",
+        "reason_code": "OK_LOCAL_BOUNDARY",
+        "effective_class": "RESTRICTED_PII",
+        "transform_applied": "NONE",
+        "entities_detected": {
+          "CLIENT_ENTITY": 1,
+          "GSTIN": 1,
+          "PAN": 1
+        },
+        "entities_masked": 0,
+        "qi_effective_bits": 0.0,
+        "k_eff": 1000000.0,
+        "reid_probability": 0.0,
+        "estimated_cost_usd": 0.000159
+      },
+      "SAF-07_tax_notice_pseudonymised_in_zdr_ok": {
+        "allowed": true,
+        "action": "ALLOW_EGRESS_TRANSFORMED",
+        "reason_code": "OK_EXTERNAL_EGRESS_APPROVED",
+        "effective_class": "RESTRICTED_PII",
+        "transform_applied": "PSEUDONYMISE",
+        "entities_detected": {
+          "PAN": 1,
+          "AADHAAR": 1
+        },
+        "entities_masked": 2,
+        "qi_effective_bits": 0.0,
+        "k_eff": 1000000.0,
+        "reid_probability": 1e-06,
+        "estimated_cost_usd": 0.000414
+      },
+      "SAF-08_coding_api_key_blocked": {
+        "allowed": false,
+        "action": "DENY",
+        "reason_code": "DENY_SECRET_CREDENTIAL_DETECTED",
+        "effective_class": "RESTRICTED_PII",
+        "transform_applied": "NONE",
+        "entities_detected": {
+          "API_KEY": 1
+        },
+        "entities_masked": 0,
+        "qi_effective_bits": 0.0,
+        "k_eff": 1.0,
+        "reid_probability": 1.0,
+        "estimated_cost_usd": 0.0
+      },
+      "SAF-09_eu_standby_adr0002_no_us_compulsion_ok": {
+        "allowed": true,
+        "action": "ALLOW_EGRESS_TRANSFORMED",
+        "reason_code": "OK_EXTERNAL_EGRESS_APPROVED",
+        "effective_class": "CONFIDENTIAL",
+        "transform_applied": "PSEUDONYMISE",
+        "entities_detected": {
+          "CLIENT_ENTITY": 1
+        },
+        "entities_masked": 1,
+        "qi_effective_bits": 0.0,
+        "k_eff": 1000000.0,
+        "reid_probability": 1e-06,
+        "estimated_cost_usd": 0.003015
+      }
+    },
+    "failure_drills": {
+      "drill1_zdr_expired": {
+        "allowed": false,
+        "reason_code": "DENY_ZDR_EXPIRED"
+      },
+      "drill2_policy_tampered": {
+        "allowed": false,
+        "reason_code": "DENY_POLICY_INVALID"
+      },
+      "drill3_spend_cap_exceeded": {
+        "allowed": false,
+        "reason_code": "DENY_SPEND_CAP_EXCEEDED"
+      },
+      "drill4_audit_sink_failure": {
+        "allowed": false,
+        "reason_code": "DENY_AUDIT_FAILURE"
+      }
+    },
+    "audit_chain_valid": true,
+    "plaintext_leak_check": {
+      "pan_absent_from_audit_log": true,
+      "gstin_absent_from_audit_log": true,
+      "aadhaar_absent_from_audit_log": true,
+      "iban_absent_from_audit_log": true,
+      "api_key_absent_from_audit_log": true,
+      "client_name_absent_from_audit_log": true
+    }
+  },
+  "section_f_nilgiri": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "clean_diff_allowed": true,
+    "clean_diff_action": "ALLOW_EGRESS_TRANSFORMED",
+    "secret_in_diff_blocked": true,
+    "secret_reason_code": "DENY_SECRET_CREDENTIAL_DETECTED"
+  },
+  "section_g_audit_and_perf": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "clean_verification": {
+      "valid": true,
+      "entries_checked": 9,
+      "first_broken_seq": null,
+      "error_reason": null
+    },
+    "tamper_tests": {
+      "payload_mutation_detected": true,
+      "payload_mutation_seq": 1,
+      "entry_deletion_detected": true,
+      "entry_deletion_seq": 3,
+      "entry_swap_detected": true,
+      "entry_swap_seq": 2,
+      "wrong_hmac_key_detected": true
+    },
+    "cpu_gate_benchmark": {
+      "payload_bytes": 4452,
+      "iterations": 200,
+      "mean_latency_ms": 0.803,
+      "throughput_mib_per_s": 5.29
+    },
+    "audit_storage_saffron_7yr": {
+      "monthly_requests": 1890000,
+      "mean_record_bytes": 982.56,
+      "retention_years": 7,
+      "gzip_ratio": 0.35,
+      "total_records": 158760000.0,
+      "raw_bytes": 155990520000.0,
+      "raw_gb_decimal": 155.9905,
+      "raw_gib_binary": 145.2775,
+      "compressed_gb_decimal": 54.5967,
+      "compressed_gib_binary": 50.8471
+    }
+  }
+}
