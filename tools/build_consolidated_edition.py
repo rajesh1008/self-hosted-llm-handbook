@@ -253,6 +253,10 @@ DEF_REGEX = re.compile(
     r"^((?:A|An|The)\s+[A-Za-z0-9][A-Za-z0-9\s-]{3,38}?)(?=\s+(?:is|are|means|measures|defines|determines|controls|governs|represents|sets|caps)\b)"
 )
 
+# Global lookup tables populated at assembly start from chapter_crosswalk.csv
+UNIT_TO_CH_SEC: dict[int, tuple[int, int]] = {}
+UNIT_FIG_TO_CH_FIG: dict[tuple[int, int], tuple[int, int]] = {}
+
 EDITION_SCRUB_PATTERNS = [
     (re.compile(r"\s*[—–-]\s*Definitive Mastery Edition", re.I), ""),
     (re.compile(r"\bDefinitive Mastery Edition\b", re.I), "Complete Edition"),
@@ -262,10 +266,174 @@ EDITION_SCRUB_PATTERNS = [
     (re.compile(r"\bPRIVATE\s*[—–-]\s*NONFINAL\b", re.I), ""),
     (re.compile(r"\bPUBLICATION HOLD\b", re.I), ""),
     (re.compile(r"\bNONFINAL\b", re.I), ""),
-    (re.compile(r"(\d+)\s+per cent\b", re.I), r"\1%"),
-    (re.compile(r"(\d+)\s+percent\b", re.I), r"\1%"),
-    (re.compile(r"\s*—\s*"), ": "),
+    # Strip internal commission / author-brief labels leaked into visible prose
+    (re.compile(r"\s*\(Blueprint\s*§\s*14\s*#\d+[^)]*\)"), ""),
+    (re.compile(r"\bBlueprint\s*§\s*14\s*#\d+\b[:\s-]*"), ""),
+    (re.compile(r"\s*\((?:Mandatory\s+(?:Mastery\s+)?)?Expansion\s+E5\.\d+\)", re.I), ""),
+    (re.compile(r"\s*\(E5\.(?:1[0-8]|[1-9])\)"), ""),
+    (re.compile(r"\bMandatory\s+(?:Mastery\s+)?Expansion\s+E5\.\d+\b[:\s-]*", re.I), ""),
+    (re.compile(r"\bE5\.(?:1[0-8]|[1-9])\b\s*"), ""),
+    (re.compile(r"\bMaster Execution Commission\b", re.I), "editorial specification"),
+    (re.compile(r"\bOriginal Unit\s+\d+\b", re.I), "this section"),
+    (re.compile(r"\binternal editorial units?\b", re.I), "sections"),
+    # Percentage normalisation (keep "percentage points" intact!)
+    (re.compile(r"(\d+(?:\.\d+)?)\s+(?:per cent|percent)\b", re.I), r"\1%"),
+    (re.compile(r"\b(Seventy|Eighty|Ninety|Sixty|Fifty|Forty|Thirty|Twenty|Ten)\s+per cent\b"), lambda m: {"Seventy":"70%","Eighty":"80%","Ninety":"90%","Sixty":"60%","Fifty":"50%","Forty":"40%","Thirty":"30%","Twenty":"20%","Ten":"10%"}[m.group(1)]),
+    (re.compile(r"\b(seventy|eighty|ninety|sixty|fifty|forty|thirty|twenty|ten)\s+per cent\b"), lambda m: {"seventy":"70%","eighty":"80%","ninety":"90%","sixty":"60%","fifty":"50%","forty":"40%","thirty":"30%","twenty":"20%","ten":"10%"}[m.group(1)]),
+    (re.compile(r"\b(?:a few|several|some)\s+(?:per cent|percent)\b", re.I), lambda m: m.group(0).rsplit(" ", 2 if "per cent" in m.group(0).lower() else 1)[0] + " percentage points"),
+    (re.compile(r"\b(?:per cent|percent)\b", re.I), "%"),
 ]
+
+# AI-tell vocabulary replacements (case-aware, deterministic rotation for natural cadence)
+AI_TELL_MAP: list[tuple[re.Pattern, list[str]]] = [
+    (re.compile(r"\bcrucially\b", re.I), ["critically", "above all", "decisively"]),
+    (re.compile(r"\bcrucial\b", re.I), ["essential", "central", "decisive"]),
+    (re.compile(r"\bsilently\b", re.I), ["without warning", "unnoticed", "undetected"]),
+    (re.compile(r"\bquietly\b", re.I), ["in the background", "unnoticed", "without warning"]),
+    (re.compile(r"\bimportantly\b", re.I), ["fundamentally", "notably", "equally"]),
+    (re.compile(r"\brobustness\b", re.I), ["resilience", "reliability"]),
+    (re.compile(r"\brobustly\b", re.I), ["reliably", "dependably"]),
+    (re.compile(r"\brobust\b", re.I), ["resilient", "dependable", "fault-tolerant"]),
+    (re.compile(r"\bactionable\b", re.I), ["concrete", "specific", "direct"]),
+    (re.compile(r"\blandscape\b", re.I), ["field", "ecosystem", "market"]),
+    (re.compile(r"\bseamlessly\b", re.I), ["cleanly", "without disruption", "transparently"]),
+    (re.compile(r"\bseamless\b", re.I), ["smooth", "transparent", "frictionless"]),
+    (re.compile(r"\bhonestly\b", re.I), ["plainly", "candidly", "in practice"]),
+    (re.compile(r"\bhonest\b", re.I), ["realistic", "full-cost", "unvarnished", "candid"]),
+    (re.compile(r"\bparamount\b", re.I), ["primary", "essential"]),
+    (re.compile(r"\bpivotal\b", re.I), ["central", "key"]),
+    (re.compile(r"\bholistic\b", re.I), ["end-to-end", "complete"]),
+    (re.compile(r"\bmultifaceted\b", re.I), ["multi-part", "layered"]),
+    (re.compile(r"\bmyriad\b", re.I), ["many", "numerous"]),
+    (re.compile(r"\bplethora\b", re.I), ["wide range", "large set"]),
+    (re.compile(r"\btapestry\b", re.I), ["combination", "fabric"]),
+    (re.compile(r"\bgame-changer\b", re.I), ["step change", "major shift"]),
+    (re.compile(r"\bdelv(?:e|es|ed|ing)\b", re.I), ["examine", "inspect"]),
+]
+
+LABEL_PERIOD_RE = re.compile(r"^(Problem|Picture it|Solution|Check|Setup|Question|Answer|Rule)\.$")
+
+
+def _match_case(orig: str, repl: str) -> str:
+    if orig.isupper():
+        return repl.upper()
+    if orig and orig[0].isupper():
+        return repl[0].upper() + repl[1:]
+    return repl
+
+
+def remap_legacy_references(s: str) -> str:
+    """Remap legacy 112-unit Chapter/Section/Figure/Table/Problem/Lab numbers (>25) to consolidated 25-chapter numbers."""
+    if not UNIT_TO_CH_SEC:
+        return s
+
+    # 1. Ranges like "Chapters 71 to 82" or "Chapters 71–82"
+    def repl_ch_range(m: re.Match) -> str:
+        u1, sep, u2 = int(m.group(1)), m.group(2), int(m.group(3))
+        if u1 <= 25 and u2 <= 25:
+            return m.group(0)
+        c1 = UNIT_TO_CH_SEC.get(u1, (u1, 1))[0]
+        c2 = UNIT_TO_CH_SEC.get(u2, (u2, 1))[0]
+        lo, hi = min(c1, c2), max(c1, c2)
+        return f"Chapter {lo}" if lo == hi else f"Chapters {lo}{sep}{hi}"
+
+    s = re.sub(r"\bChapters\s+(\d+)(\s+to\s+|–|-)(\d+)\b", repl_ch_range, s)
+
+    # 2. Single legacy Chapter 26..112
+    def repl_ch_single(m: re.Match) -> str:
+        u = int(m.group(1))
+        if u <= 25:
+            return m.group(0)
+        c, sec = UNIT_TO_CH_SEC.get(u, (u, 1))
+        return f"Chapter {c}"
+
+    s = re.sub(r"\bChapter\s+(2[6-9]|[3-9]\d|10\d|11[0-2])\b", repl_ch_single, s)
+
+    # 3. Legacy Figure 26.x .. 112.x -> exact consolidated Figure C.M
+    def repl_fig(m: re.Match) -> str:
+        lbl, u, fidx = m.group(1), int(m.group(2)), int(m.group(3))
+        if u <= 25:
+            return m.group(0)
+        mapped = UNIT_FIG_TO_CH_FIG.get((u, fidx))
+        if mapped:
+            return f"{lbl} {mapped[0]}.{mapped[1]}"
+        c, sec = UNIT_TO_CH_SEC.get(u, (u, 1))
+        return f"{lbl} {c}.{fidx}"
+
+    s = re.sub(r"\b(Figure|FIGURE)\s+(2[6-9]|[3-9]\d|10\d|11[0-2])\.(\d+)\b", repl_fig, s)
+
+    # 4. Legacy Section / § 26.x .. 112.x -> Section C.k
+    def repl_sec(m: re.Match) -> str:
+        prefix, u = m.group(1), int(m.group(2))
+        c, sec = UNIT_TO_CH_SEC.get(u, (u, 1))
+        return f"{prefix}{c}.{sec}"
+
+    s = re.sub(r"\b(Section\s+|§\s*)(2[6-9]|[3-9]\d|10\d|11[0-2])\.\d+\b", repl_sec, s)
+
+    # 5. Legacy Table / Worked problem / Lab 26.x .. 112.x -> C.k.x
+    def repl_obj(m: re.Match) -> str:
+        lbl, u, sub = m.group(1), int(m.group(2)), m.group(3)
+        c, sec = UNIT_TO_CH_SEC.get(u, (u, 1))
+        return f"{lbl} {c}.{sec}.{sub}"
+
+    s = re.sub(r"\b(Table|Worked problem|Worked Problem|WORKED PROBLEM|Lab|LAB)\s+(2[6-9]|[3-9]\d|10\d|11[0-2])\.(\d+)\b", repl_obj, s)
+    return s
+
+
+def scrub_em_dashes_contextually(s: str) -> str:
+    """Replace em-dashes cleanly without creating ': yet' / ': and' / double-colon glitches."""
+    if "—" not in s:
+        return s
+    # 1. Paired parenthetical em-dashes: "X — parenthetical — Y" -> "X (parenthetical) Y"
+    s = re.sub(r"\s*—\s*([^—\n]{3,95}?)\s*—\s*", r" (\1) ", s)
+    # 2. Em-dash before coordinating/subordinating conjunction -> natural comma
+    s = re.sub(
+        r"\s*—\s*(and|but|yet|or|so|whereas|while|because|although|though|which|who|where|when|not|even|still|only|rather|instead|meaning|making|leaving|giving|turning|proving)\b",
+        r", \1",
+        s,
+        flags=re.I,
+    )
+    # 3. Remaining em-dashes: use semicolon if colon already precedes in the same sentence, else colon
+    out_parts = []
+    segs = re.split(r"\s*—\s*", s)
+    for idx, seg in enumerate(segs):
+        if idx == 0:
+            out_parts.append(seg)
+            continue
+        prev = out_parts[-1]
+        last_sent = prev.rsplit(".", 1)[-1]
+        sep = "; " if ":" in last_sent else ": "
+        out_parts.append(sep + seg)
+    s = "".join(out_parts)
+    # Fix any rare residual double punctuation
+    s = re.sub(r":\s*:", ":", s)
+    s = re.sub(r"\s+([,.;:])", r"\1", s)
+    return s
+
+
+def scrub_ai_tells(s: str) -> str:
+    """Thin out AI-tell vocabulary with deterministic, natural, context-clean replacements."""
+    h = sum(ord(ch) for ch in s[:48])
+    for pat, choices in AI_TELL_MAP:
+        if pat.search(s):
+            def _rep(m: re.Match, _choices=choices, _h=h) -> str:
+                pick = _choices[(_h + m.start()) % len(_choices)]
+                return _match_case(m.group(0), pick)
+            s = pat.sub(_rep, s)
+    return s
+
+
+def scrub_text(s: str | None) -> str | None:
+    if not s:
+        return s
+    out = s
+    for pat, repl in EDITION_SCRUB_PATTERNS:
+        out = pat.sub(repl, out)
+    out = scrub_em_dashes_contextually(out)
+    out = remap_legacy_references(out)
+    out = scrub_ai_tells(out)
+    out = re.sub(r"  +", " ", out)
+    return out
 
 BASE_TOKENS_CSS = """/* Visual Style System — Royal Navy, Gold, Sage, Dark Labs */
 :root {
@@ -797,17 +965,6 @@ def sanitize_id(raw: str) -> str:
     return cleaned
 
 
-def scrub_text(s: str | None) -> str | None:
-    if not s:
-        return s
-    out = s
-    for pat, repl in EDITION_SCRUB_PATTERNS:
-        out = pat.sub(repl, out)
-    # Clean doubled spaces introduced by removal, without touching leading/trailing space
-    out = re.sub(r"  +", " ", out)
-    return out
-
-
 def bold_text_fragment(text: str, max_bolds: int) -> list[tuple[bool, str]]:
     """Split plain text into [(is_bold, chunk)] applying up to max_bolds tasteful spans."""
     if not text or max_bolds <= 0:
@@ -958,7 +1115,12 @@ def strip_ns_and_rebuild(
 
     now_code = in_code or ltag in ("pre", "code")
     new_el = etree.Element(f"{{{XHTML_NS}}}{ltag}")
-    new_el.text = node.text if now_code else scrub_text(node.text)
+    txt = node.text if now_code else scrub_text(node.text)
+    if ltag == "strong" and txt:
+        m_lbl = LABEL_PERIOD_RE.match(txt.strip())
+        if m_lbl:
+            txt = m_lbl.group(1) + ":"
+    new_el.text = txt
     new_el.tail = node.tail if in_code else scrub_text(node.tail)
 
     for k, v in node.attrib.items():
@@ -1369,6 +1531,20 @@ def assemble_consolidated() -> dict[str, Any]:
 
     chapters_map = load_crosswalk()
     code_map = load_chapter_code_map()
+
+    # Populate global UNIT_TO_CH_SEC and UNIT_FIG_TO_CH_FIG before any chapter/frontmatter/appendix scrubbing!
+    UNIT_TO_CH_SEC.clear()
+    UNIT_FIG_TO_CH_FIG.clear()
+    for cnum in range(1, 26):
+        ch_fig_n = 0
+        for u_idx, urow in enumerate(chapters_map[cnum], start=1):
+            uid = int(urow["original_unit_id"][1:])
+            UNIT_TO_CH_SEC[uid] = (cnum, u_idx)
+            udoc_pre = etree.parse(str(MS / f"ch{uid:02d}.xhtml"))
+            for u_fig_idx, _ in enumerate(udoc_pre.xpath("//*[local-name()='figure']"), start=1):
+                ch_fig_n += 1
+                UNIT_FIG_TO_CH_FIG[(uid, u_fig_idx)] = (cnum, ch_fig_n)
+
     part_by_ch = {}
     for pnum, plabel, ptitle, chs in PART_META:
         for c in chs:
@@ -1529,7 +1705,16 @@ def assemble_consolidated() -> dict[str, Any]:
                 if cloned is not None:
                     ublock.append(cloned)
 
-            # Apply rotating 5 light figure frames + uppercase sans FIGURE N.M kickers
+            # Renumber legacy internal unit headings (e.g. "82.4 Prefix-cache defences" -> "21.1.4 Prefix-cache defences")
+            for h_el in ublock.xpath(".//*[local-name()='h3' or local-name()='h4']"):
+                if h_el.text:
+                    h_el.text = re.sub(
+                        rf"^\s*{uid}\.(\d+)\s+",
+                        f"{cnum}.{u_idx}.\\1 ",
+                        h_el.text,
+                    )
+
+            # Apply rotating 5 light figure frames + clean uppercase sans FIGURE N.M kickers (strip duplicate child <strong>Figure XX.Y</strong>!)
             for fig in ublock.xpath(".//*[local-name()='figure']"):
                 ch_fig_idx += 1
                 fig_global += 1
@@ -1538,9 +1723,15 @@ def assemble_consolidated() -> dict[str, Any]:
                 caps = fig.xpath(".//*[local-name()='figcaption']")
                 if caps:
                     cap = caps[0]
+                    # Strip legacy leading <strong>Figure XX.Y</strong> or <b>Figure XX.Y</b> child element
+                    if len(cap) > 0 and local_tag(cap[0]) in ("strong", "b"):
+                        first_txt = "".join(cap[0].itertext()).strip()
+                        if re.match(r"^Figure\s+\d+\.\d+[:.\s—–-]*$", first_txt, re.I):
+                            tail_save = (cap[0].tail or "").lstrip(" .:-—–")
+                            cap.remove(cap[0])
+                            cap.text = ((cap.text or "") + " " + tail_save).strip()
                     raw_cap = (cap.text or "").strip()
-                    # Strip legacy "Figure XX.Y" prefix cleanly
-                    raw_cap = re.sub(r"^Figure\s+\d+\.\d+[:.\s—–-]*", "", raw_cap)
+                    raw_cap = re.sub(r"^Figure\s+\d+\.\d+[:.\s—–-]*", "", raw_cap, flags=re.I)
                     kicker = etree.Element(f"{{{XHTML_NS}}}span", {"class": "fig-kicker"})
                     kicker.text = f"FIGURE {cnum}.{ch_fig_idx}"
                     kicker.tail = raw_cap
@@ -1976,22 +2167,45 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
         lvl = 1 if item["kind"] in ("front", "chapter", "backcover") else 2
         toc_bookmarks.append([lvl, item["title"], start_pg])
 
-    # Wire internal PDF GoTo links from Contents + Cheat Sheet URI links pointing to local *.xhtml
-    for pg_idx in range(1, min(12, merged.page_count)):
-        page = merged[pg_idx]
-        for link in list(page.get_links()):
-            uri = link.get("uri", "")
-            if uri and not uri.startswith(("http://", "https://", "mailto:")):
-                fname = os.path.basename(uri.split("#")[0])
-                if fname in href_to_page:
-                    rect = fitz.Rect(link["from"])
-                    page.delete_link(link)
-                    page.insert_link({
+    # Wire clickable PDF GoTo links on the 1-page Contents (page 2) and 2-page Cheat Sheet (pages 5-6)
+    if merged.page_count > 6:
+        contents_pg = merged[href_to_page["front-00-contents.xhtml"] - 1]
+        for cnum in range(1, 26):
+            href = f"ch{cnum:02d}.xhtml"
+            target_pg = href_to_page[href] - 1
+            for r in contents_pg.search_for(f"{cnum}. "):
+                if 80 < r.y0 < 270:
+                    contents_pg.insert_link({
                         "kind": fitz.LINK_GOTO,
-                        "from": rect,
-                        "page": href_to_page[fname] - 1,
+                        "from": fitz.Rect(r.x0, r.y0 - 1, r.x0 + 185, r.y1 + 1),
+                        "page": target_pg,
                         "to": fitz.Point(0, 0),
                     })
+                    break
+        for lbl, href in [("Consolidated Interview Q&A Bank", "qa-ch01.xhtml"), ("Appendices A-I:", "app-a.xhtml")]:
+            rects = contents_pg.search_for(lbl)
+            if rects:
+                r = rects[0]
+                contents_pg.insert_link({
+                    "kind": fitz.LINK_GOTO,
+                    "from": fitz.Rect(r.x0, r.y0 - 1, r.x0 + 185, r.y1 + 1),
+                    "page": href_to_page[href] - 1,
+                    "to": fitz.Point(0, 0),
+                })
+        cs_start = href_to_page["front-00c-cheatsheet.xhtml"] - 1
+        for pg_idx in (cs_start, cs_start + 1):
+            if pg_idx < merged.page_count:
+                pg = merged[pg_idx]
+                for cnum in range(1, 26):
+                    for r in pg.search_for(f"{cnum:02d}"):
+                        if r.y0 > 65:
+                            pg.insert_link({
+                                "kind": fitz.LINK_GOTO,
+                                "from": fitz.Rect(r.x0, r.y0 - 1, r.x0 + 175, r.y1 + 2),
+                                "page": href_to_page[f"ch{cnum:02d}.xhtml"] - 1,
+                                "to": fitz.Point(0, 0),
+                            })
+                            break
 
     merged.set_toc(toc_bookmarks)
     merged.set_metadata({
