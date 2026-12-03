@@ -384,7 +384,7 @@ def discover_unit_assets() -> tuple[dict[int, dict[str, list[str]]], list[dict[s
             kind = "run_evidence"
         elif "/shlh/" in s:
             kind = "source_module"
-            # Map all shlh subpackages to owning units
+            # Map all shlh subpackages to owning units (explicit + dynamic from test_chXX.py imports)
             pkg_map = {
                 "shlh/calculators/": 1, "shlh/synth/": 1, "shlh/deploy/": 2, "shlh/decide/": 3,
                 "shlh/sovereignty/": 4, "shlh/field/": 5, "shlh/licence/": 6, "shlh/token/": 7,
@@ -402,6 +402,12 @@ def discover_unit_assets() -> tuple[dict[int, dict[str, list[str]]], list[dict[s
                 "shlh/numformats/": 45, "shlh/ptq/": 46, "shlh/longctx/": 47, "shlh/parallelism/": 48,
                 "shlh/multinode/": 49, "shlh/moeserve/": 50, "shlh/disagg/": 51, "shlh/altaccel/": 52,
             }
+            for tf in (CODE_DIR / "tests").glob("test_ch*.py"):
+                tm = re.match(r"test_ch(\d+)", tf.stem)
+                if tm:
+                    tu = int(tm.group(1))
+                    for pm in re.findall(r"(?:from|import)\s+shlh\.([a-zA-Z0-9_]+)", tf.read_text(encoding="utf-8", errors="ignore")):
+                        pkg_map.setdefault(f"shlh/{pm}/", tu)
             for prefix, owner in pkg_map.items():
                 if prefix in s:
                     u = owner
