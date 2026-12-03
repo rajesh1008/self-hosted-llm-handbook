@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Assemble the 25-chapter Definitive Mastery Edition of The Self-Hosted LLM Handbook
-and build Deliverables A (Kindle-ready EPUB 3), B (Standalone HTML Edition),
-and C (Print-Quality PDF via WeasyPrint + PyMuPDF).
+"""Build The Self-Hosted LLM Handbook (FULL UNABRIDGED 25-Chapter / 112-Unit Edition)
+formatted in the royal-navy / gold / sage / dark-lab visual design system:
 
-Strict structural guarantee:
-- Maximum 25 numbered published chapters across 7 Parts.
-- All 112 original internal editorial units preserved losslessly.
-- All interview Q&As consolidated exclusively into Back Matter (Chapters 1-25).
-- Front Matter (Title/Notice, Preface, How to Use, Running Cases) + Appendices A-I.
-- All 375 verified PNG figures embedded with zero broken links or duplicate IDs.
+Outputs in workspace/06-deliverables/:
+1. Self_Hosted_LLM_Handbook.epub  — Kindle/Apple-Books-ready EPUB 3 (zero whitespace bloat,
+   EPUBCheck 3.3 clean, single-column reflowable, no edition markers, liberal bolding,
+   chapter-wise GitHub links).
+2. Self_Hosted_LLM_Handbook.pdf   — A5 (148 x 210 mm) two-column full-colour print PDF
+   (zero running headers/footers, two-pass exact clickable 1-page Contents + About the Author,
+   2-page Introduction, 2-page 25-Chapter Cheat Sheet, full unabridged 25 chapters + 1,540 Q&As
+   + Appendices A-I + clean cream Back Cover).
+3. Self_Hosted_LLM_Handbook_HTML/ — Complete standalone HTML edition with an interactive
+   "One column / Two columns" screen-reading toggle and searchable sidebar.
+
+Zero summarisation: every single unit (U001-U112), figure (375/375), Q&A (1,540), and appendix
+is preserved losslessly.
 """
 from __future__ import annotations
 
 import concurrent.futures
-import copy
 import csv
 import datetime as dt
 import hashlib
@@ -24,7 +29,6 @@ import re
 import shutil
 import subprocess
 import sys
-import uuid
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -41,17 +45,20 @@ WS = ROOT / "workspace"
 MS = WS / "02-manuscript"
 FIGS = WS / "03-figures"
 PLAN = WS / "00-plan"
+FONTS = WS / "00-fonts"
+CODE = WS / "04-code"
 CONS = WS / "05-consolidated"
 DELIV = WS / "06-deliverables"
+REPO_URL = "https://github.com/rajesh1008/self-hosted-llm-handbook"
 
 PART_META = [
-    (1, "PART I", "Foundations and Architectural Decision-Making", [1, 2, 3]),
-    (2, "PART II", "Local AI Engineering", [4, 5, 6, 7, 8, 9, 10]),
-    (3, "PART III", "Performance Engineering and Inference Infrastructure", [11, 12, 13, 14, 15]),
-    (4, "PART IV", "Model Customisation and Specialisation", [16, 17, 18]),
-    (5, "PART V", "Cloud-Native and Enterprise Infrastructure", [19, 20, 21]),
-    (6, "PART VI", "Operating and Governing Production AI", [22, 23, 24]),
-    (7, "PART VII", "Enterprise Architectural Mastery", [25]),
+    (1, "Part I", "Foundations and Architectural Decision-Making", [1, 2, 3]),
+    (2, "Part II", "Local AI Engineering", [4, 5, 6, 7, 8, 9, 10]),
+    (3, "Part III", "Performance Engineering and Inference Infrastructure", [11, 12, 13, 14, 15]),
+    (4, "Part IV", "Model Customisation and Specialisation", [16, 17, 18]),
+    (5, "Part V", "Cloud-Native and Enterprise Infrastructure", [19, 20, 21]),
+    (6, "Part VI", "Operating and Governing Production AI", [22, 23, 24]),
+    (7, "Part VII", "Enterprise Architectural Mastery", [25]),
 ]
 
 APPENDICES = [
@@ -62,311 +69,717 @@ APPENDICES = [
     ("app-e", "Appendix E", "Mathematical Notation Guide and Formula Sheet", "app-e-formula-sheet.xhtml"),
     ("app-f", "Appendix F", "Migrating from TGI to vLLM and SGLang", "app-f-tgi-migration.xhtml"),
     ("app-g", "Appendix G", "Pinned Engine Flag Reference", "app-g-engine-flags.xhtml"),
-    ("app-h", "Appendix H", "Companion Repository, Laboratory, and Traceability Map", "app-h-repo-traceability.xhtml"),
-    ("app-i", "Appendix I", "Glossary, Recent-Terms Register, Indexes, and Source Register", "app-i-glossary-indexes.xhtml"),
+    ("app-h", "Appendix H", "Companion Repository, Laboratory and Traceability Map", "app-h-repo-traceability.xhtml"),
+    ("app-i", "Appendix I", "Glossary, Recent-Terms Register, Indexes and Source Register", "app-i-glossary-indexes.xhtml"),
 ]
 
-BOOK_CSS = """/* The Self-Hosted LLM Handbook — Definitive Mastery Edition */
-html {
-  font-size: 100%;
-  -webkit-text-size-adjust: 100%;
+# 25-chapter Cheat Sheet ("The Book on Two Pages") — crisp plain Ideas + bold capitalised Rules
+CHEATSHEET = [
+    (1, "Foundations, Strategy and Economics",
+     "Decompose the <strong>token bill</strong> by workload, purpose and hidden reasoning volume before buying a single GPU; self-hosting wins only on <strong>steady, checkable, high-volume or sensitive</strong> workloads.",
+     "Measure cost per correct answer against serverless open-weight APIs before approving hardware."),
+    (2, "Model Selection, Open Weights and Licensing",
+     "Open weights differ sharply in <strong>active vs total parameters</strong>, commercial licence thresholds (MAU/revenue) and task fit; narrow your shortlist with a <strong>staged selection funnel</strong>.",
+     "Pin exact weight digests and verify commercial licence terms before a model enters evaluation."),
+    (3, "Transformer Architecture and Internals",
+     "Prefill is <strong>compute-bound</strong> across the whole prompt, whereas decode is <strong>memory-bandwidth-bound</strong> reading all weights and the growing <strong>KV cache</strong> once per output token.",
+     "Size context and concurrency from KV-cache bytes per token, never from model parameter count alone."),
+    (4, "Hardware Architecture, Memory and Compute",
+     "Every serving tier from <strong>Apple Silicon unified memory</strong> to multi-GPU servers sits on a <strong>memory budget</strong> and <strong>roofline capacity envelope</strong> linking bandwidth, FLOPs and batch size.",
+     "Calculate weights plus KV cache plus runtime headroom in binary GiB before sizing a machine."),
+    (5, "Local Development on macOS, Windows and Linux",
+     "Reproducible local environments pin <strong>Python, runtimes, tokenisers and model hashes</strong>, isolate caches, and validate changes cheaply on free or rented labs before committing capital.",
+     "Lock environment and model digests on day one so local benchmarks reproduce six months later."),
+    (6, "Local Inference: Ollama, llama.cpp, GGUF and MLX",
+     "<strong>Ollama</strong> simplifies local workflows, <strong>llama.cpp/GGUF</strong> exposes bare-metal quantisation and CPU/GPU split control, and <strong>MLX</strong> maximises unified-memory throughput on Apple Silicon.",
+     "Match the local runtime to your memory architecture and verify tok/s with pinned prompts."),
+    (7, "Generation Control and Private Applications",
+     "Deterministic <strong>chat templates, sampling controls (temperature, top-p, min-p)</strong> and grammar-constrained JSON turn probabilistic text generators into reliable private software components.",
+     "Enforce structured output schemas at decode time and log every prompt template version."),
+    (8, "Local Speech, Voice and Multimodal AI",
+     "End-to-end private <strong>ASR, diarisation, vision and document pipelines</strong> combine strict audio/image preprocessing, word-error-rate gates and bounded memory budgets across modalities.",
+     "Gate multimodal pipelines on domain-specific extraction accuracy and latency, not demo clips."),
+    (9, "RAG and Context Engineering",
+     "High-precision private retrieval pairs <strong>hybrid BM25 + dense embeddings</strong> with cross-encoder <strong>rerankers</strong>, verifiable citations, and tenant-scoped semantic caching.",
+     "Evaluate retrieval recall and citation faithfulness independently from generator prose quality."),
+    (10, "Local Agents, MCP, Tools and Coding Agents",
+     "<strong>MCP</strong> standardises tool discovery but never confers authority; production agents require <strong>least-privilege sandboxes, hard step/token budgets and sticky prefix routing</strong>.",
+     "Treat every tool output as untrusted input and cap steps, wall time and spend per run."),
+    (11, "GPU Architecture, CUDA, Kernels and Profiling",
+     "Modern GPUs separate <strong>Tensor Core FLOPs, HBM bandwidth and SRAM</strong>; kernel fusion (<strong>FlashAttention</strong>) and <strong>Nsight profiling</strong> expose whether latency is compute, memory or launch bound.",
+     "Profile on real prompt/output shapes before tuning engine flags or buying faster accelerators."),
+    (12, "Quantisation, Compression and Memory",
+     "<strong>FP8, INT4/AWQ and KV-cache quantisation</strong> cut memory footprints and raise batch ceilings, but every bit removed carries a measurable <strong>task-accuracy risk</strong> that varies by workload.",
+     "Approve quantisation only after passing your task golden set within its quality tolerance."),
+    (13, "High-Performance Inference: vLLM and SGLang",
+     "<strong>PagedAttention, continuous batching, chunked prefill and prefix caching</strong> unlock order-of-magnitude goodput gains when tuned explicitly against <strong>TTFT and TPOT SLOs</strong>.",
+     "Tune max-num-seqs, chunk size and prefix cache against SLO-compliant goodput, not peak tok/s."),
+    (14, "Distributed Inference and Parallelism",
+     "<strong>Tensor parallelism</strong> cuts single-request latency over NVLink, <strong>pipeline parallelism</strong> spans nodes with bubble overhead, and <strong>expert parallelism</strong> scales sparse MoE across all-to-all fabrics.",
+     "Use tensor parallelism inside one high-bandwidth node before paying cross-node network tax."),
+    (15, "Speculative Decoding and Disaggregated Serving",
+     "<strong>Speculative decoding</strong> trades spare compute for lower decode latency, while <strong>prefill/decode disaggregation</strong> removes prefill interference spikes via high-speed KV transfer (NIXL).",
+     "Adopt disaggregation when long prompts break interactive TPOT SLOs on shared GPU pools."),
+    (16, "Fine-Tuning, SFT, LoRA and QLoRA",
+     "Climb the <strong>specialisation ladder</strong> (prompt -> RAG -> LoRA -> full fine-tune) only when data quality is verified; <strong>LoRA/QLoRA</strong> adapts task behaviour at a fraction of full-training memory.",
+     "Clean, deduplicated task data beats larger parameter counts in every fine-tuning project."),
+    (17, "Preference Optimisation, RLVR and Distillation",
+     "<strong>DPO</strong> aligns style and constraints, <strong>RLVR/GRPO</strong> sharpens verifiable reasoning, and <strong>distillation</strong> transfers frontier capability into fast, cheap small models.",
+     "Use verifiable rewards where ground-truth checkers exist and measure distillation ROI in cost per answer."),
+    (18, "Model Routing, Cascades and Heterogeneous Fleets",
+     "<strong>Confidence-calibrated cascades</strong> send routine traffic to small specialists and escalate only hard cases, governed by a <strong>fail-closed egress policy</strong> protecting sensitive data.",
+     "Prove that escalation raises overall accuracy enough to pay for its added latency and spend."),
+    (19, "Containers, Kubernetes and Cloud-Native Serving",
+     "Production serving on Kubernetes combines <strong>MIG/DRA GPU allocation, GAIE KV-aware routing, llm-d well-lit paths</strong> and <strong>queue/KV-driven KEDA autoscaling</strong> with hysteresis.",
+     "Never autoscale LLMs on CPU or raw GPU SM utilisation; scale on queue depth and KV pressure."),
+    (20, "IaC, Networking, Storage and the AI Gateway",
+     "<strong>OpenTofu/Terraform IaC, immutable node images, mTLS, fast weight logistics</strong> and a single <strong>OpenAI-compatible AI Gateway</strong> decouple applications from underlying engines and clouds.",
+     "Route every model call through one gateway holding virtual keys, quotas, aliases and audit logs."),
+    (21, "Security, Privacy, Sovereignty and TEEs",
+     "Close <strong>prefix-cache side channels, confused-deputy agent paths, pickle supply-chain RCE</strong> and egress leaks; add <strong>GPU Confidential Computing</strong> and EU/DPDP evidence trails where mandated.",
+     "Enforce security in deterministic infrastructure layers, never rely on probabilistic guardrails alone."),
+    (22, "Evaluation, Benchmarking and Model Governance",
+     "Build a <strong>task golden set</strong> with confidence intervals, log <strong>replayable request records</strong> for drift detection, and enforce machine-checked <strong>Model Cards</strong> across the full lifecycle.",
+     "Pass or fail every candidate on your own workload slices, never on public leaderboard averages."),
+    (23, "Observability, SRE, Rollouts and Disaster Recovery",
+     "Correlate <strong>OTel GenAI traces, prompt-stratified SLO burn rates and DCGM GPU metrics</strong>; ship every model or engine change through <strong>shadow, mSPRT canary and tested DR/chaos drills</strong>.",
+     "Gate every weight, prompt or engine change behind automatic rollback triggers and tested backups."),
+    (24, "AI FinOps, Capacity Planning and Sustainability",
+     "Optimise <strong>reserved, on-demand and spot GPUs</strong> via diurnal load curves, allocate shared clusters by <strong>GPU-seconds rather than raw tokens</strong>, and track <strong>J/tok, PUE and Scope 2/3 carbon</strong>.",
+     "Charge shared GPUs by compute and KV occupancy so long-context workloads carry their real cost."),
+    (25, "Enterprise Reference Architectures and Capstones",
+     "Twenty end-to-end <strong>reference architectures</strong> span offline developer Macs, team boxes, K8s estates, specialised fleets and air-gapped sovereign clusters, reconciled in a CFO P&amp;L review.",
+     "Keep irregular, low-volume frontier tasks on commercial APIs and self-host your steady core."),
+]
+
+# Chapter-level outcomes for "After this chapter you can" box (4 concise capitalised bullets per chapter)
+CHAPTER_OUTCOMES = {
+    1: ["Decompose any commercial LLM invoice by workload, purpose and hidden reasoning tokens.", "Apply the self-host decision ledger to separate viable candidates from API-native workloads.", "Build a seven-layer sovereignty control map distinguishing residency from operational autonomy.", "Quantify configuration levers that cut token spend before purchasing any GPU hardware."],
+    2: ["Distinguish true open-source licences from commercial MAU or revenue-gated open weights.", "Compare dense and Mixture-of-Experts releases using active versus total parameter budgets.", "Run a staged selection funnel to shortlist models on task fit rather than leaderboard hype.", "Match workloads across the model size ladder from 3B specialists to frontier fallbacks."],
+    3: ["Trace a prompt from UTF-8 bytes and BPE merges through attention layers to sampled output.", "Compute exact KV-cache memory footprints across MHA, GQA and Multi-Head Latent Attention.", "Explain why prefill is compute-bound while autoregressive decode is memory-bandwidth-bound.", "Predict token inflation across multilingual scripts including Devanagari and Tamil."],
+    4: ["Budget GPU VRAM and Apple Silicon unified memory across weights, KV cache and overhead.", "Derive roofline arithmetic intensity to predict prefill and decode ceilings on any accelerator.", "Size desk-side unified-memory boxes and identify exact concurrency limits of a single node.", "Evaluate hardware portability trade-offs across NVIDIA, AMD Instinct, Intel Gaudi and Apple Silicon."],
+    5: ["Configure a pinned, reproducible local AI workstation across macOS, Windows/WSL2 and Linux.", "Benchmark local model candidates fairly and diagnose memory thrashing or template failures.", "Use cheap and free cloud GPU laboratories safely with hard spend caps and artefact exports.", "Maintain lockfiles for runtimes, tokenisers and weight SHA-256 digests across a team."],
+    6: ["Operate Ollama reliably for team prototypes while understanding its concurrency defaults.", "Configure llama.cpp and GGUF quantisation splits for optimal CPU/GPU offload and KV size.", "Serve local models on Apple Silicon with MLX and mlx-lm respecting wired-memory limits.", "Select the right local runtime for interactive coding, batch extraction or offline research."],
+    7: ["Control sampling stability using temperature, top-k, top-p, min-p and deterministic seeds.", "Enforce strict JSON and grammar-constrained decoding to eliminate parser retry storms.", "Assemble a complete private web and CLI application with pinned templates and audit logs.", "Prevent silent chat-template drift when upgrading model families or serving backends."],
+    8: ["Engineer an offline speech-to-text, alignment and diarisation pipeline with WER quality gates.", "Serve local vision-language and document-parsing models with deterministic PDF ingestion.", "Budget unified memory and VRAM across concurrent ASR, vision, embedding and text models.", "Separate Tier T0 CPU contract verification from physical microphone and Metal/CUDA testing."],
+    9: ["Build a grounded hybrid BM25 plus dense-vector RAG pipeline with cross-encoder reranking.", "Specialise domain embeddings and rerankers and measure retrieval recall independently.", "Design tenant-scoped exact and verified semantic caches with numeric/entity false-hit vetoes.", "Detect retrieval poisoning, citation hallucinations and stale-index drift before users do."],
+    10: ["Implement MCP tool servers over stdio and HTTP with strict schema and directory boundaries.", "Run sandboxed coding agents inside disposable git worktrees with explicit human approval gates.", "Serve multi-turn agents on Kubernetes using session affinity to preserve prefix-cache hits.", "Enforce hard step, wall-clock, token and spend budgets across autonomous agent runs."],
+    11: ["Map transformer matrix multiplies and attention onto GPU SMs, Tensor Cores, SRAM and HBM.", "Explain how FlashAttention and kernel fusion eliminate HBM round trips during attention.", "Interpret Nsight and kernel profiling traces to isolate compute, memory and launch bottlenecks.", "Predict FP16, BF16, FP8 and FP4 hardware speedups from exact accelerator ridge points."],
+    12: ["Compare FP16, BF16, FP8, INT8, INT4 and MXFP4 formats including block-scaling overhead.", "Apply the Quantisation Risk Card to measure task-specific accuracy loss before deployment.", "Size long-context deployments using FP8/INT8 KV-cache quantisation without tail collapse.", "Balance throughput gains from aggressive compression against structured-output reliability."],
+    13: ["Deploy and tune vLLM and SGLang endpoints with PagedAttention, chunked prefill and prefix caching.", "Serve structured JSON, tool calls, reasoning traces and hot-swapped LoRA adapters at scale.", "Optimise engine parameters against prompt-stratified TTFT and TPOT service-level objectives.", "Compare engines objectively and serve embeddings, rerankers and multimodal workloads cleanly."],
+    14: ["Choose between data, tensor, pipeline and context parallelism from first-principles comm math.", "Deploy multi-GPU and multi-node models across NVLink, InfiniBand and RoCEv2 fabrics.", "Serve large sparse Mixture-of-Experts models with expert parallelism and balanced token routing.", "Diagnose all-reduce and all-to-all communication bottlenecks before scaling cluster size."],
+    15: ["Calculate expected speedup and break-even acceptance rates for speculative decoding.", "Design disaggregated prefill and decode pools connected by high-bandwidth KV transfer (NIXL).", "Eliminate prefill-induced decode stalls on mixed short- and long-context production traffic.", "Size prefill-to-decode replica ratios dynamically for shifting diurnal prompt lengths."],
+    16: ["Apply the specialisation ladder to decide when prompting or RAG beats fine-tuning.", "Curate, deduplicate and govern fine-tuning datasets with verifiable provenance and leakage checks.", "Compute exact SFT, LoRA and QLoRA memory budgets and run adaptation on Mac or single GPUs.", "Evaluate, merge, version and register fine-tuned adapters inside a controlled model registry."],
+    17: ["Train preference-aligned models with DPO and avoid reward hacking or verbosity collapse.", "Apply reinforcement fine-tuning with verifiable rewards (RLVR/GRPO) to checkable tasks.", "Distil frontier reasoning into fast, compact student models with rigorous teacher-data hygiene.", "Model full specialisation ROI including training compute, data curation and maintenance."],
+    18: ["Design a multi-tier specialised task fleet combining small, medium and frontier models.", "Build calibrated routers and confidence-gated cascades that lower cost per correct answer.", "Enforce fail-closed egress policies with deterministic PII scanning and pseudonymisation.", "Measure hybrid traffic splits with bootstrap confidence intervals and counterfactual replay."],
+    19: ["Deploy LLM workloads on Kubernetes using Deployments, StatefulSets and LeaderWorkerSet.", "Partition GPUs safely with MIG, Dynamic Resource Allocation (DRA) and DCGM health checks.", "Configure Gateway API Inference Extension (GAIE) and llm-d for KV- and prefix-aware routing.", "Design non-oscillating KEDA autoscalers and multi-region hybrid Kubernetes estates."],
+    20: ["Eliminate cold-start bottlenecks using NVMe caching, OCI streaming and regional weight mirrors.", "Compare EKS, GKE, AKS, neoclouds and bare metal while keeping core manifests portable.", "Implement OpenTofu/Terraform IaC, immutable node images, automated mTLS and external secrets.", "Operate a single OpenAI-compatible AI Gateway enforcing virtual keys, quotas and policy hooks."],
+    21: ["Close cross-tenant prefix-cache timing side channels and noisy-neighbour GPU contention.", "Propagate human, service and agent OBO identities safely from gateway to RAG and MCP tools.", "Threat-model self-hosted estates across STRIDE, OWASP LLM and MITRE ATLAS with air-gap proofs.", "Harden supply chains (safetensors, AI-BOMs, Cosign), GPU TEEs and EU AI Act / DPDP audit trails."],
+    22: ["Construct task golden sets and statistical acceptance gates that reflect real business value.", "Expose public benchmark contamination and calibrate automated LLM judges against humans.", "Benchmark single nodes honestly for SLO-compliant goodput under realistic concurrency.", "Run replayable request records, online drift detection and machine-checked Model Cards."],
+    23: ["Instrument inference stacks with OpenTelemetry GenAI, custom Prometheus buckets and DCGM.", "Configure prompt-stratified SLOs, multi-burn-rate error budgets and six GPU on-call runbooks.", "Execute safe model and engine rollouts via shadow traffic, mSPRT canaries and auto-rollback.", "Verify RPO/RTO disaster recovery drills, chaos game days and humane platform team staffing."],
+    24: ["Profile workload token distributions and compute honest fully-loaded cost per million tokens.", "Evaluate buy, rent, colocate, sovereign cloud and commercial API options rigorously.", "Allocate shared GPU cluster costs fairly by GPU-seconds and reserved share rather than tokens.", "Optimise reserved/on-demand/spot portfolios and report J/tok, PUE and Scope 2/3 carbon honestly."],
+    25: ["Assemble complete offline developer workstations and small-team desk-side AI servers.", "Launch production cloud and Kubernetes multi-tenant AI endpoints with CFO-grade proof.", "Operate specialised fleets and air-gapped sovereign estates meeting EU and national regulations.", "Run Day-2 outages, upgrades, audits, year-end P&L reviews and quarterly architecture refreshes."],
 }
-body {
-  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-  line-height: 1.62;
-  color: #182026;
-  background: #ffffff;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem;
-  max-width: 52rem;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-h1, h2, h3, h4, h5, .chapter-number, .part-number, .label, nav.chapter-map {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #0f233f;
-  line-height: 1.25;
-}
-.chapter-number, .part-number {
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #007a87;
-  margin-bottom: 0.35rem;
-}
-h1 {
-  font-size: 1.95rem;
-  margin-top: 0.2rem;
-  margin-bottom: 0.8rem;
-  border-bottom: 2px solid #0f233f;
-  padding-bottom: 0.45rem;
-}
-h2 {
-  font-size: 1.42rem;
-  margin-top: 2.1rem;
-  margin-bottom: 0.65rem;
-  border-bottom: 1px solid #d8e1e8;
-  padding-bottom: 0.25rem;
-}
-h3 {
-  font-size: 1.15rem;
-  margin-top: 1.45rem;
-  margin-bottom: 0.45rem;
-  color: #1b365d;
-}
-h4 {
-  font-size: 1.02rem;
-  margin-top: 1.1rem;
-  margin-bottom: 0.35rem;
-  color: #2c4a70;
-}
-p {
-  margin-top: 0;
-  margin-bottom: 0.95rem;
-}
-.chapter-deck {
-  font-size: 1.06rem;
-  color: #394b59;
-  font-style: italic;
-  margin-bottom: 1.25rem;
-}
-.status-banner {
-  background: #fdf6e3;
-  border: 1px solid #c99700;
-  border-left: 4px solid #c99700;
-  padding: 0.75rem 1rem;
-  margin: 1rem 0 1.4rem 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 0.88rem;
-  color: #5c4300;
-}
-nav.chapter-map, .unit-meta {
-  background: #f5f8fa;
-  border: 1px solid #d8e1e8;
-  border-left: 4px solid #007a87;
-  padding: 0.9rem 1.15rem;
-  margin: 1.25rem 0 1.75rem 0;
-  font-size: 0.92rem;
-}
-nav.chapter-map ol, nav.chapter-map ul {
-  margin: 0.4rem 0 0 1.25rem;
-  padding: 0;
-}
-nav.chapter-map li {
-  margin-bottom: 0.25rem;
-}
-a {
-  color: #005b66;
-  text-decoration: underline;
-}
-.lab, .problem, .formula, .callout, .note, .warning {
-  background: #f8fafc;
-  border: 1px solid #cfd9e0;
-  border-left: 4px solid #1b365d;
-  padding: 0.9rem 1.1rem;
-  margin: 1.25rem 0;
-  page-break-inside: avoid;
-  break-inside: avoid;
-}
-.lab {
-  border-left-color: #007a87;
-  background: #f2f9fa;
-}
-.problem {
-  border-left-color: #c99700;
-  background: #fdfbf4;
-}
-.formula {
-  border-left-color: #5c6b73;
-  background: #f7f9fb;
-  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-  font-size: 0.92rem;
-  overflow-x: auto;
-}
-.label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #007a87;
-  margin-bottom: 0.35rem;
-}
-pre {
-  background: #f4f6f8;
-  border: 1px solid #d8e1e8;
-  padding: 0.75rem 0.95rem;
-  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  word-break: break-word;
-  overflow-x: auto;
-  margin: 1rem 0;
-}
-code {
-  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: 0.88em;
-  background: #f1f4f7;
-  padding: 0.08rem 0.28rem;
-  border-radius: 3px;
-}
-pre code {
-  background: transparent;
-  padding: 0;
-  font-size: 1em;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.2rem 0;
-  font-size: 0.86rem;
-  line-height: 1.4;
-}
-th, td {
-  border: 1px solid #cfd9e0;
-  padding: 0.45rem 0.6rem;
-  text-align: left;
-  vertical-align: top;
-  word-wrap: break-word;
-}
-th {
-  background: #edf2f7;
-  color: #0f233f;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-weight: 700;
-}
-figure {
-  margin: 1.5rem 0;
-  text-align: center;
-  page-break-inside: avoid;
-  break-inside: avoid;
-}
-figure img {
-  max-width: 100%;
-  height: auto;
-  border: 1px solid #e1e8ed;
-  display: block;
-  margin: 0 auto 0.5rem auto;
-}
-figcaption {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 0.85rem;
-  color: #485866;
-  text-align: left;
-  line-height: 1.45;
-}
-section.notes {
-  border-top: 1px solid #cfd9e0;
-  margin-top: 2rem;
-  padding-top: 1rem;
-  font-size: 0.86rem;
-  color: #394b59;
-}
-.qa {
-  border-top: 1px solid #d8e1e8;
-  padding-top: 1rem;
-  margin-top: 1.25rem;
-}
-.qa p.q {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  color: #0f233f;
-  margin-bottom: 0.35rem;
-}
-.qa p.meta {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 0.82rem;
-  color: #007a87;
-  margin-bottom: 0.55rem;
-}
-.qa p.weak {
-  background: #fff5f5;
-  border-left: 3px solid #c84b31;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.9rem;
-  color: #6b1d14;
-}
-.part-page {
-  padding-top: 4rem;
-  padding-bottom: 2rem;
-}
-.part-page h1 {
-  font-size: 2.35rem;
-  border-bottom: 3px solid #007a87;
-}
-.title-page {
-  text-align: left;
-  padding-top: 2rem;
-}
-.title-page h1 {
-  font-size: 2.45rem;
-  border-bottom: 3px solid #0f233f;
-}
-.unit-block {
-  margin-top: 2.2rem;
-}
-.unit-badge {
-  display: inline-block;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #005b66;
-  background: #e6f4f6;
-  border: 1px solid #b8dfe4;
-  padding: 0.1rem 0.45rem;
-  border-radius: 3px;
-  margin-bottom: 0.3rem;
+
+# Clean high-signal domain terms for tasteful liberal bolding (longest first, case-sensitive or smart boundary)
+BOLD_TERMS = [
+    # Core LLM & serving architecture
+    "Multi-Head Latent Attention", "Grouped-Query Attention", "FlashAttention", "PagedAttention",
+    "continuous batching", "chunked prefill", "automatic prefix caching", "prefix caching",
+    "RadixAttention", "speculative decoding", "disaggregated serving", "prefill/decode disaggregation",
+    "KV cache", "KV-cache", "memory bandwidth", "memory-bandwidth-bound", "compute-bound",
+    "arithmetic intensity", "ridge point", "roofline model", "Tensor Cores", "unified memory",
+    "wired memory", "tensor parallelism", "pipeline parallelism", "expert parallelism",
+    "context parallelism", "data parallelism", "Mixture-of-Experts", "all-reduce", "all-to-all",
+    "NVLink", "InfiniBand", "RoCEv2", "NIXL", "CUDA graphs", "CUDA graph",
+    # Formats & compression
+    "post-training quantisation", "KV-cache quantisation", "Quantisation Risk Card",
+    "MXFP4", "FP8", "INT4", "INT8", "BF16", "FP16", "AWQ", "GPTQ", "GGUF", "safetensors",
+    # Specialisation & RAG & Agents
+    "specialisation ladder", "supervised fine-tuning", "preference optimisation", "QLoRA", "LoRA",
+    "DPO", "RLVR", "GRPO", "distillation", "hybrid retrieval", "cross-encoder reranker",
+    "reciprocal rank fusion", "BM25", "Model Context Protocol", "confused deputy",
+    "privilege separation", "structured outputs", "grammar-constrained decoding",
+    # Economics, routing & FinOps
+    "token bill", "hidden volume", "reasoning tokens", "cost per correct answer",
+    "break-even utilisation", "self-host decision ledger", "sovereignty control map",
+    "selection funnel", "model size ladder", "capacity envelope", "memory budget equation",
+    "confidence-gated cascade", "fail-closed egress", "egress gate", "egress policy",
+    "goodput", "TTFT", "TPOT", "ITL", "newsvendor", "chargeback", "showback",
+    "Scope 2", "Scope 3", "PUE", "WUE", "Joules per token",
+    # Kubernetes, IaC, Security, SRE & Governance
+    "Gateway API Inference Extension", "Endpoint Picker", "LeaderWorkerSet", "GPU Operator",
+    "Dynamic Resource Allocation", "Multi-Instance GPU", "KEDA", "hysteresis",
+    "AI Gateway", "OpenTofu", "Terraform", "immutable infrastructure", "mTLS", "SPIFFE", "SPIRE",
+    "timing side channel", "prefix-cache side channel", "noisy neighbour", "noisy-neighbour",
+    "Confidential Computing", "Trusted Execution Environment", "remote attestation",
+    "Intel TDX", "AMD SEV-SNP", "AI-BOM", "SBOM", "Sigstore Cosign", "Cosign",
+    "prompt injection", "indirect prompt injection", "red-teaming", "air-gapped", "zero-egress",
+    "OpenTelemetry GenAI", "DCGM", "error budget", "multi-burn-rate", "mSPRT",
+    "shadow traffic", "canary rollout", "automatic rollback", "RPO", "RTO", "chaos engineering",
+    "blameless postmortem", "golden set", "replayable request record", "Model Card",
+    "EU AI Act", "Digital Omnibus", "GDPR", "DPDP", "Decision Framework", "Reference Architecture",
+    # Runtimes & cases & foundational terms
+    "vLLM", "SGLang", "TensorRT-LLM", "llama.cpp", "Ollama", "MLX", "llm-d", "NVIDIA Dynamo",
+    "KServe", "Ray Serve", "Saffron Ledger", "Nilgiri Labs", "Aldermoor",
+    "NVIDIA H100", "NVIDIA H200", "NVIDIA B200", "NVIDIA GB200", "AMD MI300X", "Apple Silicon",
+    "key-value cache", "forward pass", "decode step", "batch size", "context window",
+    "memory footprint", "throughput", "latency", "quantisation", "fine-tuning",
+    "tokeniser", "tokenisation", "structured output", "JSON schema", "chat template",
+    "prompt cache", "prefix cache", "multi-tenancy", "audit trail", "data residency",
+    "sovereignty", "residency", "guardrail", "sandbox", "encryption", "observability",
+    "runbook", "rollback", "canary", "autoscaling", "utilisation", "break-even", "payback",
+    "total cost of ownership", "TCO", "NPV", "IRR", "SLI", "SLO", "VRAM", "HBM", "SRAM",
+    "prefill", "decode", "attention", "weights", "embeddings", "reranker", "Kubernetes",
+    "commercial API", "open-weight", "open-source", "self-hosting", "self-hosted",
+]
+# Compile single fast regex sorted longest-first
+BOLD_REGEX = re.compile(
+    r"(?<![A-Za-z0-9_/-])(" + "|".join(re.escape(t) for t in sorted(set(BOLD_TERMS), key=len, reverse=True)) + r")(?![A-Za-z0-9_/-])"
+)
+# Secondary pattern for crisp quantitative metrics / decision rules when no domain term hits
+QUANT_REGEX = re.compile(
+    r"(?<![A-Za-z0-9_/-])("
+    r"USD\s[\d,]+(?:\.\d+)?(?:/\w+)?|"
+    r"INR\s[\d,]+(?:\.\d+)?|"
+    r"\d+(?:\.\d+)?\s*(?:%|GiB|GB/s|TB/s|TB per second|GB|MB|TFLOPS|TOPS|ms|milliseconds|tok/s|tokens per second|J/tok|kW|MW|billion|million|x\b)|"
+    r"p9[59]\s+(?:TTFT|TPOT|latency|ITL)|"
+    r"Tier\s+T[0-5]|"
+    r"Lab\s+[A-R](?:\.\d+)?"
+    r")(?![A-Za-z0-9_/-])"
+)
+# Definitional opener pattern ("A/An/The <short noun phrase> is/means/defines/controls")
+DEF_REGEX = re.compile(
+    r"^((?:A|An|The)\s+[A-Za-z0-9][A-Za-z0-9\s-]{3,38}?)(?=\s+(?:is|are|means|measures|defines|determines|controls|governs|represents|sets|caps)\b)"
+)
+
+EDITION_SCRUB_PATTERNS = [
+    (re.compile(r"\s*[—–-]\s*Definitive Mastery Edition", re.I), ""),
+    (re.compile(r"\bDefinitive Mastery Edition\b", re.I), "Complete Edition"),
+    (re.compile(r"\s*[—–-]\s*Visual Edition", re.I), ""),
+    (re.compile(r"\bVisual Edition\b", re.I), ""),
+    (re.compile(r"\bPRIVATE\s*[—–-]\s*NONFINAL\s*[—–-]\s*PUBLICATION HOLD\.?\s*", re.I), ""),
+    (re.compile(r"\bPRIVATE\s*[—–-]\s*NONFINAL\b", re.I), ""),
+    (re.compile(r"\bPUBLICATION HOLD\b", re.I), ""),
+    (re.compile(r"\bNONFINAL\b", re.I), ""),
+    (re.compile(r"(\d+)\s+per cent\b", re.I), r"\1%"),
+    (re.compile(r"(\d+)\s+percent\b", re.I), r"\1%"),
+    (re.compile(r"\s*—\s*"), ": "),
+]
+
+BASE_TOKENS_CSS = """/* Visual Style System — Royal Navy, Gold, Sage, Dark Labs */
+:root {
+  --navy: #022E8D;
+  --navy2: #023298;
+  --em: #0954CE;
+  --gold: #FCAA05;
+  --tint: #FECF73;
+  --red: #9B2C2C;
+  --ink: #1C1916;
+  --muted: #5C584E;
+  --line: #D6D3CD;
+  --soft: #E9ECF1;
+  --soft2: #DCE1EB;
+  --paper: #F2F4F8;
+  --cream: #FBF5E6;
+  --sage: #6B8F71;
+  --terra: #B85C38;
+  --dark: #1C1C1E;
+  --labbg: #0B1D3A;
+  --labink: #D7E6FF;
+  --body: 'Newsreader', Georgia, "Iowan Old Style", serif;
+  --sans: 'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --head: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', Menlo, Consolas, monospace;
 }
 """
 
-PRINT_CSS = """@page {
-  size: A4;
-  margin: 22mm 18mm 22mm 18mm;
-  @top-left {
-    content: "The Self-Hosted LLM Handbook — Definitive Mastery Edition";
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 7.5pt;
-    color: #5c6b73;
-  }
-  @top-right {
-    content: "PRIVATE — NONFINAL — PUBLICATION HOLD";
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 7.2pt;
-    color: #9c6a00;
-  }
-  @bottom-center {
-    content: none;
-  }
+EPUB_CSS = BASE_TOKENS_CSS + """
+/* EPUB 3 Reflowable Stylesheet — Zero Whitespace Bloat */
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--body);
+  line-height: 1.5;
+  color: var(--ink);
+  background: #ffffff;
+  margin: 0;
+  padding: 0;
+  text-align: justify;
+  hyphens: auto;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
-@page :first {
+h1, h2, h3, h4, h5 {
+  font-family: var(--head);
+  color: var(--navy);
+  line-height: 1.22;
+  text-align: left;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.opener {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 0.9rem 1rem 0.85rem 1rem;
+  border-bottom: 3px solid var(--gold);
+  margin: 0 0 0.75rem 0;
+}
+.opener .kicker {
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.25rem 0;
+  text-align: left;
+}
+.opener h1 {
+  color: #ffffff;
+  font-size: 1.55rem;
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+.repo-bar {
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  background: var(--paper);
+  border-left: 3px solid var(--em);
+  padding: 0.4rem 0.65rem;
+  margin: 0 0 0.65rem 0;
+  text-align: left;
+}
+.repo-bar a, a { color: var(--em); text-decoration: underline; }
+.outcomes-box {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  padding: 0.6rem 0.8rem;
+  margin: 0 0 0.75rem 0;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  text-align: justify;
+}
+.outcomes-box .box-label {
+  font-family: var(--head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  margin: 0 0 0.35rem 0;
+  text-align: left;
+}
+.outcomes-box ul { margin: 0.2rem 0 0 1.1rem; padding: 0; }
+.outcomes-box li { margin-bottom: 0.22rem; }
+nav.chapter-map {
+  background: var(--paper);
+  border: 1px solid var(--soft2);
+  padding: 0.55rem 0.8rem;
+  margin: 0 0 0.7rem 0;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  text-align: left;
+}
+nav.chapter-map ol { margin: 0.25rem 0 0 1.2rem; padding: 0; }
+nav.chapter-map li { margin-bottom: 0.16rem; }
+h1 { font-size: 1.55rem; margin: 0.2rem 0 0.55rem 0; }
+h2 { font-size: 1.24rem; margin: 1.15rem 0 0.4rem 0; border-bottom: 1.5px solid var(--soft2); padding-bottom: 0.18rem; }
+h3 { font-size: 1.05rem; margin: 0.85rem 0 0.3rem 0; color: var(--navy2); }
+h4 { font-size: 0.96rem; margin: 0.65rem 0 0.25rem 0; color: var(--em); }
+p { margin: 0 0 0.58rem 0; }
+ul, ol { margin: 0.2rem 0 0.6rem 1.2rem; padding: 0; }
+li { margin-bottom: 0.22rem; }
+.chapter-deck { font-style: italic; color: var(--muted); font-size: 0.96rem; margin-bottom: 0.65rem; }
+.unit-block { margin-top: 1rem; }
+.unit-badge {
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  color: var(--muted);
+  background: var(--paper);
+  border-left: 3px solid var(--gold);
+  padding: 0.2rem 0.5rem;
+  margin: 0 0 0.3rem 0;
+  text-align: left;
+}
+/* Callouts — NO break-inside:avoid in EPUB to eliminate blank whitespace pages! */
+.problem, .harbor {
+  background: #F3F6F2;
+  border: 1px solid #D3DDD1;
+  border-left: 4px solid var(--sage);
+  padding: 0.65rem 0.8rem;
+  margin: 0.75rem 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  text-align: justify;
+}
+.lab {
+  background: var(--labbg);
+  color: var(--labink);
+  border-top: 3px solid var(--gold);
+  padding: 0.7rem 0.85rem;
+  margin: 0.8rem 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  text-align: justify;
+}
+.lab h2, .lab h3, .lab h4, .lab strong { color: #ffffff; }
+.lab .label { color: var(--gold); }
+.lab a { color: var(--tint); }
+.lab code { background: #162E55; color: var(--tint); padding: 0.05rem 0.25rem; border-radius: 2px; }
+.lab pre { background: #071326; color: #E9ECF1; border: 1px solid #23406E; }
+.lab table { background: #0E2344; color: var(--labink); }
+.lab th { background: #163360; color: var(--gold); border-color: #2A4B7C; }
+.lab td { border-color: #23406E; }
+.formula, .check {
+  background: #FFF8E6;
+  border: 1px solid #EBD7A0;
+  border-left: 4px solid var(--gold);
+  padding: 0.55rem 0.75rem;
+  margin: 0.65rem 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  text-align: left;
+}
+.tx {
+  background: #ffffff;
+  border: 1px dashed var(--em);
+  border-top: 3px solid var(--em);
+  padding: 0.6rem 0.75rem;
+  margin: 0.7rem 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+.take {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 0.6rem 0.8rem;
+  margin: 0.7rem 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+.label {
+  font-family: var(--head);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+  text-align: left;
+}
+pre {
+  background: var(--dark);
+  color: #E9ECF1;
+  border: 1px solid #33353A;
+  padding: 0.55rem 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  margin: 0.6rem 0;
+  text-align: left;
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--soft);
+  color: var(--navy);
+  padding: 0.05rem 0.22rem;
+  border-radius: 2px;
+}
+pre code { background: transparent; color: inherit; padding: 0; font-size: 1em; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7rem 0;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+th, td { border: 1px solid var(--line); padding: 0.35rem 0.45rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); color: var(--navy); font-weight: 700; }
+/* Five rotating light figure frames */
+figure {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.6rem;
+  text-align: center;
+}
+figure.fig-card { background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--gold); }
+figure.fig-paper { background: var(--cream); border: 1px solid #E5D9B8; }
+figure.fig-ink { background: #EEF3FB; border-left: 4px solid var(--navy); }
+figure.fig-rule { background: #ffffff; border-top: 3px solid var(--navy); border-bottom: 1px solid var(--line); }
+figure.fig-grid { background: #F4F7FC; border: 1px solid #C8D6EE; }
+figure img {
+  max-width: 100%;
+  max-height: 52vh;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.4rem auto;
+  background: #ffffff;
+}
+figcaption {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: left;
+  line-height: 1.38;
+}
+.fig-kicker {
+  font-family: var(--head);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+section.notes {
+  border-top: 1.5px solid var(--line);
+  margin-top: 1rem;
+  padding-top: 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.qa { border-top: 1px solid var(--soft2); padding-top: 0.65rem; margin-top: 0.75rem; }
+.qa p.q { font-family: var(--head); font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; text-align: left; }
+.qa p.meta { font-family: var(--sans); font-size: 0.78rem; color: var(--em); margin-bottom: 0.4rem; text-align: left; }
+.qa p.weak { background: #FFF5F5; border-left: 3px solid var(--red); padding: 0.4rem 0.6rem; font-family: var(--sans); font-size: 0.86rem; color: #5C1914; }
+/* Special Front Matter Tiles */
+table.contents-tbl { border: none; margin: 0; }
+table.contents-tbl td.contents-col { border: none; padding: 0 0.5rem 0 0; vertical-align: top; }
+.toc-part-hdr { font-family: var(--head); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gold); background: var(--navy); padding: 0.2rem 0.45rem; margin: 0.55rem 0 0.2rem 0; text-align: left; }
+.toc-row { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 0.84rem; padding: 0.12rem 0; border-bottom: 1px dotted var(--soft2); text-align: left; }
+.toc-row a { text-decoration: none; color: var(--ink); }
+.toc-pg { font-weight: 700; color: var(--navy); margin-left: 0.5rem; }
+.author-tile { background: var(--paper); border: 1px solid var(--soft2); border-left: 4px solid var(--navy); padding: 0.65rem 0.8rem; margin-top: 0.8rem; font-family: var(--sans); font-size: 0.82rem; }
+.contact-grid { display: table; width: 100%; margin-top: 0.4rem; font-size: 0.78rem; }
+.contact-cell { display: table-cell; width: 33.3%; padding-right: 0.4rem; vertical-align: top; }
+.cs-tile { background: var(--paper); border: 1px solid var(--soft2); border-left: 3px solid var(--navy); padding: 0.45rem 0.55rem; margin-bottom: 0.45rem; font-family: var(--sans); font-size: 0.82rem; }
+.cs-badge { display: inline-block; background: var(--navy); color: var(--gold); font-family: var(--head); font-weight: 700; font-size: 0.74rem; padding: 0.05rem 0.35rem; margin-right: 0.35rem; }
+.back-cover { background: var(--cream); text-align: center; padding: 3rem 1rem; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+"""
+
+PRINT_A5_CSS = """/* A5 Two-Column Full-Colour Print Stylesheet — ZERO Running Headers & Footers */
+@page {
+  size: 148mm 210mm;
+  margin: 10mm 8.5mm 10mm 8.5mm;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+@page cover {
+  size: 148mm 210mm;
+  margin: 0;
   @top-left { content: none; }
   @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
 }
+@page backcover {
+  size: 148mm 210mm;
+  margin: 0;
+  background: #FBF5E6;
+}
+html { font-size: 6.35pt !important; }
 body {
-  max-width: none;
-  padding: 0;
-  font-size: 9.5pt;
-  line-height: 1.5;
+  font-family: var(--body) !important;
+  font-size: 6.35pt !important;
+  line-height: 1.32 !important;
+  color: var(--ink);
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  margin: 0 !important;
+  padding: 0 !important;
 }
-h1 { font-size: 18pt; break-after: avoid; }
-h2 { font-size: 13.5pt; break-after: avoid; }
-h3 { font-size: 11pt; break-after: avoid; }
-h4 { font-size: 10pt; break-after: avoid; }
+/* Two-column chapters & Q&A */
+.two-col-body {
+  column-count: 2;
+  column-gap: 4.6mm;
+  column-fill: auto;
+}
+.opener, .repo-bar, .outcomes-box, nav.chapter-map, .lab, figure, .full-span {
+  column-span: all;
+}
+.opener {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 3.6mm 4.6mm 3.2mm 4.6mm !important;
+  border-bottom: 1.2mm solid var(--gold);
+  margin: 0 0 2.2mm 0 !important;
+}
+.opener .kicker {
+  font-family: var(--sans);
+  font-size: 5.4pt !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.8mm 0 !important;
+}
+.opener h1 {
+  font-family: var(--head);
+  font-size: 13.5pt !important;
+  line-height: 1.15 !important;
+  color: #ffffff;
+  margin: 0 !important;
+  border: none;
+  padding: 0 !important;
+}
+.repo-bar {
+  font-family: var(--sans);
+  font-size: 5.6pt !important;
+  background: var(--paper);
+  border-left: 1.2mm solid var(--em);
+  padding: 1.2mm 2.4mm !important;
+  margin: 0 0 2mm 0 !important;
+}
+nav.chapter-map {
+  background: var(--paper);
+  border: 0.25mm solid var(--soft2);
+  padding: 1.8mm 2.6mm !important;
+  margin: 0 0 2.2mm 0 !important;
+  font-family: var(--sans);
+  font-size: 5.7pt !important;
+  line-height: 1.25 !important;
+}
+nav.chapter-map ol { column-count: 2; column-gap: 3.8mm; margin: 0.8mm 0 0 3.2mm !important; padding: 0; }
+nav.chapter-map li { margin-bottom: 0.45mm !important; }
+.outcomes-box {
+  background: #ffffff;
+  border: 0.25mm solid var(--line);
+  border-left: 1.4mm solid var(--gold);
+  padding: 1.8mm 2.6mm !important;
+  margin: 0 0 2.6mm 0 !important;
+  font-family: var(--sans);
+  font-size: 5.8pt !important;
+  line-height: 1.25 !important;
+}
+.outcomes-box .box-label { font-size: 5.7pt !important; margin-bottom: 0.8mm !important; }
+.outcomes-box ul { column-count: 2; column-gap: 3.8mm; margin: 0.4mm 0 0 3.2mm !important; padding: 0; }
+.outcomes-box li { margin-bottom: 0.6mm !important; }
+.chapter-deck { font-size: 6.4pt !important; line-height: 1.32 !important; margin: 0 0 1.8mm 0 !important; }
+h1 { font-size: 12pt !important; margin: 0 0 2mm 0 !important; }
+h2 { font-size: 8.4pt !important; margin: 3.2mm 0 1.2mm 0 !important; padding-bottom: 0.5mm !important; border-bottom: 0.35mm solid var(--soft2); break-after: avoid; }
+h3 { font-size: 7.2pt !important; margin: 2.4mm 0 0.9mm 0 !important; break-after: avoid; }
+h4 { font-size: 6.6pt !important; margin: 1.8mm 0 0.7mm 0 !important; break-after: avoid; }
+p { margin: 0 0 1.6mm 0 !important; }
+ul, ol { margin: 0.5mm 0 1.6mm 3.2mm !important; padding: 0; }
+li { margin-bottom: 0.6mm !important; }
+.unit-block { margin-top: 2.2mm !important; }
+.unit-badge { font-size: 5.3pt !important; padding: 0.7mm 1.6mm !important; margin-bottom: 1mm !important; }
+.label { font-size: 5.6pt !important; margin-bottom: 0.8mm !important; }
+.problem, .harbor {
+  background: #F3F6F2;
+  border: 0.2mm solid #D3DDD1;
+  border-left: 1.5mm solid var(--sage);
+  padding: 1.8mm 2.3mm !important;
+  margin: 2mm 0 !important;
+  font-family: var(--sans) !important;
+  font-size: 6.0pt !important;
+  line-height: 1.28 !important;
+  text-align: justify;
+  text-align-last: left;
+  break-inside: auto;
+}
+.lab {
+  background: var(--labbg);
+  color: var(--labink);
+  border-top: 1.3mm solid var(--gold);
+  padding: 2.2mm 2.8mm !important;
+  margin: 2.4mm 0 !important;
+  font-family: var(--sans) !important;
+  font-size: 6.0pt !important;
+  line-height: 1.28 !important;
+  text-align: justify;
+  text-align-last: left;
+  column-span: all;
+}
+.formula, .check {
+  background: #FFF8E6;
+  border: 0.2mm solid #EBD7A0;
+  border-left: 1.3mm solid var(--gold);
+  padding: 1.6mm 2.2mm !important;
+  margin: 1.8mm 0 !important;
+  font-family: var(--mono) !important;
+  font-size: 5.5pt !important;
+  line-height: 1.26 !important;
+}
 pre {
-  font-size: 7.4pt;
-  line-height: 1.38;
+  background: var(--dark);
+  color: #E9ECF1;
+  padding: 1.6mm 2mm !important;
+  font-family: var(--mono) !important;
+  font-size: 5.2pt !important;
+  line-height: 1.26 !important;
+  margin: 1.6mm 0 !important;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-table {
-  font-size: 7.8pt;
-  table-layout: auto;
-}
+code { font-family: var(--mono) !important; font-size: 5.4pt !important; padding: 0.1mm 0.5mm !important; }
+table { width: 100%; border-collapse: collapse; margin: 1.8mm 0 !important; font-family: var(--sans) !important; font-size: 5.3pt !important; line-height: 1.22 !important; }
+th, td { border: 0.2mm solid var(--line); padding: 0.9mm 1.1mm !important; }
 thead { display: table-header-group; }
-tr { break-inside: avoid; }
-figure { break-inside: avoid; }
-figure img { max-height: 155mm; width: auto; max-width: 100%; }
+figure {
+  column-span: all;
+  margin: 2.4mm 0 !important;
+  padding: 1.8mm 2.2mm !important;
+  break-inside: avoid;
+}
+figure img { max-width: 100%; max-height: 76mm !important; width: auto; height: auto; margin: 0 auto 1mm auto !important; }
+figcaption { font-family: var(--sans) !important; font-size: 5.5pt !important; line-height: 1.24 !important; }
+.fig-kicker { font-size: 5.3pt !important; }
+section.notes { margin-top: 2.6mm !important; padding-top: 1.2mm !important; font-family: var(--sans) !important; font-size: 5.0pt !important; line-height: 1.24 !important; }
+.qa { margin-top: 1.8mm !important; padding-top: 1.4mm !important; }
+.qa p.q { font-size: 6.4pt !important; margin-bottom: 0.7mm !important; }
+.qa p.meta { font-size: 5.3pt !important; margin-bottom: 0.9mm !important; }
+.qa p.weak { font-size: 5.7pt !important; padding: 1.1mm 1.6mm !important; line-height: 1.26 !important; }
+
+/* Exact 1-page Contents + About Author (borderless 2-col table so it NEVER spills!) */
+.contents-page { column-count: 1; }
+table.contents-tbl { width: 100%; border-collapse: collapse; margin: 0 !important; border: none !important; }
+table.contents-tbl td.contents-col { width: 50%; vertical-align: top; border: none !important; padding: 0 2mm 0 0 !important; }
+table.contents-tbl td.contents-col:last-child { padding: 0 0 0 2mm !important; }
+.toc-part-hdr { font-size: 5.1pt !important; padding: 0.5mm 1.4mm !important; margin: 1.3mm 0 0.45mm 0 !important; }
+.toc-row { display: flex; justify-content: space-between; font-size: 5.15pt !important; padding: 0.3mm 0 !important; line-height: 1.15 !important; }
+.toc-pg { font-size: 5.15pt !important; }
+.author-tile { font-size: 5.2pt !important; line-height: 1.22 !important; padding: 1.6mm 2.2mm !important; margin-top: 2mm !important; }
+.author-tile p { margin: 0 0 0.7mm 0 !important; }
+.contact-grid { font-size: 4.9pt !important; margin-top: 0.8mm !important; }
+
+/* Exact 2-page Cheat Sheet (12 tiles p1, 13 tiles p2) */
+.cs-page { break-after: page; }
+.cs-page .opener { padding: 2.2mm 3.5mm 2mm 3.5mm !important; margin-bottom: 1.6mm !important; }
+.cs-page .opener h1 { font-size: 10.5pt !important; }
+.cs-grid { column-count: 2; column-gap: 2.6mm; }
+.cs-tile { break-inside: avoid; padding: 1.1mm 1.5mm !important; margin-bottom: 1.2mm !important; font-size: 5.05pt !important; line-height: 1.17 !important; }
+.cs-tile p { margin: 0 0 0.45mm 0 !important; }
+.cs-badge { font-size: 4.9pt !important; padding: 0.15mm 0.9mm !important; }
+
+/* Exact 2-page Introduction */
+.intro-page { height: 188mm; overflow: hidden; break-after: page; }
+.intro-page .opener { padding: 2.8mm 4mm 2.4mm 4mm !important; margin-bottom: 1.8mm !important; }
+.intro-page .opener h1 { font-size: 12pt !important; }
+.intro-page figure { margin: 1.2mm 0 1.8mm 0 !important; padding: 1.2mm 1.6mm !important; }
+.intro-page figure img { max-height: 46mm !important; }
+.intro-grid { column-count: 2; column-gap: 3.5mm; }
+.intro-tile { background: var(--paper); border: 0.2mm solid var(--soft2); border-left: 1.3mm solid var(--navy); padding: 1.6mm 2.1mm !important; margin-bottom: 1.8mm !important; font-family: var(--sans) !important; font-size: 5.5pt !important; line-height: 1.24 !important; break-inside: avoid; }
+.intro-tile h3 { font-size: 6.4pt !important; margin: 0 0 0.7mm 0 !important; }
+.intro-footnote { font-family: var(--sans) !important; font-size: 4.9pt !important; color: var(--muted); border-top: 0.25mm solid var(--line); padding-top: 0.8mm !important; margin-top: 1.2mm !important; }
+
+/* Clean 1-page Cream Back Cover */
+.back-cover-page { page: backcover; height: 208mm !important; width: 148mm !important; padding: 0 !important; margin: 0 !important; position: relative; background: #FBF5E6; overflow: hidden; }
+.back-cover-copy { position: absolute; bottom: 11mm; left: 0; right: 0; text-align: center !important; font-family: var(--sans) !important; font-size: 6.5pt !important; color: var(--muted); margin: 0 !important; }
 """
 
 
@@ -378,16 +791,162 @@ def local_tag(el: etree._Element) -> str:
 
 
 def sanitize_id(raw: str) -> str:
-    cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "-", raw.strip())
-    cleaned = cleaned.strip("-") or "x"
+    cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "-", raw.strip()).strip("-") or "x"
     if not cleaned[0].isalpha():
         cleaned = "id-" + cleaned
     return cleaned
 
 
-def strip_ns_and_rebuild(node: etree._Element, unit_prefix: str, id_map: dict[str, str],
-                         heading_shift: int = 0, used_ids: set[str] | None = None) -> etree._Element | None:
-    """Deep-clone an XHTML subtree into clean XHTML_NS with namespaced IDs and valid EPUB3 attributes."""
+def scrub_text(s: str | None) -> str | None:
+    if not s:
+        return s
+    out = s
+    for pat, repl in EDITION_SCRUB_PATTERNS:
+        out = pat.sub(repl, out)
+    # Clean doubled spaces introduced by removal, without touching leading/trailing space
+    out = re.sub(r"  +", " ", out)
+    return out
+
+
+def bold_text_fragment(text: str, max_bolds: int) -> list[tuple[bool, str]]:
+    """Split plain text into [(is_bold, chunk)] applying up to max_bolds tasteful spans."""
+    if not text or max_bolds <= 0:
+        return [(False, text)]
+    spans: list[tuple[int, int]] = []
+    # 1. Try domain glossary terms first
+    for m in BOLD_REGEX.finditer(text):
+        s, e = m.span()
+        if any(not (e <= ps or s >= pe) for ps, pe in spans):
+            continue
+        spans.append((s, e))
+        if len(spans) >= max_bolds:
+            break
+    # 2. If still room, try quantitative metric/rule patterns
+    if len(spans) < max_bolds:
+        for m in QUANT_REGEX.finditer(text):
+            s, e = m.span()
+            if any(not (e <= ps or s >= pe) for ps, pe in spans):
+                continue
+            spans.append((s, e))
+            if len(spans) >= max_bolds:
+                break
+    # 3. If still 0 spans and starts with crisp definitional phrase, bold the subject
+    if not spans:
+        dm = DEF_REGEX.match(text)
+        if dm:
+            spans.append(dm.span(1))
+    if not spans:
+        return [(False, text)]
+    spans.sort()
+    parts: list[tuple[bool, str]] = []
+    cur = 0
+    for s, e in spans:
+        if s > cur:
+            parts.append((False, text[cur:s]))
+        parts.append((True, text[s:e]))
+        cur = e
+    if cur < len(text):
+        parts.append((False, text[cur:]))
+    return parts
+
+
+def apply_liberal_bolding(root_el: etree._Element) -> tuple[int, int]:
+    """Liberally bold high-signal technical concepts & rules across narrative <p> and <li>."""
+    total_p = 0
+    bold_p = 0
+    skip_classes = {"label", "meta", "weak", "chapter-number", "part-number", "unit-badge",
+                    "kicker", "box-label", "fig-kicker", "q", "toc-pg", "intro-footnote", "back-cover-copy"}
+
+    for el in root_el.xpath(".//*[local-name()='p' or local-name()='li']"):
+        cls_set = set((el.get("class") or "").split())
+        if cls_set & skip_classes:
+            continue
+        # Skip inside notes, nav, figcaption, pre, code, table, toc
+        if el.xpath("ancestor::*[local-name()='nav' or local-name()='figcaption' or local-name()='pre' or local-name()='table' or @class='notes' or @class='repo-bar' or @class='toc-row' or @class='author-tile']"):
+            continue
+        full_txt = "".join(el.itertext()).strip()
+        wcount = len(full_txt.split())
+        if local_tag(el) == "p":
+            total_p += 1
+        existing_strong = len(el.xpath(".//*[local-name()='strong' or local-name()='b']"))
+        if existing_strong >= 2 or (existing_strong >= 1 and wcount < 75):
+            if local_tag(el) == "p":
+                bold_p += 1
+            continue
+        if wcount < 14:
+            if existing_strong and local_tag(el) == "p":
+                bold_p += 1
+            continue
+
+        quota = 2 if wcount >= 65 else 1
+        quota = max(0, quota - existing_strong)
+        added = 0
+
+        # Bold inside el.text (before first child)
+        if el.text and quota > 0:
+            segs = bold_text_fragment(el.text, quota)
+            if any(b for b, _ in segs):
+                el.text = ""
+                insert_pos = 0
+                prev_node = None
+                for is_b, chunk in segs:
+                    if not chunk:
+                        continue
+                    if is_b:
+                        st = etree.Element(f"{{{XHTML_NS}}}strong")
+                        st.text = chunk
+                        el.insert(insert_pos, st)
+                        insert_pos += 1
+                        prev_node = st
+                        added += 1
+                    else:
+                        if prev_node is None:
+                            el.text = (el.text or "") + chunk
+                        else:
+                            prev_node.tail = (prev_node.tail or "") + chunk
+                quota -= added
+
+        # Bold inside child tails if still under quota
+        if quota > 0:
+            i = 0
+            while i < len(el) and quota > 0:
+                child = el[i]
+                if child.tail and len(child.tail.strip()) > 12:
+                    segs = bold_text_fragment(child.tail, quota)
+                    if any(b for b, _ in segs):
+                        child.tail = ""
+                        prev_node = child
+                        ins = i + 1
+                        for is_b, chunk in segs:
+                            if not chunk:
+                                continue
+                            if is_b:
+                                st = etree.Element(f"{{{XHTML_NS}}}strong")
+                                st.text = chunk
+                                el.insert(ins, st)
+                                ins += 1
+                                prev_node = st
+                                quota -= 1
+                                added += 1
+                            else:
+                                prev_node.tail = (prev_node.tail or "") + chunk
+                        i = ins
+                        continue
+                i += 1
+
+        if local_tag(el) == "p" and (existing_strong + added) > 0:
+            bold_p += 1
+    return total_p, bold_p
+
+
+def strip_ns_and_rebuild(
+    node: etree._Element,
+    unit_prefix: str,
+    id_map: dict[str, str],
+    heading_shift: int = 0,
+    used_ids: set[str] | None = None,
+    in_code: bool = False,
+) -> etree._Element | None:
     if not isinstance(node.tag, str):
         return None
     ltag = local_tag(node)
@@ -397,15 +956,14 @@ def strip_ns_and_rebuild(node: etree._Element, unit_prefix: str, id_map: dict[st
         lvl = min(6, int(ltag[1]) + heading_shift)
         ltag = f"h{lvl}"
 
+    now_code = in_code or ltag in ("pre", "code")
     new_el = etree.Element(f"{{{XHTML_NS}}}{ltag}")
-    new_el.text = node.text
-    new_el.tail = node.tail
+    new_el.text = node.text if now_code else scrub_text(node.text)
+    new_el.tail = node.tail if in_code else scrub_text(node.tail)
 
-    # Allowed standard attributes
     for k, v in node.attrib.items():
         lk = k.split("}", 1)[-1] if "}" in k else k
         if k.startswith("{http://www.idpf.org/"):
-            # Only keep well-known EPUB3 epub:type values on structural elements
             if lk == "type" and ltag in ("section", "nav", "aside", "ol", "a"):
                 if v in ("chapter", "part", "appendix", "frontmatter", "bodymatter", "backmatter",
                          "preface", "toc", "landmarks", "footnote", "noteref", "endnotes"):
@@ -437,22 +995,25 @@ def strip_ns_and_rebuild(node: etree._Element, unit_prefix: str, id_map: dict[st
                 new_el.set("href", v)
         elif lk in ("class", "alt", "title", "colspan", "rowspan", "scope", "headers",
                     "start", "reversed", "data-unit", "role", "aria-label", "lang"):
-            new_el.set(lk, v)
+            new_el.set(lk, v if lk != "alt" else (scrub_text(v) or "Technical figure"))
 
     if ltag == "img" and "alt" not in new_el.attrib:
         new_el.set("alt", "Technical figure")
 
+    # Replace empty table cells with n/a per writing rules
+    if ltag == "td" and not list(node) and (new_el.text is None or new_el.text.strip() in ("", "-", "—", "–")):
+        new_el.text = "n/a"
+
     for child in node:
-        cloned = strip_ns_and_rebuild(child, unit_prefix, id_map, heading_shift, used_ids)
+        cloned = strip_ns_and_rebuild(child, unit_prefix, id_map, heading_shift, used_ids, now_code)
         if cloned is not None:
             new_el.append(cloned)
     return new_el
 
 
 def rewrite_internal_links(root_el: etree._Element, id_map: dict[str, str], valid_ids: set[str]) -> None:
-    """Rewrite #anchor hrefs using id_map; convert dangling local #hrefs to plain spans so EPUBCheck reports 0 broken links."""
     for a in list(root_el.xpath(".//*[local-name()='a']")):
-        href = a.get("href", "").strip()
+        href = (a.get("href") or "").strip()
         if not href:
             a.tag = f"{{{XHTML_NS}}}span"
             a.attrib.pop("href", None)
@@ -464,92 +1025,130 @@ def rewrite_internal_links(root_el: etree._Element, id_map: dict[str, str], vali
             elif target in valid_ids:
                 a.set("href", "#" + target)
             else:
-                # Avoid broken intra-doc link in EPUBCheck
                 a.tag = f"{{{XHTML_NS}}}span"
                 a.attrib.pop("href", None)
                 a.attrib.pop(f"{{{EPUB_NS}}}type", None)
-        elif href.endswith(".xhtml") or ".xhtml#" in href:
-            # Strip legacy inter-unit chXX.xhtml references to plain styled text unless they match consolidated files
-            if not re.match(r"^(front-|part-|ch\d{2}|qa-|app-)", href):
+        elif (href.endswith(".xhtml") or ".xhtml#" in href) and not href.startswith("http"):
+            if not re.match(r"^(front-|ch\d{2}|qa-|app-|back-)", href):
                 a.tag = f"{{{XHTML_NS}}}span"
                 a.attrib.pop("href", None)
 
 
-def make_xhtml_doc(title: str, body_children: list[etree._Element], css_href: str = "css/book.css") -> bytes:
+def make_xhtml_doc(
+    title: str,
+    body_children: list[etree._Element],
+    css_hrefs: list[str] | None = None,
+    body_class: str = "",
+) -> bytes:
     html_el = etree.Element(f"{{{XHTML_NS}}}html", nsmap=NSMAP)
     html_el.set("lang", "en-GB")
     html_el.set(f"{{{XML_NS}}}lang", "en-GB")
     head = etree.SubElement(html_el, f"{{{XHTML_NS}}}head")
     etree.SubElement(head, f"{{{XHTML_NS}}}meta", charset="utf-8")
-    t_el = etree.SubElement(head, f"{{{XHTML_NS}}}title")
-    t_el.text = title
-    etree.SubElement(head, f"{{{XHTML_NS}}}link", rel="stylesheet", type="text/css", href=css_href)
+    etree.SubElement(head, f"{{{XHTML_NS}}}title").text = title
+    for href in (css_hrefs or ["css/epub.css"]):
+        etree.SubElement(head, f"{{{XHTML_NS}}}link", rel="stylesheet", type="text/css", href=href)
     body = etree.SubElement(html_el, f"{{{XHTML_NS}}}body")
+    if body_class:
+        body.set("class", body_class)
     for ch in body_children:
         body.append(ch)
-    xml_bytes = etree.tostring(
-        html_el,
-        encoding="utf-8",
-        xml_declaration=True,
-        doctype="<!DOCTYPE html>",
-        pretty_print=True,
+    return etree.tostring(
+        html_el, encoding="utf-8", xml_declaration=True, doctype="<!DOCTYPE html>", pretty_print=True
     )
-    return xml_bytes
 
 
-def generate_cover_png(out_path: Path) -> None:
+def generate_clean_cover_png(out_path: Path) -> None:
+    """Clean, timeless royal-navy + gold cover — ZERO edition pills, ZERO draft watermarks."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
 
-    fig = plt.figure(figsize=(8, 12.8), dpi=200)  # 1600 x 2560
+    fig = plt.figure(figsize=(7.4, 10.5), dpi=240)  # Exact A5 148:210 ratio (1776 x 2520)
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 160)
+    ax.set_xlim(0, 148)
+    ax.set_ylim(0, 210)
     ax.axis("off")
 
-    # Background deep navy
-    ax.add_patch(Rectangle((0, 0), 100, 160, facecolor="#0F233F", edgecolor="none"))
-    # Top & left accent bands
-    ax.add_patch(Rectangle((0, 0), 5.5, 160, facecolor="#007A87", edgecolor="none"))
-    ax.add_patch(Rectangle((5.5, 134), 94.5, 1.0, facecolor="#C99700", edgecolor="none"))
-    ax.add_patch(Rectangle((5.5, 24), 94.5, 0.7, facecolor="#007A87", edgecolor="none"))
+    # Background cream-paper top + royal navy architectural panel
+    ax.add_patch(Rectangle((0, 0), 148, 210, facecolor="#022E8D", edgecolor="none"))
+    ax.add_patch(Rectangle((0, 0), 8.5, 210, facecolor="#FCAA05", edgecolor="none"))
+    ax.add_patch(Rectangle((8.5, 174), 139.5, 1.4, facecolor="#FCAA05", edgecolor="none"))
+    ax.add_patch(Rectangle((8.5, 32), 139.5, 1.0, facecolor="#FECF73", edgecolor="none", alpha=0.8))
 
-    # Subtle architectural grid motif in middle-right
-    for x in range(14, 96, 8):
-        ax.plot([x, x], [34, 72], color="#1B365D", linewidth=0.9, alpha=0.7)
-    for y in range(34, 74, 8):
-        ax.plot([14, 94], [y, y], color="#1B365D", linewidth=0.9, alpha=0.7)
-    # Minimal stack diagram motif
+    # Subtle architectural grid
+    for x in range(18, 142, 10):
+        ax.plot([x, x], [44, 96], color="#0954CE", linewidth=0.8, alpha=0.5)
+    for y in range(44, 98, 10):
+        ax.plot([18, 138], [y, y], color="#0954CE", linewidth=0.8, alpha=0.5)
+
     layers = [
-        ("Enterprise Governance · Sovereignty · FinOps", "#007A87", 63),
-        ("Kubernetes · GAIE · llm-d · Multi-Tenant Gateway", "#1F4E79", 54),
-        ("vLLM · SGLang · Disaggregated P/D · FP8/FP4", "#2C5E8A", 45),
-        ("Transformers · KV Cache · GPU Roofline · Local MLX", "#366D99", 36),
+        ("Governance · Sovereignty · Security · FinOps", "#0B1D3A", "#FCAA05", 83),
+        ("Kubernetes · GAIE · llm-d · Multi-Tenant Gateway", "#0954CE", "#FECF73", 71),
+        ("vLLM · SGLang · Disaggregated P/D · FP8 / FP4", "#1547A8", "#DCE1EB", 59),
+        ("Transformers · KV Cache · GPU Roofline · Local MLX", "#1E58C2", "#DCE1EB", 47),
     ]
-    for label, col, y in layers:
-        ax.add_patch(Rectangle((14, y), 76, 6.2, facecolor=col, edgecolor="#6CA6CD", linewidth=0.9, alpha=0.92))
-        ax.text(52, y + 3.1, label, color="#FFFFFF", fontsize=11.5, fontweight="bold",
+    for label, fill, edge, y in layers:
+        ax.add_patch(Rectangle((18, y), 116, 8.8, facecolor=fill, edgecolor=edge, linewidth=1.2))
+        ax.text(76, y + 4.4, label, color="#FFFFFF", fontsize=11.5, fontweight="bold",
                 ha="center", va="center", family="DejaVu Sans")
 
-    ax.text(13, 146, "DEFINITIVE MASTERY EDITION", color="#E8C252", fontsize=13,
+    ax.text(18, 186, "FROM FIRST PRINCIPLES TO PRODUCTION-SCALE", color="#FECF73", fontsize=11,
             fontweight="bold", family="DejaVu Sans")
-    ax.text(13, 140.5, "25 CONSOLIDATED CHAPTERS  ·  112 VERIFIED UNITS  ·  18 LAB FAMILIES",
-            color="#9CC5CE", fontsize=9.8, fontweight="bold", family="DejaVu Sans")
-
-    ax.text(13, 121, "THE SELF-HOSTED", color="#FFFFFF", fontsize=34, fontweight="bold", family="DejaVu Sans")
-    ax.text(13, 108, "LLM HANDBOOK", color="#FFFFFF", fontsize=34, fontweight="bold", family="DejaVu Sans")
-
-    ax.text(13, 94, "From First Principles to Production-Scale", color="#D9E6F2", fontsize=17.5, family="DejaVu Serif")
-    ax.text(13, 86.5, "Model Infrastructure", color="#D9E6F2", fontsize=17.5, family="DejaVu Serif")
-
-    ax.text(13, 16, "Rajesh Ranjan Mahapatra", color="#FFFFFF", fontsize=19, fontweight="bold", family="DejaVu Sans")
-    ax.text(13, 9.5, "PRIVATE — NONFINAL — PUBLICATION HOLD", color="#E8C252", fontsize=10.5,
+    ax.text(18, 179.5, "MODEL INFRASTRUCTURE", color="#FECF73", fontsize=11,
             fontweight="bold", family="DejaVu Sans")
+
+    ax.text(18, 154, "THE SELF-HOSTED", color="#FFFFFF", fontsize=33, fontweight="bold", family="DejaVu Sans")
+    ax.text(18, 136, "LLM HANDBOOK", color="#FFFFFF", fontsize=33, fontweight="bold", family="DejaVu Sans")
+
+    ax.text(18, 117, "Architecture, Local Engineering, High-Performance", color="#DCE1EB", fontsize=14.5, family="DejaVu Serif")
+    ax.text(18, 108.5, "Inference, Kubernetes, Security and FinOps", color="#DCE1EB", fontsize=14.5, family="DejaVu Serif")
+
+    ax.text(18, 19.5, "Rajesh Ranjan Mahapatra", color="#FFFFFF", fontsize=19, fontweight="bold", family="DejaVu Sans")
+    ax.text(18, 11.5, "Companion Code: github.com/rajesh1008/self-hosted-llm-handbook", color="#FECF73", fontsize=9.8,
+            family="DejaVu Sans")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=200)
+    fig.savefig(out_path, dpi=240)
+    plt.close(fig)
+
+
+def generate_intro_arch_png(out_path: Path) -> None:
+    """Crisp light-background estate architecture figure for the 2-page Introduction."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch
+
+    fig, ax = plt.subplots(figsize=(8.6, 3.0), dpi=240)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 36)
+    ax.axis("off")
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#FFFFFF")
+
+    boxes = [
+        (2, 23, 21, 10, "#EEF3FB", "#022E8D", "Tier T1-T2 Local", "Mac M5 / Desk-side 128 GB\nMLX · llama.cpp · MCP"),
+        (27, 23, 22, 10, "#F3F6F2", "#6B8F71", "AI Gateway + Policy", "Virtual Keys · Quotas\nFail-Closed Egress Gate"),
+        (53, 23, 22, 10, "#FFF8E6", "#FCAA05", "K8s Serving Fleet", "GAIE · llm-d · vLLM/SGLang\nMIG/DRA · P/D Disagg"),
+        (79, 23, 19, 10, "#FBF5E6", "#B85C38", "Frontier Fallback", "Commercial APIs ONLY\nfor approved low-vol tasks"),
+        (2, 4, 30, 12, "#F2F4F8", "#022E8D", "Data, RAG & Specialisation", "Hybrid BM25+Vector · Rerankers\nLoRA / QLoRA / DPO / RLVR"),
+        (36, 4, 30, 12, "#F2F4F8", "#022E8D", "Observability & SRE", "OTel GenAI · Prometheus · DCGM\nShadow · mSPRT Canary · DR"),
+        (70, 4, 28, 12, "#F2F4F8", "#022E8D", "Security, FinOps & Governance", "Zero-Egress · AI-BOM · GPU TEEs\nChargeback · Model Cards · EU/DPDP"),
+    ]
+    for x, y, w, h, fc, ec, title, body in boxes:
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.6", facecolor=fc, edgecolor=ec, linewidth=1.3))
+        ax.text(x + w / 2, y + h - 2.6, title, color="#022E8D", fontsize=8.4, fontweight="bold", ha="center", va="center")
+        ax.text(x + w / 2, y + 3.8, body, color="#1C1916", fontsize=7.0, ha="center", va="center", linespacing=1.35)
+
+    for x1, x2 in [(23.6, 26.4), (49.6, 52.4), (75.6, 78.4)]:
+        ax.annotate("", xy=(x2, 28), xytext=(x1, 28), arrowprops=dict(arrowstyle="->", color="#022E8D", lw=1.4))
+    for cx in [17, 51, 84]:
+        ax.annotate("", xy=(cx, 22.3), xytext=(cx, 16.8), arrowprops=dict(arrowstyle="<->", color="#6B8F71", lw=1.1))
+
+    plt.tight_layout(pad=0.2)
+    fig.savefig(out_path, dpi=240, facecolor="#FFFFFF")
     plt.close(fig)
 
 
@@ -557,31 +1156,206 @@ def load_crosswalk() -> dict[int, list[dict[str, str]]]:
     chapters: dict[int, list[dict[str, str]]] = {c: [] for c in range(1, 26)}
     with open(PLAN / "chapter_crosswalk.csv", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            ch = int(row["new_chapter"])
-            chapters[ch].append(row)
-    # Sort units within each chapter by new_section numerical tuple then original unit id
+            chapters[int(row["new_chapter"])].append(row)
+
     def sec_key(r: dict[str, str]) -> tuple[int, int, int]:
         m = re.match(r"(\d+)\.(\d+)", r["new_section"].strip())
         u = int(r["original_unit_id"][1:])
-        if m:
-            return (int(m.group(1)), int(m.group(2)), u)
-        return (99, 99, u)
+        return (int(m.group(1)), int(m.group(2)), u) if m else (99, 99, u)
+
     for ch in chapters:
         chapters[ch].sort(key=sec_key)
     return chapters
 
 
-def assemble_consolidated_xhtml() -> dict[str, Any]:
+def load_chapter_code_map() -> dict[str, Any]:
+    p = CODE / "chapters" / "chapter_code_map.json"
+    if not p.exists():
+        subprocess.run([sys.executable, str(CODE / "tools" / "build_chapterwise_repo.py")], check=True)
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def build_contents_xhtml(chapters_map: dict[int, list[dict[str, str]]], page_nums: dict[str, int] | None = None) -> bytes:
+    pnums = page_nums or {}
+    root = etree.Element(f"{{{XHTML_NS}}}section", {"class": "contents-page", "id": "contents"})
+    root.set(f"{{{EPUB_NS}}}type", "frontmatter")
+
+    opener = etree.SubElement(root, f"{{{XHTML_NS}}}div", {"class": "opener"})
+    etree.SubElement(opener, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = "The Self-Hosted LLM Handbook"
+    etree.SubElement(opener, f"{{{XHTML_NS}}}h1").text = "Contents"
+
+    tbl = etree.SubElement(root, f"{{{XHTML_NS}}}table", {"class": "contents-tbl"})
+    tr = etree.SubElement(tbl, f"{{{XHTML_NS}}}tr")
+    col_l = etree.SubElement(tr, f"{{{XHTML_NS}}}td", {"class": "contents-col"})
+    col_r = etree.SubElement(tr, f"{{{XHTML_NS}}}td", {"class": "contents-col"})
+
+    for pnum, plabel, ptitle, ch_nums in PART_META:
+        target_col = col_l if pnum <= 3 else col_r
+        hdr = etree.SubElement(target_col, f"{{{XHTML_NS}}}div", {"class": "toc-part-hdr"})
+        hdr.text = f"{plabel}: {ptitle}"
+        for cnum in ch_nums:
+            ctitle = chapters_map[cnum][0]["new_chapter_title"]
+            href = f"ch{cnum:02d}.xhtml"
+            row = etree.SubElement(target_col, f"{{{XHTML_NS}}}div", {"class": "toc-row"})
+            a = etree.SubElement(row, f"{{{XHTML_NS}}}a", href=href)
+            a.text = f"{cnum}. {ctitle}"
+            if href in pnums:
+                sp = etree.SubElement(row, f"{{{XHTML_NS}}}span", {"class": "toc-pg"})
+                sp.text = str(pnums[href])
+
+    # Back Matter & Appendices compact rows at bottom of right column
+    bm_hdr = etree.SubElement(col_r, f"{{{XHTML_NS}}}div", {"class": "toc-part-hdr"})
+    bm_hdr.text = "Back Matter & Appendices"
+    for label, href in [
+        ("Consolidated Interview Q&A Bank (Ch 1-25)", "qa-ch01.xhtml"),
+        ("Appendices A-I: Setup, K8s, Licences, Flags & Glossary", "app-a.xhtml"),
+    ]:
+        row = etree.SubElement(col_r, f"{{{XHTML_NS}}}div", {"class": "toc-row"})
+        a = etree.SubElement(row, f"{{{XHTML_NS}}}a", href=href)
+        a.text = label
+        if href in pnums:
+            etree.SubElement(row, f"{{{XHTML_NS}}}span", {"class": "toc-pg"}).text = str(pnums[href])
+
+    # About the Author tile (SKILL.md §2)
+    auth = etree.SubElement(root, f"{{{XHTML_NS}}}div", {"class": "author-tile"})
+    etree.SubElement(auth, f"{{{XHTML_NS}}}p", {"class": "label"}).text = "About the Author"
+    bio = etree.SubElement(auth, f"{{{XHTML_NS}}}p")
+    bio.text = "Rajesh Ranjan Mahapatra is an engineering leader, systems architect and author writing practical technical handbooks on enterprise AI infrastructure, evaluation and production engineering. He holds a "
+    s1 = etree.SubElement(bio, f"{{{XHTML_NS}}}strong")
+    s1.text = "B.Tech in Computer Science"
+    s1.tail = " and an "
+    s2 = etree.SubElement(bio, f"{{{XHTML_NS}}}strong")
+    s2.text = "MBA from XLRI Jamshedpur"
+    s2.tail = ". Every chapter in this book pairs first-principles mathematics with runnable chapter-wise code in the public companion repository."
+
+    cg = etree.SubElement(auth, f"{{{XHTML_NS}}}div", {"class": "contact-grid"})
+    for items in [
+        [("Email: ", "mahapatra.rajeshranjan@gmail.com", "mailto:mahapatra.rajeshranjan@gmail.com"),
+         ("Web: ", "rajeshrmahapatra.com", "https://rajeshrmahapatra.com")],
+        [("LinkedIn: ", "linkedin.com/in/rajeshranjanmahapatra", "https://linkedin.com/in/rajeshranjanmahapatra"),
+         ("Author Page: ", "amazon.com/stores/author/B0HQPJXTBD", "https://amazon.com/stores/author/B0HQPJXTBD")],
+        [("Companion Code (Ch 1-25): ", "github.com/rajesh1008/self-hosted-llm-handbook", REPO_URL)],
+    ]:
+        cell = etree.SubElement(cg, f"{{{XHTML_NS}}}div", {"class": "contact-cell"})
+        for k, txt, url in items:
+            p = etree.SubElement(cell, f"{{{XHTML_NS}}}p", style="margin:0 0 0.8mm 0;")
+            etree.SubElement(p, f"{{{XHTML_NS}}}strong").text = k
+            a = etree.SubElement(p, f"{{{XHTML_NS}}}a", href=url)
+            a.text = txt
+
+    return make_xhtml_doc("Contents", [root])
+
+
+def build_intro_2page_xhtml() -> bytes:
+    """2-page visual overview of the running cases, architecture diagram and reading routes."""
+    p1 = etree.Element(f"{{{XHTML_NS}}}section", {"class": "intro-page", "id": "intro-p1"})
+    p1.set(f"{{{EPUB_NS}}}type", "frontmatter")
+    op1 = etree.SubElement(p1, f"{{{XHTML_NS}}}div", {"class": "opener"})
+    etree.SubElement(op1, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = "Introduction · Running Cases & Architecture"
+    etree.SubElement(op1, f"{{{XHTML_NS}}}h1").text = "Three Estates, One End-to-End Architecture"
+
+    fig = etree.SubElement(p1, f"{{{XHTML_NS}}}figure", {"class": "fig-card"})
+    etree.SubElement(fig, f"{{{XHTML_NS}}}img", src="images/fig-intro-arch.png", alt="Self-hosted LLM estate architecture across local, gateway, Kubernetes serving, data/RAG, observability and governance")
+    cap = etree.SubElement(fig, f"{{{XHTML_NS}}}figcaption")
+    etree.SubElement(cap, f"{{{XHTML_NS}}}span", {"class": "fig-kicker"}).text = "FIGURE 0.1 · ESTATE ARCHITECTURE"
+    cap.tail = None
+    sp = etree.SubElement(cap, f"{{{XHTML_NS}}}span")
+    sp.text = "End-to-end architecture connecting local workstations, a policy-enforcing AI Gateway, Kubernetes GPU pools, specialisation pipelines and selective commercial API fallback."
+
+    g1 = etree.SubElement(p1, f"{{{XHTML_NS}}}div", {"class": "intro-grid"})
+    for title, txt in [
+        ("Saffron Ledger Services*", "A fictional accounting, tax and compliance firm of <strong>900 staff and 45 engineers</strong> across Pune and Bengaluru (INR 90/USD). Its October 2026 commercial API invoice of <strong>USD 68,376/month</strong> anchors the book's token-bill, routing, Kubernetes, FinOps and Year-End P&amp;L calculations."),
+        ("Nilgiri Labs*", "A fictional <strong>6-person product startup</strong> in Coimbatore operating four MacBook Pro M5 Pro 24 GB laptops and one <strong>128 GB unified-memory desk-side box</strong> against a USD 1,900/month API baseline."),
+        ("Aldermoor Health Data GmbH*", "A fictional Leipzig EU health-records processor running an <strong>air-gapped 8x H100-class node</strong> under a strict <strong>OSI-only weight policy</strong>, GDPR Chapter V isolation and EU AI Act (Regulation (EU) 2026/1744) audit trails."),
+        ("Companion Code Repository", f"Every chapter links directly to runnable chapter-wise Python packages, deterministic Tier T0 CPU labs and <strong>2,584 passing tests</strong> at <a href='{REPO_URL}'>github.com/rajesh1008/self-hosted-llm-handbook</a>."),
+    ]:
+        t = etree.SubElement(g1, f"{{{XHTML_NS}}}div", {"class": "intro-tile"})
+        etree.SubElement(t, f"{{{XHTML_NS}}}h3").text = title
+        t.append(etree.fromstring(f'<p xmlns="{XHTML_NS}">{txt}</p>'))
+
+    fn = etree.SubElement(p1, f"{{{XHTML_NS}}}p", {"class": "intro-footnote"})
+    fn.text = "*Saffron Ledger Services, Nilgiri Labs and Aldermoor Health Data GmbH, together with their people, invoices and telemetry figures, are invented synthetic running cases generated deterministically by the companion code to teach real engineering arithmetic."
+
+    p2 = etree.Element(f"{{{XHTML_NS}}}section", {"class": "intro-page", "id": "intro-p2"})
+    p2.set(f"{{{EPUB_NS}}}type", "frontmatter")
+    op2 = etree.SubElement(p2, f"{{{XHTML_NS}}}div", {"class": "opener"})
+    etree.SubElement(op2, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = "Introduction · How to Read This Book"
+    etree.SubElement(op2, f"{{{XHTML_NS}}}h1").text = "Five Reading Routes and Acceptance Tiers"
+
+    g2 = etree.SubElement(p2, f"{{{XHTML_NS}}}div", {"class": "intro-grid"})
+    for title, txt in [
+        ("Route 1: Local AI & Developer Workstation", "Read <strong>Chapters 1, 2, 4, 5, 6, 7, 8, 9, 10</strong> and <strong>Chapter 25 (§25.1-25.2)</strong> to build offline Mac/GPU coding, voice, RAG and MCP agent stacks."),
+        ("Route 2: GPU & Inference Performance Engineer", "Read <strong>Chapters 3, 4, 11, 12, 13, 14, 15</strong> and <strong>Chapter 22 (§22.4)</strong> to master KV-cache physics, CUDA kernels, quantisation, vLLM/SGLang, TP/PP/EP and P/D disaggregation."),
+        ("Route 3: Fine-Tuning & Specialised Fleet Architect", "Read <strong>Chapters 2, 9, 16, 17, 18, 22</strong> and <strong>Chapter 25 (§25.5)</strong> to build golden sets, LoRA/QLoRA/DPO/RLVR/distillation pipelines and calibrated cascades."),
+        ("Route 4: Kubernetes Platform, Security & SRE Lead", "Read <strong>Chapters 19, 20, 21, 22, 23</strong> and <strong>Chapter 25 (§25.4, §25.6-25.7)</strong> to run GAIE/llm-d, IaC, AI Gateways, GPU TEEs, mSPRT canaries and DR drills."),
+        ("Route 5: CTO, Principal Architect & CFO Track", "Read <strong>Chapters 1, 2, 18, 21, 24</strong> and <strong>Chapter 25 (§25.3, §25.8-25.9)</strong> for build-vs-buy ledgers, shared-GPU chargeback, staffing economics and quarterly refresh governance."),
+        ("Evidence Discipline (Tiers T0-T5)", "<strong>Tier T0 CPU</strong> reference harnesses and <strong>2,584 automated tests</strong> verify every derivation and workflow deterministically. Live physical hardware gates (<strong>T1-T5</strong>: Metal, CUDA, multi-node clusters, TEEs) are never fabricated and remain explicitly labelled when unexecuted."),
+    ]:
+        t = etree.SubElement(g2, f"{{{XHTML_NS}}}div", {"class": "intro-tile"})
+        etree.SubElement(t, f"{{{XHTML_NS}}}h3").text = title
+        t.append(etree.fromstring(f'<p xmlns="{XHTML_NS}">{txt}</p>'))
+
+    return make_xhtml_doc("Introduction: Running Cases and Reading Routes", [p1, p2])
+
+
+def build_cheatsheet_2page_xhtml() -> bytes:
+    """2-page visual summary ("The Book on Two Pages") — 12 tiles on page 1, 13 tiles on page 2."""
+    sections = []
+    for pg_i, subset, sub_title in [
+        (1, CHEATSHEET[:12], "Chapters 1-12: Foundations, Local AI, GPUs & Compression"),
+        (2, CHEATSHEET[12:], "Chapters 13-25: Serving, Fine-Tuning, Kubernetes, Security, FinOps & Capstones"),
+    ]:
+        sec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "cs-page", "id": f"cheatsheet-p{pg_i}"})
+        sec.set(f"{{{EPUB_NS}}}type", "frontmatter")
+        op = etree.SubElement(sec, f"{{{XHTML_NS}}}div", {"class": "opener"})
+        etree.SubElement(op, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = f"The Book on Two Pages · Page {pg_i} of 2"
+        etree.SubElement(op, f"{{{XHTML_NS}}}h1").text = sub_title
+        grid = etree.SubElement(sec, f"{{{XHTML_NS}}}div", {"class": "cs-grid"})
+        for cnum, ctitle, idea_html, rule_txt in subset:
+            tile = etree.SubElement(grid, f"{{{XHTML_NS}}}div", {"class": "cs-tile"})
+            hdr = etree.SubElement(tile, f"{{{XHTML_NS}}}p", style="margin-bottom:0.8mm;")
+            etree.SubElement(hdr, f"{{{XHTML_NS}}}span", {"class": "cs-badge"}).text = f"{cnum:02d}"
+            a = etree.SubElement(hdr, f"{{{XHTML_NS}}}a", href=f"ch{cnum:02d}.xhtml", style="font-weight:700;color:#022E8D;text-decoration:none;")
+            a.text = ctitle
+            tile.append(etree.fromstring(f'<p xmlns="{XHTML_NS}"><strong>Idea:</strong> {idea_html}</p>'))
+            p_rule = etree.SubElement(tile, f"{{{XHTML_NS}}}p")
+            r_lbl = etree.SubElement(p_rule, f"{{{XHTML_NS}}}strong")
+            r_lbl.text = "Rule: "
+            r_b = etree.SubElement(p_rule, f"{{{XHTML_NS}}}strong")
+            r_b.text = rule_txt
+        sections.append(sec)
+    return make_xhtml_doc("The Book on Two Pages", sections)
+
+
+def build_back_cover_xhtml() -> bytes:
+    sec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "back-cover-page back-cover", "id": "back-cover"})
+    sec.set(f"{{{EPUB_NS}}}type", "backmatter")
+    p = etree.SubElement(sec, f"{{{XHTML_NS}}}p", {"class": "back-cover-copy"})
+    p.text = "© Rajesh Ranjan Mahapatra"
+    return make_xhtml_doc("Back Cover", [sec])
+
+
+def assemble_consolidated() -> dict[str, Any]:
     if CONS.exists():
         shutil.rmtree(CONS)
     (CONS / "css").mkdir(parents=True)
     (CONS / "images").mkdir(parents=True)
+    (CONS / "fonts").mkdir(parents=True)
 
-    (CONS / "css" / "book.css").write_text(BOOK_CSS, encoding="utf-8")
-    (CONS / "css" / "print.css").write_text(PRINT_CSS, encoding="utf-8")
-    generate_cover_png(CONS / "images" / "cover.png")
+    # Copy downloaded fonts if present
+    fonts_css_prefix = ""
+    if (FONTS / "fonts.css").exists():
+        for fp in FONTS.glob("*"):
+            if fp.is_file() and fp.name != "fonts.css":
+                shutil.copy2(fp, CONS / "fonts" / fp.name)
+        fonts_css_prefix = (FONTS / "fonts.css").read_text(encoding="utf-8") + "\n"
 
-    # Copy all 375 verified PNG figures from 03-figures/ch01..ch112
+    (CONS / "css" / "epub.css").write_text(EPUB_CSS, encoding="utf-8")
+    (CONS / "css" / "print-a5.css").write_text(fonts_css_prefix + BASE_TOKENS_CSS + EPUB_CSS + "\n" + PRINT_A5_CSS, encoding="utf-8")
+
+    generate_clean_cover_png(CONS / "images" / "cover.png")
+    generate_intro_arch_png(CONS / "images" / "fig-intro-arch.png")
+
     copied_figs: dict[str, Path] = {}
     for u in range(1, 113):
         fig_dir = FIGS / f"ch{u:02d}"
@@ -589,225 +1363,220 @@ def assemble_consolidated_xhtml() -> dict[str, Any]:
             continue
         for png in sorted(fig_dir.glob("*.png")):
             if png.name in copied_figs:
-                raise RuntimeError(f"Duplicate figure filename collision: {png.name}")
+                raise RuntimeError(f"Duplicate figure collision: {png.name}")
             shutil.copy2(png, CONS / "images" / png.name)
             copied_figs[png.name] = png
 
     chapters_map = load_crosswalk()
+    code_map = load_chapter_code_map()
+    part_by_ch = {}
+    for pnum, plabel, ptitle, chs in PART_META:
+        for c in chs:
+            part_by_ch[c] = (pnum, plabel, ptitle)
+
     spine_items: list[dict[str, str]] = []
     toc_entries: list[dict[str, Any]] = []
 
-    # 1. Title Page & Copyright / Publication Hold Notice
-    title_sec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "title-page", "id": "title-page"})
-    title_sec.set(f"{{{EPUB_NS}}}type", "frontmatter")
-    p_ed = etree.SubElement(title_sec, f"{{{XHTML_NS}}}p", {"class": "chapter-number"})
-    p_ed.text = "Definitive Mastery Edition"
-    h1 = etree.SubElement(title_sec, f"{{{XHTML_NS}}}h1")
-    h1.text = "The Self-Hosted LLM Handbook"
-    p_sub = etree.SubElement(title_sec, f"{{{XHTML_NS}}}p", {"class": "chapter-deck"})
-    p_sub.text = "From First Principles to Production-Scale Model Infrastructure"
-    p_auth = etree.SubElement(title_sec, f"{{{XHTML_NS}}}p")
-    strong_a = etree.SubElement(p_auth, f"{{{XHTML_NS}}}strong")
-    strong_a.text = "Author: "
-    strong_a.tail = "Rajesh Ranjan Mahapatra"
-    banner = etree.SubElement(title_sec, f"{{{XHTML_NS}}}div", {"class": "status-banner"})
-    banner.text = (
-        "STATUS: PRIVATE — NONFINAL — PUBLICATION HOLD. "
-        "This consolidated 25-chapter edition preserves all 112 verified internal editorial work units, "
-        "343 mastery competencies, 18 mandatory mastery expansions, 18 laboratory families (Lab A–Lab R), "
-        "12 decision frameworks, 20 enterprise reference architectures, and 375 figures. "
-        "Companion code ONLY (Apache-2.0): https://github.com/rajesh1008/self-hosted-llm-handbook. "
-        "All running-case figures (Saffron Ledger Services, Nilgiri Labs, Aldermoor Health Data GmbH) "
-        "are explicitly synthetic/fictional; unexecuted physical GPU/Mac/cloud hardware acceptance gates "
-        "are explicitly labelled NOT EXECUTED."
-    )
-    (CONS / "front-00-title.xhtml").write_bytes(make_xhtml_doc("The Self-Hosted LLM Handbook — Title Page", [title_sec]))
-    spine_items.append({"id": "front-00", "href": "front-00-title.xhtml", "title": "Title Page", "kind": "front"})
-    toc_entries.append({"href": "front-00-title.xhtml", "title": "Title Page & Edition Notice", "children": []})
+    # 1. Visual Front Matter (Contents + 2-page Intro + 2-page Cheat Sheet)
+    (CONS / "front-00-contents.xhtml").write_bytes(build_contents_xhtml(chapters_map))
+    spine_items.append({"id": "front-00", "href": "front-00-contents.xhtml", "title": "Contents & About the Author", "kind": "front"})
+    toc_entries.append({"href": "front-00-contents.xhtml", "title": "Contents & About the Author", "children": []})
 
-    # 2. Front Matter 1..3
-    fm_defs = [
-        ("front-01", "front-01-preface.xhtml", "Preface, Reading Routes and Hardware Tiers", "fm01-preface.xhtml"),
-        ("front-02", "front-02-how-to-use.xhtml", "How to Use This Handbook and Companion Repository", "fm02-how-to-use.xhtml"),
-        ("front-03", "front-03-running-cases.xhtml", "Running Case Studies at a Glance", "fm03-running-cases.xhtml"),
-    ]
-    for fid, out_name, ftitle, src_name in fm_defs:
+    (CONS / "front-00b-intro.xhtml").write_bytes(build_intro_2page_xhtml())
+    spine_items.append({"id": "front-00b", "href": "front-00b-intro.xhtml", "title": "Introduction: Running Cases & Reading Routes", "kind": "front"})
+    toc_entries.append({"href": "front-00b-intro.xhtml", "title": "Introduction: Running Cases & Reading Routes", "children": []})
+
+    (CONS / "front-00c-cheatsheet.xhtml").write_bytes(build_cheatsheet_2page_xhtml())
+    spine_items.append({"id": "front-00c", "href": "front-00c-cheatsheet.xhtml", "title": "The Book on Two Pages (Cheat Sheet)", "kind": "front"})
+    toc_entries.append({"href": "front-00c-cheatsheet.xhtml", "title": "The Book on Two Pages (Cheat Sheet)", "children": []})
+
+    # 2. Full Unabridged Front Matter (Preface, How to Use, Running Cases)
+    for fid, out_name, ftitle, src_name in [
+        ("front-01", "front-01-preface.xhtml", "Preface and Engineering Philosophy", "fm01-preface.xhtml"),
+        ("front-02", "front-02-how-to-use.xhtml", "Companion Repository, Frameworks and Laboratories", "fm02-how-to-use.xhtml"),
+        ("front-03", "front-03-running-cases.xhtml", "Running Case Studies in Detail", "fm03-running-cases.xhtml"),
+    ]:
         doc = etree.parse(str(MS / "frontmatter" / src_name))
         body = doc.xpath("//*[local-name()='body']")[0]
         id_map: dict[str, str] = {}
-        used_ids: set[str] = set()
-        children = []
+        used_ids: set[str] = {fid}
+        wrapper = etree.Element(f"{{{XHTML_NS}}}section", {"id": fid, "class": "two-col-body"})
+        wrapper.set(f"{{{EPUB_NS}}}type", "frontmatter")
+        op = etree.SubElement(wrapper, f"{{{XHTML_NS}}}div", {"class": "opener"})
+        etree.SubElement(op, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = "Front Matter"
+        etree.SubElement(op, f"{{{XHTML_NS}}}h1").text = ftitle
         for ch in body:
+            if local_tag(ch) == "h1":
+                continue
             c = strip_ns_and_rebuild(ch, fid, id_map, 0, used_ids)
             if c is not None:
-                children.append(c)
-        wrapper = etree.Element(f"{{{XHTML_NS}}}section", {"id": fid})
-        wrapper.set(f"{{{EPUB_NS}}}type", "frontmatter")
-        for c in children:
-            wrapper.append(c)
-        rewrite_internal_links(wrapper, id_map, used_ids | {fid})
+                wrapper.append(c)
+        rewrite_internal_links(wrapper, id_map, used_ids)
+        apply_liberal_bolding(wrapper)
         (CONS / out_name).write_bytes(make_xhtml_doc(ftitle, [wrapper]))
         spine_items.append({"id": fid, "href": out_name, "title": ftitle, "kind": "front"})
         toc_entries.append({"href": out_name, "title": ftitle, "children": []})
 
-    # 3. 7 Parts + Exactly 25 Numbered Chapters
-    ch_stats: list[dict[str, Any]] = []
-    fig_global_counter = 0
+    # 3. All 25 Consolidated Chapters (FULL UNABRIDGED TEXT OF ALL 112 UNITS!)
+    fig_frame_cycle = ["fig-card", "fig-paper", "fig-ink", "fig-rule", "fig-grid"]
+    fig_global = 0
+    total_p_all = 0
+    bold_p_all = 0
+    part_toc_groups: dict[int, list[dict[str, Any]]] = {p[0]: [] for p in PART_META}
 
-    for pnum, plabel, ptitle, ch_nums in PART_META:
-        part_href = f"part-{pnum:02d}.xhtml"
-        psec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "part-page", "id": f"part-{pnum:02d}"})
-        psec.set(f"{{{EPUB_NS}}}type", "part")
-        p_num_el = etree.SubElement(psec, f"{{{XHTML_NS}}}p", {"class": "part-number"})
-        p_num_el.text = plabel
-        ph1 = etree.SubElement(psec, f"{{{XHTML_NS}}}h1")
-        ph1.text = ptitle
-        pnav = etree.SubElement(psec, f"{{{XHTML_NS}}}nav", {"class": "chapter-map"})
-        pnp = etree.SubElement(pnav, f"{{{XHTML_NS}}}p")
-        etree.SubElement(pnp, f"{{{XHTML_NS}}}strong").text = f"Chapters in {plabel}"
-        pol = etree.SubElement(pnav, f"{{{XHTML_NS}}}ol")
-        part_toc_children = []
-        for cnum in ch_nums:
-            ctitle = chapters_map[cnum][0]["new_chapter_title"]
-            li = etree.SubElement(pol, f"{{{XHTML_NS}}}li")
-            a = etree.SubElement(li, f"{{{XHTML_NS}}}a", href=f"ch{cnum:02d}.xhtml")
-            a.text = f"Chapter {cnum}: {ctitle}"
-        (CONS / part_href).write_bytes(make_xhtml_doc(f"{plabel} — {ptitle}", [psec]))
-        spine_items.append({"id": f"part-{pnum:02d}", "href": part_href, "title": f"{plabel}: {ptitle}", "kind": "part"})
+    for cnum in range(1, 26):
+        unit_rows = chapters_map[cnum]
+        ctitle = unit_rows[0]["new_chapter_title"]
+        pnum, plabel, ptitle = part_by_ch[cnum]
+        ch_href = f"ch{cnum:02d}.xhtml"
+        ch_id = f"ch{cnum:02d}"
+        c_code = code_map[str(cnum)]
 
-        for cnum in ch_nums:
-            unit_rows = chapters_map[cnum]
-            ctitle = unit_rows[0]["new_chapter_title"]
-            ch_href = f"ch{cnum:02d}.xhtml"
-            ch_id = f"ch{cnum:02d}"
+        csec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "chapter two-col-body", "id": ch_id})
+        csec.set(f"{{{EPUB_NS}}}type", "chapter")
 
-            csec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "chapter", "id": ch_id})
-            csec.set(f"{{{EPUB_NS}}}type", "chapter")
-            p_cn = etree.SubElement(csec, f"{{{XHTML_NS}}}p", {"class": "chapter-number"})
-            p_cn.text = f"Chapter {cnum}"
-            ch1 = etree.SubElement(csec, f"{{{XHTML_NS}}}h1")
-            ch1.text = ctitle
+        # Navy Opener spanning both columns
+        op = etree.SubElement(csec, f"{{{XHTML_NS}}}div", {"class": "opener"})
+        etree.SubElement(op, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = f"Chapter {cnum} · {plabel} · {ptitle}"
+        etree.SubElement(op, f"{{{XHTML_NS}}}h1").text = ctitle
 
-            # Consolidated Chapter Map
-            cnav = etree.SubElement(csec, f"{{{XHTML_NS}}}nav", {"class": "chapter-map", "id": f"{ch_id}-map"})
-            cnp = etree.SubElement(cnav, f"{{{XHTML_NS}}}p")
-            etree.SubElement(cnp, f"{{{XHTML_NS}}}strong").text = (
-                f"Chapter {cnum} Structure ({len(unit_rows)} consolidated work units; "
-                f"Interview Q&As consolidated in Back Matter Chapter {cnum})"
-            )
-            col = etree.SubElement(cnav, f"{{{XHTML_NS}}}ol")
+        # Direct clickable chapter-wise GitHub Companion Code Bar
+        rbar = etree.SubElement(csec, f"{{{XHTML_NS}}}div", {"class": "repo-bar"})
+        etree.SubElement(rbar, f"{{{XHTML_NS}}}strong").text = f"Chapter {cnum} Companion Code: "
+        ra1 = etree.SubElement(rbar, f"{{{XHTML_NS}}}a", href=c_code["chapter_url"])
+        ra1.text = f"github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch{cnum:02d}"
+        ra1.tail = " · "
+        ra2 = etree.SubElement(rbar, f"{{{XHTML_NS}}}a", href=c_code["runner_url"])
+        ra2.text = "Run all chapter labs (run_chapter.py)"
 
-            used_ids: set[str] = {ch_id, f"{ch_id}-map"}
-            ch_fig_idx = 0
-            ch_toc_subs = []
+        # "In this chapter" box
+        cnav = etree.SubElement(csec, f"{{{XHTML_NS}}}nav", {"class": "chapter-map", "id": f"{ch_id}-map"})
+        cnp = etree.SubElement(cnav, f"{{{XHTML_NS}}}p", style="margin:0 0 0.25rem 0;")
+        etree.SubElement(cnp, f"{{{XHTML_NS}}}strong").text = "In this chapter"
+        col = etree.SubElement(cnav, f"{{{XHTML_NS}}}ol")
 
-            for u_idx, urow in enumerate(unit_rows, start=1):
-                uid = int(urow["original_unit_id"][1:])
-                u_prefix = f"u{uid:03d}"
-                u_title = urow["original_title"]
-                sec_anchor = f"{u_prefix}-section"
-                used_ids.add(sec_anchor)
+        # "After this chapter you can" outcomes box (SKILL.md §5)
+        outbox = etree.SubElement(csec, f"{{{XHTML_NS}}}div", {"class": "outcomes-box"})
+        etree.SubElement(outbox, f"{{{XHTML_NS}}}p", {"class": "box-label"}).text = "After this chapter you can"
+        oul = etree.SubElement(outbox, f"{{{XHTML_NS}}}ul")
+        for bullet in CHAPTER_OUTCOMES[cnum]:
+            etree.SubElement(oul, f"{{{XHTML_NS}}}li").text = bullet
 
-                li = etree.SubElement(col, f"{{{XHTML_NS}}}li")
-                a = etree.SubElement(li, f"{{{XHTML_NS}}}a", href=f"#{sec_anchor}")
-                a.text = f"{cnum}.{u_idx} {u_title} [{urow['original_unit_id']}]"
-                ch_toc_subs.append({"href": f"{ch_href}#{sec_anchor}", "title": f"{cnum}.{u_idx} {u_title}"})
+        used_ids: set[str] = {ch_id, f"{ch_id}-map"}
+        ch_fig_idx = 0
+        ch_toc_subs = []
+        unit_code_by_uid = {u["unit_num"]: u for u in c_code["units"]}
 
-                udoc = etree.parse(str(MS / f"ch{uid:02d}.xhtml"))
-                ubody = udoc.xpath("//*[local-name()='body']")[0]
-                # Unwrap outer <section class="chapter"> if present
-                top_nodes = list(ubody)
-                if len(top_nodes) == 1 and local_tag(top_nodes[0]) == "section":
-                    inner_nodes = list(top_nodes[0])
-                else:
-                    inner_nodes = top_nodes
+        for u_idx, urow in enumerate(unit_rows, start=1):
+            uid = int(urow["original_unit_id"][1:])
+            u_prefix = f"u{uid:03d}"
+            u_title = scrub_text(urow["original_title"]) or urow["original_title"]
+            sec_anchor = f"{u_prefix}-section"
+            used_ids.add(sec_anchor)
 
-                ublock = etree.SubElement(csec, f"{{{XHTML_NS}}}section", {
-                    "class": "unit-block",
-                    "id": sec_anchor,
-                    "data-unit": urow["original_unit_id"],
-                })
-                badge = etree.SubElement(ublock, f"{{{XHTML_NS}}}p", {"class": "unit-badge"})
-                fw_str = f" · {urow['decision_frameworks']}" if urow["decision_frameworks"].strip() else ""
-                lab_str = f" · {urow['laboratory_families']}" if urow["laboratory_families"].strip() else ""
-                badge.text = f"Section {cnum}.{u_idx} · Source Unit {urow['original_unit_id']}{lab_str}{fw_str}"
+            li = etree.SubElement(col, f"{{{XHTML_NS}}}li")
+            a = etree.SubElement(li, f"{{{XHTML_NS}}}a", href=f"#{sec_anchor}")
+            a.text = f"{cnum}.{u_idx} {u_title}"
+            ch_toc_subs.append({"href": f"{ch_href}#{sec_anchor}", "title": f"{cnum}.{u_idx} {u_title}"})
 
-                uh2 = etree.SubElement(ublock, f"{{{XHTML_NS}}}h2")
-                uh2.text = f"{cnum}.{u_idx} {u_title}"
+            udoc = etree.parse(str(MS / f"ch{uid:02d}.xhtml"))
+            ubody = udoc.xpath("//*[local-name()='body']")[0]
+            top_nodes = list(ubody)
+            inner_nodes = list(top_nodes[0]) if (len(top_nodes) == 1 and local_tag(top_nodes[0]) == "section") else top_nodes
 
-                u_id_map: dict[str, str] = {}
-                for node in inner_nodes:
-                    lt = local_tag(node)
-                    cls = node.get("class", "")
-                    # Skip unit-level redundant chrome (chapter-number, h1, nav.chapter-map)
-                    if lt == "p" and "chapter-number" in cls:
-                        continue
-                    if lt == "h1":
-                        continue
-                    if lt == "nav" and "chapter-map" in cls:
-                        continue
-                    cloned = strip_ns_and_rebuild(node, u_prefix, u_id_map, heading_shift=1, used_ids=used_ids)
-                    if cloned is not None:
-                        ublock.append(cloned)
-
-                # Renumber figures cleanly within this consolidated chapter while retaining provenance
-                for fig in ublock.xpath(".//*[local-name()='figure']"):
-                    ch_fig_idx += 1
-                    fig_global_counter += 1
-                    caps = fig.xpath(".//*[local-name()='figcaption']")
-                    if caps:
-                        cap = caps[0]
-                        cap_text = cap.text or ""
-                        prefix_lbl = f"Figure {cnum}.{ch_fig_idx} ({urow['original_unit_id']}) — "
-                        if not cap_text.startswith(f"Figure {cnum}.{ch_fig_idx}"):
-                            cap.text = prefix_lbl + cap_text
-
-                rewrite_internal_links(ublock, u_id_map, used_ids)
-
-            (CONS / ch_href).write_bytes(make_xhtml_doc(f"Chapter {cnum}: {ctitle}", [csec]))
-            spine_items.append({"id": ch_id, "href": ch_href, "title": f"Chapter {cnum}: {ctitle}", "kind": "chapter"})
-            part_toc_children.append({"href": ch_href, "title": f"Chapter {cnum}: {ctitle}", "children": ch_toc_subs})
-            ch_stats.append({
-                "chapter": cnum,
-                "title": ctitle,
-                "units": [r["original_unit_id"] for r in unit_rows],
-                "figures": ch_fig_idx,
+            ublock = etree.SubElement(csec, f"{{{XHTML_NS}}}section", {
+                "class": "unit-block",
+                "id": sec_anchor,
+                "data-unit": urow["original_unit_id"],
             })
 
-        toc_entries.append({"href": part_href, "title": f"{plabel} — {ptitle}", "children": part_toc_children})
+            # Section header with direct clickable code links!
+            uh2 = etree.SubElement(ublock, f"{{{XHTML_NS}}}h2")
+            uh2.text = f"{cnum}.{u_idx} {u_title}"
 
-    # 4. Consolidated Back-Matter Interview Q&A Bank (Chapters 1–25)
-    qa_intro = etree.Element(f"{{{XHTML_NS}}}section", {"class": "part-page", "id": "qa-backmatter"})
-    qa_intro.set(f"{{{EPUB_NS}}}type", "backmatter")
-    etree.SubElement(qa_intro, f"{{{XHTML_NS}}}p", {"class": "part-number"}).text = "CONSOLIDATED BACK MATTER"
-    etree.SubElement(qa_intro, f"{{{XHTML_NS}}}h1").text = "Interview Questions and Worked Answers (Chapters 1–25)"
-    q_desc = etree.SubElement(qa_intro, f"{{{XHTML_NS}}}p", {"class": "chapter-deck"})
-    q_desc.text = (
-        "All senior, staff, and principal engineering interview questions and worked numerical answers from "
-        "all 112 internal editorial units are consolidated here by published chapter (Chapters 1–25). "
-        "No interview Q&A blocks appear inside the main narrative chapters."
-    )
-    qnav = etree.SubElement(qa_intro, f"{{{XHTML_NS}}}nav", {"class": "chapter-map"})
-    qol = etree.SubElement(qnav, f"{{{XHTML_NS}}}ol")
+            uc = unit_code_by_uid.get(uid)
+            if uc and (uc.get("pkg") or uc.get("lab_url")):
+                ubadge = etree.SubElement(ublock, f"{{{XHTML_NS}}}p", {"class": "unit-badge"})
+                etree.SubElement(ubadge, f"{{{XHTML_NS}}}strong").text = f"Section {cnum}.{u_idx} Code: "
+                links_added = False
+                if uc.get("pkg"):
+                    pa = etree.SubElement(ubadge, f"{{{XHTML_NS}}}a", href=uc["pkg_url"])
+                    pa.text = f"shlh/{uc['pkg']}"
+                    links_added = True
+                if uc.get("lab_url"):
+                    if links_added:
+                        ubadge[-1].tail = " · "
+                    la = etree.SubElement(ubadge, f"{{{XHTML_NS}}}a", href=uc["lab_url"])
+                    la.text = f"Lab ({uc['lab_rel']})"
+                    links_added = True
+                if uc.get("test_urls"):
+                    if links_added:
+                        ubadge[-1].tail = " · "
+                    ta = etree.SubElement(ubadge, f"{{{XHTML_NS}}}a", href=uc["test_urls"][0])
+                    ta.text = "Tests"
+
+            u_id_map: dict[str, str] = {}
+            for node in inner_nodes:
+                lt = local_tag(node)
+                cls = node.get("class", "")
+                if lt == "p" and "chapter-number" in cls:
+                    continue
+                if lt == "h1":
+                    continue
+                if lt == "nav" and "chapter-map" in cls:
+                    continue
+                cloned = strip_ns_and_rebuild(node, u_prefix, u_id_map, heading_shift=1, used_ids=used_ids)
+                if cloned is not None:
+                    ublock.append(cloned)
+
+            # Apply rotating 5 light figure frames + uppercase sans FIGURE N.M kickers
+            for fig in ublock.xpath(".//*[local-name()='figure']"):
+                ch_fig_idx += 1
+                fig_global += 1
+                frame_cls = fig_frame_cycle[(fig_global - 1) % len(fig_frame_cycle)]
+                fig.set("class", frame_cls)
+                caps = fig.xpath(".//*[local-name()='figcaption']")
+                if caps:
+                    cap = caps[0]
+                    raw_cap = (cap.text or "").strip()
+                    # Strip legacy "Figure XX.Y" prefix cleanly
+                    raw_cap = re.sub(r"^Figure\s+\d+\.\d+[:.\s—–-]*", "", raw_cap)
+                    kicker = etree.Element(f"{{{XHTML_NS}}}span", {"class": "fig-kicker"})
+                    kicker.text = f"FIGURE {cnum}.{ch_fig_idx}"
+                    kicker.tail = raw_cap
+                    cap.text = ""
+                    cap.insert(0, kicker)
+
+            rewrite_internal_links(ublock, u_id_map, used_ids)
+
+        tp, bp = apply_liberal_bolding(csec)
+        total_p_all += tp
+        bold_p_all += bp
+
+        (CONS / ch_href).write_bytes(make_xhtml_doc(f"Chapter {cnum}: {ctitle}", [csec]))
+        spine_items.append({"id": ch_id, "href": ch_href, "title": f"Chapter {cnum}: {ctitle}", "kind": "chapter"})
+        part_toc_groups[pnum].append({"href": ch_href, "title": f"Chapter {cnum}: {ctitle}", "children": ch_toc_subs})
+
+    for pnum, plabel, ptitle, chs in PART_META:
+        toc_entries.append({
+            "href": f"ch{chs[0]:02d}.xhtml",
+            "title": f"{plabel}: {ptitle}",
+            "children": part_toc_groups[pnum],
+        })
+
+    # 4. Consolidated Back-Matter Interview Q&A Bank (Ch 1-25, NO sparse intro blank page!)
+    total_qa = 0
     qa_toc_children = []
-    for cnum in range(1, 26):
-        ctitle = chapters_map[cnum][0]["new_chapter_title"]
-        li = etree.SubElement(qol, f"{{{XHTML_NS}}}li")
-        a = etree.SubElement(li, f"{{{XHTML_NS}}}a", href=f"qa-ch{cnum:02d}.xhtml")
-        a.text = f"Chapter {cnum} Q&A: {ctitle}"
-    (CONS / "qa-00-intro.xhtml").write_bytes(make_xhtml_doc("Consolidated Interview Q&A Bank", [qa_intro]))
-    spine_items.append({"id": "qa-00", "href": "qa-00-intro.xhtml", "title": "Back Matter: Interview Q&A Bank", "kind": "back"})
-
-    total_qa_items = 0
     for cnum in range(1, 26):
         unit_rows = chapters_map[cnum]
         ctitle = unit_rows[0]["new_chapter_title"]
         qh = f"qa-ch{cnum:02d}.xhtml"
         qid = f"qa-ch{cnum:02d}"
-        qsec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "qa-chapter", "id": qid})
+        qsec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "qa-chapter two-col-body", "id": qid})
         qsec.set(f"{{{EPUB_NS}}}type", "backmatter")
-        etree.SubElement(qsec, f"{{{XHTML_NS}}}p", {"class": "chapter-number"}).text = f"Back Matter · Chapter {cnum} Interview Bank"
-        etree.SubElement(qsec, f"{{{XHTML_NS}}}h1").text = f"Interview Questions: Chapter {cnum} — {ctitle}"
+        op = etree.SubElement(qsec, f"{{{XHTML_NS}}}div", {"class": "opener"})
+        etree.SubElement(op, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = f"Back Matter · Interview Bank · Chapter {cnum}"
+        etree.SubElement(op, f"{{{XHTML_NS}}}h1").text = f"Interview Questions: Chapter {cnum}: {ctitle}"
         used_ids = {qid}
         for u_idx, urow in enumerate(unit_rows, start=1):
             uid = int(urow["original_unit_id"][1:])
@@ -819,7 +1588,7 @@ def assemble_consolidated_xhtml() -> dict[str, Any]:
 
             sub = etree.SubElement(qsec, f"{{{XHTML_NS}}}section", {"id": f"{u_prefix}-sec", "data-unit": urow["original_unit_id"]})
             used_ids.add(f"{u_prefix}-sec")
-            etree.SubElement(sub, f"{{{XHTML_NS}}}h2").text = f"Section {cnum}.{u_idx}: {urow['original_title']} ({urow['original_unit_id']})"
+            etree.SubElement(sub, f"{{{XHTML_NS}}}h2").text = f"Section {cnum}.{u_idx}: {scrub_text(urow['original_title'])}"
             u_id_map: dict[str, str] = {}
             for node in inner_nodes:
                 if local_tag(node) == "h1":
@@ -827,29 +1596,17 @@ def assemble_consolidated_xhtml() -> dict[str, Any]:
                 cloned = strip_ns_and_rebuild(node, u_prefix, u_id_map, heading_shift=1, used_ids=used_ids)
                 if cloned is not None:
                     sub.append(cloned)
-            total_qa_items += len(sub.xpath(".//*[@class='qa']"))
+            total_qa += len(sub.xpath(".//*[@class='qa']"))
             rewrite_internal_links(sub, u_id_map, used_ids)
 
-        (CONS / qh).write_bytes(make_xhtml_doc(f"Chapter {cnum} Interview Questions — {ctitle}", [qsec]))
+        apply_liberal_bolding(qsec)
+        (CONS / qh).write_bytes(make_xhtml_doc(f"Interview Questions: Chapter {cnum}", [qsec]))
         spine_items.append({"id": qid, "href": qh, "title": f"Q&A Chapter {cnum}: {ctitle}", "kind": "qa"})
         qa_toc_children.append({"href": qh, "title": f"Chapter {cnum} Q&A: {ctitle}", "children": []})
 
-    toc_entries.append({"href": "qa-00-intro.xhtml", "title": "Back Matter — Interview Q&A Bank (Chapters 1–25)", "children": qa_toc_children})
+    toc_entries.append({"href": "qa-ch01.xhtml", "title": "Back Matter: Interview Q&A Bank (Chapters 1-25)", "children": qa_toc_children})
 
-    # 5. Appendices A–I (with clean divider page so NCX playOrder has zero duplicate targets)
-    app_intro = etree.Element(f"{{{XHTML_NS}}}section", {"class": "part-page", "id": "appendices-intro"})
-    app_intro.set(f"{{{EPUB_NS}}}type", "backmatter")
-    etree.SubElement(app_intro, f"{{{XHTML_NS}}}p", {"class": "part-number"}).text = "APPENDICES"
-    etree.SubElement(app_intro, f"{{{XHTML_NS}}}h1").text = "Appendices A–I: Reference Tables, Flags, Traceability and Glossary"
-    anav = etree.SubElement(app_intro, f"{{{XHTML_NS}}}nav", {"class": "chapter-map"})
-    aol = etree.SubElement(anav, f"{{{XHTML_NS}}}ol")
-    for aid, alabel, atitle, _ in APPENDICES:
-        li = etree.SubElement(aol, f"{{{XHTML_NS}}}li")
-        a = etree.SubElement(li, f"{{{XHTML_NS}}}a", href=f"{aid}.xhtml")
-        a.text = f"{alabel}: {atitle}"
-    (CONS / "app-00-intro.xhtml").write_bytes(make_xhtml_doc("Appendices A–I", [app_intro]))
-    spine_items.append({"id": "app-00", "href": "app-00-intro.xhtml", "title": "Appendices A–I", "kind": "back"})
-
+    # 5. Appendices A-I
     app_toc_children = []
     for aid, alabel, atitle, src_name in APPENDICES:
         out_name = f"{aid}.xhtml"
@@ -857,26 +1614,36 @@ def assemble_consolidated_xhtml() -> dict[str, Any]:
         abody = adoc.xpath("//*[local-name()='body']")[0]
         id_map = {}
         used_ids = {aid}
-        asec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "appendix", "id": aid})
+        asec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "appendix two-col-body", "id": aid})
         asec.set(f"{{{EPUB_NS}}}type", "appendix")
+        op = etree.SubElement(asec, f"{{{XHTML_NS}}}div", {"class": "opener"})
+        etree.SubElement(op, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = alabel
+        etree.SubElement(op, f"{{{XHTML_NS}}}h1").text = atitle
         for ch in abody:
+            if local_tag(ch) == "h1":
+                continue
             c = strip_ns_and_rebuild(ch, aid, id_map, 0, used_ids)
             if c is not None:
                 asec.append(c)
         rewrite_internal_links(asec, id_map, used_ids)
+        apply_liberal_bolding(asec)
         (CONS / out_name).write_bytes(make_xhtml_doc(f"{alabel}: {atitle}", [asec]))
         spine_items.append({"id": aid, "href": out_name, "title": f"{alabel}: {atitle}", "kind": "appendix"})
         app_toc_children.append({"href": out_name, "title": f"{alabel}: {atitle}", "children": []})
 
-    toc_entries.append({"href": "app-00-intro.xhtml", "title": "Appendices A–I", "children": app_toc_children})
+    toc_entries.append({"href": "app-a.xhtml", "title": "Appendices A-I", "children": app_toc_children})
+
+    # 6. Clean Cream Back Cover (ONLY "© Rajesh Ranjan Mahapatra")
+    (CONS / "back-cover.xhtml").write_bytes(build_back_cover_xhtml())
+    spine_items.append({"id": "back-cover", "href": "back-cover.xhtml", "title": "Back Cover", "kind": "backcover"})
 
     return {
         "spine": spine_items,
         "toc": toc_entries,
-        "chapters": ch_stats,
-        "total_figures_copied": len(copied_figs),
-        "total_figures_referenced": fig_global_counter,
-        "total_qa_items": total_qa_items,
+        "chapters_map": chapters_map,
+        "total_figures": fig_global,
+        "total_qa": total_qa,
+        "bold_stats": {"total_p": total_p_all, "bold_p": bold_p_all, "pct": round(100.0 * bold_p_all / max(1, total_p_all), 1)},
     }
 
 
@@ -901,9 +1668,9 @@ def build_nav_xhtml(toc_entries: list[dict[str, Any]]) -> bytes:
     etree.SubElement(land, f"{{{XHTML_NS}}}h2").text = "Landmarks"
     lol = etree.SubElement(land, f"{{{XHTML_NS}}}ol")
     for ltype, href, text in [
-        ("frontmatter", "front-00-title.xhtml", "Title Page"),
-        ("bodymatter", "part-01.xhtml", "Start of Handbook"),
-        ("backmatter", "qa-00-intro.xhtml", "Interview Q&A Bank"),
+        ("frontmatter", "front-00-contents.xhtml", "Contents"),
+        ("bodymatter", "ch01.xhtml", "Start of Handbook"),
+        ("backmatter", "qa-ch01.xhtml", "Interview Q&A Bank"),
     ]:
         li = etree.SubElement(lol, f"{{{XHTML_NS}}}li")
         a = etree.SubElement(li, f"{{{XHTML_NS}}}a", href=href)
@@ -914,6 +1681,7 @@ def build_nav_xhtml(toc_entries: list[dict[str, Any]]) -> bytes:
 
 
 def build_toc_ncx(book_uid: str, toc_entries: list[dict[str, Any]]) -> bytes:
+    """NCX with deduplicated playOrder whenever a parent Part shares the href of its first chapter."""
     ncx_ns = "http://www.daisy.org/z3986/2005/ncx/"
     ncx = etree.Element(f"{{{ncx_ns}}}ncx", nsmap={None: ncx_ns}, version="2005-1")
     head = etree.SubElement(ncx, f"{{{ncx_ns}}}head")
@@ -922,17 +1690,26 @@ def build_toc_ncx(book_uid: str, toc_entries: list[dict[str, Any]]) -> bytes:
     etree.SubElement(head, f"{{{ncx_ns}}}meta", name="dtb:totalPageCount", content="0")
     etree.SubElement(head, f"{{{ncx_ns}}}meta", name="dtb:maxPageNumber", content="0")
     dt_el = etree.SubElement(ncx, f"{{{ncx_ns}}}docTitle")
-    etree.SubElement(dt_el, f"{{{ncx_ns}}}text").text = "The Self-Hosted LLM Handbook — Definitive Mastery Edition"
+    etree.SubElement(dt_el, f"{{{ncx_ns}}}text").text = "The Self-Hosted LLM Handbook"
     nav_map = etree.SubElement(ncx, f"{{{ncx_ns}}}navMap")
     order = [0]
+    href_order: dict[str, int] = {}
+    uid_cnt = [0]
 
     def add_points(parent: etree._Element, items: list[dict[str, Any]]) -> None:
         for item in items:
-            order[0] += 1
-            np = etree.SubElement(parent, f"{{{ncx_ns}}}navPoint", id=f"np-{order[0]}", playOrder=str(order[0]))
+            uid_cnt[0] += 1
+            href = item["href"]
+            if href in href_order:
+                po = href_order[href]
+            else:
+                order[0] += 1
+                po = order[0]
+                href_order[href] = po
+            np = etree.SubElement(parent, f"{{{ncx_ns}}}navPoint", id=f"np-{uid_cnt[0]}", playOrder=str(po))
             nl = etree.SubElement(np, f"{{{ncx_ns}}}navLabel")
             etree.SubElement(nl, f"{{{ncx_ns}}}text").text = item["title"]
-            etree.SubElement(np, f"{{{ncx_ns}}}content", src=item["href"])
+            etree.SubElement(np, f"{{{ncx_ns}}}content", src=href)
             if item.get("children"):
                 add_points(np, item["children"])
 
@@ -942,8 +1719,8 @@ def build_toc_ncx(book_uid: str, toc_entries: list[dict[str, Any]]) -> bytes:
 
 def build_epub(meta: dict[str, Any]) -> Path:
     DELIV.mkdir(parents=True, exist_ok=True)
-    epub_path = DELIV / "Self_Hosted_LLM_Handbook_Definitive_Mastery_Edition_PRIVATE_NONFINAL.epub"
-    book_uid = "urn:uuid:7c3a8e5f-2026-4d8e-b701-51a4b25c9001"
+    epub_path = DELIV / "Self_Hosted_LLM_Handbook.epub"
+    book_uid = "urn:uuid:7c3a8e5f-2026-4d8e-b701-51a4b25c9002"
     modified = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     nav_bytes = build_nav_xhtml(meta["toc"])
@@ -951,7 +1728,6 @@ def build_epub(meta: dict[str, Any]) -> Path:
     ncx_bytes = build_toc_ncx(book_uid, meta["toc"])
     (CONS / "toc.ncx").write_bytes(ncx_bytes)
 
-    # Build content.opf
     opf_ns = "http://www.idpf.org/2007/opf"
     dc_ns = "http://purl.org/dc/elements/1.1/"
     pkg = etree.Element(f"{{{opf_ns}}}package", nsmap={None: opf_ns, "dc": dc_ns},
@@ -960,16 +1736,15 @@ def build_epub(meta: dict[str, Any]) -> Path:
     md = etree.SubElement(pkg, f"{{{opf_ns}}}metadata")
     dc_id = etree.SubElement(md, f"{{{dc_ns}}}identifier", id="bookid")
     dc_id.text = book_uid
-    etree.SubElement(md, f"{{{dc_ns}}}title").text = "The Self-Hosted LLM Handbook: From First Principles to Production-Scale Model Infrastructure — Definitive Mastery Edition"
+    etree.SubElement(md, f"{{{dc_ns}}}title").text = "The Self-Hosted LLM Handbook: From First Principles to Production-Scale Model Infrastructure"
     etree.SubElement(md, f"{{{dc_ns}}}creator").text = "Rajesh Ranjan Mahapatra"
     etree.SubElement(md, f"{{{dc_ns}}}language").text = "en-GB"
-    etree.SubElement(md, f"{{{dc_ns}}}rights").text = "PRIVATE — NONFINAL — PUBLICATION HOLD. All rights reserved by the author."
+    etree.SubElement(md, f"{{{dc_ns}}}rights").text = "© Rajesh Ranjan Mahapatra"
     etree.SubElement(md, f"{{{dc_ns}}}description").text = (
-        "Definitive 25-chapter mastery handbook consolidating all 112 technical units, 343 competencies, "
-        "18 laboratory families, 12 decision frameworks, and 20 enterprise reference architectures."
+        "Complete 25-chapter technical handbook covering self-hosted LLM architecture, local AI engineering, "
+        "GPU performance, quantisation, vLLM/SGLang, fine-tuning, Kubernetes, security, SRE, FinOps and enterprise capstones."
     )
-    m_mod = etree.SubElement(md, f"{{{opf_ns}}}meta", property="dcterms:modified")
-    m_mod.text = modified
+    etree.SubElement(md, f"{{{opf_ns}}}meta", property="dcterms:modified").text = modified
     etree.SubElement(md, f"{{{opf_ns}}}meta", name="cover", content="cover-image")
 
     manifest = etree.SubElement(pkg, f"{{{opf_ns}}}manifest")
@@ -977,7 +1752,7 @@ def build_epub(meta: dict[str, Any]) -> Path:
                      **{"media-type": "application/xhtml+xml", "properties": "nav"})
     etree.SubElement(manifest, f"{{{opf_ns}}}item", id="ncx", href="toc.ncx",
                      **{"media-type": "application/x-dtbncx+xml"})
-    etree.SubElement(manifest, f"{{{opf_ns}}}item", id="css-book", href="css/book.css",
+    etree.SubElement(manifest, f"{{{opf_ns}}}item", id="css-epub", href="css/epub.css",
                      **{"media-type": "text/css"})
     etree.SubElement(manifest, f"{{{opf_ns}}}item", id="cover-image", href="images/cover.png",
                      **{"media-type": "image/png", "properties": "cover-image"})
@@ -1000,9 +1775,7 @@ def build_epub(meta: dict[str, Any]) -> Path:
     container_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">\n'
-        '  <rootfiles>\n'
-        '    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>\n'
-        '  </rootfiles>\n'
+        '  <rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles>\n'
         '</container>\n'
     ).encode("utf-8")
 
@@ -1012,7 +1785,7 @@ def build_epub(meta: dict[str, Any]) -> Path:
         zf.writestr("OEBPS/content.opf", opf_bytes, compress_type=zipfile.ZIP_DEFLATED)
         zf.writestr("OEBPS/nav.xhtml", nav_bytes, compress_type=zipfile.ZIP_DEFLATED)
         zf.writestr("OEBPS/toc.ncx", ncx_bytes, compress_type=zipfile.ZIP_DEFLATED)
-        zf.write(CONS / "css" / "book.css", "OEBPS/css/book.css", compress_type=zipfile.ZIP_DEFLATED)
+        zf.write(CONS / "css" / "epub.css", "OEBPS/css/epub.css", compress_type=zipfile.ZIP_DEFLATED)
         for item in meta["spine"]:
             zf.write(CONS / item["href"], f"OEBPS/{item['href']}", compress_type=zipfile.ZIP_DEFLATED)
         for img_p in sorted((CONS / "images").glob("*.png")):
@@ -1022,17 +1795,16 @@ def build_epub(meta: dict[str, Any]) -> Path:
 
 
 def build_html_edition(meta: dict[str, Any]) -> Path:
-    html_dir = DELIV / "Self_Hosted_LLM_Handbook_HTML_Edition_PRIVATE_NONFINAL"
+    html_dir = DELIV / "Self_Hosted_LLM_Handbook_HTML"
     if html_dir.exists():
         shutil.rmtree(html_dir)
     shutil.copytree(CONS, html_dir)
 
-    # Build a rich interactive index.html shell with sidebar navigation & filter
     nav_links = []
     for item in meta["spine"]:
         badge = item["kind"].upper()
         nav_links.append(
-            f'<li data-kind="{item["kind"]}"><a href="{html.escape(item["href"])}" target="reader">'
+            f'<li><a href="{html.escape(item["href"])}" target="reader">'
             f'<span class="tag">{badge}</span> {html.escape(item["title"])}</a></li>'
         )
     index_html = f"""<!DOCTYPE html>
@@ -1040,19 +1812,21 @@ def build_html_edition(meta: dict[str, Any]) -> Path:
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>The Self-Hosted LLM Handbook — Definitive Mastery Edition (HTML Edition)</title>
+<title>The Self-Hosted LLM Handbook</title>
 <style>
   * {{ box-sizing: border-box; }}
-  body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; height: 100vh; color: #182026; }}
-  aside {{ width: 340px; min-width: 280px; background: #0f233f; color: #e6eef5; display: flex; flex-direction: column; border-right: 3px solid #007a87; }}
-  aside header {{ padding: 1rem 1.1rem; border-bottom: 1px solid #244066; }}
-  aside h1 {{ font-size: 1.05rem; margin: 0 0 0.25rem 0; color: #ffffff; }}
-  aside p {{ font-size: 0.78rem; margin: 0; color: #9cc5ce; }}
-  aside input {{ width: 100%; margin-top: 0.65rem; padding: 0.45rem 0.6rem; border-radius: 4px; border: 1px solid #355987; background: #163156; color: #ffffff; font-size: 0.84rem; }}
-  aside ul {{ list-style: none; margin: 0; padding: 0.5rem 0; overflow-y: auto; flex: 1; }}
-  aside li a {{ display: block; padding: 0.42rem 1rem; color: #d9e6f2; text-decoration: none; font-size: 0.83rem; line-height: 1.35; border-left: 3px solid transparent; }}
-  aside li a:hover, aside li a.active {{ background: #1a3a63; border-left-color: #e8c252; color: #ffffff; }}
-  .tag {{ display: inline-block; font-size: 0.65rem; font-weight: 700; padding: 0.05rem 0.3rem; border-radius: 3px; background: #007a87; color: #ffffff; margin-right: 0.3rem; }}
+  body {{ margin: 0; font-family: 'IBM Plex Sans Condensed', -apple-system, sans-serif; display: flex; height: 100vh; color: #1C1916; }}
+  aside {{ width: 330px; min-width: 260px; background: #022E8D; color: #E9ECF1; display: flex; flex-direction: column; border-right: 3px solid #FCAA05; }}
+  aside header {{ padding: 0.9rem 1rem; border-bottom: 1px solid #1547A8; }}
+  aside h1 {{ font-size: 1.05rem; margin: 0 0 0.2rem 0; color: #ffffff; }}
+  aside p {{ font-size: 0.78rem; margin: 0; color: #FECF73; }}
+  .controls {{ display: flex; gap: 0.4rem; margin-top: 0.55rem; }}
+  aside input {{ flex: 1; padding: 0.38rem 0.55rem; border-radius: 3px; border: 1px solid #3060C0; background: #0B1D3A; color: #ffffff; font-size: 0.82rem; }}
+  .col-btn {{ padding: 0.38rem 0.6rem; border-radius: 3px; border: 1px solid #FCAA05; background: #FCAA05; color: #022E8D; font-weight: 700; font-size: 0.76rem; cursor: pointer; white-space: nowrap; }}
+  aside ul {{ list-style: none; margin: 0; padding: 0.4rem 0; overflow-y: auto; flex: 1; }}
+  aside li a {{ display: block; padding: 0.36rem 0.9rem; color: #DCE1EB; text-decoration: none; font-size: 0.82rem; line-height: 1.3; border-left: 3px solid transparent; }}
+  aside li a:hover, aside li a.active {{ background: #0954CE; border-left-color: #FCAA05; color: #ffffff; }}
+  .tag {{ display: inline-block; font-size: 0.62rem; font-weight: 700; padding: 0.04rem 0.28rem; border-radius: 2px; background: #FCAA05; color: #022E8D; margin-right: 0.3rem; }}
   main {{ flex: 1; display: flex; flex-direction: column; }}
   iframe {{ border: none; width: 100%; height: 100%; background: #ffffff; }}
 </style>
@@ -1061,18 +1835,41 @@ def build_html_edition(meta: dict[str, Any]) -> Path:
 <aside>
   <header>
     <h1>The Self-Hosted LLM Handbook</h1>
-    <p>Definitive Mastery Edition · 25 Chapters · 112 Units</p>
-    <p style="color:#e8c252;margin-top:0.25rem;">PRIVATE — NONFINAL — PUBLICATION HOLD</p>
-    <input id="filter" type="search" placeholder="Filter chapters, parts, Q&amp;As, appendices..."/>
+    <p>25 Chapters · Companion Code Linked</p>
+    <div class="controls">
+      <input id="filter" type="search" placeholder="Filter chapters, Q&amp;As..."/>
+      <button id="toggleCol" class="col-btn" type="button">Two columns</button>
+    </div>
   </header>
-  <ul id="toc-list">
-    {"".join(nav_links)}
-  </ul>
+  <ul id="toc-list">{"".join(nav_links)}</ul>
 </aside>
 <main>
-  <iframe name="reader" src="front-00-title.xhtml"></iframe>
+  <iframe id="reader" name="reader" src="front-00-contents.xhtml"></iframe>
 </main>
 <script>
+let twoCol = false;
+const frame = document.getElementById('reader');
+const btn = document.getElementById('toggleCol');
+function applyCols() {{
+  try {{
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    doc.body.style.maxWidth = twoCol ? '1100px' : '780px';
+    doc.body.style.margin = '1.2rem auto';
+    doc.body.style.padding = '0 1.4rem';
+    const secs = doc.querySelectorAll('.two-col-body');
+    secs.forEach(s => {{
+      s.style.columnCount = twoCol ? '2' : '1';
+      s.style.columnGap = twoCol ? '2.2rem' : '0';
+    }});
+  }} catch (e) {{}}
+}}
+frame.addEventListener('load', applyCols);
+btn.addEventListener('click', () => {{
+  twoCol = !twoCol;
+  btn.textContent = twoCol ? 'One column' : 'Two columns';
+  applyCols();
+}});
 const inp = document.getElementById('filter');
 const items = Array.from(document.querySelectorAll('#toc-list li'));
 inp.addEventListener('input', () => {{
@@ -1091,14 +1888,13 @@ items.forEach(li => li.querySelector('a').addEventListener('click', e => {{
     return html_dir
 
 
-def _render_single_pdf(args: tuple[int, str, str]) -> tuple[int, str]:
+def _render_a5_pdf(args: tuple[int, str, str]) -> tuple[int, str]:
     idx, xhtml_path, out_pdf = args
     cmd = [
         "/opt/homebrew/bin/weasyprint",
         xhtml_path,
         out_pdf,
-        "--stylesheet", str(CONS / "css" / "book.css"),
-        "--stylesheet", str(CONS / "css" / "print.css"),
+        "--stylesheet", str(CONS / "css" / "print-a5.css"),
         "--quiet",
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
@@ -1107,20 +1903,22 @@ def _render_single_pdf(args: tuple[int, str, str]) -> tuple[int, str]:
     return idx, out_pdf
 
 
-def build_print_pdf(meta: dict[str, Any]) -> dict[str, Any]:
-    import fitz  # PyMuPDF==1.26.7
+def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
+    """Two-pass A5 two-column PDF with ZERO headers/footers, exact real Contents page numbers & clickable links."""
+    import fitz
 
-    pdf_parts_dir = DELIV / "_pdf_parts"
+    pdf_parts_dir = DELIV / "_pdf_a5_parts"
     if pdf_parts_dir.exists():
         shutil.rmtree(pdf_parts_dir)
     pdf_parts_dir.mkdir(parents=True)
 
-    # Render cover page PDF first
+    # Cover A5 full-bleed
     cover_xhtml = pdf_parts_dir / "cover.xhtml"
     cover_xhtml.write_text(
         '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
         '<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB"><head><meta charset="utf-8"/>'
-        '<style>@page{size:A4;margin:0;} body{margin:0;padding:0;} img{width:210mm;height:297mm;object-fit:cover;display:block;}</style>'
+        '<style>@page{size:148mm 210mm;margin:0;} body{margin:0;padding:0;background:#022E8D;} '
+        'img{width:148mm;height:210mm;object-fit:contain;display:block;}</style>'
         f'</head><body><img src="file://{CONS / "images" / "cover.png"}" alt="Cover"/></body></html>',
         encoding="utf-8",
     )
@@ -1129,69 +1927,115 @@ def build_print_pdf(meta: dict[str, Any]) -> dict[str, Any]:
     for i, item in enumerate(meta["spine"], start=1):
         jobs.append((i, str(CONS / item["href"]), str(pdf_parts_dir / f"{i:03d}_{item['id']}.pdf")))
 
+    # Pass 1: render all spine docs in parallel across 6 cores
     rendered: dict[int, str] = {}
     with concurrent.futures.ProcessPoolExecutor(max_workers=6) as ex:
-        for idx, out_pdf in ex.map(_render_single_pdf, jobs):
+        for idx, out_pdf in ex.map(_render_a5_pdf, jobs):
             rendered[idx] = out_pdf
 
-    final_pdf = DELIV / "Self_Hosted_LLM_Handbook_Definitive_Mastery_Edition_PRIVATE_NONFINAL.pdf"
+    # Compute exact 1-based PDF page numbers for every spine document
+    href_to_page: dict[str, int] = {}
+    cur_pg = 1
+    with fitz.open(rendered[0]) as d:
+        cur_pg += d.page_count
+    for i, item in enumerate(meta["spine"], start=1):
+        href_to_page[item["href"]] = cur_pg
+        with fitz.open(rendered[i]) as d:
+            cur_pg += d.page_count
+
+    # Pass 2: rebuild front-00-contents.xhtml with exact real page numbers & re-render ONLY contents PDF!
+    (CONS / "front-00-contents.xhtml").write_bytes(build_contents_xhtml(meta["chapters_map"], href_to_page))
+    _render_a5_pdf((1, str(CONS / "front-00-contents.xhtml"), rendered[1]))
+    # Verify contents page count didn't shift (should stay 1 page!)
+    with fitz.open(rendered[1]) as d:
+        contents_pages = d.page_count
+    if contents_pages != (href_to_page["front-00b-intro.xhtml"] - href_to_page["front-00-contents.xhtml"]):
+        # Recalculate once if contents page count changed
+        cur_pg = 2
+        for i, item in enumerate(meta["spine"], start=1):
+            href_to_page[item["href"]] = cur_pg
+            with fitz.open(rendered[i]) as d:
+                cur_pg += d.page_count
+        (CONS / "front-00-contents.xhtml").write_bytes(build_contents_xhtml(meta["chapters_map"], href_to_page))
+        _render_a5_pdf((1, str(CONS / "front-00-contents.xhtml"), rendered[1]))
+
+    (DELIV / "pages.json").write_text(json.dumps(href_to_page, indent=2), encoding="utf-8")
+
+    # Merge final A5 PDF (ZERO running headers/footers!) + wire clickable internal links on Contents & Cheat Sheet
+    final_pdf = DELIV / "Self_Hosted_LLM_Handbook.pdf"
     merged = fitz.open()
     toc_bookmarks: list[list[Any]] = []
-
-    # Cover
     with fitz.open(rendered[0]) as cov_doc:
         merged.insert_pdf(cov_doc)
     toc_bookmarks.append([1, "Cover", 1])
 
     for i, item in enumerate(meta["spine"], start=1):
-        start_page = merged.page_count + 1
+        start_pg = merged.page_count + 1
         with fitz.open(rendered[i]) as part_doc:
             merged.insert_pdf(part_doc)
-        lvl = 1 if item["kind"] in ("front", "part", "back") else 2
-        toc_bookmarks.append([lvl, item["title"], start_page])
+        lvl = 1 if item["kind"] in ("front", "chapter", "backcover") else 2
+        toc_bookmarks.append([lvl, item["title"], start_pg])
+
+    # Wire internal PDF GoTo links from Contents + Cheat Sheet URI links pointing to local *.xhtml
+    for pg_idx in range(1, min(12, merged.page_count)):
+        page = merged[pg_idx]
+        for link in list(page.get_links()):
+            uri = link.get("uri", "")
+            if uri and not uri.startswith(("http://", "https://", "mailto:")):
+                fname = os.path.basename(uri.split("#")[0])
+                if fname in href_to_page:
+                    rect = fitz.Rect(link["from"])
+                    page.delete_link(link)
+                    page.insert_link({
+                        "kind": fitz.LINK_GOTO,
+                        "from": rect,
+                        "page": href_to_page[fname] - 1,
+                        "to": fitz.Point(0, 0),
+                    })
 
     merged.set_toc(toc_bookmarks)
-    # Stamp continuous global page numbers on all pages after the cover (pages 2..N -> printed 1..N-1)
-    for pg_idx in range(1, merged.page_count):
-        page = merged[pg_idx]
-        rect = page.rect
-        box = fitz.Rect(0, rect.height - 38, rect.width, rect.height - 16)
-        page.insert_textbox(
-            box,
-            str(pg_idx),
-            fontsize=8.5,
-            fontname="helv",
-            color=(0.224, 0.294, 0.349),
-            align=fitz.TEXT_ALIGN_CENTER,
-        )
     merged.set_metadata({
-        "title": "The Self-Hosted LLM Handbook — Definitive Mastery Edition",
+        "title": "The Self-Hosted LLM Handbook",
         "author": "Rajesh Ranjan Mahapatra",
-        "subject": "Self-Hosted LLM Infrastructure (25 Consolidated Chapters, 112 Units)",
-        "keywords": "LLM, Self-Hosted AI, vLLM, SGLang, Kubernetes, GPU, FinOps, Sovereignty",
+        "subject": "From First Principles to Production-Scale Model Infrastructure",
     })
     merged.save(str(final_pdf), garbage=4, deflate=True)
     total_pages = merged.page_count
 
-    # Render sample pages for visual inspection
-    sample_dir = DELIV / "pdf_visual_samples"
+    # Render PNG contact-sheet inspection pages (Cover, Contents, Intro p1/p2, Cheat Sheet p1/p2, Ch1 opener, Ch1 body/lab/fig, Ch19/21, Back Cover)
+    sample_dir = DELIV / "visual_check_pages"
     if sample_dir.exists():
         shutil.rmtree(sample_dir)
     sample_dir.mkdir(parents=True)
-    sample_pages = [1, 2, 15, min(50, total_pages), total_pages // 2, max(1, total_pages - 10)]
-    sample_files = []
-    for pg in sorted(set(sample_pages)):
+    inspect_targets = {
+        "01_cover": 1,
+        "02_contents": href_to_page["front-00-contents.xhtml"],
+        "03_intro_p1": href_to_page["front-00b-intro.xhtml"],
+        "04_intro_p2": href_to_page["front-00b-intro.xhtml"] + 1,
+        "05_cheatsheet_p1": href_to_page["front-00c-cheatsheet.xhtml"],
+        "06_cheatsheet_p2": href_to_page["front-00c-cheatsheet.xhtml"] + 1,
+        "07_ch01_opener": href_to_page["ch01.xhtml"],
+        "08_ch01_body": min(total_pages, href_to_page["ch01.xhtml"] + 3),
+        "09_ch13_opener": href_to_page["ch13.xhtml"],
+        "10_ch21_body": min(total_pages, href_to_page["ch21.xhtml"] + 5),
+        "11_qa_ch01": href_to_page["qa-ch01.xhtml"],
+        "12_back_cover": total_pages,
+    }
+    sample_files = {}
+    for label, pg in inspect_targets.items():
         if 1 <= pg <= total_pages:
-            pix = merged[pg - 1].get_pixmap(dpi=130)
-            sp = sample_dir / f"page_{pg:04d}.png"
+            pix = merged[pg - 1].get_pixmap(dpi=160)
+            sp = sample_dir / f"{label}_p{pg:04d}.png"
             pix.save(str(sp))
-            sample_files.append(str(sp))
+            sample_files[label] = str(sp)
     merged.close()
     shutil.rmtree(pdf_parts_dir)
     return {
         "pdf_path": str(final_pdf),
         "pdf_bytes": final_pdf.stat().st_size,
+        "pdf_sha256": hashlib.sha256(final_pdf.read_bytes()).hexdigest(),
         "pdf_pages": total_pages,
+        "contents_pages": contents_pages,
         "bookmarks": len(toc_bookmarks),
         "sample_pages": sample_files,
     }
@@ -1199,13 +2043,13 @@ def build_print_pdf(meta: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> None:
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
-    meta = assemble_consolidated_xhtml()
+    meta = assemble_consolidated()
     summary: dict[str, Any] = {
-        "consolidated_chapters": len(meta["chapters"]),
+        "consolidated_chapters": 25,
         "total_spine_docs": len(meta["spine"]),
-        "total_figures_copied": meta["total_figures_copied"],
-        "total_figures_referenced": meta["total_figures_referenced"],
-        "total_qa_items": meta["total_qa_items"],
+        "total_figures": meta["total_figures"],
+        "total_qa_items": meta["total_qa"],
+        "bold_stats": meta["bold_stats"],
     }
     if mode in ("all", "epub", "html"):
         epub_path = build_epub(meta)
@@ -1215,10 +2059,9 @@ def main() -> None:
         html_dir = build_html_edition(meta)
         summary["html_dir"] = str(html_dir)
     if mode in ("all", "pdf"):
-        pdf_info = build_print_pdf(meta)
+        pdf_info = build_a5_two_col_pdf(meta)
         summary.update(pdf_info)
-    out_meta = DELIV / "edition_build_summary.json"
-    out_meta.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (DELIV / "visual_edition_build_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 
