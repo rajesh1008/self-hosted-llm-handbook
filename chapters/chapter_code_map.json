@@ -1,0 +1,2644 @@
+{
+  "1": {
+    "chapter": 1,
+    "title": "Self-Hosted LLMs: Foundations, Strategy and Economics",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch01",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch01/run_chapter.py",
+    "packages": [
+      "calculators",
+      "decide",
+      "sovereignty"
+    ],
+    "tests": [
+      "tests/test_ch02.py",
+      "tests/test_ch03.py",
+      "tests/test_ch04.py"
+    ],
+    "units": [
+      {
+        "section": "1.1",
+        "unit_id": "U001",
+        "unit_num": 1,
+        "title": "The token bill: discovering what language models actually cost you",
+        "pkg": "calculators",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/calculators",
+        "lab_rel": "labs/ch01/run_ch01.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch01/run_ch01.py",
+        "tests": [],
+        "test_urls": [],
+        "labs_family": "Lab A / Lab Q",
+        "frameworks": "Framework 1 (Token bill decomposition)"
+      },
+      {
+        "section": "1.2",
+        "unit_id": "U002",
+        "unit_num": 2,
+        "title": "What self-hosting means: from a laptop to a sovereign cluster",
+        "pkg": "calculators",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/calculators",
+        "lab_rel": "labs/ch02/run_ch02.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch02/run_ch02.py",
+        "tests": [
+          "tests/test_ch02.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch02.py"
+        ],
+        "labs_family": "",
+        "frameworks": ""
+      },
+      {
+        "section": "1.3",
+        "unit_id": "U003",
+        "unit_num": 3,
+        "title": "The self-host decision: privacy, cost, control, latency, capability, and when not to",
+        "pkg": "decide",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/decide",
+        "lab_rel": "labs/ch03/run_ch03.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch03/run_ch03.py",
+        "tests": [
+          "tests/test_ch03.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch03.py"
+        ],
+        "labs_family": "Lab Q",
+        "frameworks": "Framework 2 (Self-host decision ledger)"
+      },
+      {
+        "section": "1.4",
+        "unit_id": "U004",
+        "unit_num": 4,
+        "title": "Sovereignty from first principles",
+        "pkg": "sovereignty",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/sovereignty",
+        "lab_rel": "labs/ch04/run_ch04.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch04/run_ch04.py",
+        "tests": [
+          "tests/test_ch04.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch04.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": "Framework 3 (Sovereignty control map)"
+      }
+    ]
+  },
+  "2": {
+    "chapter": 2,
+    "title": "Model Selection, Open Weights, Licensing and Sovereignty",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch02",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch02/run_chapter.py",
+    "packages": [
+      "field",
+      "licence",
+      "funnel",
+      "sizeladder"
+    ],
+    "tests": [
+      "tests/test_ch05.py",
+      "tests/test_ch05_r004.py",
+      "tests/test_ch06.py",
+      "tests/test_ch31.py",
+      "tests/test_ch33.py"
+    ],
+    "units": [
+      {
+        "section": "2.1",
+        "unit_id": "U005",
+        "unit_num": 5,
+        "title": "The open-weight field as it stands",
+        "pkg": "field",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/field",
+        "lab_rel": "labs/ch05/run_ch05.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch05/run_ch05.py",
+        "tests": [
+          "tests/test_ch05.py",
+          "tests/test_ch05_r004.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch05.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch05_r004.py"
+        ],
+        "labs_family": "",
+        "frameworks": ""
+      },
+      {
+        "section": "2.2",
+        "unit_id": "U006",
+        "unit_num": 6,
+        "title": "Licences and what they mean for commercial deployment",
+        "pkg": "licence",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/licence",
+        "lab_rel": "labs/ch06/run_ch06.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch06/run_ch06.py",
+        "tests": [
+          "tests/test_ch06.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch06.py"
+        ],
+        "labs_family": "",
+        "frameworks": ""
+      },
+      {
+        "section": "2.3",
+        "unit_id": "U031",
+        "unit_num": 31,
+        "title": "The selection funnel",
+        "pkg": "funnel",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/funnel",
+        "lab_rel": "labs/ch31/run_ch31.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch31/run_ch31.py",
+        "tests": [
+          "tests/test_ch31.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch31.py"
+        ],
+        "labs_family": "",
+        "frameworks": ""
+      },
+      {
+        "section": "2.4",
+        "unit_id": "U033",
+        "unit_num": 33,
+        "title": "Small language models and the size ladder",
+        "pkg": "sizeladder",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/sizeladder",
+        "lab_rel": "labs/ch33/run_ch33.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch33/run_ch33.py",
+        "tests": [
+          "tests/test_ch33.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch33.py"
+        ],
+        "labs_family": "Lab L",
+        "frameworks": "Framework 7 (Model size ladder)"
+      }
+    ]
+  },
+  "3": {
+    "chapter": 3,
+    "title": "Transformer Architecture and Language Model Internals",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch03",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch03/run_chapter.py",
+    "packages": [
+      "token",
+      "attn"
+    ],
+    "tests": [
+      "tests/test_ch07.py",
+      "tests/test_ch08.py"
+    ],
+    "units": [
+      {
+        "section": "3.1",
+        "unit_id": "U007",
+        "unit_num": 7,
+        "title": "How a language model makes a token",
+        "pkg": "token",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/token",
+        "lab_rel": "labs/ch07/run_ch07.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch07/run_ch07.py",
+        "tests": [
+          "tests/test_ch07.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch07.py"
+        ],
+        "labs_family": "Lab A",
+        "frameworks": ""
+      },
+      {
+        "section": "3.2",
+        "unit_id": "U008",
+        "unit_num": 8,
+        "title": "Inside inference: attention, the KV cache, prefill and decode",
+        "pkg": "attn",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/attn",
+        "lab_rel": "labs/ch08/run_ch08.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch08/run_ch08.py",
+        "tests": [
+          "tests/test_ch08.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch08.py"
+        ],
+        "labs_family": "Lab A",
+        "frameworks": ""
+      }
+    ]
+  },
+  "4": {
+    "chapter": 4,
+    "title": "Hardware Architecture, Memory and Compute",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch04",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch04/run_chapter.py",
+    "packages": [
+      "mac",
+      "deskside",
+      "membudget",
+      "roofline",
+      "altaccel"
+    ],
+    "tests": [
+      "tests/test_ch09.py",
+      "tests/test_ch20.py",
+      "tests/test_ch22.py",
+      "tests/test_ch23.py",
+      "tests/test_ch52.py"
+    ],
+    "units": [
+      {
+        "section": "4.1",
+        "unit_id": "U009",
+        "unit_num": 9,
+        "title": "Apple silicon for inference engineers",
+        "pkg": "mac",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/mac",
+        "lab_rel": "labs/ch09/run_ch09.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch09/run_ch09.py",
+        "tests": [
+          "tests/test_ch09.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch09.py"
+        ],
+        "labs_family": "Lab B / Lab E",
+        "frameworks": ""
+      },
+      {
+        "section": "4.2",
+        "unit_id": "U020",
+        "unit_num": 20,
+        "title": "The desk-side tier and the limit of one machine",
+        "pkg": "deskside",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/deskside",
+        "lab_rel": "labs/ch20/run_ch20.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch20/run_ch20.py",
+        "tests": [
+          "tests/test_ch20.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch20.py"
+        ],
+        "labs_family": "Lab B / Lab C",
+        "frameworks": ""
+      },
+      {
+        "section": "4.3",
+        "unit_id": "U022",
+        "unit_num": 22,
+        "title": "The memory budget",
+        "pkg": "membudget",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/membudget",
+        "lab_rel": "labs/ch22/run_ch22.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch22/run_ch22.py",
+        "tests": [
+          "tests/test_ch22.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch22.py"
+        ],
+        "labs_family": "Lab E",
+        "frameworks": "Framework 4 (Memory budget equation)"
+      },
+      {
+        "section": "4.4",
+        "unit_id": "U023",
+        "unit_num": 23,
+        "title": "Throughput and latency arithmetic",
+        "pkg": "roofline",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/roofline",
+        "lab_rel": "labs/ch23/run_ch23.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch23/run_ch23.py",
+        "tests": [
+          "tests/test_ch23.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch23.py"
+        ],
+        "labs_family": "Lab E",
+        "frameworks": "Framework 5 (Capacity envelope)"
+      },
+      {
+        "section": "4.5",
+        "unit_id": "U052",
+        "unit_num": 52,
+        "title": "Other accelerators and portability",
+        "pkg": "altaccel",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/altaccel",
+        "lab_rel": "labs/ch52/run_ch52.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch52/run_ch52.py",
+        "tests": [
+          "tests/test_ch52.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch52.py"
+        ],
+        "labs_family": "Lab C",
+        "frameworks": ""
+      }
+    ]
+  },
+  "5": {
+    "chapter": 5,
+    "title": "Professional Local Development on macOS, Windows and Linux",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch05",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch05/run_chapter.py",
+    "packages": [
+      "platformteam",
+      "localbench",
+      "freelabs"
+    ],
+    "tests": [
+      "tests/test_ch10.py",
+      "tests/test_ch100.py",
+      "tests/test_ch101.py",
+      "tests/test_ch102.py",
+      "tests/test_ch103.py",
+      "tests/test_ch104.py",
+      "tests/test_ch105.py",
+      "tests/test_ch106.py",
+      "tests/test_ch107.py",
+      "tests/test_ch108.py",
+      "tests/test_ch109.py",
+      "tests/test_ch10_strict.py",
+      "tests/test_ch19.py",
+      "tests/test_ch27.py"
+    ],
+    "units": [
+      {
+        "section": "5.1",
+        "unit_id": "U010",
+        "unit_num": 10,
+        "title": "A professional local environment",
+        "pkg": "platformteam",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/platformteam",
+        "lab_rel": "labs/ch10/run_ch10.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch10/run_ch10.py",
+        "tests": [
+          "tests/test_ch10.py",
+          "tests/test_ch100.py",
+          "tests/test_ch101.py",
+          "tests/test_ch102.py",
+          "tests/test_ch103.py",
+          "tests/test_ch104.py",
+          "tests/test_ch105.py",
+          "tests/test_ch106.py",
+          "tests/test_ch107.py",
+          "tests/test_ch108.py",
+          "tests/test_ch109.py",
+          "tests/test_ch10_strict.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch10.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch100.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch101.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch102.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch103.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch104.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch105.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch106.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch107.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch108.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch109.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch10_strict.py"
+        ],
+        "labs_family": "Lab B / Lab C",
+        "frameworks": ""
+      },
+      {
+        "section": "5.2",
+        "unit_id": "U019",
+        "unit_num": 19,
+        "title": "Comparing models locally and fixing what breaks",
+        "pkg": "localbench",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/localbench",
+        "lab_rel": "labs/ch19/run_ch19.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch19/run_ch19.py",
+        "tests": [
+          "tests/test_ch19.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch19.py"
+        ],
+        "labs_family": "Lab B / Lab C",
+        "frameworks": ""
+      },
+      {
+        "section": "5.3",
+        "unit_id": "U027",
+        "unit_num": 27,
+        "title": "Cheap and free laboratories",
+        "pkg": "freelabs",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/freelabs",
+        "lab_rel": "labs/ch27/run_ch27.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch27/run_ch27.py",
+        "tests": [
+          "tests/test_ch27.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch27.py"
+        ],
+        "labs_family": "Lab F",
+        "frameworks": ""
+      }
+    ]
+  },
+  "6": {
+    "chapter": 6,
+    "title": "Local Inference with Ollama, llama.cpp, GGUF, LM Studio and MLX",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch06",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch06/run_chapter.py",
+    "packages": [
+      "ollama",
+      "gguf",
+      "mlxq"
+    ],
+    "tests": [
+      "tests/test_ch11.py",
+      "tests/test_ch110.py",
+      "tests/test_ch111.py",
+      "tests/test_ch112.py",
+      "tests/test_ch11_r010.py",
+      "tests/test_ch12.py",
+      "tests/test_ch12_r011.py",
+      "tests/test_ch13.py",
+      "tests/test_ch13_r012.py"
+    ],
+    "units": [
+      {
+        "section": "6.1",
+        "unit_id": "U011",
+        "unit_num": 11,
+        "title": "Ollama from first principles",
+        "pkg": "ollama",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/ollama",
+        "lab_rel": "labs/ch11/run_ch11.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch11/run_ch11.py",
+        "tests": [
+          "tests/test_ch11.py",
+          "tests/test_ch110.py",
+          "tests/test_ch111.py",
+          "tests/test_ch112.py",
+          "tests/test_ch11_r010.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch11.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch110.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch111.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch112.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch11_r010.py"
+        ],
+        "labs_family": "Lab B",
+        "frameworks": ""
+      },
+      {
+        "section": "6.2",
+        "unit_id": "U012",
+        "unit_num": 12,
+        "title": "llama.cpp, GGUF and LM Studio: down to the metal",
+        "pkg": "gguf",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/gguf",
+        "lab_rel": "labs/ch12/run_ch12.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch12/run_ch12.py",
+        "tests": [
+          "tests/test_ch12.py",
+          "tests/test_ch12_r011.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch12.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch12_r011.py"
+        ],
+        "labs_family": "Lab B / Lab C / Lab H",
+        "frameworks": ""
+      },
+      {
+        "section": "6.3",
+        "unit_id": "U013",
+        "unit_num": 13,
+        "title": "MLX and mlx-lm",
+        "pkg": "mlxq",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/mlxq",
+        "lab_rel": "labs/ch13/run_ch13.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch13/run_ch13.py",
+        "tests": [
+          "tests/test_ch13.py",
+          "tests/test_ch13_r012.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch13.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch13_r012.py"
+        ],
+        "labs_family": "Lab B / Lab J",
+        "frameworks": ""
+      }
+    ]
+  },
+  "7": {
+    "chapter": 7,
+    "title": "Generation Control and Private AI Applications",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch07",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch07/run_chapter.py",
+    "packages": [
+      "gen",
+      "app"
+    ],
+    "tests": [
+      "tests/test_ch14.py",
+      "tests/test_ch14_r013.py",
+      "tests/test_ch15.py",
+      "tests/test_ch15_r014.py"
+    ],
+    "units": [
+      {
+        "section": "7.1",
+        "unit_id": "U014",
+        "unit_num": 14,
+        "title": "Controlling generation: sampling, prompts, templates and structure",
+        "pkg": "gen",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/gen",
+        "lab_rel": "labs/ch14/run_ch14.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch14/run_ch14.py",
+        "tests": [
+          "tests/test_ch14.py",
+          "tests/test_ch14_r013.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch14.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch14_r013.py"
+        ],
+        "labs_family": "Lab D",
+        "frameworks": ""
+      },
+      {
+        "section": "7.2",
+        "unit_id": "U015",
+        "unit_num": 15,
+        "title": "Your first private application",
+        "pkg": "app",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/app",
+        "lab_rel": "labs/ch15/run_ch15.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch15/run_ch15.py",
+        "tests": [
+          "tests/test_ch15.py",
+          "tests/test_ch15_r014.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch15.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch15_r014.py"
+        ],
+        "labs_family": "Lab D",
+        "frameworks": ""
+      }
+    ]
+  },
+  "8": {
+    "chapter": 8,
+    "title": "Local Speech, Voice and Multimodal AI",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch08",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch08/run_chapter.py",
+    "packages": [
+      "audio",
+      "multimodal"
+    ],
+    "tests": [
+      "tests/test_ch16.py",
+      "tests/test_ch16_acceptance.py",
+      "tests/test_ch16_alignment.py",
+      "tests/test_ch16_bridge.py",
+      "tests/test_ch16_capture_evidence.py",
+      "tests/test_ch16_contracts.py",
+      "tests/test_ch16_meeting.py",
+      "tests/test_ch16_streaming.py",
+      "tests/test_ch34.py"
+    ],
+    "units": [
+      {
+        "section": "8.1",
+        "unit_id": "U016",
+        "unit_num": 16,
+        "title": "Local speech: transcription, voice and the audio pipeline",
+        "pkg": "audio",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/audio",
+        "lab_rel": "labs/ch16/run_ch16.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch16/run_ch16.py",
+        "tests": [
+          "tests/test_ch16.py",
+          "tests/test_ch16_acceptance.py",
+          "tests/test_ch16_alignment.py",
+          "tests/test_ch16_bridge.py",
+          "tests/test_ch16_capture_evidence.py",
+          "tests/test_ch16_contracts.py",
+          "tests/test_ch16_meeting.py",
+          "tests/test_ch16_streaming.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch16.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch16_acceptance.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch16_alignment.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch16_bridge.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch16_capture_evidence.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch16_contracts.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch16_meeting.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch16_streaming.py"
+        ],
+        "labs_family": "Lab D",
+        "frameworks": ""
+      },
+      {
+        "section": "8.2",
+        "unit_id": "U034",
+        "unit_num": 34,
+        "title": "Beyond text: vision, documents, speech, embeddings and rerankers",
+        "pkg": "multimodal",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/multimodal",
+        "lab_rel": "labs/ch34/run_ch34.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch34/run_ch34.py",
+        "tests": [
+          "tests/test_ch34.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch34.py"
+        ],
+        "labs_family": "Lab D",
+        "frameworks": ""
+      }
+    ]
+  },
+  "9": {
+    "chapter": 9,
+    "title": "Retrieval-Augmented Generation and Context Engineering",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch09",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch09/run_chapter.py",
+    "packages": [
+      "rag",
+      "retft",
+      "semcache"
+    ],
+    "tests": [
+      "tests/test_ch17.py",
+      "tests/test_ch17_acceptance.py",
+      "tests/test_ch17_pdf.py",
+      "tests/test_ch17_persistent.py",
+      "tests/test_ch17_policy_eval.py",
+      "tests/test_ch17_provenance.py",
+      "tests/test_ch17_qualification.py",
+      "tests/test_ch17_review.py",
+      "tests/test_ch63.py",
+      "tests/test_ch70.py"
+    ],
+    "units": [
+      {
+        "section": "9.1",
+        "unit_id": "U017",
+        "unit_num": 17,
+        "title": "Local retrieval-augmented generation",
+        "pkg": "rag",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/rag",
+        "lab_rel": "labs/ch17/run_ch17.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch17/run_ch17.py",
+        "tests": [
+          "tests/test_ch17.py",
+          "tests/test_ch17_acceptance.py",
+          "tests/test_ch17_pdf.py",
+          "tests/test_ch17_persistent.py",
+          "tests/test_ch17_policy_eval.py",
+          "tests/test_ch17_provenance.py",
+          "tests/test_ch17_qualification.py",
+          "tests/test_ch17_review.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch17.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch17_acceptance.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch17_pdf.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch17_persistent.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch17_policy_eval.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch17_provenance.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch17_qualification.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch17_review.py"
+        ],
+        "labs_family": "Lab D",
+        "frameworks": ""
+      },
+      {
+        "section": "9.2",
+        "unit_id": "U063",
+        "unit_num": 63,
+        "title": "Specialising retrieval: embeddings and rerankers",
+        "pkg": "retft",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/retft",
+        "lab_rel": "labs/ch63/run_ch63.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch63/run_ch63.py",
+        "tests": [
+          "tests/test_ch63.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch63.py"
+        ],
+        "labs_family": "Lab K",
+        "frameworks": ""
+      },
+      {
+        "section": "9.3",
+        "unit_id": "U070",
+        "unit_num": 70,
+        "title": "Caching beyond the KV cache",
+        "pkg": "semcache",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/semcache",
+        "lab_rel": "labs/ch70/run_ch70.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch70/run_ch70.py",
+        "tests": [
+          "tests/test_ch70.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch70.py"
+        ],
+        "labs_family": "Lab M",
+        "frameworks": ""
+      }
+    ]
+  },
+  "10": {
+    "chapter": 10,
+    "title": "Local Agents, MCP, Tools and Coding Agents",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch10",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch10/run_chapter.py",
+    "packages": [
+      "agent",
+      "platformagents"
+    ],
+    "tests": [
+      "tests/test_ch18.py",
+      "tests/test_ch18_mcp_r014.py",
+      "tests/test_ch18_r015_adapters_sdk_coding.py",
+      "tests/test_ch86.py"
+    ],
+    "units": [
+      {
+        "section": "10.1",
+        "unit_id": "U018",
+        "unit_num": 18,
+        "title": "Local agents, tools and MCP",
+        "pkg": "agent",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/agent",
+        "lab_rel": "labs/ch18/run_ch18.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch18/run_ch18.py",
+        "tests": [
+          "tests/test_ch18.py",
+          "tests/test_ch18_mcp_r014.py",
+          "tests/test_ch18_r015_adapters_sdk_coding.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch18.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch18_mcp_r014.py",
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch18_r015_adapters_sdk_coding.py"
+        ],
+        "labs_family": "Lab D / Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "10.2",
+        "unit_id": "U086",
+        "unit_num": 86,
+        "title": "Serving agents at platform scale",
+        "pkg": "platformagents",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/platformagents",
+        "lab_rel": "labs/ch86/run_ch86.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch86/run_ch86.py",
+        "tests": [
+          "tests/test_ch86.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch86.py"
+        ],
+        "labs_family": "Lab N / Lab O",
+        "frameworks": ""
+      }
+    ]
+  },
+  "11": {
+    "chapter": 11,
+    "title": "GPU Architecture, CUDA, Kernels and Profiling",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch11",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch11/run_chapter.py",
+    "packages": [
+      "gpuarch"
+    ],
+    "tests": [
+      "tests/test_ch21.py"
+    ],
+    "units": [
+      {
+        "section": "11.1",
+        "unit_id": "U021",
+        "unit_num": 21,
+        "title": "GPU architecture for inference engineers",
+        "pkg": "gpuarch",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/gpuarch",
+        "lab_rel": "labs/ch21/run_ch21.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch21/run_ch21.py",
+        "tests": [
+          "tests/test_ch21.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch21.py"
+        ],
+        "labs_family": "Lab E",
+        "frameworks": ""
+      }
+    ]
+  },
+  "12": {
+    "chapter": 12,
+    "title": "Quantisation, Compression and Memory Optimisation",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch12",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch12/run_chapter.py",
+    "packages": [
+      "numformats",
+      "ptq",
+      "longctx"
+    ],
+    "tests": [
+      "tests/test_ch45.py",
+      "tests/test_ch46.py",
+      "tests/test_ch47.py"
+    ],
+    "units": [
+      {
+        "section": "12.1",
+        "unit_id": "U045",
+        "unit_num": 45,
+        "title": "Number formats from first principles",
+        "pkg": "numformats",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/numformats",
+        "lab_rel": "labs/ch45/run_ch45.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch45/run_ch45.py",
+        "tests": [
+          "tests/test_ch45.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch45.py"
+        ],
+        "labs_family": "Lab H",
+        "frameworks": ""
+      },
+      {
+        "section": "12.2",
+        "unit_id": "U046",
+        "unit_num": 46,
+        "title": "Post-training quantisation and its true cost",
+        "pkg": "ptq",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/ptq",
+        "lab_rel": "labs/ch46/run_ch46.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch46/run_ch46.py",
+        "tests": [
+          "tests/test_ch46.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch46.py"
+        ],
+        "labs_family": "Lab H",
+        "frameworks": "Framework 9 (Quantisation risk card)"
+      },
+      {
+        "section": "12.3",
+        "unit_id": "U047",
+        "unit_num": 47,
+        "title": "Long context and KV-cache quantisation",
+        "pkg": "longctx",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/longctx",
+        "lab_rel": "labs/ch47/run_ch47.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch47/run_ch47.py",
+        "tests": [
+          "tests/test_ch47.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch47.py"
+        ],
+        "labs_family": "Lab H",
+        "frameworks": ""
+      }
+    ]
+  },
+  "13": {
+    "chapter": 13,
+    "title": "High-Performance Inference with vLLM, SGLang and TensorRT-LLM",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch13",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch13/run_chapter.py",
+    "packages": [
+      "vllmserve",
+      "enginecore",
+      "kvcache",
+      "structured",
+      "multilora",
+      "slotune",
+      "engcompare",
+      "poolserve"
+    ],
+    "tests": [
+      "tests/test_ch35.py",
+      "tests/test_ch36.py",
+      "tests/test_ch37.py",
+      "tests/test_ch38.py",
+      "tests/test_ch39.py",
+      "tests/test_ch42.py",
+      "tests/test_ch43.py",
+      "tests/test_ch44.py"
+    ],
+    "units": [
+      {
+        "section": "13.1",
+        "unit_id": "U035",
+        "unit_num": 35,
+        "title": "Your first vLLM endpoint",
+        "pkg": "vllmserve",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/vllmserve",
+        "lab_rel": "labs/ch35/run_ch35.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch35/run_ch35.py",
+        "tests": [
+          "tests/test_ch35.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch35.py"
+        ],
+        "labs_family": "Lab F",
+        "frameworks": ""
+      },
+      {
+        "section": "13.2",
+        "unit_id": "U036",
+        "unit_num": 36,
+        "title": "Inside a modern inference engine",
+        "pkg": "enginecore",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/enginecore",
+        "lab_rel": "labs/ch36/run_ch36.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch36/run_ch36.py",
+        "tests": [
+          "tests/test_ch36.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch36.py"
+        ],
+        "labs_family": "Lab F / Lab G",
+        "frameworks": ""
+      },
+      {
+        "section": "13.3",
+        "unit_id": "U037",
+        "unit_num": 37,
+        "title": "The KV cache in depth: prefix caching and offloading tiers",
+        "pkg": "kvcache",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/kvcache",
+        "lab_rel": "labs/ch37/run_ch37.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch37/run_ch37.py",
+        "tests": [
+          "tests/test_ch37.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch37.py"
+        ],
+        "labs_family": "Lab F / Lab G",
+        "frameworks": ""
+      },
+      {
+        "section": "13.4",
+        "unit_id": "U038",
+        "unit_num": 38,
+        "title": "Structured outputs, tool calling and reasoning at the server",
+        "pkg": "structured",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/structured",
+        "lab_rel": "labs/ch38/run_ch38.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch38/run_ch38.py",
+        "tests": [
+          "tests/test_ch38.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch38.py"
+        ],
+        "labs_family": "Lab F",
+        "frameworks": ""
+      },
+      {
+        "section": "13.5",
+        "unit_id": "U039",
+        "unit_num": 39,
+        "title": "Serving many adapters",
+        "pkg": "multilora",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/multilora",
+        "lab_rel": "labs/ch39/run_ch39.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch39/run_ch39.py",
+        "tests": [
+          "tests/test_ch39.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch39.py"
+        ],
+        "labs_family": "Lab L",
+        "frameworks": ""
+      },
+      {
+        "section": "13.6",
+        "unit_id": "U042",
+        "unit_num": 42,
+        "title": "Tuning against service-level objectives",
+        "pkg": "slotune",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/slotune",
+        "lab_rel": "labs/ch42/run_ch42.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch42/run_ch42.py",
+        "tests": [
+          "tests/test_ch42.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch42.py"
+        ],
+        "labs_family": "Lab F / Lab G",
+        "frameworks": ""
+      },
+      {
+        "section": "13.7",
+        "unit_id": "U043",
+        "unit_num": 43,
+        "title": "Engines compared, and migrating between them",
+        "pkg": "engcompare",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/engcompare",
+        "lab_rel": "labs/ch43/run_ch43.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch43/run_ch43.py",
+        "tests": [
+          "tests/test_ch43.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch43.py"
+        ],
+        "labs_family": "Lab G",
+        "frameworks": ""
+      },
+      {
+        "section": "13.8",
+        "unit_id": "U044",
+        "unit_num": 44,
+        "title": "Serving embeddings, rerankers and multimodal models",
+        "pkg": "poolserve",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/poolserve",
+        "lab_rel": "labs/ch44/run_ch44.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch44/run_ch44.py",
+        "tests": [
+          "tests/test_ch44.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch44.py"
+        ],
+        "labs_family": "Lab G",
+        "frameworks": ""
+      }
+    ]
+  },
+  "14": {
+    "chapter": 14,
+    "title": "Distributed Inference, Parallelism and Communication",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch14",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch14/run_chapter.py",
+    "packages": [
+      "parallelism",
+      "multinode",
+      "moeserve"
+    ],
+    "tests": [
+      "tests/test_ch48.py",
+      "tests/test_ch49.py",
+      "tests/test_ch50.py"
+    ],
+    "units": [
+      {
+        "section": "14.1",
+        "unit_id": "U048",
+        "unit_num": 48,
+        "title": "Parallelism from first principles",
+        "pkg": "parallelism",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/parallelism",
+        "lab_rel": "labs/ch48/run_ch48.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch48/run_ch48.py",
+        "tests": [
+          "tests/test_ch48.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch48.py"
+        ],
+        "labs_family": "Lab I",
+        "frameworks": ""
+      },
+      {
+        "section": "14.2",
+        "unit_id": "U049",
+        "unit_num": 49,
+        "title": "Multi-GPU and multi-node serving",
+        "pkg": "multinode",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/multinode",
+        "lab_rel": "labs/ch49/run_ch49.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch49/run_ch49.py",
+        "tests": [
+          "tests/test_ch49.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch49.py"
+        ],
+        "labs_family": "Lab I",
+        "frameworks": ""
+      },
+      {
+        "section": "14.3",
+        "unit_id": "U050",
+        "unit_num": 50,
+        "title": "Serving Mixture-of-Experts models",
+        "pkg": "moeserve",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/moeserve",
+        "lab_rel": "labs/ch50/run_ch50.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch50/run_ch50.py",
+        "tests": [
+          "tests/test_ch50.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch50.py"
+        ],
+        "labs_family": "Lab I",
+        "frameworks": ""
+      }
+    ]
+  },
+  "15": {
+    "chapter": 15,
+    "title": "Advanced Serving, Scheduling and Disaggregated Inference",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch15",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch15/run_chapter.py",
+    "packages": [
+      "specdecode",
+      "disagg"
+    ],
+    "tests": [
+      "tests/test_ch40.py",
+      "tests/test_ch51.py"
+    ],
+    "units": [
+      {
+        "section": "15.1",
+        "unit_id": "U040",
+        "unit_num": 40,
+        "title": "Speculative decoding",
+        "pkg": "specdecode",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/specdecode",
+        "lab_rel": "labs/ch40/run_ch40.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch40/run_ch40.py",
+        "tests": [
+          "tests/test_ch40.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch40.py"
+        ],
+        "labs_family": "Lab G / Lab I",
+        "frameworks": ""
+      },
+      {
+        "section": "15.2",
+        "unit_id": "U051",
+        "unit_num": 51,
+        "title": "Disaggregated serving",
+        "pkg": "disagg",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/disagg",
+        "lab_rel": "labs/ch51/run_ch51.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch51/run_ch51.py",
+        "tests": [
+          "tests/test_ch51.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch51.py"
+        ],
+        "labs_family": "Lab I / Lab N",
+        "frameworks": ""
+      }
+    ]
+  },
+  "16": {
+    "chapter": 16,
+    "title": "Fine-Tuning, Supervised Learning, LoRA and QLoRA",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch16",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch16/run_chapter.py",
+    "packages": [
+      "specladder",
+      "traindata",
+      "sftmath",
+      "finetuneops",
+      "speceval",
+      "registry"
+    ],
+    "tests": [
+      "tests/test_ch53.py",
+      "tests/test_ch54.py",
+      "tests/test_ch55.py",
+      "tests/test_ch56.py",
+      "tests/test_ch60.py",
+      "tests/test_ch62.py"
+    ],
+    "units": [
+      {
+        "section": "16.1",
+        "unit_id": "U053",
+        "unit_num": 53,
+        "title": "The specialisation ladder",
+        "pkg": "specladder",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/specladder",
+        "lab_rel": "labs/ch53/run_ch53.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch53/run_ch53.py",
+        "tests": [
+          "tests/test_ch53.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch53.py"
+        ],
+        "labs_family": "Lab J / Lab K",
+        "frameworks": "Framework 8 (Specialisation ladder)"
+      },
+      {
+        "section": "16.2",
+        "unit_id": "U054",
+        "unit_num": 54,
+        "title": "Data for specialisation",
+        "pkg": "traindata",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/traindata",
+        "lab_rel": "labs/ch54/run_ch54.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch54/run_ch54.py",
+        "tests": [
+          "tests/test_ch54.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch54.py"
+        ],
+        "labs_family": "Lab J / Lab K",
+        "frameworks": ""
+      },
+      {
+        "section": "16.3",
+        "unit_id": "U055",
+        "unit_num": 55,
+        "title": "Supervised fine-tuning from first principles",
+        "pkg": "sftmath",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/sftmath",
+        "lab_rel": "labs/ch55/run_ch55.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch55/run_ch55.py",
+        "tests": [
+          "tests/test_ch55.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch55.py"
+        ],
+        "labs_family": "Lab J / Lab K",
+        "frameworks": ""
+      },
+      {
+        "section": "16.4",
+        "unit_id": "U056",
+        "unit_num": 56,
+        "title": "Fine-tuning on a Mac and on one rented GPU",
+        "pkg": "finetuneops",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/finetuneops",
+        "lab_rel": "labs/ch56/run_ch56.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch56/run_ch56.py",
+        "tests": [
+          "tests/test_ch56.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch56.py"
+        ],
+        "labs_family": "Lab J / Lab K",
+        "frameworks": ""
+      },
+      {
+        "section": "16.5",
+        "unit_id": "U060",
+        "unit_num": 60,
+        "title": "Evaluating a specialised model",
+        "pkg": "speceval",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/speceval",
+        "lab_rel": "labs/ch60/run_ch60.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch60/run_ch60.py",
+        "tests": [
+          "tests/test_ch60.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch60.py"
+        ],
+        "labs_family": "Lab K",
+        "frameworks": ""
+      },
+      {
+        "section": "16.6",
+        "unit_id": "U062",
+        "unit_num": 62,
+        "title": "Packaging, merging and the model registry",
+        "pkg": "registry",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/registry",
+        "lab_rel": "labs/ch62/run_ch62.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch62/run_ch62.py",
+        "tests": [
+          "tests/test_ch62.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch62.py"
+        ],
+        "labs_family": "Lab K / Lab O",
+        "frameworks": ""
+      }
+    ]
+  },
+  "17": {
+    "chapter": 17,
+    "title": "Preference Optimisation, Reinforcement Learning and Distillation",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch17",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch17/run_chapter.py",
+    "packages": [
+      "prefopt",
+      "rlvr",
+      "distill",
+      "spececon"
+    ],
+    "tests": [
+      "tests/test_ch57.py",
+      "tests/test_ch58.py",
+      "tests/test_ch59.py",
+      "tests/test_ch64.py"
+    ],
+    "units": [
+      {
+        "section": "17.1",
+        "unit_id": "U057",
+        "unit_num": 57,
+        "title": "Preference optimisation",
+        "pkg": "prefopt",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/prefopt",
+        "lab_rel": "labs/ch57/run_ch57.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch57/run_ch57.py",
+        "tests": [
+          "tests/test_ch57.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch57.py"
+        ],
+        "labs_family": "Lab K",
+        "frameworks": ""
+      },
+      {
+        "section": "17.2",
+        "unit_id": "U058",
+        "unit_num": 58,
+        "title": "Reinforcement fine-tuning with verifiable rewards",
+        "pkg": "rlvr",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/rlvr",
+        "lab_rel": "labs/ch58/run_ch58.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch58/run_ch58.py",
+        "tests": [
+          "tests/test_ch58.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch58.py"
+        ],
+        "labs_family": "Lab K",
+        "frameworks": ""
+      },
+      {
+        "section": "17.3",
+        "unit_id": "U059",
+        "unit_num": 59,
+        "title": "Distillation: teaching small models from large ones",
+        "pkg": "distill",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/distill",
+        "lab_rel": "labs/ch59/run_ch59.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch59/run_ch59.py",
+        "tests": [
+          "tests/test_ch59.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch59.py"
+        ],
+        "labs_family": "Lab K / Lab L",
+        "frameworks": ""
+      },
+      {
+        "section": "17.4",
+        "unit_id": "U064",
+        "unit_num": 64,
+        "title": "The economics of specialisation",
+        "pkg": "spececon",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/spececon",
+        "lab_rel": "labs/ch64/run_ch64.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch64/run_ch64.py",
+        "tests": [
+          "tests/test_ch64.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch64.py"
+        ],
+        "labs_family": "Lab Q",
+        "frameworks": ""
+      }
+    ]
+  },
+  "18": {
+    "chapter": 18,
+    "title": "Specialised Models, Model Routing and Heterogeneous Fleets",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch18",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch18/run_chapter.py",
+    "packages": [
+      "taskfleet",
+      "routing",
+      "cascade",
+      "egress",
+      "failover",
+      "splitmeas"
+    ],
+    "tests": [
+      "tests/test_ch61.py",
+      "tests/test_ch65.py",
+      "tests/test_ch66.py",
+      "tests/test_ch67.py",
+      "tests/test_ch68.py",
+      "tests/test_ch69.py"
+    ],
+    "units": [
+      {
+        "section": "18.1",
+        "unit_id": "U061",
+        "unit_num": 61,
+        "title": "Designing the task fleet",
+        "pkg": "taskfleet",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/taskfleet",
+        "lab_rel": "labs/ch61/run_ch61.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch61/run_ch61.py",
+        "tests": [
+          "tests/test_ch61.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch61.py"
+        ],
+        "labs_family": "Lab L",
+        "frameworks": "Framework 7 (Model size ladder)"
+      },
+      {
+        "section": "18.2",
+        "unit_id": "U065",
+        "unit_num": 65,
+        "title": "Routing from first principles",
+        "pkg": "routing",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/routing",
+        "lab_rel": "labs/ch65/run_ch65.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch65/run_ch65.py",
+        "tests": [
+          "tests/test_ch65.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch65.py"
+        ],
+        "labs_family": "Lab M",
+        "frameworks": ""
+      },
+      {
+        "section": "18.3",
+        "unit_id": "U066",
+        "unit_num": 66,
+        "title": "The cascade: small first, escalate on doubt",
+        "pkg": "cascade",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cascade",
+        "lab_rel": "labs/ch66/run_ch66.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch66/run_ch66.py",
+        "tests": [
+          "tests/test_ch66.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch66.py"
+        ],
+        "labs_family": "Lab M",
+        "frameworks": "Framework 10 (Routing and egress policy)"
+      },
+      {
+        "section": "18.4",
+        "unit_id": "U067",
+        "unit_num": 67,
+        "title": "Egress policy: what may leave and how",
+        "pkg": "egress",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/egress",
+        "lab_rel": "labs/ch67/run_ch67.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch67/run_ch67.py",
+        "tests": [
+          "tests/test_ch67.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch67.py"
+        ],
+        "labs_family": "Lab M / Lab O",
+        "frameworks": "Framework 10 (Routing and egress policy)"
+      },
+      {
+        "section": "18.5",
+        "unit_id": "U068",
+        "unit_num": 68,
+        "title": "Fallback, degradation and multi-provider failover",
+        "pkg": "failover",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/failover",
+        "lab_rel": "labs/ch68/run_ch68.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch68/run_ch68.py",
+        "tests": [
+          "tests/test_ch68.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch68.py"
+        ],
+        "labs_family": "Lab M / Lab P",
+        "frameworks": ""
+      },
+      {
+        "section": "18.6",
+        "unit_id": "U069",
+        "unit_num": 69,
+        "title": "Measuring the split",
+        "pkg": "splitmeas",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/splitmeas",
+        "lab_rel": "labs/ch69/run_ch69.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch69/run_ch69.py",
+        "tests": [
+          "tests/test_ch69.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch69.py"
+        ],
+        "labs_family": "Lab M / Lab Q",
+        "frameworks": ""
+      }
+    ]
+  },
+  "19": {
+    "chapter": 19,
+    "title": "Containers, Kubernetes and Cloud-Native Model Serving",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch19",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch19/run_chapter.py",
+    "packages": [
+      "k8score",
+      "k8sgpu",
+      "k8svllm",
+      "gaie",
+      "llmd",
+      "k8scontrol",
+      "k8sscale",
+      "multicluster",
+      "devexp"
+    ],
+    "tests": [
+      "tests/test_ch71.py",
+      "tests/test_ch72.py",
+      "tests/test_ch73.py",
+      "tests/test_ch75.py",
+      "tests/test_ch76.py",
+      "tests/test_ch77.py",
+      "tests/test_ch78.py",
+      "tests/test_ch79.py",
+      "tests/test_ch85.py"
+    ],
+    "units": [
+      {
+        "section": "19.1",
+        "unit_id": "U071",
+        "unit_num": 71,
+        "title": "Kubernetes for inference engineers, from first principles",
+        "pkg": "k8score",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/k8score",
+        "lab_rel": "labs/ch71/run_ch71.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch71/run_ch71.py",
+        "tests": [
+          "tests/test_ch71.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch71.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      },
+      {
+        "section": "19.2",
+        "unit_id": "U072",
+        "unit_num": 72,
+        "title": "GPUs in Kubernetes",
+        "pkg": "k8sgpu",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/k8sgpu",
+        "lab_rel": "labs/ch72/run_ch72.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch72/run_ch72.py",
+        "tests": [
+          "tests/test_ch72.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch72.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      },
+      {
+        "section": "19.3",
+        "unit_id": "U073",
+        "unit_num": 73,
+        "title": "Deploying vLLM on Kubernetes",
+        "pkg": "k8svllm",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/k8svllm",
+        "lab_rel": "labs/ch73/run_ch73.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch73/run_ch73.py",
+        "tests": [
+          "tests/test_ch73.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch73.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      },
+      {
+        "section": "19.4",
+        "unit_id": "U075",
+        "unit_num": 75,
+        "title": "Inference-aware routing with the Gateway API Inference Extension",
+        "pkg": "gaie",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/gaie",
+        "lab_rel": "labs/ch75/run_ch75.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch75/run_ch75.py",
+        "tests": [
+          "tests/test_ch75.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch75.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      },
+      {
+        "section": "19.5",
+        "unit_id": "U076",
+        "unit_num": 76,
+        "title": "llm-d and the well-lit paths",
+        "pkg": "llmd",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/llmd",
+        "lab_rel": "labs/ch76/run_ch76.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch76/run_ch76.py",
+        "tests": [
+          "tests/test_ch76.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch76.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      },
+      {
+        "section": "19.6",
+        "unit_id": "U077",
+        "unit_num": 77,
+        "title": "Choosing the control plane",
+        "pkg": "k8scontrol",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/k8scontrol",
+        "lab_rel": "labs/ch77/run_ch77.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch77/run_ch77.py",
+        "tests": [
+          "tests/test_ch77.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch77.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      },
+      {
+        "section": "19.7",
+        "unit_id": "U078",
+        "unit_num": 78,
+        "title": "Autoscaling language models",
+        "pkg": "k8sscale",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/k8sscale",
+        "lab_rel": "labs/ch78/run_ch78.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch78/run_ch78.py",
+        "tests": [
+          "tests/test_ch78.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch78.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      },
+      {
+        "section": "19.8",
+        "unit_id": "U079",
+        "unit_num": 79,
+        "title": "Multi-cluster, multi-region and hybrid estates",
+        "pkg": "multicluster",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/multicluster",
+        "lab_rel": "labs/ch79/run_ch79.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch79/run_ch79.py",
+        "tests": [
+          "tests/test_ch79.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch79.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      },
+      {
+        "section": "19.9",
+        "unit_id": "U085",
+        "unit_num": 85,
+        "title": "Developer experience on the platform",
+        "pkg": "devexp",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/devexp",
+        "lab_rel": "labs/ch85/run_ch85.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch85/run_ch85.py",
+        "tests": [
+          "tests/test_ch85.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch85.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      }
+    ]
+  },
+  "20": {
+    "chapter": 20,
+    "title": "Infrastructure as Code, Networking and Storage",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch20",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch20/run_chapter.py",
+    "packages": [
+      "weightlog",
+      "iaccluster",
+      "aigateway"
+    ],
+    "tests": [
+      "tests/test_ch74.py",
+      "tests/test_ch80.py",
+      "tests/test_ch81.py"
+    ],
+    "units": [
+      {
+        "section": "20.1",
+        "unit_id": "U074",
+        "unit_num": 74,
+        "title": "Model weights logistics and cold starts",
+        "pkg": "weightlog",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/weightlog",
+        "lab_rel": "labs/ch74/run_ch74.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch74/run_ch74.py",
+        "tests": [
+          "tests/test_ch74.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch74.py"
+        ],
+        "labs_family": "Lab N / Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "20.2",
+        "unit_id": "U080",
+        "unit_num": 80,
+        "title": "Managed Kubernetes, neoclouds and bare metal",
+        "pkg": "iaccluster",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/iaccluster",
+        "lab_rel": "labs/ch80/run_ch80.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch80/run_ch80.py",
+        "tests": [
+          "tests/test_ch80.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch80.py"
+        ],
+        "labs_family": "Lab N",
+        "frameworks": ""
+      },
+      {
+        "section": "20.3",
+        "unit_id": "U081",
+        "unit_num": 81,
+        "title": "The AI gateway",
+        "pkg": "aigateway",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/aigateway",
+        "lab_rel": "labs/ch81/run_ch81.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch81/run_ch81.py",
+        "tests": [
+          "tests/test_ch81.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch81.py"
+        ],
+        "labs_family": "Lab N / Lab O",
+        "frameworks": ""
+      }
+    ]
+  },
+  "21": {
+    "chapter": 21,
+    "title": "Security, Privacy, Sovereignty and Confidential Computing",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch21",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch21/run_chapter.py",
+    "packages": [
+      "tenancy",
+      "reqidentity",
+      "threatmodel",
+      "airgap",
+      "supplychain",
+      "confidential",
+      "promptsec",
+      "redteam",
+      "secconfig",
+      "regulation"
+    ],
+    "tests": [
+      "tests/test_ch82.py",
+      "tests/test_ch83.py",
+      "tests/test_ch87.py",
+      "tests/test_ch88.py",
+      "tests/test_ch89.py",
+      "tests/test_ch90.py",
+      "tests/test_ch91.py",
+      "tests/test_ch92.py",
+      "tests/test_ch93.py",
+      "tests/test_ch101.py"
+    ],
+    "units": [
+      {
+        "section": "21.1",
+        "unit_id": "U082",
+        "unit_num": 82,
+        "title": "Multi-tenancy without leaks",
+        "pkg": "tenancy",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/tenancy",
+        "lab_rel": "labs/ch82/run_ch82.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch82/run_ch82.py",
+        "tests": [
+          "tests/test_ch82.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch82.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "21.2",
+        "unit_id": "U083",
+        "unit_num": 83,
+        "title": "Identity and access through the request path",
+        "pkg": "reqidentity",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/reqidentity",
+        "lab_rel": "labs/ch83/run_ch83.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch83/run_ch83.py",
+        "tests": [
+          "tests/test_ch83.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch83.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "21.3",
+        "unit_id": "U087",
+        "unit_num": 87,
+        "title": "The threat model for a self-hosted estate",
+        "pkg": "threatmodel",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/threatmodel",
+        "lab_rel": "labs/ch87/run_ch87.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch87/run_ch87.py",
+        "tests": [
+          "tests/test_ch87.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch87.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "21.4",
+        "unit_id": "U088",
+        "unit_num": 88,
+        "title": "Perimeter, egress control and air-gapped deployment",
+        "pkg": "airgap",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/airgap",
+        "lab_rel": "labs/ch88/run_ch88.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch88/run_ch88.py",
+        "tests": [
+          "tests/test_ch88.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch88.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "21.5",
+        "unit_id": "U089",
+        "unit_num": 89,
+        "title": "Model and software supply chain",
+        "pkg": "supplychain",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/supplychain",
+        "lab_rel": "labs/ch89/run_ch89.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch89/run_ch89.py",
+        "tests": [
+          "tests/test_ch89.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch89.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "21.6",
+        "unit_id": "U090",
+        "unit_num": 90,
+        "title": "Protecting weights, adapters and training data",
+        "pkg": "confidential",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/confidential",
+        "lab_rel": "labs/ch90/run_ch90.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch90/run_ch90.py",
+        "tests": [
+          "tests/test_ch90.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch90.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "21.7",
+        "unit_id": "U091",
+        "unit_num": 91,
+        "title": "Prompt injection, jailbreaks and data extraction",
+        "pkg": "promptsec",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/promptsec",
+        "lab_rel": "labs/ch91/run_ch91.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch91/run_ch91.py",
+        "tests": [
+          "tests/test_ch91.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch91.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "21.8",
+        "unit_id": "U092",
+        "unit_num": 92,
+        "title": "Red-teaming the estate",
+        "pkg": "redteam",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/redteam",
+        "lab_rel": "labs/ch92/run_ch92.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch92/run_ch92.py",
+        "tests": [
+          "tests/test_ch92.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch92.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "21.9",
+        "unit_id": "U093",
+        "unit_num": 93,
+        "title": "Secure configuration and secrets",
+        "pkg": "secconfig",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/secconfig",
+        "lab_rel": "labs/ch93/run_ch93.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch93/run_ch93.py",
+        "tests": [
+          "tests/test_ch93.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch93.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      },
+      {
+        "section": "21.10",
+        "unit_id": "U101",
+        "unit_num": 101,
+        "title": "Regulation and the evidence trail",
+        "pkg": "regulation",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/regulation",
+        "lab_rel": "labs/ch101/run_ch101.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch101/run_ch101.py",
+        "tests": [
+          "tests/test_ch101.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch101.py"
+        ],
+        "labs_family": "Lab O",
+        "frameworks": ""
+      }
+    ]
+  },
+  "22": {
+    "chapter": 22,
+    "title": "Evaluation, Benchmarking and Model Governance",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch22",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch22/run_chapter.py",
+    "packages": [
+      "goldenset",
+      "benchcritique",
+      "judges",
+      "nodebench",
+      "proddrift",
+      "lifecycle"
+    ],
+    "tests": [
+      "tests/test_ch29.py",
+      "tests/test_ch30.py",
+      "tests/test_ch32.py",
+      "tests/test_ch41.py",
+      "tests/test_ch95.py",
+      "tests/test_ch100.py"
+    ],
+    "units": [
+      {
+        "section": "22.1",
+        "unit_id": "U029",
+        "unit_num": 29,
+        "title": "The golden set: an evaluation built from your own work",
+        "pkg": "goldenset",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/goldenset",
+        "lab_rel": "labs/ch29/run_ch29.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch29/run_ch29.py",
+        "tests": [
+          "tests/test_ch29.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch29.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Framework 6 (Golden set and acceptance contract)"
+      },
+      {
+        "section": "22.2",
+        "unit_id": "U030",
+        "unit_num": 30,
+        "title": "Benchmarks, leaderboards and what they cannot tell you",
+        "pkg": "benchcritique",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/benchcritique",
+        "lab_rel": "labs/ch30/run_ch30.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch30/run_ch30.py",
+        "tests": [
+          "tests/test_ch30.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch30.py"
+        ],
+        "labs_family": "",
+        "frameworks": ""
+      },
+      {
+        "section": "22.3",
+        "unit_id": "U032",
+        "unit_num": 32,
+        "title": "Judges, humans and acceptance tests",
+        "pkg": "judges",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/judges",
+        "lab_rel": "labs/ch32/run_ch32.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch32/run_ch32.py",
+        "tests": [
+          "tests/test_ch32.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch32.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": ""
+      },
+      {
+        "section": "22.4",
+        "unit_id": "U041",
+        "unit_num": 41,
+        "title": "Benchmarking a single node",
+        "pkg": "nodebench",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/nodebench",
+        "lab_rel": "labs/ch41/run_ch41.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch41/run_ch41.py",
+        "tests": [
+          "tests/test_ch41.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch41.py"
+        ],
+        "labs_family": "Lab F / Lab G",
+        "frameworks": ""
+      },
+      {
+        "section": "22.5",
+        "unit_id": "U095",
+        "unit_num": 95,
+        "title": "Quality in production: the request record, monitoring and drift",
+        "pkg": "proddrift",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/proddrift",
+        "lab_rel": "labs/ch95/run_ch95.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch95/run_ch95.py",
+        "tests": [
+          "tests/test_ch95.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch95.py"
+        ],
+        "labs_family": "Lab P / Lab R",
+        "frameworks": ""
+      },
+      {
+        "section": "22.6",
+        "unit_id": "U100",
+        "unit_num": 100,
+        "title": "Model lifecycle governance",
+        "pkg": "lifecycle",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/lifecycle",
+        "lab_rel": "labs/ch100/run_ch100.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch100/run_ch100.py",
+        "tests": [
+          "tests/test_ch100.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch100.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": ""
+      }
+    ]
+  },
+  "23": {
+    "chapter": 23,
+    "title": "Production Engineering, Observability, SRE and Disaster Recovery",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch23",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch23/run_chapter.py",
+    "packages": [
+      "observability",
+      "slosre",
+      "rollouts",
+      "incidents",
+      "platformteam"
+    ],
+    "tests": [
+      "tests/test_ch94.py",
+      "tests/test_ch96.py",
+      "tests/test_ch97.py",
+      "tests/test_ch98.py",
+      "tests/test_ch103.py"
+    ],
+    "units": [
+      {
+        "section": "23.1",
+        "unit_id": "U094",
+        "unit_num": 94,
+        "title": "Observability for inference",
+        "pkg": "observability",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/observability",
+        "lab_rel": "labs/ch94/run_ch94.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch94/run_ch94.py",
+        "tests": [
+          "tests/test_ch94.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch94.py"
+        ],
+        "labs_family": "Lab P",
+        "frameworks": ""
+      },
+      {
+        "section": "23.2",
+        "unit_id": "U096",
+        "unit_num": 96,
+        "title": "SLOs, error budgets and on-call",
+        "pkg": "slosre",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/slosre",
+        "lab_rel": "labs/ch96/run_ch96.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch96/run_ch96.py",
+        "tests": [
+          "tests/test_ch96.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch96.py"
+        ],
+        "labs_family": "Lab P",
+        "frameworks": ""
+      },
+      {
+        "section": "23.3",
+        "unit_id": "U097",
+        "unit_num": 97,
+        "title": "Safe rollouts and rollbacks",
+        "pkg": "rollouts",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/rollouts",
+        "lab_rel": "labs/ch97/run_ch97.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch97/run_ch97.py",
+        "tests": [
+          "tests/test_ch97.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch97.py"
+        ],
+        "labs_family": "Lab P",
+        "frameworks": "Framework 12 (Promotion and rollback gate)"
+      },
+      {
+        "section": "23.4",
+        "unit_id": "U098",
+        "unit_num": 98,
+        "title": "Incident response",
+        "pkg": "incidents",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/incidents",
+        "lab_rel": "labs/ch98/run_ch98.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch98/run_ch98.py",
+        "tests": [
+          "tests/test_ch98.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch98.py"
+        ],
+        "labs_family": "Lab P",
+        "frameworks": ""
+      },
+      {
+        "section": "23.5",
+        "unit_id": "U103",
+        "unit_num": 103,
+        "title": "The inference platform team",
+        "pkg": "platformteam",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/platformteam",
+        "lab_rel": "labs/ch103/run_ch103.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch103/run_ch103.py",
+        "tests": [
+          "tests/test_ch103.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch103.py"
+        ],
+        "labs_family": "Lab P",
+        "frameworks": ""
+      }
+    ]
+  },
+  "24": {
+    "chapter": 24,
+    "title": "AI FinOps, Capacity Planning and Performance Economics",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch24",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch24/run_chapter.py",
+    "packages": [
+      "workload",
+      "tokencost",
+      "sourcing",
+      "capacity",
+      "metering",
+      "finops",
+      "energy"
+    ],
+    "tests": [
+      "tests/test_ch24.py",
+      "tests/test_ch25.py",
+      "tests/test_ch26.py",
+      "tests/test_ch28.py",
+      "tests/test_ch84.py",
+      "tests/test_ch99.py",
+      "tests/test_ch102.py"
+    ],
+    "units": [
+      {
+        "section": "24.1",
+        "unit_id": "U024",
+        "unit_num": 24,
+        "title": "Characterising your workload",
+        "pkg": "workload",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/workload",
+        "lab_rel": "labs/ch24/run_ch24.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch24/run_ch24.py",
+        "tests": [
+          "tests/test_ch24.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch24.py"
+        ],
+        "labs_family": "Lab Q",
+        "frameworks": ""
+      },
+      {
+        "section": "24.2",
+        "unit_id": "U025",
+        "unit_num": 25,
+        "title": "The honest cost per million tokens",
+        "pkg": "tokencost",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/tokencost",
+        "lab_rel": "labs/ch25/run_ch25.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch25/run_ch25.py",
+        "tests": [
+          "tests/test_ch25.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch25.py"
+        ],
+        "labs_family": "Lab Q",
+        "frameworks": "Framework 11 (Honest cost per million tokens)"
+      },
+      {
+        "section": "24.3",
+        "unit_id": "U026",
+        "unit_num": 26,
+        "title": "Buy, rent, colocate, sovereign cloud \u2014 or keep the API",
+        "pkg": "sourcing",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/sourcing",
+        "lab_rel": "labs/ch26/run_ch26.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch26/run_ch26.py",
+        "tests": [
+          "tests/test_ch26.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch26.py"
+        ],
+        "labs_family": "Lab Q",
+        "frameworks": ""
+      },
+      {
+        "section": "24.4",
+        "unit_id": "U028",
+        "unit_num": 28,
+        "title": "Capacity planning",
+        "pkg": "capacity",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/capacity",
+        "lab_rel": "labs/ch28/run_ch28.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch28/run_ch28.py",
+        "tests": [
+          "tests/test_ch28.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch28.py"
+        ],
+        "labs_family": "Lab Q",
+        "frameworks": ""
+      },
+      {
+        "section": "24.5",
+        "unit_id": "U084",
+        "unit_num": 84,
+        "title": "Metering, chargeback and token budgets",
+        "pkg": "metering",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/metering",
+        "lab_rel": "labs/ch84/run_ch84.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch84/run_ch84.py",
+        "tests": [
+          "tests/test_ch84.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch84.py"
+        ],
+        "labs_family": "Lab Q",
+        "frameworks": ""
+      },
+      {
+        "section": "24.6",
+        "unit_id": "U099",
+        "unit_num": 99,
+        "title": "FinOps for self-hosted inference",
+        "pkg": "finops",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/finops",
+        "lab_rel": "labs/ch99/run_ch99.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch99/run_ch99.py",
+        "tests": [
+          "tests/test_ch99.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch99.py"
+        ],
+        "labs_family": "Lab Q",
+        "frameworks": ""
+      },
+      {
+        "section": "24.7",
+        "unit_id": "U102",
+        "unit_num": 102,
+        "title": "Energy, power and sustainability",
+        "pkg": "energy",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/energy",
+        "lab_rel": "labs/ch102/run_ch102.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch102/run_ch102.py",
+        "tests": [
+          "tests/test_ch102.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch102.py"
+        ],
+        "labs_family": "Lab Q",
+        "frameworks": ""
+      }
+    ]
+  },
+  "25": {
+    "chapter": 25,
+    "title": "Enterprise Reference Architectures and End-to-End Implementation",
+    "chapter_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/chapters/ch25",
+    "runner_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/chapters/ch25/run_chapter.py",
+    "packages": [
+      "cap1_workstation",
+      "cap2_teambox",
+      "cap3_cloud",
+      "cap4_k8s",
+      "cap5_fleet",
+      "cap6_sovereign",
+      "cap7_prodyear",
+      "cap8_econreview",
+      "cap_future"
+    ],
+    "tests": [
+      "tests/test_ch104.py",
+      "tests/test_ch105.py",
+      "tests/test_ch106.py",
+      "tests/test_ch107.py",
+      "tests/test_ch108.py",
+      "tests/test_ch109.py",
+      "tests/test_ch110.py",
+      "tests/test_ch111.py",
+      "tests/test_ch112.py"
+    ],
+    "units": [
+      {
+        "section": "25.1",
+        "unit_id": "U104",
+        "unit_num": 104,
+        "title": "Capstone 1: the private developer workstation",
+        "pkg": "cap1_workstation",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cap1_workstation",
+        "lab_rel": "labs/ch104/run_ch104.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch104/run_ch104.py",
+        "tests": [
+          "tests/test_ch104.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch104.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Frameworks 1\u20135"
+      },
+      {
+        "section": "25.2",
+        "unit_id": "U105",
+        "unit_num": 105,
+        "title": "Capstone 2: the team box",
+        "pkg": "cap2_teambox",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cap2_teambox",
+        "lab_rel": "labs/ch105/run_ch105.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch105/run_ch105.py",
+        "tests": [
+          "tests/test_ch105.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch105.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Frameworks 1\u20135"
+      },
+      {
+        "section": "25.3",
+        "unit_id": "U106",
+        "unit_num": 106,
+        "title": "Capstone 3: the first cloud endpoint with proof",
+        "pkg": "cap3_cloud",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cap3_cloud",
+        "lab_rel": "labs/ch106/run_ch106.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch106/run_ch106.py",
+        "tests": [
+          "tests/test_ch106.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch106.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Frameworks 4\u20136, 11"
+      },
+      {
+        "section": "25.4",
+        "unit_id": "U107",
+        "unit_num": 107,
+        "title": "Capstone 4: the company AI endpoint on Kubernetes",
+        "pkg": "cap4_k8s",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cap4_k8s",
+        "lab_rel": "labs/ch107/run_ch107.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch107/run_ch107.py",
+        "tests": [
+          "tests/test_ch107.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch107.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Frameworks 10\u201312"
+      },
+      {
+        "section": "25.5",
+        "unit_id": "U108",
+        "unit_num": 108,
+        "title": "Capstone 5: the specialised fleet",
+        "pkg": "cap5_fleet",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cap5_fleet",
+        "lab_rel": "labs/ch108/run_ch108.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch108/run_ch108.py",
+        "tests": [
+          "tests/test_ch108.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch108.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Frameworks 6\u201310"
+      },
+      {
+        "section": "25.6",
+        "unit_id": "U109",
+        "unit_num": 109,
+        "title": "Capstone 6: the sovereign and air-gapped deployment",
+        "pkg": "cap6_sovereign",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cap6_sovereign",
+        "lab_rel": "labs/ch109/run_ch109.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch109/run_ch109.py",
+        "tests": [
+          "tests/test_ch109.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch109.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Frameworks 2, 3, 10"
+      },
+      {
+        "section": "25.7",
+        "unit_id": "U110",
+        "unit_num": 110,
+        "title": "Capstone 7: a year in production",
+        "pkg": "cap7_prodyear",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cap7_prodyear",
+        "lab_rel": "labs/ch110/run_ch110.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch110/run_ch110.py",
+        "tests": [
+          "tests/test_ch110.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch110.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Frameworks 6, 12"
+      },
+      {
+        "section": "25.8",
+        "unit_id": "U111",
+        "unit_num": 111,
+        "title": "Capstone 8: the year-end economics review",
+        "pkg": "cap8_econreview",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cap8_econreview",
+        "lab_rel": "labs/ch111/run_ch111.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch111/run_ch111.py",
+        "tests": [
+          "tests/test_ch111.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch111.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Frameworks 1\u201312"
+      },
+      {
+        "section": "25.9",
+        "unit_id": "U112",
+        "unit_num": 112,
+        "title": "What changes next",
+        "pkg": "cap_future",
+        "pkg_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/tree/main/shlh/cap_future",
+        "lab_rel": "labs/ch112/run_ch112.py",
+        "lab_url": "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/labs/ch112/run_ch112.py",
+        "tests": [
+          "tests/test_ch112.py"
+        ],
+        "test_urls": [
+          "https://github.com/rajesh1008/self-hosted-llm-handbook/blob/main/tests/test_ch112.py"
+        ],
+        "labs_family": "Lab R",
+        "frameworks": "Frameworks 1\u201312"
+      }
+    ]
+  }
+}
