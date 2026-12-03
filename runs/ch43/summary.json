@@ -1,0 +1,2389 @@
+{
+  "unit": 43,
+  "title": "Engines compared, and migrating between them",
+  "lab_id": "Lab G / Lab 43.1",
+  "section_a_scorecard": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "dimensions": [
+      "model_day0_support",
+      "prefix_and_agentic",
+      "structured_decoding",
+      "multi_lora",
+      "pd_disaggregation",
+      "peak_fixed_efficiency",
+      "observability_k8s",
+      "hw_portability_and_ops"
+    ],
+    "engines": {
+      "vllm": {
+        "engine_id": "vllm",
+        "display_name": "vLLM (V1 Engine)",
+        "licence": "Apache-2.0",
+        "is_osi_approved": true,
+        "supported_hardware": [
+          "nvidia_hopper_blackwell",
+          "amd_rocm",
+          "tpu_xpu",
+          "cpu_mixed"
+        ],
+        "supports_pd_disaggregation": true,
+        "supports_multi_lora": true,
+        "requires_aot_engine_build": false,
+        "min_ops_fte_fraction": 0.25,
+        "kv_architecture": "PagedAttention + Automatic Prefix Caching (block hash table)",
+        "structured_backend": "xgrammar / outlines / guidance pluggable backends",
+        "scores": {
+          "model_day0_support": 9.6,
+          "prefix_and_agentic": 8.4,
+          "structured_decoding": 8.6,
+          "multi_lora": 9.3,
+          "pd_disaggregation": 8.7,
+          "peak_fixed_efficiency": 8.6,
+          "observability_k8s": 9.6,
+          "hw_portability_and_ops": 8.8
+        },
+        "notes": "Broadest day-0 model coverage, V1 multiprocess zero-overhead scheduler, mature Kubernetes/llm-d routing, and strong Prometheus telemetry."
+      },
+      "sglang": {
+        "engine_id": "sglang",
+        "display_name": "SGLang",
+        "licence": "Apache-2.0",
+        "is_osi_approved": true,
+        "supported_hardware": [
+          "nvidia_hopper_blackwell",
+          "amd_rocm"
+        ],
+        "supports_pd_disaggregation": true,
+        "supports_multi_lora": true,
+        "requires_aot_engine_build": false,
+        "min_ops_fte_fraction": 0.3,
+        "kv_architecture": "RadixAttention (LRU radix prefix tree + cache-aware LPM scheduler)",
+        "structured_backend": "Compressed FSM jump-forward + xgrammar native integration",
+        "scores": {
+          "model_day0_support": 8.8,
+          "prefix_and_agentic": 9.7,
+          "structured_decoding": 9.6,
+          "multi_lora": 7.6,
+          "pd_disaggregation": 9.3,
+          "peak_fixed_efficiency": 9.2,
+          "observability_k8s": 8.3,
+          "hw_portability_and_ops": 7.8
+        },
+        "notes": "Best-in-class multi-turn/agentic prefix sharing via RadixAttention, compressed-FSM structured decoding, DeepSeek MLA/MoE kernels, and PD disaggregation."
+      },
+      "trtllm": {
+        "engine_id": "trtllm",
+        "display_name": "TensorRT-LLM",
+        "licence": "Apache-2.0 (with proprietary CUDA/TensorRT runtime libs)",
+        "is_osi_approved": false,
+        "supported_hardware": [
+          "nvidia_hopper_blackwell"
+        ],
+        "supports_pd_disaggregation": true,
+        "supports_multi_lora": true,
+        "requires_aot_engine_build": true,
+        "min_ops_fte_fraction": 0.6,
+        "kv_architecture": "Paged KV cache + TensorRT fused attention/FP4-FP8 kernels",
+        "structured_backend": "xgrammar / guided decoding (PyTorch & TRT backends)",
+        "scores": {
+          "model_day0_support": 7.2,
+          "prefix_and_agentic": 8.0,
+          "structured_decoding": 7.8,
+          "multi_lora": 7.4,
+          "pd_disaggregation": 8.5,
+          "peak_fixed_efficiency": 9.8,
+          "observability_k8s": 8.1,
+          "hw_portability_and_ops": 5.2
+        },
+        "notes": "Highest peak steady-state efficiency on homogeneous NVIDIA Hopper/Blackwell fleets (FP8/FP4), traded against AOT engine-build friction and NVIDIA-only lock-in."
+      },
+      "llamacpp": {
+        "engine_id": "llamacpp",
+        "display_name": "llama.cpp (llama-server)",
+        "licence": "MIT",
+        "is_osi_approved": true,
+        "supported_hardware": [
+          "nvidia_hopper_blackwell",
+          "amd_rocm",
+          "apple_silicon",
+          "cpu_mixed"
+        ],
+        "supports_pd_disaggregation": false,
+        "supports_multi_lora": true,
+        "requires_aot_engine_build": false,
+        "min_ops_fte_fraction": 0.1,
+        "kv_architecture": "Slot-based KV cache with prompt prefix matching (GGUF)",
+        "structured_backend": "Native GBNF grammar + JSON Schema compiler",
+        "scores": {
+          "model_day0_support": 8.5,
+          "prefix_and_agentic": 6.4,
+          "structured_decoding": 8.1,
+          "multi_lora": 6.0,
+          "pd_disaggregation": 2.0,
+          "peak_fixed_efficiency": 6.2,
+          "observability_k8s": 6.3,
+          "hw_portability_and_ops": 9.5
+        },
+        "notes": "Unmatched hardware portability and single-binary simplicity across CPUs, Apple Silicon, and GPUs; lower high-concurrency datacentre throughput ceiling."
+      },
+      "mlx": {
+        "engine_id": "mlx",
+        "display_name": "MLX (mlx_lm.server)",
+        "licence": "MIT",
+        "is_osi_approved": true,
+        "supported_hardware": [
+          "apple_silicon"
+        ],
+        "supports_pd_disaggregation": false,
+        "supports_multi_lora": true,
+        "requires_aot_engine_build": false,
+        "min_ops_fte_fraction": 0.08,
+        "kv_architecture": "Unified-memory prompt cache (zero-copy Metal arrays)",
+        "structured_backend": "External/lightweight logits processors (limited native FSM)",
+        "scores": {
+          "model_day0_support": 7.6,
+          "prefix_and_agentic": 6.8,
+          "structured_decoding": 5.8,
+          "multi_lora": 6.5,
+          "pd_disaggregation": 1.0,
+          "peak_fixed_efficiency": 7.9,
+          "observability_k8s": 4.2,
+          "hw_portability_and_ops": 6.5
+        },
+        "notes": "Optimal on Apple Silicon unified memory for single-analyst and small-team workstations; Apple-only with minimal multi-tenant observability."
+      },
+      "triton_nim": {
+        "engine_id": "triton_nim",
+        "display_name": "NVIDIA Triton / NIM Microservices",
+        "licence": "NVIDIA AI Enterprise (commercial NIM) / BSD-3 (Triton core)",
+        "is_osi_approved": false,
+        "supported_hardware": [
+          "nvidia_hopper_blackwell"
+        ],
+        "supports_pd_disaggregation": true,
+        "supports_multi_lora": true,
+        "requires_aot_engine_build": false,
+        "min_ops_fte_fraction": 0.35,
+        "kv_architecture": "Delegates to pre-tuned TensorRT-LLM or vLLM backend engines",
+        "structured_backend": "Backend-inherited guided decoding behind OpenAI API facade",
+        "scores": {
+          "model_day0_support": 6.8,
+          "prefix_and_agentic": 7.8,
+          "structured_decoding": 7.7,
+          "multi_lora": 7.5,
+          "pd_disaggregation": 8.0,
+          "peak_fixed_efficiency": 9.3,
+          "observability_k8s": 9.1,
+          "hw_portability_and_ops": 5.8
+        },
+        "notes": "Packaged enterprise microservices with vendor SLA, pre-built profiles, and Triton dynamic model management; proprietary NIM licensing and NVIDIA lock-in."
+      }
+    },
+    "rankings": {
+      "saffron_primary_fleet": {
+        "workload_id": "saffron_primary_fleet",
+        "workload_name": "Saffron Ledger \u2014 Primary Multi-Workload Fleet (triage + email + standby)",
+        "winner_id": "vllm",
+        "runner_up_id": "sglang",
+        "margin_over_runner_up": 0.361,
+        "evaluations": [
+          {
+            "engine_id": "vllm",
+            "display_name": "vLLM (V1 Engine)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 9.051,
+            "dimension_contributions": {
+              "model_day0_support": 1.728,
+              "prefix_and_agentic": 1.008,
+              "structured_decoding": 1.032,
+              "multi_lora": 1.395,
+              "pd_disaggregation": 0.522,
+              "peak_fixed_efficiency": 0.774,
+              "observability_k8s": 1.536,
+              "hw_portability_and_ops": 1.056
+            }
+          },
+          {
+            "engine_id": "sglang",
+            "display_name": "SGLang",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 8.69,
+            "dimension_contributions": {
+              "model_day0_support": 1.584,
+              "prefix_and_agentic": 1.164,
+              "structured_decoding": 1.152,
+              "multi_lora": 1.14,
+              "pd_disaggregation": 0.558,
+              "peak_fixed_efficiency": 0.828,
+              "observability_k8s": 1.328,
+              "hw_portability_and_ops": 0.936
+            }
+          },
+          {
+            "engine_id": "triton_nim",
+            "display_name": "NVIDIA Triton / NIM Microservices",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 7.678,
+            "dimension_contributions": {
+              "model_day0_support": 1.224,
+              "prefix_and_agentic": 0.936,
+              "structured_decoding": 0.924,
+              "multi_lora": 1.125,
+              "pd_disaggregation": 0.48,
+              "peak_fixed_efficiency": 0.837,
+              "observability_k8s": 1.456,
+              "hw_portability_and_ops": 0.696
+            }
+          },
+          {
+            "engine_id": "llamacpp",
+            "display_name": "llama.cpp (llama-server)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 6.996,
+            "dimension_contributions": {
+              "model_day0_support": 1.53,
+              "prefix_and_agentic": 0.768,
+              "structured_decoding": 0.972,
+              "multi_lora": 0.9,
+              "pd_disaggregation": 0.12,
+              "peak_fixed_efficiency": 0.558,
+              "observability_k8s": 1.008,
+              "hw_portability_and_ops": 1.14
+            }
+          },
+          {
+            "engine_id": "trtllm",
+            "display_name": "TensorRT-LLM",
+            "eligible": false,
+            "failed_gates": [
+              "ops_fte_exceeded:0.60>0.40"
+            ],
+            "weighted_score": 7.614,
+            "dimension_contributions": {
+              "model_day0_support": 1.296,
+              "prefix_and_agentic": 0.96,
+              "structured_decoding": 0.936,
+              "multi_lora": 1.11,
+              "pd_disaggregation": 0.51,
+              "peak_fixed_efficiency": 0.882,
+              "observability_k8s": 1.296,
+              "hw_portability_and_ops": 0.624
+            }
+          },
+          {
+            "engine_id": "mlx",
+            "display_name": "MLX (mlx_lm.server)",
+            "eligible": false,
+            "failed_gates": [
+              "hardware_unsupported:nvidia_hopper_blackwell"
+            ],
+            "weighted_score": 6.078,
+            "dimension_contributions": {
+              "model_day0_support": 1.368,
+              "prefix_and_agentic": 0.816,
+              "structured_decoding": 0.696,
+              "multi_lora": 0.975,
+              "pd_disaggregation": 0.06,
+              "peak_fixed_efficiency": 0.711,
+              "observability_k8s": 0.672,
+              "hw_portability_and_ops": 0.78
+            }
+          }
+        ],
+        "perturbation_stable": true,
+        "sensitivity_flips": []
+      },
+      "saffron_high_prefix_structured": {
+        "workload_id": "saffron_high_prefix_structured",
+        "workload_name": "Saffron Ledger \u2014 High-Prefix RAG & Structured Extraction Tier",
+        "winner_id": "sglang",
+        "runner_up_id": "vllm",
+        "margin_over_runner_up": 0.502,
+        "evaluations": [
+          {
+            "engine_id": "sglang",
+            "display_name": "SGLang",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 9.241,
+            "dimension_contributions": {
+              "model_day0_support": 0.704,
+              "prefix_and_agentic": 2.716,
+              "structured_decoding": 2.4,
+              "multi_lora": 0.228,
+              "pd_disaggregation": 1.302,
+              "peak_fixed_efficiency": 0.92,
+              "observability_k8s": 0.581,
+              "hw_portability_and_ops": 0.39
+            }
+          },
+          {
+            "engine_id": "vllm",
+            "display_name": "vLLM (V1 Engine)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 8.739,
+            "dimension_contributions": {
+              "model_day0_support": 0.768,
+              "prefix_and_agentic": 2.352,
+              "structured_decoding": 2.15,
+              "multi_lora": 0.279,
+              "pd_disaggregation": 1.218,
+              "peak_fixed_efficiency": 0.86,
+              "observability_k8s": 0.672,
+              "hw_portability_and_ops": 0.44
+            }
+          },
+          {
+            "engine_id": "triton_nim",
+            "display_name": "NVIDIA Triton / NIM Microservices",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 7.855,
+            "dimension_contributions": {
+              "model_day0_support": 0.544,
+              "prefix_and_agentic": 2.184,
+              "structured_decoding": 1.925,
+              "multi_lora": 0.225,
+              "pd_disaggregation": 1.12,
+              "peak_fixed_efficiency": 0.93,
+              "observability_k8s": 0.637,
+              "hw_portability_and_ops": 0.29
+            }
+          },
+          {
+            "engine_id": "trtllm",
+            "display_name": "TensorRT-LLM",
+            "eligible": false,
+            "failed_gates": [
+              "ops_fte_exceeded:0.60>0.40"
+            ],
+            "weighted_score": 7.985,
+            "dimension_contributions": {
+              "model_day0_support": 0.576,
+              "prefix_and_agentic": 2.24,
+              "structured_decoding": 1.95,
+              "multi_lora": 0.222,
+              "pd_disaggregation": 1.19,
+              "peak_fixed_efficiency": 0.98,
+              "observability_k8s": 0.567,
+              "hw_portability_and_ops": 0.26
+            }
+          },
+          {
+            "engine_id": "llamacpp",
+            "display_name": "llama.cpp (llama-server)",
+            "eligible": false,
+            "failed_gates": [
+              "no_pd_disaggregation"
+            ],
+            "weighted_score": 6.493,
+            "dimension_contributions": {
+              "model_day0_support": 0.68,
+              "prefix_and_agentic": 1.792,
+              "structured_decoding": 2.025,
+              "multi_lora": 0.18,
+              "pd_disaggregation": 0.28,
+              "peak_fixed_efficiency": 0.62,
+              "observability_k8s": 0.441,
+              "hw_portability_and_ops": 0.475
+            }
+          },
+          {
+            "engine_id": "mlx",
+            "display_name": "MLX (mlx_lm.server)",
+            "eligible": false,
+            "failed_gates": [
+              "hardware_unsupported:nvidia_hopper_blackwell",
+              "no_pd_disaggregation"
+            ],
+            "weighted_score": 5.706,
+            "dimension_contributions": {
+              "model_day0_support": 0.608,
+              "prefix_and_agentic": 1.904,
+              "structured_decoding": 1.45,
+              "multi_lora": 0.195,
+              "pd_disaggregation": 0.14,
+              "peak_fixed_efficiency": 0.79,
+              "observability_k8s": 0.294,
+              "hw_portability_and_ops": 0.325
+            }
+          }
+        ],
+        "perturbation_stable": true,
+        "sensitivity_flips": []
+      },
+      "nilgiri_staging_gpu": {
+        "workload_id": "nilgiri_staging_gpu",
+        "workload_name": "Nilgiri Labs \u2014 Migrated Staging GPU Service (ex-TGI)",
+        "winner_id": "vllm",
+        "runner_up_id": "llamacpp",
+        "margin_over_runner_up": 1.22,
+        "evaluations": [
+          {
+            "engine_id": "vllm",
+            "display_name": "vLLM (V1 Engine)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 9.015,
+            "dimension_contributions": {
+              "model_day0_support": 1.92,
+              "prefix_and_agentic": 0.84,
+              "structured_decoding": 1.29,
+              "multi_lora": 0.465,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 0.86,
+              "observability_k8s": 1.44,
+              "hw_portability_and_ops": 2.2
+            }
+          },
+          {
+            "engine_id": "llamacpp",
+            "display_name": "llama.cpp (llama-server)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 7.795,
+            "dimension_contributions": {
+              "model_day0_support": 1.7,
+              "prefix_and_agentic": 0.64,
+              "structured_decoding": 1.215,
+              "multi_lora": 0.3,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 0.62,
+              "observability_k8s": 0.945,
+              "hw_portability_and_ops": 2.375
+            }
+          },
+          {
+            "engine_id": "sglang",
+            "display_name": "SGLang",
+            "eligible": false,
+            "failed_gates": [
+              "ops_fte_exceeded:0.30>0.25"
+            ],
+            "weighted_score": 8.665,
+            "dimension_contributions": {
+              "model_day0_support": 1.76,
+              "prefix_and_agentic": 0.97,
+              "structured_decoding": 1.44,
+              "multi_lora": 0.38,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 0.92,
+              "observability_k8s": 1.245,
+              "hw_portability_and_ops": 1.95
+            }
+          },
+          {
+            "engine_id": "triton_nim",
+            "display_name": "NVIDIA Triton / NIM Microservices",
+            "eligible": false,
+            "failed_gates": [
+              "non_osi_licence:NVIDIA AI Enterprise (commercial NIM) / BSD-3 (Triton core)",
+              "ops_fte_exceeded:0.35>0.25"
+            ],
+            "weighted_score": 7.415,
+            "dimension_contributions": {
+              "model_day0_support": 1.36,
+              "prefix_and_agentic": 0.78,
+              "structured_decoding": 1.155,
+              "multi_lora": 0.375,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 0.93,
+              "observability_k8s": 1.365,
+              "hw_portability_and_ops": 1.45
+            }
+          },
+          {
+            "engine_id": "trtllm",
+            "display_name": "TensorRT-LLM",
+            "eligible": false,
+            "failed_gates": [
+              "non_osi_licence:Apache-2.0 (with proprietary CUDA/TensorRT runtime libs)",
+              "ops_fte_exceeded:0.60>0.25"
+            ],
+            "weighted_score": 7.275,
+            "dimension_contributions": {
+              "model_day0_support": 1.44,
+              "prefix_and_agentic": 0.8,
+              "structured_decoding": 1.17,
+              "multi_lora": 0.37,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 0.98,
+              "observability_k8s": 1.215,
+              "hw_portability_and_ops": 1.3
+            }
+          },
+          {
+            "engine_id": "mlx",
+            "display_name": "MLX (mlx_lm.server)",
+            "eligible": false,
+            "failed_gates": [
+              "hardware_unsupported:nvidia_hopper_blackwell"
+            ],
+            "weighted_score": 6.44,
+            "dimension_contributions": {
+              "model_day0_support": 1.52,
+              "prefix_and_agentic": 0.68,
+              "structured_decoding": 0.87,
+              "multi_lora": 0.325,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 0.79,
+              "observability_k8s": 0.63,
+              "hw_portability_and_ops": 1.625
+            }
+          }
+        ],
+        "perturbation_stable": true,
+        "sensitivity_flips": []
+      },
+      "nilgiri_deskside_apple": {
+        "workload_id": "nilgiri_deskside_apple",
+        "workload_name": "Nilgiri Labs \u2014 Desk-Side 128 GB Unified-Memory Box",
+        "winner_id": "llamacpp",
+        "runner_up_id": "mlx",
+        "margin_over_runner_up": 0.675,
+        "evaluations": [
+          {
+            "engine_id": "llamacpp",
+            "display_name": "llama.cpp (llama-server)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 7.515,
+            "dimension_contributions": {
+              "model_day0_support": 1.275,
+              "prefix_and_agentic": 0.96,
+              "structured_decoding": 1.215,
+              "multi_lora": 0.3,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 1.55,
+              "observability_k8s": 0.315,
+              "hw_portability_and_ops": 1.9
+            }
+          },
+          {
+            "engine_id": "mlx",
+            "display_name": "MLX (mlx_lm.server)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 6.84,
+            "dimension_contributions": {
+              "model_day0_support": 1.14,
+              "prefix_and_agentic": 1.02,
+              "structured_decoding": 0.87,
+              "multi_lora": 0.325,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 1.975,
+              "observability_k8s": 0.21,
+              "hw_portability_and_ops": 1.3
+            }
+          },
+          {
+            "engine_id": "sglang",
+            "display_name": "SGLang",
+            "eligible": false,
+            "failed_gates": [
+              "hardware_unsupported:apple_silicon",
+              "ops_fte_exceeded:0.30>0.15"
+            ],
+            "weighted_score": 8.87,
+            "dimension_contributions": {
+              "model_day0_support": 1.32,
+              "prefix_and_agentic": 1.455,
+              "structured_decoding": 1.44,
+              "multi_lora": 0.38,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 2.3,
+              "observability_k8s": 0.415,
+              "hw_portability_and_ops": 1.56
+            }
+          },
+          {
+            "engine_id": "vllm",
+            "display_name": "vLLM (V1 Engine)",
+            "eligible": false,
+            "failed_gates": [
+              "hardware_unsupported:apple_silicon",
+              "ops_fte_exceeded:0.25>0.15"
+            ],
+            "weighted_score": 8.845,
+            "dimension_contributions": {
+              "model_day0_support": 1.44,
+              "prefix_and_agentic": 1.26,
+              "structured_decoding": 1.29,
+              "multi_lora": 0.465,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 2.15,
+              "observability_k8s": 0.48,
+              "hw_portability_and_ops": 1.76
+            }
+          },
+          {
+            "engine_id": "trtllm",
+            "display_name": "TensorRT-LLM",
+            "eligible": false,
+            "failed_gates": [
+              "hardware_unsupported:apple_silicon",
+              "non_osi_licence:Apache-2.0 (with proprietary CUDA/TensorRT runtime libs)",
+              "ops_fte_exceeded:0.60>0.15"
+            ],
+            "weighted_score": 7.715,
+            "dimension_contributions": {
+              "model_day0_support": 1.08,
+              "prefix_and_agentic": 1.2,
+              "structured_decoding": 1.17,
+              "multi_lora": 0.37,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 2.45,
+              "observability_k8s": 0.405,
+              "hw_portability_and_ops": 1.04
+            }
+          },
+          {
+            "engine_id": "triton_nim",
+            "display_name": "NVIDIA Triton / NIM Microservices",
+            "eligible": false,
+            "failed_gates": [
+              "hardware_unsupported:apple_silicon",
+              "non_osi_licence:NVIDIA AI Enterprise (commercial NIM) / BSD-3 (Triton core)",
+              "ops_fte_exceeded:0.35>0.15"
+            ],
+            "weighted_score": 7.66,
+            "dimension_contributions": {
+              "model_day0_support": 1.02,
+              "prefix_and_agentic": 1.17,
+              "structured_decoding": 1.155,
+              "multi_lora": 0.375,
+              "pd_disaggregation": 0.0,
+              "peak_fixed_efficiency": 2.325,
+              "observability_k8s": 0.455,
+              "hw_portability_and_ops": 1.16
+            }
+          }
+        ],
+        "perturbation_stable": true,
+        "sensitivity_flips": []
+      },
+      "aldermoor_airgap_node": {
+        "workload_id": "aldermoor_airgap_node",
+        "workload_name": "Aldermoor Health Data \u2014 Air-Gapped 8x H100 Clinical Node",
+        "winner_id": "vllm",
+        "runner_up_id": "sglang",
+        "margin_over_runner_up": 0.293,
+        "evaluations": [
+          {
+            "engine_id": "vllm",
+            "display_name": "vLLM (V1 Engine)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 9.014,
+            "dimension_contributions": {
+              "model_day0_support": 1.344,
+              "prefix_and_agentic": 1.008,
+              "structured_decoding": 0.86,
+              "multi_lora": 0.465,
+              "pd_disaggregation": 0.609,
+              "peak_fixed_efficiency": 1.032,
+              "observability_k8s": 2.112,
+              "hw_portability_and_ops": 1.584
+            }
+          },
+          {
+            "engine_id": "sglang",
+            "display_name": "SGLang",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 8.721,
+            "dimension_contributions": {
+              "model_day0_support": 1.232,
+              "prefix_and_agentic": 1.164,
+              "structured_decoding": 0.96,
+              "multi_lora": 0.38,
+              "pd_disaggregation": 0.651,
+              "peak_fixed_efficiency": 1.104,
+              "observability_k8s": 1.826,
+              "hw_portability_and_ops": 1.404
+            }
+          },
+          {
+            "engine_id": "llamacpp",
+            "display_name": "llama.cpp (llama-server)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 7.048,
+            "dimension_contributions": {
+              "model_day0_support": 1.19,
+              "prefix_and_agentic": 0.768,
+              "structured_decoding": 0.81,
+              "multi_lora": 0.3,
+              "pd_disaggregation": 0.14,
+              "peak_fixed_efficiency": 0.744,
+              "observability_k8s": 1.386,
+              "hw_portability_and_ops": 1.71
+            }
+          },
+          {
+            "engine_id": "triton_nim",
+            "display_name": "NVIDIA Triton / NIM Microservices",
+            "eligible": false,
+            "failed_gates": [
+              "non_osi_licence:NVIDIA AI Enterprise (commercial NIM) / BSD-3 (Triton core)"
+            ],
+            "weighted_score": 7.755,
+            "dimension_contributions": {
+              "model_day0_support": 0.952,
+              "prefix_and_agentic": 0.936,
+              "structured_decoding": 0.77,
+              "multi_lora": 0.375,
+              "pd_disaggregation": 0.56,
+              "peak_fixed_efficiency": 1.116,
+              "observability_k8s": 2.002,
+              "hw_portability_and_ops": 1.044
+            }
+          },
+          {
+            "engine_id": "trtllm",
+            "display_name": "TensorRT-LLM",
+            "eligible": false,
+            "failed_gates": [
+              "non_osi_licence:Apache-2.0 (with proprietary CUDA/TensorRT runtime libs)",
+              "ops_fte_exceeded:0.60>0.35"
+            ],
+            "weighted_score": 7.607,
+            "dimension_contributions": {
+              "model_day0_support": 1.008,
+              "prefix_and_agentic": 0.96,
+              "structured_decoding": 0.78,
+              "multi_lora": 0.37,
+              "pd_disaggregation": 0.595,
+              "peak_fixed_efficiency": 1.176,
+              "observability_k8s": 1.782,
+              "hw_portability_and_ops": 0.936
+            }
+          },
+          {
+            "engine_id": "mlx",
+            "display_name": "MLX (mlx_lm.server)",
+            "eligible": false,
+            "failed_gates": [
+              "hardware_unsupported:nvidia_hopper_blackwell"
+            ],
+            "weighted_score": 5.897,
+            "dimension_contributions": {
+              "model_day0_support": 1.064,
+              "prefix_and_agentic": 0.816,
+              "structured_decoding": 0.58,
+              "multi_lora": 0.325,
+              "pd_disaggregation": 0.07,
+              "peak_fixed_efficiency": 0.948,
+              "observability_k8s": 0.924,
+              "hw_portability_and_ops": 1.17
+            }
+          }
+        ],
+        "perturbation_stable": true,
+        "sensitivity_flips": []
+      },
+      "hyperscale_fixed_nvidia": {
+        "workload_id": "hyperscale_fixed_nvidia",
+        "workload_name": "High-Scale Fixed-Model NVIDIA Fleet (64+ GPUs, Dedicated Engine Team)",
+        "winner_id": "trtllm",
+        "runner_up_id": "sglang",
+        "margin_over_runner_up": 0.195,
+        "evaluations": [
+          {
+            "engine_id": "trtllm",
+            "display_name": "TensorRT-LLM",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 9.345,
+            "dimension_contributions": {
+              "model_day0_support": 0.0,
+              "prefix_and_agentic": 0.4,
+              "structured_decoding": 0.0,
+              "multi_lora": 0.0,
+              "pd_disaggregation": 1.275,
+              "peak_fixed_efficiency": 6.86,
+              "observability_k8s": 0.81,
+              "hw_portability_and_ops": 0.0
+            }
+          },
+          {
+            "engine_id": "sglang",
+            "display_name": "SGLang",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 9.15,
+            "dimension_contributions": {
+              "model_day0_support": 0.0,
+              "prefix_and_agentic": 0.485,
+              "structured_decoding": 0.0,
+              "multi_lora": 0.0,
+              "pd_disaggregation": 1.395,
+              "peak_fixed_efficiency": 6.44,
+              "observability_k8s": 0.83,
+              "hw_portability_and_ops": 0.0
+            }
+          },
+          {
+            "engine_id": "triton_nim",
+            "display_name": "NVIDIA Triton / NIM Microservices",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 9.01,
+            "dimension_contributions": {
+              "model_day0_support": 0.0,
+              "prefix_and_agentic": 0.39,
+              "structured_decoding": 0.0,
+              "multi_lora": 0.0,
+              "pd_disaggregation": 1.2,
+              "peak_fixed_efficiency": 6.51,
+              "observability_k8s": 0.91,
+              "hw_portability_and_ops": 0.0
+            }
+          },
+          {
+            "engine_id": "vllm",
+            "display_name": "vLLM (V1 Engine)",
+            "eligible": true,
+            "failed_gates": [],
+            "weighted_score": 8.705,
+            "dimension_contributions": {
+              "model_day0_support": 0.0,
+              "prefix_and_agentic": 0.42,
+              "structured_decoding": 0.0,
+              "multi_lora": 0.0,
+              "pd_disaggregation": 1.305,
+              "peak_fixed_efficiency": 6.02,
+              "observability_k8s": 0.96,
+              "hw_portability_and_ops": 0.0
+            }
+          },
+          {
+            "engine_id": "mlx",
+            "display_name": "MLX (mlx_lm.server)",
+            "eligible": false,
+            "failed_gates": [
+              "hardware_unsupported:nvidia_hopper_blackwell",
+              "no_pd_disaggregation"
+            ],
+            "weighted_score": 6.44,
+            "dimension_contributions": {
+              "model_day0_support": 0.0,
+              "prefix_and_agentic": 0.34,
+              "structured_decoding": 0.0,
+              "multi_lora": 0.0,
+              "pd_disaggregation": 0.15,
+              "peak_fixed_efficiency": 5.53,
+              "observability_k8s": 0.42,
+              "hw_portability_and_ops": 0.0
+            }
+          },
+          {
+            "engine_id": "llamacpp",
+            "display_name": "llama.cpp (llama-server)",
+            "eligible": false,
+            "failed_gates": [
+              "no_pd_disaggregation"
+            ],
+            "weighted_score": 5.59,
+            "dimension_contributions": {
+              "model_day0_support": 0.0,
+              "prefix_and_agentic": 0.32,
+              "structured_decoding": 0.0,
+              "multi_lora": 0.0,
+              "pd_disaggregation": 0.3,
+              "peak_fixed_efficiency": 4.34,
+              "observability_k8s": 0.63,
+              "hw_portability_and_ops": 0.0
+            }
+          }
+        ],
+        "perturbation_stable": true,
+        "sensitivity_flips": []
+      }
+    }
+  },
+  "section_b_economics": {
+    "status": "SIMULATED (Tier T0)",
+    "assumptions": {
+      "h100_endpoint_month_usd": 4008.0,
+      "h100_gpu_hour_usd": 5.4904,
+      "fte_monthly_usd": 2829.0,
+      "eng_hour_usd": 17.68,
+      "second_engine_fte_fraction": 0.25,
+      "second_engine_ops_tax_usd": 707.25
+    },
+    "saffron_2gpu_sglang_eval": {
+      "primary_gpus": 2,
+      "specialised_gpus_after": 1.6,
+      "gpu_hour_usd": 5.49041095890411,
+      "monthly_hours": 730.0,
+      "gross_monthly_gpu_saving_usd": 1603.2,
+      "second_engine_ops_tax_usd": 707.25,
+      "net_monthly_saving_usd": 895.95,
+      "one_time_migration_cost_usd": 3500.07,
+      "payback_months": 3.91,
+      "worth_splitting": true,
+      "min_gpus_for_breakeven": 0.88
+    },
+    "saffron_4gpu_sglang_eval": {
+      "primary_gpus": 4,
+      "specialised_gpus_after": 3.2,
+      "gpu_hour_usd": 5.49041095890411,
+      "monthly_hours": 730.0,
+      "gross_monthly_gpu_saving_usd": 3206.4,
+      "second_engine_ops_tax_usd": 707.25,
+      "net_monthly_saving_usd": 2499.15,
+      "one_time_migration_cost_usd": 3500.07,
+      "payback_months": 1.4,
+      "worth_splitting": true,
+      "min_gpus_for_breakeven": 0.88
+    },
+    "dual_engine_sweep": {
+      "uplift_1.15x": [
+        {
+          "primary_gpus": 1,
+          "specialised_gpus_after": 0.87,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 522.78,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": -184.47,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": null,
+          "worth_splitting": false,
+          "min_gpus_for_breakeven": 1.35
+        },
+        {
+          "primary_gpus": 2,
+          "specialised_gpus_after": 1.739,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 1045.57,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 338.32,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 10.35,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 1.35
+        },
+        {
+          "primary_gpus": 4,
+          "specialised_gpus_after": 3.478,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 2091.13,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 1383.88,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 2.53,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 1.35
+        },
+        {
+          "primary_gpus": 6,
+          "specialised_gpus_after": 5.217,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 3136.7,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 2429.45,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 1.44,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 1.35
+        },
+        {
+          "primary_gpus": 8,
+          "specialised_gpus_after": 6.957,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 4182.26,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 3475.01,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 1.01,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 1.35
+        },
+        {
+          "primary_gpus": 12,
+          "specialised_gpus_after": 10.435,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 6273.39,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 5566.14,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.63,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 1.35
+        },
+        {
+          "primary_gpus": 16,
+          "specialised_gpus_after": 13.913,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 8364.52,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 7657.27,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.46,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 1.35
+        }
+      ],
+      "uplift_1.25x": [
+        {
+          "primary_gpus": 1,
+          "specialised_gpus_after": 0.8,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 801.6,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 94.35,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 37.1,
+          "worth_splitting": false,
+          "min_gpus_for_breakeven": 0.88
+        },
+        {
+          "primary_gpus": 2,
+          "specialised_gpus_after": 1.6,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 1603.2,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 895.95,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 3.91,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.88
+        },
+        {
+          "primary_gpus": 4,
+          "specialised_gpus_after": 3.2,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 3206.4,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 2499.15,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 1.4,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.88
+        },
+        {
+          "primary_gpus": 6,
+          "specialised_gpus_after": 4.8,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 4809.6,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 4102.35,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.85,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.88
+        },
+        {
+          "primary_gpus": 8,
+          "specialised_gpus_after": 6.4,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 6412.8,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 5705.55,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.61,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.88
+        },
+        {
+          "primary_gpus": 12,
+          "specialised_gpus_after": 9.6,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 9619.2,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 8911.95,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.39,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.88
+        },
+        {
+          "primary_gpus": 16,
+          "specialised_gpus_after": 12.8,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 12825.6,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 12118.35,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.29,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.88
+        }
+      ],
+      "uplift_1.35x": [
+        {
+          "primary_gpus": 1,
+          "specialised_gpus_after": 0.741,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 1039.11,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 331.86,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 10.55,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.68
+        },
+        {
+          "primary_gpus": 2,
+          "specialised_gpus_after": 1.481,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 2078.22,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 1370.97,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 2.55,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.68
+        },
+        {
+          "primary_gpus": 4,
+          "specialised_gpus_after": 2.963,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 4156.44,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 3449.19,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 1.01,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.68
+        },
+        {
+          "primary_gpus": 6,
+          "specialised_gpus_after": 4.444,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 6234.67,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 5527.42,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.63,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.68
+        },
+        {
+          "primary_gpus": 8,
+          "specialised_gpus_after": 5.926,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 8312.89,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 7605.64,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.46,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.68
+        },
+        {
+          "primary_gpus": 12,
+          "specialised_gpus_after": 8.889,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 12469.33,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 11762.08,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.3,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.68
+        },
+        {
+          "primary_gpus": 16,
+          "specialised_gpus_after": 11.852,
+          "gpu_hour_usd": 5.49041095890411,
+          "monthly_hours": 730.0,
+          "gross_monthly_gpu_saving_usd": 16625.78,
+          "second_engine_ops_tax_usd": 707.25,
+          "net_monthly_saving_usd": 15918.53,
+          "one_time_migration_cost_usd": 3500.07,
+          "payback_months": 0.22,
+          "worth_splitting": true,
+          "min_gpus_for_breakeven": 0.68
+        }
+      ]
+    },
+    "aot_sweep": {
+      "gain12_1model": [
+        {
+          "n_gpus": 1,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 6.0,
+          "monthly_rebuild_eng_hours": 24.0,
+          "monthly_aot_overhead_usd": 457.26,
+          "monthly_throughput_saving_usd": 429.43,
+          "net_monthly_benefit_usd": -27.83,
+          "breakeven_gpus": 1.06
+        },
+        {
+          "n_gpus": 2,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 6.0,
+          "monthly_rebuild_eng_hours": 24.0,
+          "monthly_aot_overhead_usd": 457.26,
+          "monthly_throughput_saving_usd": 858.86,
+          "net_monthly_benefit_usd": 401.59,
+          "breakeven_gpus": 1.06
+        },
+        {
+          "n_gpus": 4,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 6.0,
+          "monthly_rebuild_eng_hours": 24.0,
+          "monthly_aot_overhead_usd": 457.26,
+          "monthly_throughput_saving_usd": 1717.71,
+          "net_monthly_benefit_usd": 1260.45,
+          "breakeven_gpus": 1.06
+        },
+        {
+          "n_gpus": 8,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 6.0,
+          "monthly_rebuild_eng_hours": 24.0,
+          "monthly_aot_overhead_usd": 457.26,
+          "monthly_throughput_saving_usd": 3435.43,
+          "net_monthly_benefit_usd": 2978.17,
+          "breakeven_gpus": 1.06
+        },
+        {
+          "n_gpus": 16,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 6.0,
+          "monthly_rebuild_eng_hours": 24.0,
+          "monthly_aot_overhead_usd": 457.26,
+          "monthly_throughput_saving_usd": 6870.86,
+          "net_monthly_benefit_usd": 6413.59,
+          "breakeven_gpus": 1.06
+        },
+        {
+          "n_gpus": 32,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 6.0,
+          "monthly_rebuild_eng_hours": 24.0,
+          "monthly_aot_overhead_usd": 457.26,
+          "monthly_throughput_saving_usd": 13741.71,
+          "net_monthly_benefit_usd": 13284.45,
+          "breakeven_gpus": 1.06
+        },
+        {
+          "n_gpus": 64,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 6.0,
+          "monthly_rebuild_eng_hours": 24.0,
+          "monthly_aot_overhead_usd": 457.26,
+          "monthly_throughput_saving_usd": 27483.43,
+          "net_monthly_benefit_usd": 27026.17,
+          "breakeven_gpus": 1.06
+        }
+      ],
+      "gain12_3models": [
+        {
+          "n_gpus": 1,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 429.43,
+          "net_monthly_benefit_usd": -942.36,
+          "breakeven_gpus": 3.19
+        },
+        {
+          "n_gpus": 2,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 858.86,
+          "net_monthly_benefit_usd": -512.93,
+          "breakeven_gpus": 3.19
+        },
+        {
+          "n_gpus": 4,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 1717.71,
+          "net_monthly_benefit_usd": 345.93,
+          "breakeven_gpus": 3.19
+        },
+        {
+          "n_gpus": 8,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 3435.43,
+          "net_monthly_benefit_usd": 2063.64,
+          "breakeven_gpus": 3.19
+        },
+        {
+          "n_gpus": 16,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 6870.86,
+          "net_monthly_benefit_usd": 5499.07,
+          "breakeven_gpus": 3.19
+        },
+        {
+          "n_gpus": 32,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 13741.71,
+          "net_monthly_benefit_usd": 12369.93,
+          "breakeven_gpus": 3.19
+        },
+        {
+          "n_gpus": 64,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 27483.43,
+          "net_monthly_benefit_usd": 26111.64,
+          "breakeven_gpus": 3.19
+        }
+      ],
+      "gain12_6models": [
+        {
+          "n_gpus": 1,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 36.0,
+          "monthly_rebuild_eng_hours": 144.0,
+          "monthly_aot_overhead_usd": 2743.57,
+          "monthly_throughput_saving_usd": 429.43,
+          "net_monthly_benefit_usd": -2314.15,
+          "breakeven_gpus": 6.39
+        },
+        {
+          "n_gpus": 2,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 36.0,
+          "monthly_rebuild_eng_hours": 144.0,
+          "monthly_aot_overhead_usd": 2743.57,
+          "monthly_throughput_saving_usd": 858.86,
+          "net_monthly_benefit_usd": -1884.72,
+          "breakeven_gpus": 6.39
+        },
+        {
+          "n_gpus": 4,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 36.0,
+          "monthly_rebuild_eng_hours": 144.0,
+          "monthly_aot_overhead_usd": 2743.57,
+          "monthly_throughput_saving_usd": 1717.71,
+          "net_monthly_benefit_usd": -1025.86,
+          "breakeven_gpus": 6.39
+        },
+        {
+          "n_gpus": 8,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 36.0,
+          "monthly_rebuild_eng_hours": 144.0,
+          "monthly_aot_overhead_usd": 2743.57,
+          "monthly_throughput_saving_usd": 3435.43,
+          "net_monthly_benefit_usd": 691.85,
+          "breakeven_gpus": 6.39
+        },
+        {
+          "n_gpus": 16,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 36.0,
+          "monthly_rebuild_eng_hours": 144.0,
+          "monthly_aot_overhead_usd": 2743.57,
+          "monthly_throughput_saving_usd": 6870.86,
+          "net_monthly_benefit_usd": 4127.28,
+          "breakeven_gpus": 6.39
+        },
+        {
+          "n_gpus": 32,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 36.0,
+          "monthly_rebuild_eng_hours": 144.0,
+          "monthly_aot_overhead_usd": 2743.57,
+          "monthly_throughput_saving_usd": 13741.71,
+          "net_monthly_benefit_usd": 10998.14,
+          "breakeven_gpus": 6.39
+        },
+        {
+          "n_gpus": 64,
+          "efficiency_gain_pct": 12.0,
+          "monthly_rebuild_gpu_hours": 36.0,
+          "monthly_rebuild_eng_hours": 144.0,
+          "monthly_aot_overhead_usd": 2743.57,
+          "monthly_throughput_saving_usd": 27483.43,
+          "net_monthly_benefit_usd": 24739.85,
+          "breakeven_gpus": 6.39
+        }
+      ],
+      "gain15_3models": [
+        {
+          "n_gpus": 1,
+          "efficiency_gain_pct": 15.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 522.78,
+          "net_monthly_benefit_usd": -849.0,
+          "breakeven_gpus": 2.62
+        },
+        {
+          "n_gpus": 2,
+          "efficiency_gain_pct": 15.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 1045.57,
+          "net_monthly_benefit_usd": -326.22,
+          "breakeven_gpus": 2.62
+        },
+        {
+          "n_gpus": 4,
+          "efficiency_gain_pct": 15.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 2091.13,
+          "net_monthly_benefit_usd": 719.34,
+          "breakeven_gpus": 2.62
+        },
+        {
+          "n_gpus": 8,
+          "efficiency_gain_pct": 15.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 4182.26,
+          "net_monthly_benefit_usd": 2810.47,
+          "breakeven_gpus": 2.62
+        },
+        {
+          "n_gpus": 16,
+          "efficiency_gain_pct": 15.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 8364.52,
+          "net_monthly_benefit_usd": 6992.73,
+          "breakeven_gpus": 2.62
+        },
+        {
+          "n_gpus": 32,
+          "efficiency_gain_pct": 15.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 16729.04,
+          "net_monthly_benefit_usd": 15357.26,
+          "breakeven_gpus": 2.62
+        },
+        {
+          "n_gpus": 64,
+          "efficiency_gain_pct": 15.0,
+          "monthly_rebuild_gpu_hours": 18.0,
+          "monthly_rebuild_eng_hours": 72.0,
+          "monthly_aot_overhead_usd": 1371.79,
+          "monthly_throughput_saving_usd": 33458.09,
+          "net_monthly_benefit_usd": 32086.3,
+          "breakeven_gpus": 2.62
+        }
+      ]
+    }
+  },
+  "section_c_tgi_migration": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "nilgiri_legacy_tgi_env": {
+      "MODEL_ID": "google/gemma-4-31b-it-fp8",
+      "REVISION": "a4f9c2e81b04d19a",
+      "PORT": "8080",
+      "HOSTNAME": "0.0.0.0",
+      "DTYPE": "bfloat16",
+      "QUANTIZE": "fp8",
+      "SHARDED": "false",
+      "NUM_SHARD": "1",
+      "MAX_INPUT_TOKENS": "12288",
+      "MAX_TOTAL_TOKENS": "16384",
+      "MAX_BATCH_PREFILL_TOKENS": "8192",
+      "MAX_CONCURRENT_REQUESTS": "64",
+      "CUDA_MEMORY_FRACTION": "0.90",
+      "WAITING_SERVED_RATIO": "1.2",
+      "PREFIX_CACHING": "true",
+      "PROMETHEUS_PORT": "9000",
+      "VALIDATION_WORKERS": "2",
+      "JSON_OUTPUT": "true"
+    },
+    "nilgiri_to_vllm": {
+      "target_engine": "vllm",
+      "command": [
+        "vllm",
+        "serve",
+        "google/gemma-4-31b-it-fp8",
+        "--gpu-memory-utilization",
+        "0.90",
+        "--dtype",
+        "bfloat16",
+        "--host",
+        "0.0.0.0",
+        "--max-num-batched-tokens",
+        "8192",
+        "--max-num-seqs",
+        "64",
+        "--max-model-len",
+        "16384",
+        "--tensor-parallel-size",
+        "1",
+        "--port",
+        "8080",
+        "--enable-prefix-caching",
+        "--quantization",
+        "fp8",
+        "--revision",
+        "a4f9c2e81b04d19a"
+      ],
+      "env_vars": {},
+      "entries": [
+        {
+          "tgi_key": "MODEL_ID",
+          "tgi_value": "google/gemma-4-31b-it-fp8",
+          "status": "EXACT",
+          "target_flags": [
+            "vllm",
+            "serve",
+            "google/gemma-4-31b-it-fp8"
+          ],
+          "target_env": {},
+          "note": "Positional model argument in vLLM CLI."
+        },
+        {
+          "tgi_key": "CUDA_MEMORY_FRACTION",
+          "tgi_value": "0.90",
+          "status": "EXACT",
+          "target_flags": [
+            "--gpu-memory-utilization",
+            "0.90"
+          ],
+          "target_env": {},
+          "note": "Direct ceiling on total GPU VRAM used by weights + KV cache + activations."
+        },
+        {
+          "tgi_key": "DTYPE",
+          "tgi_value": "bfloat16",
+          "status": "EXACT",
+          "target_flags": [
+            "--dtype",
+            "bfloat16"
+          ],
+          "target_env": {},
+          "note": "Weight/activation dtype."
+        },
+        {
+          "tgi_key": "HOSTNAME",
+          "tgi_value": "0.0.0.0",
+          "status": "EXACT",
+          "target_flags": [
+            "--host",
+            "0.0.0.0"
+          ],
+          "target_env": {},
+          "note": "Bind interface address."
+        },
+        {
+          "tgi_key": "JSON_OUTPUT",
+          "tgi_value": "true",
+          "status": "OBSOLETE_OR_DROPPED",
+          "target_flags": [],
+          "target_env": {},
+          "note": "Structured logging configured via engine logging config JSON rather than TGI boolean."
+        },
+        {
+          "tgi_key": "MAX_BATCH_PREFILL_TOKENS",
+          "tgi_value": "8192",
+          "status": "APPROXIMATE",
+          "target_flags": [
+            "--max-num-batched-tokens",
+            "8192"
+          ],
+          "target_env": {},
+          "note": "Maps to chunked-prefill token budget in vLLM V1; note that vLLM V1 interleaves decode tokens into the same token budget."
+        },
+        {
+          "tgi_key": "MAX_CONCURRENT_REQUESTS",
+          "tgi_value": "64",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [
+            "--max-num-seqs",
+            "64"
+          ],
+          "target_env": {},
+          "note": "TGI MAX_CONCURRENT_REQUESTS=64 was an HTTP admission cap (returning 429 on overflow); --max-num-seqs caps active GPU batch sequences while extra HTTP requests queue inside the server. Configure a gateway concurrency limit if hard 429 shedding is required."
+        },
+        {
+          "tgi_key": "MAX_INPUT_TOKENS",
+          "tgi_value": "12288",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [],
+          "target_env": {},
+          "note": "No 1:1 engine flag; failing to guard input length at the gateway lets long prompts starve output tokens."
+        },
+        {
+          "tgi_key": "MAX_TOTAL_TOKENS",
+          "tgi_value": "16384",
+          "status": "EXACT",
+          "target_flags": [
+            "--max-model-len",
+            "16384"
+          ],
+          "target_env": {},
+          "note": "Caps combined prompt + completion tokens per request."
+        },
+        {
+          "tgi_key": "NUM_SHARD",
+          "tgi_value": "1",
+          "status": "EXACT",
+          "target_flags": [
+            "--tensor-parallel-size",
+            "1"
+          ],
+          "target_env": {},
+          "note": "Tensor-parallel GPU count."
+        },
+        {
+          "tgi_key": "PORT",
+          "tgi_value": "8080",
+          "status": "EXACT",
+          "target_flags": [
+            "--port",
+            "8080"
+          ],
+          "target_env": {},
+          "note": "HTTP listening port."
+        },
+        {
+          "tgi_key": "PREFIX_CACHING",
+          "tgi_value": "true",
+          "status": "EXACT",
+          "target_flags": [
+            "--enable-prefix-caching"
+          ],
+          "target_env": {},
+          "note": "vLLM Automatic Prefix Caching toggle."
+        },
+        {
+          "tgi_key": "PROMETHEUS_PORT",
+          "tgi_value": "9000",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [],
+          "target_env": {},
+          "note": "TGI exported metrics on a separate PROMETHEUS_PORT=9000; vLLM and SGLang expose /metrics on the primary HTTP server port (SGLang requires --enable-metrics). Update Prometheus ServiceMonitor / scrape port and metric name mappings!"
+        },
+        {
+          "tgi_key": "QUANTIZE",
+          "tgi_value": "fp8",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [
+            "--quantization",
+            "fp8"
+          ],
+          "target_env": {},
+          "note": "Verify checkpoint FP8 scaling format (block-wise vs per-tensor dynamic): TGI dynamic online FP8 differs numerically from pre-calibrated FP8 checkpoints."
+        },
+        {
+          "tgi_key": "REVISION",
+          "tgi_value": "a4f9c2e81b04d19a",
+          "status": "EXACT",
+          "target_flags": [
+            "--revision",
+            "a4f9c2e81b04d19a"
+          ],
+          "target_env": {},
+          "note": "Pins exact checkpoint revision."
+        },
+        {
+          "tgi_key": "SHARDED",
+          "tgi_value": "false",
+          "status": "APPROXIMATE",
+          "target_flags": [],
+          "target_env": {},
+          "note": "Explicitly replaced by tensor-parallel size flag; no boolean sharded switch exists."
+        },
+        {
+          "tgi_key": "VALIDATION_WORKERS",
+          "tgi_value": "2",
+          "status": "OBSOLETE_OR_DROPPED",
+          "target_flags": [],
+          "target_env": {},
+          "note": "vLLM V1 / SGLang run tokenisation in dedicated async subprocesses automatically."
+        },
+        {
+          "tgi_key": "WAITING_SERVED_RATIO",
+          "tgi_value": "1.2",
+          "status": "APPROXIMATE",
+          "target_flags": [],
+          "target_env": {},
+          "note": "TGI WAITING_SERVED_RATIO=1.2 reflects TGI's continuous-batching queue heuristic; vLLM V1 uses unified chunked prefill (--max-num-batched-tokens + --max-num-seqs) instead."
+        }
+      ],
+      "warnings": [
+        "TGI MAX_CONCURRENT_REQUESTS=64 was an HTTP admission cap (returning 429 on overflow); --max-num-seqs caps active GPU batch sequences while extra HTTP requests queue inside the server. Configure a gateway concurrency limit if hard 429 shedding is required.",
+        "MAX_INPUT_TOKENS=12288: Enforce max_input_tokens <= 12288 in the API gateway; neither vLLM nor SGLang enforces a separate input-only cap below --max-model-len / --context-length.",
+        "TGI exported metrics on a separate PROMETHEUS_PORT=9000; vLLM and SGLang expose /metrics on the primary HTTP server port (SGLang requires --enable-metrics). Update Prometheus ServiceMonitor / scrape port and metric name mappings!",
+        "Verify checkpoint FP8 scaling format (block-wise vs per-tensor dynamic): TGI dynamic online FP8 differs numerically from pre-calibrated FP8 checkpoints.",
+        "TGI WAITING_SERVED_RATIO=1.2 reflects TGI's continuous-batching queue heuristic; vLLM V1 uses unified chunked prefill (--max-num-batched-tokens + --max-num-seqs) instead."
+      ],
+      "blockers": [],
+      "gateway_enforcements": [
+        "Configure HTTP admission cap <= 64 at gateway for 429 load-shedding parity.",
+        "Enforce max_input_tokens <= 12288 in the API gateway; neither vLLM nor SGLang enforces a separate input-only cap below --max-model-len / --context-length."
+      ],
+      "is_safe_to_deploy": true,
+      "memory_check": {
+        "gpu_vram_gib": 74.506,
+        "tensor_parallel_size": 1,
+        "total_vram_gib": 74.506,
+        "weights_gib_per_gpu": 28.871,
+        "allocated_static_gib_per_gpu": 62.585,
+        "kv_pool_gib_per_gpu": 33.714,
+        "activation_headroom_gib_per_gpu": 11.921,
+        "feasible": true,
+        "warnings": []
+      }
+    },
+    "nilgiri_to_sglang": {
+      "target_engine": "sglang",
+      "command": [
+        "python3",
+        "-m",
+        "sglang.launch_server",
+        "--model-path",
+        "google/gemma-4-31b-it-fp8",
+        "--mem-fraction-static",
+        "0.84",
+        "--dtype",
+        "bfloat16",
+        "--host",
+        "0.0.0.0",
+        "--chunked-prefill-size",
+        "8192",
+        "--max-running-requests",
+        "64",
+        "--context-length",
+        "16384",
+        "--tp-size",
+        "1",
+        "--port",
+        "8080",
+        "--enable-metrics",
+        "--quantization",
+        "fp8",
+        "--revision",
+        "a4f9c2e81b04d19a"
+      ],
+      "env_vars": {},
+      "entries": [
+        {
+          "tgi_key": "MODEL_ID",
+          "tgi_value": "google/gemma-4-31b-it-fp8",
+          "status": "EXACT",
+          "target_flags": [
+            "--model-path",
+            "google/gemma-4-31b-it-fp8"
+          ],
+          "target_env": {},
+          "note": "Mapped to SGLang --model-path."
+        },
+        {
+          "tgi_key": "CUDA_MEMORY_FRACTION",
+          "tgi_value": "0.90",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [
+            "--mem-fraction-static",
+            "0.84"
+          ],
+          "target_env": {},
+          "note": "SEMANTIC TRAP: TGI CUDA_MEMORY_FRACTION=0.90 caps ALL GPU memory, whereas SGLang --mem-fraction-static reserves memory ONLY for static weights + KV pool (leaving 1-s for activations & CUDA graphs). Auto-derated to 0.84 to prevent prefill OOM."
+        },
+        {
+          "tgi_key": "DTYPE",
+          "tgi_value": "bfloat16",
+          "status": "EXACT",
+          "target_flags": [
+            "--dtype",
+            "bfloat16"
+          ],
+          "target_env": {},
+          "note": "Weight/activation dtype."
+        },
+        {
+          "tgi_key": "HOSTNAME",
+          "tgi_value": "0.0.0.0",
+          "status": "EXACT",
+          "target_flags": [
+            "--host",
+            "0.0.0.0"
+          ],
+          "target_env": {},
+          "note": "Bind interface address."
+        },
+        {
+          "tgi_key": "JSON_OUTPUT",
+          "tgi_value": "true",
+          "status": "OBSOLETE_OR_DROPPED",
+          "target_flags": [],
+          "target_env": {},
+          "note": "Structured logging configured via engine logging config JSON rather than TGI boolean."
+        },
+        {
+          "tgi_key": "MAX_BATCH_PREFILL_TOKENS",
+          "tgi_value": "8192",
+          "status": "APPROXIMATE",
+          "target_flags": [
+            "--chunked-prefill-size",
+            "8192"
+          ],
+          "target_env": {},
+          "note": "Maps to SGLang chunked prefill slice size; monitor TTFT vs ITL trade-off on long contexts."
+        },
+        {
+          "tgi_key": "MAX_CONCURRENT_REQUESTS",
+          "tgi_value": "64",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [
+            "--max-running-requests",
+            "64"
+          ],
+          "target_env": {},
+          "note": "TGI MAX_CONCURRENT_REQUESTS=64 was an HTTP admission cap (returning 429 on overflow); --max-running-requests caps active GPU batch sequences while extra HTTP requests queue inside the server. Configure a gateway concurrency limit if hard 429 shedding is required."
+        },
+        {
+          "tgi_key": "MAX_INPUT_TOKENS",
+          "tgi_value": "12288",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [],
+          "target_env": {},
+          "note": "No 1:1 engine flag; failing to guard input length at the gateway lets long prompts starve output tokens."
+        },
+        {
+          "tgi_key": "MAX_TOTAL_TOKENS",
+          "tgi_value": "16384",
+          "status": "EXACT",
+          "target_flags": [
+            "--context-length",
+            "16384"
+          ],
+          "target_env": {},
+          "note": "Caps combined prompt + completion tokens per request."
+        },
+        {
+          "tgi_key": "NUM_SHARD",
+          "tgi_value": "1",
+          "status": "EXACT",
+          "target_flags": [
+            "--tp-size",
+            "1"
+          ],
+          "target_env": {},
+          "note": "Tensor-parallel GPU count."
+        },
+        {
+          "tgi_key": "PORT",
+          "tgi_value": "8080",
+          "status": "EXACT",
+          "target_flags": [
+            "--port",
+            "8080"
+          ],
+          "target_env": {},
+          "note": "HTTP listening port."
+        },
+        {
+          "tgi_key": "PREFIX_CACHING",
+          "tgi_value": "true",
+          "status": "EXACT",
+          "target_flags": [],
+          "target_env": {},
+          "note": "RadixAttention prefix caching is enabled by default in SGLang (no flag needed)."
+        },
+        {
+          "tgi_key": "PROMETHEUS_PORT",
+          "tgi_value": "9000",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [
+            "--enable-metrics"
+          ],
+          "target_env": {},
+          "note": "TGI exported metrics on a separate PROMETHEUS_PORT=9000; vLLM and SGLang expose /metrics on the primary HTTP server port (SGLang requires --enable-metrics). Update Prometheus ServiceMonitor / scrape port and metric name mappings!"
+        },
+        {
+          "tgi_key": "QUANTIZE",
+          "tgi_value": "fp8",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [
+            "--quantization",
+            "fp8"
+          ],
+          "target_env": {},
+          "note": "Verify checkpoint FP8 scaling format (block-wise vs per-tensor dynamic): TGI dynamic online FP8 differs numerically from pre-calibrated FP8 checkpoints."
+        },
+        {
+          "tgi_key": "REVISION",
+          "tgi_value": "a4f9c2e81b04d19a",
+          "status": "EXACT",
+          "target_flags": [
+            "--revision",
+            "a4f9c2e81b04d19a"
+          ],
+          "target_env": {},
+          "note": "Pins exact checkpoint revision."
+        },
+        {
+          "tgi_key": "SHARDED",
+          "tgi_value": "false",
+          "status": "APPROXIMATE",
+          "target_flags": [],
+          "target_env": {},
+          "note": "Explicitly replaced by tensor-parallel size flag; no boolean sharded switch exists."
+        },
+        {
+          "tgi_key": "VALIDATION_WORKERS",
+          "tgi_value": "2",
+          "status": "OBSOLETE_OR_DROPPED",
+          "target_flags": [],
+          "target_env": {},
+          "note": "vLLM V1 / SGLang run tokenisation in dedicated async subprocesses automatically."
+        },
+        {
+          "tgi_key": "WAITING_SERVED_RATIO",
+          "tgi_value": "1.2",
+          "status": "APPROXIMATE",
+          "target_flags": [],
+          "target_env": {},
+          "note": "TGI WAITING_SERVED_RATIO=1.2 has no exact equivalent; SGLang uses --schedule-policy (lpm/fcfs) and --schedule-conservativeness to balance prefill vs decode queueing."
+        }
+      ],
+      "warnings": [
+        "SEMANTIC TRAP: TGI CUDA_MEMORY_FRACTION=0.90 caps ALL GPU memory, whereas SGLang --mem-fraction-static reserves memory ONLY for static weights + KV pool (leaving 1-s for activations & CUDA graphs). Auto-derated to 0.84 to prevent prefill OOM.",
+        "TGI MAX_CONCURRENT_REQUESTS=64 was an HTTP admission cap (returning 429 on overflow); --max-running-requests caps active GPU batch sequences while extra HTTP requests queue inside the server. Configure a gateway concurrency limit if hard 429 shedding is required.",
+        "MAX_INPUT_TOKENS=12288: Enforce max_input_tokens <= 12288 in the API gateway; neither vLLM nor SGLang enforces a separate input-only cap below --max-model-len / --context-length.",
+        "TGI exported metrics on a separate PROMETHEUS_PORT=9000; vLLM and SGLang expose /metrics on the primary HTTP server port (SGLang requires --enable-metrics). Update Prometheus ServiceMonitor / scrape port and metric name mappings!",
+        "Verify checkpoint FP8 scaling format (block-wise vs per-tensor dynamic): TGI dynamic online FP8 differs numerically from pre-calibrated FP8 checkpoints.",
+        "TGI WAITING_SERVED_RATIO=1.2 has no exact equivalent; SGLang uses --schedule-policy (lpm/fcfs) and --schedule-conservativeness to balance prefill vs decode queueing."
+      ],
+      "blockers": [],
+      "gateway_enforcements": [
+        "Configure HTTP admission cap <= 64 at gateway for 429 load-shedding parity.",
+        "Enforce max_input_tokens <= 12288 in the API gateway; neither vLLM nor SGLang enforces a separate input-only cap below --max-model-len / --context-length."
+      ],
+      "is_safe_to_deploy": true,
+      "memory_check": {
+        "gpu_vram_gib": 74.506,
+        "tensor_parallel_size": 1,
+        "total_vram_gib": 74.506,
+        "weights_gib_per_gpu": 28.871,
+        "allocated_static_gib_per_gpu": 62.585,
+        "kv_pool_gib_per_gpu": 33.714,
+        "activation_headroom_gib_per_gpu": 11.921,
+        "feasible": true,
+        "warnings": []
+      }
+    },
+    "broken_tgi_blockers_demo": {
+      "target_engine": "vllm",
+      "command": [
+        "vllm",
+        "serve",
+        "internal/legacy-eetq-70b",
+        "--max-model-len",
+        "16384",
+        "--trust-remote-code"
+      ],
+      "env_vars": {},
+      "entries": [
+        {
+          "tgi_key": "MODEL_ID",
+          "tgi_value": "internal/legacy-eetq-70b",
+          "status": "EXACT",
+          "target_flags": [
+            "vllm",
+            "serve",
+            "internal/legacy-eetq-70b"
+          ],
+          "target_env": {},
+          "note": "Positional model argument in vLLM CLI."
+        },
+        {
+          "tgi_key": "CUSTOM_LEGACY_HOOK",
+          "tgi_value": "enabled",
+          "status": "UNMAPPED_BLOCKER",
+          "target_flags": [],
+          "target_env": {},
+          "note": "Unmapped TGI flag CUSTOM_LEGACY_HOOK='enabled'; manual engineering review required before cutover."
+        },
+        {
+          "tgi_key": "MAX_INPUT_TOKENS",
+          "tgi_value": "16384",
+          "status": "SEMANTIC_TRAP",
+          "target_flags": [],
+          "target_env": {},
+          "note": "No 1:1 engine flag; failing to guard input length at the gateway lets long prompts starve output tokens."
+        },
+        {
+          "tgi_key": "MAX_TOTAL_TOKENS",
+          "tgi_value": "16384",
+          "status": "EXACT",
+          "target_flags": [
+            "--max-model-len",
+            "16384"
+          ],
+          "target_env": {},
+          "note": "Caps combined prompt + completion tokens per request."
+        },
+        {
+          "tgi_key": "QUANTIZE",
+          "tgi_value": "eetq",
+          "status": "UNMAPPED_BLOCKER",
+          "target_flags": [],
+          "target_env": {},
+          "note": "QUANTIZE=eetq (TGI-specific W8A16 kernel) is unsupported in both vLLM and SGLang; re-export checkpoint to FP8 (W8A8) or AWQ/GPTQ before cutover."
+        },
+        {
+          "tgi_key": "SHARDED",
+          "tgi_value": "true",
+          "status": "APPROXIMATE",
+          "target_flags": [],
+          "target_env": {},
+          "note": "Explicitly replaced by tensor-parallel size flag; no boolean sharded switch exists."
+        },
+        {
+          "tgi_key": "TRUST_REMOTE_CODE",
+          "tgi_value": "true",
+          "status": "UNMAPPED_BLOCKER",
+          "target_flags": [
+            "--trust-remote-code"
+          ],
+          "target_env": {},
+          "note": "POLICY BLOCKER: TRUST_REMOTE_CODE=true executes unreviewed Python from model repositories and is forbidden under strict air-gap / OSI change control."
+        }
+      ],
+      "warnings": [
+        "MAX_INPUT_TOKENS=16384: Enforce max_input_tokens <= 16384 in the API gateway; neither vLLM nor SGLang enforces a separate input-only cap below --max-model-len / --context-length."
+      ],
+      "blockers": [
+        "Invalid TGI token budget: MAX_INPUT_TOKENS (16384) >= MAX_TOTAL_TOKENS (16384); leaves zero room for generated output tokens.",
+        "SHARDED=true was set without NUM_SHARD >= 2; vLLM and SGLang require an explicit tensor-parallel degree (--tensor-parallel-size / --tp-size).",
+        "Unmapped TGI flag CUSTOM_LEGACY_HOOK='enabled'; manual engineering review required before cutover.",
+        "QUANTIZE=eetq (TGI-specific W8A16 kernel) is unsupported in both vLLM and SGLang; re-export checkpoint to FP8 (W8A8) or AWQ/GPTQ before cutover.",
+        "POLICY BLOCKER: TRUST_REMOTE_CODE=true executes unreviewed Python from model repositories and is forbidden under strict air-gap / OSI change control."
+      ],
+      "gateway_enforcements": [
+        "Enforce max_input_tokens <= 16384 in the API gateway; neither vLLM nor SGLang enforces a separate input-only cap below --max-model-len / --context-length."
+      ],
+      "is_safe_to_deploy": false,
+      "memory_check": null
+    },
+    "vram_headroom_scenarios": {
+      "vllm_u090": {
+        "gpu_vram_gib": 74.506,
+        "tensor_parallel_size": 1,
+        "total_vram_gib": 74.506,
+        "weights_gib_per_gpu": 28.871,
+        "allocated_static_gib_per_gpu": 62.585,
+        "kv_pool_gib_per_gpu": 33.714,
+        "activation_headroom_gib_per_gpu": 11.921,
+        "feasible": true,
+        "warnings": []
+      },
+      "sglang_safe_s084": {
+        "gpu_vram_gib": 74.506,
+        "tensor_parallel_size": 1,
+        "total_vram_gib": 74.506,
+        "weights_gib_per_gpu": 28.871,
+        "allocated_static_gib_per_gpu": 62.585,
+        "kv_pool_gib_per_gpu": 33.714,
+        "activation_headroom_gib_per_gpu": 11.921,
+        "feasible": true,
+        "warnings": []
+      },
+      "sglang_tight_s090": {
+        "gpu_vram_gib": 74.506,
+        "tensor_parallel_size": 1,
+        "total_vram_gib": 74.506,
+        "weights_gib_per_gpu": 28.871,
+        "allocated_static_gib_per_gpu": 67.055,
+        "kv_pool_gib_per_gpu": 38.184,
+        "activation_headroom_gib_per_gpu": 7.451,
+        "feasible": true,
+        "warnings": []
+      },
+      "sglang_oom_s096": {
+        "gpu_vram_gib": 74.506,
+        "tensor_parallel_size": 1,
+        "total_vram_gib": 74.506,
+        "weights_gib_per_gpu": 28.871,
+        "allocated_static_gib_per_gpu": 71.526,
+        "kv_pool_gib_per_gpu": 42.655,
+        "activation_headroom_gib_per_gpu": 2.98,
+        "feasible": false,
+        "warnings": [
+          "SGLang --mem-fraction-static=0.96 leaves only 2.98 GiB for dynamic activations & CUDA graphs (minimum recommended: 4.00 GiB); OOM risk during prefill."
+        ]
+      }
+    }
+  },
+  "section_d_shadow_parity": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "thresholds": {
+      "min_schema_validity_rate": 0.995,
+      "min_decision_agreement_rate": 0.98,
+      "max_token_drift_pct": 2.0,
+      "max_p95_ttft_regression_pct": 10.0,
+      "max_p95_itl_regression_pct": 10.0,
+      "max_error_rate_increase_pp": 0.5,
+      "max_contract_blocker_count": 0
+    },
+    "nilgiri_tgi_to_vllm": {
+      "migration_name": "Nilgiri Labs TGI -> vLLM Staging Migration",
+      "baseline_engine": "tgi-3.3-maint",
+      "candidate_engine": "vllm-v1",
+      "total_requests": 203,
+      "ok_requests_compared": 200,
+      "error_probes_compared": 3,
+      "baseline_schema_valid_rate": 1.0,
+      "candidate_schema_valid_rate": 1.0,
+      "decision_agreement_rate": 0.995,
+      "prompt_token_drift_pct": 0.0,
+      "completion_token_drift_pct": 0.0,
+      "baseline_prefix_hit_rate": 0.3498,
+      "candidate_prefix_hit_rate": 0.5598,
+      "baseline_p50_ttft_ms": 245.6,
+      "candidate_p50_ttft_ms": 174.45,
+      "baseline_p95_ttft_ms": 295.05,
+      "candidate_p95_ttft_ms": 204.72,
+      "baseline_p50_itl_ms": 18.27,
+      "candidate_p50_itl_ms": 14.22,
+      "baseline_p95_itl_ms": 21.47,
+      "candidate_p95_itl_ms": 16.38,
+      "baseline_http_error_rate_pct": 0.0,
+      "candidate_http_error_rate_pct": 0.0,
+      "failed_gates": [],
+      "verdict": "HOLD_WARNINGS",
+      "blocker_count": 0,
+      "warning_count": 4,
+      "sample_blockers": [],
+      "sample_warnings": [
+        {
+          "request_id": "nilgiri-ok-137",
+          "category": "decision_field_mismatch",
+          "severity": "WARNING",
+          "detail": "Decision field 'category' differed: baseline='refactor', candidate='docs'."
+        },
+        {
+          "request_id": "nilgiri-err-00",
+          "category": "http_status_contract_shift",
+          "severity": "WARNING",
+          "detail": "TGI 422 validation error shifted to OpenAI-standard 400 Bad Request; verify client retry/error handlers treat 400 identically to 422."
+        },
+        {
+          "request_id": "nilgiri-err-01",
+          "category": "http_status_contract_shift",
+          "severity": "WARNING",
+          "detail": "TGI 422 validation error shifted to OpenAI-standard 400 Bad Request; verify client retry/error handlers treat 400 identically to 422."
+        },
+        {
+          "request_id": "nilgiri-err-02",
+          "category": "http_status_contract_shift",
+          "severity": "WARNING",
+          "detail": "TGI 422 validation error shifted to OpenAI-standard 400 Bad Request; verify client retry/error handlers treat 400 identically to 422."
+        }
+      ]
+    },
+    "saffron_vllm_to_sglang_clean": {
+      "migration_name": "Saffron Ledger vLLM -> SGLang High-Prefix RAG/JSON Shadow",
+      "baseline_engine": "vllm-v1",
+      "candidate_engine": "sglang",
+      "total_requests": 200,
+      "ok_requests_compared": 200,
+      "error_probes_compared": 0,
+      "baseline_schema_valid_rate": 1.0,
+      "candidate_schema_valid_rate": 1.0,
+      "decision_agreement_rate": 1.0,
+      "prompt_token_drift_pct": 0.0,
+      "completion_token_drift_pct": 0.0,
+      "baseline_prefix_hit_rate": 0.5199,
+      "candidate_prefix_hit_rate": 0.7899,
+      "baseline_p50_ttft_ms": 384.27,
+      "candidate_p50_ttft_ms": 243.96,
+      "baseline_p95_ttft_ms": 473.15,
+      "candidate_p95_ttft_ms": 297.2,
+      "baseline_p50_itl_ms": 17.0,
+      "candidate_p50_itl_ms": 13.36,
+      "baseline_p95_itl_ms": 20.29,
+      "candidate_p95_itl_ms": 15.52,
+      "baseline_http_error_rate_pct": 0.0,
+      "candidate_http_error_rate_pct": 0.0,
+      "failed_gates": [],
+      "verdict": "PASS_CUTOVER",
+      "blocker_count": 0,
+      "warning_count": 0,
+      "sample_blockers": [],
+      "sample_warnings": []
+    },
+    "saffron_fp8_regression_drill": {
+      "migration_name": "Saffron Ledger Injected FP8/Schema Regression Drill",
+      "baseline_engine": "vllm-v1",
+      "candidate_engine": "sglang-bad-fp8",
+      "total_requests": 200,
+      "ok_requests_compared": 200,
+      "error_probes_compared": 0,
+      "baseline_schema_valid_rate": 1.0,
+      "candidate_schema_valid_rate": 0.96,
+      "decision_agreement_rate": 0.91,
+      "prompt_token_drift_pct": 0.0,
+      "completion_token_drift_pct": 0.0,
+      "baseline_prefix_hit_rate": 0.5199,
+      "candidate_prefix_hit_rate": 0.7899,
+      "baseline_p50_ttft_ms": 384.27,
+      "candidate_p50_ttft_ms": 243.96,
+      "baseline_p95_ttft_ms": 473.15,
+      "candidate_p95_ttft_ms": 297.2,
+      "baseline_p50_itl_ms": 17.0,
+      "candidate_p50_itl_ms": 13.36,
+      "baseline_p95_itl_ms": 20.29,
+      "candidate_p95_itl_ms": 15.52,
+      "baseline_http_error_rate_pct": 0.0,
+      "candidate_http_error_rate_pct": 0.0,
+      "failed_gates": [
+        "contract_blockers:8>0",
+        "schema_validity:0.9600<0.9950",
+        "decision_agreement:0.9100<0.9800"
+      ],
+      "verdict": "ABORT_ROLLBACK",
+      "blocker_count": 8,
+      "warning_count": 18,
+      "sample_blockers": [
+        {
+          "request_id": "saffron-rag-000",
+          "category": "invalid_json_output",
+          "severity": "BLOCKER",
+          "detail": "Candidate response failed JSON decoding under structured output contract."
+        },
+        {
+          "request_id": "saffron-rag-025",
+          "category": "invalid_json_output",
+          "severity": "BLOCKER",
+          "detail": "Candidate response failed JSON decoding under structured output contract."
+        },
+        {
+          "request_id": "saffron-rag-050",
+          "category": "invalid_json_output",
+          "severity": "BLOCKER",
+          "detail": "Candidate response failed JSON decoding under structured output contract."
+        },
+        {
+          "request_id": "saffron-rag-075",
+          "category": "invalid_json_output",
+          "severity": "BLOCKER",
+          "detail": "Candidate response failed JSON decoding under structured output contract."
+        },
+        {
+          "request_id": "saffron-rag-100",
+          "category": "invalid_json_output",
+          "severity": "BLOCKER",
+          "detail": "Candidate response failed JSON decoding under structured output contract."
+        }
+      ],
+      "sample_warnings": [
+        {
+          "request_id": "saffron-rag-000",
+          "category": "decision_field_mismatch",
+          "severity": "WARNING",
+          "detail": "Decision field 'queue' differed: baseline='gst_credit', candidate=None."
+        },
+        {
+          "request_id": "saffron-rag-001",
+          "category": "decision_field_mismatch",
+          "severity": "WARNING",
+          "detail": "Decision field 'queue' differed: baseline='tds_mismatch', candidate='compliance_ok'."
+        },
+        {
+          "request_id": "saffron-rag-021",
+          "category": "decision_field_mismatch",
+          "severity": "WARNING",
+          "detail": "Decision field 'queue' differed: baseline='tds_mismatch', candidate='compliance_ok'."
+        },
+        {
+          "request_id": "saffron-rag-025",
+          "category": "decision_field_mismatch",
+          "severity": "WARNING",
+          "detail": "Decision field 'queue' differed: baseline='tds_mismatch', candidate=None."
+        },
+        {
+          "request_id": "saffron-rag-041",
+          "category": "decision_field_mismatch",
+          "severity": "WARNING",
+          "detail": "Decision field 'queue' differed: baseline='tds_mismatch', candidate='compliance_ok'."
+        }
+      ]
+    }
+  },
+  "section_e_case_verdicts": {
+    "status": "SYNTHETIC CASE VERDICTS (Tier T0)",
+    "saffron_ledger_adr0043": {
+      "primary_fleet_engine": "vllm",
+      "primary_fleet_score": 9.051,
+      "primary_margin_over_sglang": 0.361,
+      "high_prefix_tier_engine": "sglang",
+      "high_prefix_tier_score": 9.241,
+      "high_prefix_margin_over_vllm": 0.502,
+      "split_fleet_at_2_gpus_worth_it": true,
+      "split_fleet_at_4_gpus_worth_it": true,
+      "min_gpus_for_second_engine_breakeven_at_125x": 0.88,
+      "decision": "Standardise primary multi-workload GPU fleet on vLLM V1; qualify SGLang on a dedicated high-prefix RAG/structured tier only once that tier reaches >= 4 H100s (payback 1.40 months at 1.25x uplift; at 2 GPUs net monthly saving is USD 895.95 with 3.91-month payback, marginally justified only if FTE tax stays <= 0.25)."
+    },
+    "nilgiri_labs": {
+      "staging_gpu_winner": "vllm",
+      "deskside_apple_winner": "llamacpp",
+      "tgi_to_vllm_safe_to_deploy": true,
+      "tgi_to_vllm_warnings": 5,
+      "shadow_verdict": "HOLD_WARNINGS",
+      "p95_ttft_ms_before_after": [
+        295.05,
+        204.72
+      ],
+      "decision": "Decommission legacy TGI staging service onto vLLM V1 after resolving the 422->400 client error-handler warning and adding gateway max_input_tokens <= 12,288 guard; retain llama.cpp / MLX on the 128 GB desk-side box."
+    },
+    "aldermoor_health_data": {
+      "airgap_winner": "vllm",
+      "disqualified_engines": [
+        "triton_nim",
+        "trtllm",
+        "mlx"
+      ],
+      "decision": "Approve vLLM V1 (Apache 2.0) for the air-gapped 8x H100 clinical node; disqualify NVIDIA NIM and TensorRT-LLM under strict OSI-only / AOT rebuild governance; require pre-compiled offline kernel cache proof before SGLang review."
+    }
+  }
+}
