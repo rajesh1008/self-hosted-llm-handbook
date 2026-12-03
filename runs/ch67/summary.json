@@ -37,7 +37,7 @@
       "caller_class": "PUBLIC",
       "effective_class": "RESTRICTED_PII",
       "escalated_from_caller": true,
-      "scan_duration_us": 115.833
+      "scan_duration_us": 122.083
     },
     "missing_metadata_fail_closed": {
       "effective_class": "SOVEREIGN_REGULATED",
@@ -225,7 +225,7 @@
       "pseudonymised_byte_delta": -5,
       "placeholders_restored": 4,
       "unknown_placeholders_flagged": [
-        "[CLIENT_ENTITY_009_79b8]"
+        "[CLIENT_ENTITY_009_846f]"
       ],
       "rehydration_integrity_rate": 0.8,
       "vault_zeroised_after_use": true
@@ -525,8 +525,8 @@
     "cpu_gate_benchmark": {
       "payload_bytes": 4452,
       "iterations": 200,
-      "mean_latency_ms": 0.949,
-      "throughput_mib_per_s": 4.47
+      "mean_latency_ms": 0.8605,
+      "throughput_mib_per_s": 4.93
     },
     "audit_storage_saffron_7yr": {
       "monthly_requests": 1890000,

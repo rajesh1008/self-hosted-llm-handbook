@@ -1,0 +1,1394 @@
+{
+  "unit": 87,
+  "lab": "Lab O \u2014 Threat-Model & Quantitative Attack-Tree Lab",
+  "tier": "T0 (CPU reference \u2014 synthetic case models)",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "exchange_rate_inr_per_usd": 90,
+  "inventory_count": 9,
+  "adversary_count": 5,
+  "threat_catalogue_count": 16,
+  "control_catalogue_count": 13,
+  "dfd_summary": {
+    "managed_api": {
+      "assets_in_scope": 4,
+      "trust_boundaries": 3,
+      "boundary_crossings": 3,
+      "active_adversaries": 3,
+      "active_controls": 5,
+      "dfd_findings": 0
+    },
+    "cloud_k8s_baseline": {
+      "assets_in_scope": 9,
+      "trust_boundaries": 6,
+      "boundary_crossings": 5,
+      "active_adversaries": 5,
+      "active_controls": 3,
+      "dfd_findings": 7
+    },
+    "cloud_k8s_hardened": {
+      "assets_in_scope": 9,
+      "trust_boundaries": 6,
+      "boundary_crossings": 5,
+      "active_adversaries": 5,
+      "active_controls": 11,
+      "dfd_findings": 0
+    },
+    "airgapped_onprem": {
+      "assets_in_scope": 8,
+      "trust_boundaries": 4,
+      "boundary_crossings": 2,
+      "active_adversaries": 3,
+      "active_controls": 10,
+      "dfd_findings": 0
+    },
+    "deskside_box": {
+      "assets_in_scope": 7,
+      "trust_boundaries": 4,
+      "boundary_crossings": 3,
+      "active_adversaries": 4,
+      "active_controls": 3,
+      "dfd_findings": 2
+    },
+    "laptop_t1": {
+      "assets_in_scope": 4,
+      "trust_boundaries": 2,
+      "boundary_crossings": 2,
+      "active_adversaries": 3,
+      "active_controls": 2,
+      "dfd_findings": 0
+    }
+  },
+  "dfd_validation": {
+    "managed_api": [],
+    "cloud_k8s_baseline": [
+      "FINDING:DF-K8S-02:uncontrolled egress across boundary",
+      "FINDING:DF-K8S-03:unauthenticated boundary crossing",
+      "FINDING:DF-K8S-03:unencrypted boundary crossing",
+      "FINDING:DF-K8S-03:uncontrolled egress across boundary",
+      "FINDING:DF-K8S-04:unauthenticated boundary crossing",
+      "FINDING:DF-K8S-04:uncontrolled egress across boundary",
+      "FINDING:DF-K8S-05:uncontrolled egress across boundary"
+    ],
+    "cloud_k8s_hardened": [],
+    "airgapped_onprem": [],
+    "deskside_box": [
+      "FINDING:DF-DS-02:unauthenticated boundary crossing",
+      "FINDING:DF-DS-02:uncontrolled egress across boundary"
+    ],
+    "laptop_t1": []
+  },
+  "risk_shifts_vs_managed_api": {
+    "cloud_k8s": {
+      "eliminated": [
+        "TH-16"
+      ],
+      "reduced": [
+        "TH-02"
+      ],
+      "unchanged": [
+        "TH-01",
+        "TH-05",
+        "TH-07",
+        "TH-08"
+      ],
+      "transferred": [
+        "TH-11"
+      ],
+      "introduced": [
+        "TH-03",
+        "TH-04",
+        "TH-06",
+        "TH-09",
+        "TH-10",
+        "TH-12",
+        "TH-13",
+        "TH-14",
+        "TH-15"
+      ]
+    },
+    "airgapped_onprem": {
+      "eliminated": [
+        "TH-02",
+        "TH-09",
+        "TH-11",
+        "TH-15"
+      ],
+      "reduced": [
+        "TH-01",
+        "TH-04",
+        "TH-08",
+        "TH-12",
+        "TH-16"
+      ],
+      "unchanged": [
+        "TH-05",
+        "TH-07"
+      ],
+      "transferred": [
+        "TH-13"
+      ],
+      "introduced": [
+        "TH-03",
+        "TH-06",
+        "TH-10",
+        "TH-14"
+      ]
+    },
+    "deskside_box": {
+      "eliminated": [
+        "TH-02",
+        "TH-09",
+        "TH-11"
+      ],
+      "reduced": [
+        "TH-04",
+        "TH-05",
+        "TH-15"
+      ],
+      "unchanged": [
+        "TH-01",
+        "TH-07",
+        "TH-08"
+      ],
+      "transferred": [],
+      "introduced": [
+        "TH-03",
+        "TH-06",
+        "TH-10",
+        "TH-12",
+        "TH-13",
+        "TH-14",
+        "TH-16"
+      ]
+    }
+  },
+  "audit_reports": {
+    "managed_api": {
+      "applicable_threats": 6,
+      "covered_threats": 4,
+      "partial_threats": 2,
+      "unmitigated_threats": 0,
+      "mean_coverage_ratio": 0.8333,
+      "stride_coverage": {
+        "Spoofing": 1.0,
+        "Tampering": 1.0,
+        "Repudiation": 0.5,
+        "Information Disclosure": 0.75,
+        "Denial of Service": 1.0,
+        "Elevation of Privilege": 1.0
+      },
+      "owasp_coverage": {
+        "LLM01:2025": 1.0,
+        "LLM02:2025": 0.6667,
+        "LLM03:2025": 1.0,
+        "LLM04:2025": 1.0,
+        "LLM05:2025": 1.0,
+        "LLM06:2025": 1.0,
+        "LLM07:2025": 1.0,
+        "LLM08:2025": 1.0,
+        "LLM09:2025": 1.0,
+        "LLM10:2025": 1.0
+      },
+      "atlas_coverage": {
+        "AML.T0010": 1.0,
+        "AML.T0018": 1.0,
+        "AML.T0020": 1.0,
+        "AML.T0024": 0.5,
+        "AML.T0025": 0.75,
+        "AML.T0029": 1.0,
+        "AML.T0034": 1.0,
+        "AML.T0040": 1.0,
+        "AML.T0044": 1.0,
+        "AML.T0051": 1.0,
+        "AML.T0054": 1.0,
+        "AML.T0056": 1.0,
+        "AML.T0057": 0.6667
+      },
+      "top_gaps": [
+        {
+          "threat_id": "TH-02",
+          "title": "Vendor retention, telemetry or statutory compulsion of prompts",
+          "status": "partial",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-EGRESS-DENY"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-04",
+          "title": "Cross-tenant KV/prefix-cache timing side-channel or slot bleed",
+          "status": "partial",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-KV-ISO"
+          ],
+          "coverage_ratio": 0.5
+        }
+      ]
+    },
+    "cloud_k8s_baseline": {
+      "applicable_threats": 14,
+      "covered_threats": 3,
+      "partial_threats": 4,
+      "unmitigated_threats": 7,
+      "mean_coverage_ratio": 0.369,
+      "stride_coverage": {
+        "Spoofing": 0.0,
+        "Tampering": 0.5,
+        "Repudiation": 0.0,
+        "Information Disclosure": 0.2963,
+        "Denial of Service": 0.5,
+        "Elevation of Privilege": 0.4167
+      },
+      "owasp_coverage": {
+        "LLM01:2025": 1.0,
+        "LLM02:2025": 0.2,
+        "LLM03:2025": 0.0,
+        "LLM04:2025": 0.0,
+        "LLM05:2025": 1.0,
+        "LLM06:2025": 1.0,
+        "LLM07:2025": 1.0,
+        "LLM08:2025": 0.5,
+        "LLM09:2025": 0.0,
+        "LLM10:2025": 0.5833
+      },
+      "atlas_coverage": {
+        "AML.T0010": 0.0,
+        "AML.T0018": 0.0,
+        "AML.T0020": 0.0,
+        "AML.T0024": 0.5833,
+        "AML.T0025": 0.1,
+        "AML.T0029": 0.5,
+        "AML.T0034": 0.5,
+        "AML.T0040": 0.6667,
+        "AML.T0044": 0.0,
+        "AML.T0051": 1.0,
+        "AML.T0054": 1.0,
+        "AML.T0056": 1.0,
+        "AML.T0057": 0.5
+      },
+      "top_gaps": [
+        {
+          "threat_id": "TH-03",
+          "title": "Poisoned upstream checkpoint, pickle RCE or Jinja2 template SSTI",
+          "status": "unmitigated",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-WEIGHT-SIGN",
+            "CTRL-K8S-HARDEN"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-09",
+          "title": "Kubernetes control-plane, etcd or IAM compromise stealing keys & LoRAs",
+          "status": "unmitigated",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-K8S-HARDEN",
+            "CTRL-KMS-HSM",
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-10",
+          "title": "Container breakout via NVIDIA driver / GPU device plugin CVE",
+          "status": "unmitigated",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-K8S-HARDEN",
+            "CTRL-EGRESS-DENY"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-13",
+          "title": "Malicious insider bulk exfiltration of golden sets, adapters or transcripts",
+          "status": "unmitigated",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-KMS-HSM",
+            "CTRL-AUDIT-WORM",
+            "CTRL-EGRESS-DENY"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-06",
+          "title": "Poisoned fine-tuning dataset or malicious LoRA adapter injection",
+          "status": "unmitigated",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-WEIGHT-SIGN",
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-11",
+          "title": "Cloud hypervisor / bare-metal host snooping of unencrypted GPU VRAM",
+          "status": "unmitigated",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-CC-TEE",
+            "CTRL-KMS-HSM"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-14",
+          "title": "Unauthorized silent egress or telemetry from inference tools / UI",
+          "status": "unmitigated",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-EGRESS-DENY",
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-05",
+          "title": "RAG vector store ACL drift leaking cross-client documents",
+          "status": "partial",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-RAG-ACL"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-04",
+          "title": "Cross-tenant KV/prefix-cache timing side-channel or slot bleed",
+          "status": "partial",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-KV-ISO"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-12",
+          "title": "Sponge prompts, reasoning-loop DoS and KV-cache HBM exhaustion",
+          "status": "partial",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-KV-ISO"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-15",
+          "title": "Model extraction and distillation via unthrottled inference API",
+          "status": "partial",
+          "base_severity": 3,
+          "missing_controls": [
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.6667
+        }
+      ]
+    },
+    "cloud_k8s_hardened": {
+      "applicable_threats": 14,
+      "covered_threats": 14,
+      "partial_threats": 0,
+      "unmitigated_threats": 0,
+      "mean_coverage_ratio": 1.0,
+      "stride_coverage": {
+        "Spoofing": 1.0,
+        "Tampering": 1.0,
+        "Repudiation": 1.0,
+        "Information Disclosure": 1.0,
+        "Denial of Service": 1.0,
+        "Elevation of Privilege": 1.0
+      },
+      "owasp_coverage": {
+        "LLM01:2025": 1.0,
+        "LLM02:2025": 1.0,
+        "LLM03:2025": 1.0,
+        "LLM04:2025": 1.0,
+        "LLM05:2025": 1.0,
+        "LLM06:2025": 1.0,
+        "LLM07:2025": 1.0,
+        "LLM08:2025": 1.0,
+        "LLM09:2025": 1.0,
+        "LLM10:2025": 1.0
+      },
+      "atlas_coverage": {
+        "AML.T0010": 1.0,
+        "AML.T0018": 1.0,
+        "AML.T0020": 1.0,
+        "AML.T0024": 1.0,
+        "AML.T0025": 1.0,
+        "AML.T0029": 1.0,
+        "AML.T0034": 1.0,
+        "AML.T0040": 1.0,
+        "AML.T0044": 1.0,
+        "AML.T0051": 1.0,
+        "AML.T0054": 1.0,
+        "AML.T0056": 1.0,
+        "AML.T0057": 1.0
+      },
+      "top_gaps": []
+    },
+    "airgapped_onprem": {
+      "applicable_threats": 10,
+      "covered_threats": 8,
+      "partial_threats": 2,
+      "unmitigated_threats": 0,
+      "mean_coverage_ratio": 0.9,
+      "stride_coverage": {
+        "Spoofing": 1.0,
+        "Tampering": 0.875,
+        "Repudiation": 1.0,
+        "Information Disclosure": 0.9167,
+        "Denial of Service": 1.0,
+        "Elevation of Privilege": 0.75
+      },
+      "owasp_coverage": {
+        "LLM01:2025": 1.0,
+        "LLM02:2025": 1.0,
+        "LLM03:2025": 0.75,
+        "LLM04:2025": 0.75,
+        "LLM05:2025": 1.0,
+        "LLM06:2025": 1.0,
+        "LLM07:2025": 1.0,
+        "LLM08:2025": 1.0,
+        "LLM09:2025": 1.0,
+        "LLM10:2025": 1.0
+      },
+      "atlas_coverage": {
+        "AML.T0010": 0.6667,
+        "AML.T0018": 0.75,
+        "AML.T0020": 1.0,
+        "AML.T0024": 1.0,
+        "AML.T0025": 1.0,
+        "AML.T0029": 1.0,
+        "AML.T0034": 1.0,
+        "AML.T0040": 1.0,
+        "AML.T0044": 0.8333,
+        "AML.T0051": 1.0,
+        "AML.T0054": 1.0,
+        "AML.T0056": 1.0,
+        "AML.T0057": 1.0
+      },
+      "top_gaps": [
+        {
+          "threat_id": "TH-03",
+          "title": "Poisoned upstream checkpoint, pickle RCE or Jinja2 template SSTI",
+          "status": "partial",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-K8S-HARDEN"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-10",
+          "title": "Container breakout via NVIDIA driver / GPU device plugin CVE",
+          "status": "partial",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-K8S-HARDEN"
+          ],
+          "coverage_ratio": 0.5
+        }
+      ]
+    },
+    "deskside_box": {
+      "applicable_threats": 12,
+      "covered_threats": 3,
+      "partial_threats": 5,
+      "unmitigated_threats": 4,
+      "mean_coverage_ratio": 0.4306,
+      "stride_coverage": {
+        "Spoofing": 1.0,
+        "Tampering": 0.4,
+        "Repudiation": 0.4167,
+        "Information Disclosure": 0.4524,
+        "Denial of Service": 0.0,
+        "Elevation of Privilege": 0.625
+      },
+      "owasp_coverage": {
+        "LLM01:2025": 1.0,
+        "LLM02:2025": 0.3333,
+        "LLM03:2025": 0.25,
+        "LLM04:2025": 0.0,
+        "LLM05:2025": 1.0,
+        "LLM06:2025": 1.0,
+        "LLM07:2025": 1.0,
+        "LLM08:2025": 1.0,
+        "LLM09:2025": 0.0,
+        "LLM10:2025": 0.1667
+      },
+      "atlas_coverage": {
+        "AML.T0010": 0.3333,
+        "AML.T0018": 0.0,
+        "AML.T0020": 0.0,
+        "AML.T0024": 0.4167,
+        "AML.T0025": 0.2778,
+        "AML.T0029": 0.0,
+        "AML.T0034": 0.0,
+        "AML.T0040": 0.3333,
+        "AML.T0044": 0.2778,
+        "AML.T0051": 1.0,
+        "AML.T0054": 1.0,
+        "AML.T0056": 1.0,
+        "AML.T0057": 0.5
+      },
+      "top_gaps": [
+        {
+          "threat_id": "TH-03",
+          "title": "Poisoned upstream checkpoint, pickle RCE or Jinja2 template SSTI",
+          "status": "unmitigated",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-WEIGHT-SIGN",
+            "CTRL-K8S-HARDEN"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-06",
+          "title": "Poisoned fine-tuning dataset or malicious LoRA adapter injection",
+          "status": "unmitigated",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-WEIGHT-SIGN",
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-12",
+          "title": "Sponge prompts, reasoning-loop DoS and KV-cache HBM exhaustion",
+          "status": "unmitigated",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-RATE-BUDGET",
+            "CTRL-KV-ISO"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-16",
+          "title": "Physical theft or unpatched OS compromise of office desk-side GPU host",
+          "status": "unmitigated",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-AIRGAP-PHYS",
+            "CTRL-KMS-HSM",
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-10",
+          "title": "Container breakout via NVIDIA driver / GPU device plugin CVE",
+          "status": "partial",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-K8S-HARDEN"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-13",
+          "title": "Malicious insider bulk exfiltration of golden sets, adapters or transcripts",
+          "status": "partial",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-KMS-HSM",
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.3333
+        },
+        {
+          "threat_id": "TH-04",
+          "title": "Cross-tenant KV/prefix-cache timing side-channel or slot bleed",
+          "status": "partial",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-KV-ISO"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-14",
+          "title": "Unauthorized silent egress or telemetry from inference tools / UI",
+          "status": "partial",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-15",
+          "title": "Model extraction and distillation via unthrottled inference API",
+          "status": "partial",
+          "base_severity": 3,
+          "missing_controls": [
+            "CTRL-RATE-BUDGET",
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.3333
+        }
+      ]
+    },
+    "laptop_t1": {
+      "applicable_threats": 5,
+      "covered_threats": 0,
+      "partial_threats": 3,
+      "unmitigated_threats": 2,
+      "mean_coverage_ratio": 0.3,
+      "stride_coverage": {
+        "Spoofing": 1.0,
+        "Tampering": 0.25,
+        "Repudiation": 0.5,
+        "Information Disclosure": 0.25,
+        "Denial of Service": 0.0,
+        "Elevation of Privilege": 0.5
+      },
+      "owasp_coverage": {
+        "LLM01:2025": 1.0,
+        "LLM02:2025": 0.1667,
+        "LLM03:2025": 0.375,
+        "LLM04:2025": 0.5,
+        "LLM05:2025": 1.0,
+        "LLM06:2025": 1.0,
+        "LLM07:2025": 1.0,
+        "LLM08:2025": 1.0,
+        "LLM09:2025": 1.0,
+        "LLM10:2025": 1.0
+      },
+      "atlas_coverage": {
+        "AML.T0010": 0.5,
+        "AML.T0018": 0.5,
+        "AML.T0020": 1.0,
+        "AML.T0024": 0.0,
+        "AML.T0025": 0.25,
+        "AML.T0029": 1.0,
+        "AML.T0034": 1.0,
+        "AML.T0040": 1.0,
+        "AML.T0044": 0.25,
+        "AML.T0051": 1.0,
+        "AML.T0054": 1.0,
+        "AML.T0056": 1.0,
+        "AML.T0057": 0.0
+      },
+      "top_gaps": [
+        {
+          "threat_id": "TH-04",
+          "title": "Cross-tenant KV/prefix-cache timing side-channel or slot bleed",
+          "status": "unmitigated",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-KV-ISO",
+            "CTRL-GW-AUTH"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-16",
+          "title": "Physical theft or unpatched OS compromise of office desk-side GPU host",
+          "status": "unmitigated",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-AIRGAP-PHYS",
+            "CTRL-KMS-HSM",
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.0
+        },
+        {
+          "threat_id": "TH-03",
+          "title": "Poisoned upstream checkpoint, pickle RCE or Jinja2 template SSTI",
+          "status": "partial",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-K8S-HARDEN"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-10",
+          "title": "Container breakout via NVIDIA driver / GPU device plugin CVE",
+          "status": "partial",
+          "base_severity": 5,
+          "missing_controls": [
+            "CTRL-K8S-HARDEN"
+          ],
+          "coverage_ratio": 0.5
+        },
+        {
+          "threat_id": "TH-14",
+          "title": "Unauthorized silent egress or telemetry from inference tools / UI",
+          "status": "partial",
+          "base_severity": 4,
+          "missing_controls": [
+            "CTRL-AUDIT-WORM"
+          ],
+          "coverage_ratio": 0.5
+        }
+      ]
+    }
+  },
+  "architecture_profiles": {
+    "managed_api": {
+      "mode": "managed_api",
+      "active_control_ids": [
+        "CTRL-GW-AUTH",
+        "CTRL-DPA-ZDR",
+        "CTRL-RAG-ACL",
+        "CTRL-OUT-VAL",
+        "CTRL-RATE-BUDGET"
+      ],
+      "total_inherent_ale_usd": 2084306.92,
+      "total_residual_ale_usd": 796510.07,
+      "risk_reduction_usd": 1287796.85,
+      "annual_control_opex_usd": 79000.0,
+      "rosi": 15.3012,
+      "min_attack_cost_usd": 0.0,
+      "mean_residual_prob": 0.12265,
+      "goals": [
+        {
+          "goal_id": "G1",
+          "title": "Client prompt & document exfiltration",
+          "sle_usd": 2200000.0,
+          "inherent_prob": 0.38425,
+          "residual_prob": 0.14679,
+          "naive_independent_prob": 0.13137,
+          "beta_illusion_gap": 0.01542,
+          "inherent_cost_usd": 8000.0,
+          "residual_cost_usd": 23000.0,
+          "inherent_ale_usd": 845346.92,
+          "residual_ale_usd": 322942.07,
+          "cheapest_path": [
+            "G1-KEY"
+          ],
+          "min_cut_count": 3
+        },
+        {
+          "goal_id": "G2",
+          "title": "Supply-chain weight & runtime compromise",
+          "sle_usd": 1600000.0,
+          "inherent_prob": 0.1352,
+          "residual_prob": 0.08256,
+          "naive_independent_prob": 0.08256,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 25000.0,
+          "residual_cost_usd": 25000.0,
+          "inherent_ale_usd": 216320.0,
+          "residual_ale_usd": 132096.0,
+          "cheapest_path": [
+            "G2-API-SDK"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G3",
+          "title": "Multi-tenant / cross-client isolation breach",
+          "sle_usd": 1800000.0,
+          "inherent_prob": 0.2512,
+          "residual_prob": 0.04156,
+          "naive_independent_prob": 0.04156,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 7000.0,
+          "residual_cost_usd": 44000.0,
+          "inherent_ale_usd": 452160.0,
+          "residual_ale_usd": 74808.0,
+          "cheapest_path": [
+            "G3-API-RAG"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G4",
+          "title": "Proprietary asset theft (LoRAs, golden sets, keys)",
+          "sle_usd": 1200000.0,
+          "inherent_prob": 0.264,
+          "residual_prob": 0.10208,
+          "naive_independent_prob": 0.10208,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 2000.0,
+          "residual_cost_usd": 9000.0,
+          "inherent_ale_usd": 316800.0,
+          "residual_ale_usd": 122496.0,
+          "cheapest_path": [
+            "G4-API-BUCKET"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G5",
+          "title": "Inference availability & cost-exhaustion DoS",
+          "sle_usd": 600000.0,
+          "inherent_prob": 0.4228,
+          "residual_prob": 0.24028,
+          "naive_independent_prob": 0.24028,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 0.0,
+          "residual_cost_usd": 0.0,
+          "inherent_ale_usd": 253680.0,
+          "residual_ale_usd": 144168.0,
+          "cheapest_path": [
+            "G5-API-OUTAGE"
+          ],
+          "min_cut_count": 2
+        }
+      ]
+    },
+    "cloud_k8s_baseline": {
+      "mode": "cloud_k8s_baseline",
+      "active_control_ids": [
+        "CTRL-GW-AUTH",
+        "CTRL-OUT-VAL",
+        "CTRL-RATE-BUDGET"
+      ],
+      "total_inherent_ale_usd": 2636132.87,
+      "total_residual_ale_usd": 1617180.05,
+      "risk_reduction_usd": 1018952.83,
+      "annual_control_opex_usd": 52000.0,
+      "rosi": 18.5952,
+      "min_attack_cost_usd": 4000.0,
+      "mean_residual_prob": 0.22787,
+      "goals": [
+        {
+          "goal_id": "G1",
+          "title": "Client prompt & document exfiltration",
+          "sle_usd": 2200000.0,
+          "inherent_prob": 0.26949,
+          "residual_prob": 0.1948,
+          "naive_independent_prob": 0.1833,
+          "beta_illusion_gap": 0.01149,
+          "inherent_cost_usd": 4000.0,
+          "residual_cost_usd": 4000.0,
+          "inherent_ale_usd": 592873.6,
+          "residual_ale_usd": 428549.44,
+          "cheapest_path": [
+            "G1-INSIDER"
+          ],
+          "min_cut_count": 3
+        },
+        {
+          "goal_id": "G2",
+          "title": "Supply-chain weight & runtime compromise",
+          "sle_usd": 1600000.0,
+          "inherent_prob": 0.27004,
+          "residual_prob": 0.27004,
+          "naive_independent_prob": 0.2538,
+          "beta_illusion_gap": 0.01624,
+          "inherent_cost_usd": 18000.0,
+          "residual_cost_usd": 18000.0,
+          "inherent_ale_usd": 432057.6,
+          "residual_ale_usd": 432057.6,
+          "cheapest_path": [
+            "G2-CONTAINER-WHEEL"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G3",
+          "title": "Multi-tenant / cross-client isolation breach",
+          "sle_usd": 1800000.0,
+          "inherent_prob": 0.49487,
+          "residual_prob": 0.16166,
+          "naive_independent_prob": 0.15396,
+          "beta_illusion_gap": 0.0077,
+          "inherent_cost_usd": 4000.0,
+          "residual_cost_usd": 21500.0,
+          "inherent_ale_usd": 890757.43,
+          "residual_ale_usd": 290989.18,
+          "cheapest_path": [
+            "G3-K8S-RAG"
+          ],
+          "min_cut_count": 3
+        },
+        {
+          "goal_id": "G4",
+          "title": "Proprietary asset theft (LoRAs, golden sets, keys)",
+          "sle_usd": 1200000.0,
+          "inherent_prob": 0.37097,
+          "residual_prob": 0.26314,
+          "naive_independent_prob": 0.23754,
+          "beta_illusion_gap": 0.0256,
+          "inherent_cost_usd": 11000.0,
+          "residual_cost_usd": 27000.0,
+          "inherent_ale_usd": 445164.24,
+          "residual_ale_usd": 315763.82,
+          "cheapest_path": [
+            "G4-RBAC-ESC",
+            "G4-DECRYPT-LORA"
+          ],
+          "min_cut_count": 3
+        },
+        {
+          "goal_id": "G5",
+          "title": "Inference availability & cost-exhaustion DoS",
+          "sle_usd": 600000.0,
+          "inherent_prob": 0.4588,
+          "residual_prob": 0.2497,
+          "naive_independent_prob": 0.2497,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 1800.0,
+          "residual_cost_usd": 12000.0,
+          "inherent_ale_usd": 275280.0,
+          "residual_ale_usd": 149820.0,
+          "cheapest_path": [
+            "G5-K8S-CTRL-DOS"
+          ],
+          "min_cut_count": 2
+        }
+      ]
+    },
+    "cloud_k8s_hardened": {
+      "mode": "cloud_k8s_hardened",
+      "active_control_ids": [
+        "CTRL-GW-AUTH",
+        "CTRL-RAG-ACL",
+        "CTRL-KV-ISO",
+        "CTRL-WEIGHT-SIGN",
+        "CTRL-K8S-HARDEN",
+        "CTRL-EGRESS-DENY",
+        "CTRL-KMS-HSM",
+        "CTRL-OUT-VAL",
+        "CTRL-RATE-BUDGET",
+        "CTRL-AUDIT-WORM",
+        "CTRL-CC-TEE"
+      ],
+      "total_inherent_ale_usd": 2636132.87,
+      "total_residual_ale_usd": 224405.84,
+      "risk_reduction_usd": 2411727.03,
+      "annual_control_opex_usd": 245000.0,
+      "rosi": 8.8438,
+      "min_attack_cost_usd": 37000.0,
+      "mean_residual_prob": 0.03454,
+      "goals": [
+        {
+          "goal_id": "G1",
+          "title": "Client prompt & document exfiltration",
+          "sle_usd": 2200000.0,
+          "inherent_prob": 0.26949,
+          "residual_prob": 0.02303,
+          "naive_independent_prob": 0.01921,
+          "beta_illusion_gap": 0.00382,
+          "inherent_cost_usd": 4000.0,
+          "residual_cost_usd": 74000.0,
+          "inherent_ale_usd": 592873.6,
+          "residual_ale_usd": 50660.48,
+          "cheapest_path": [
+            "G1-INSIDER"
+          ],
+          "min_cut_count": 3
+        },
+        {
+          "goal_id": "G2",
+          "title": "Supply-chain weight & runtime compromise",
+          "sle_usd": 1600000.0,
+          "inherent_prob": 0.27004,
+          "residual_prob": 0.00883,
+          "naive_independent_prob": 0.0059,
+          "beta_illusion_gap": 0.00293,
+          "inherent_cost_usd": 18000.0,
+          "residual_cost_usd": 103000.0,
+          "inherent_ale_usd": 432057.6,
+          "residual_ale_usd": 14134.37,
+          "cheapest_path": [
+            "G2-CONTAINER-WHEEL"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G3",
+          "title": "Multi-tenant / cross-client isolation breach",
+          "sle_usd": 1800000.0,
+          "inherent_prob": 0.49487,
+          "residual_prob": 0.04553,
+          "naive_independent_prob": 0.04224,
+          "beta_illusion_gap": 0.00329,
+          "inherent_cost_usd": 4000.0,
+          "residual_cost_usd": 37000.0,
+          "inherent_ale_usd": 890757.43,
+          "residual_ale_usd": 81957.81,
+          "cheapest_path": [
+            "G3-K8S-APPSTATE"
+          ],
+          "min_cut_count": 3
+        },
+        {
+          "goal_id": "G4",
+          "title": "Proprietary asset theft (LoRAs, golden sets, keys)",
+          "sle_usd": 1200000.0,
+          "inherent_prob": 0.37097,
+          "residual_prob": 0.03409,
+          "naive_independent_prob": 0.025,
+          "beta_illusion_gap": 0.00909,
+          "inherent_cost_usd": 11000.0,
+          "residual_cost_usd": 51000.0,
+          "inherent_ale_usd": 445164.24,
+          "residual_ale_usd": 40912.19,
+          "cheapest_path": [
+            "G4-DISTILL"
+          ],
+          "min_cut_count": 3
+        },
+        {
+          "goal_id": "G5",
+          "title": "Inference availability & cost-exhaustion DoS",
+          "sle_usd": 600000.0,
+          "inherent_prob": 0.4588,
+          "residual_prob": 0.06124,
+          "naive_independent_prob": 0.06124,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 1800.0,
+          "residual_cost_usd": 57000.0,
+          "inherent_ale_usd": 275280.0,
+          "residual_ale_usd": 36741.0,
+          "cheapest_path": [
+            "G5-K8S-CTRL-DOS"
+          ],
+          "min_cut_count": 2
+        }
+      ]
+    },
+    "airgapped_onprem": {
+      "mode": "airgapped_onprem",
+      "active_control_ids": [
+        "CTRL-GW-AUTH",
+        "CTRL-RAG-ACL",
+        "CTRL-KV-ISO",
+        "CTRL-WEIGHT-SIGN",
+        "CTRL-EGRESS-DENY",
+        "CTRL-KMS-HSM",
+        "CTRL-OUT-VAL",
+        "CTRL-RATE-BUDGET",
+        "CTRL-AUDIT-WORM",
+        "CTRL-AIRGAP-PHYS"
+      ],
+      "total_inherent_ale_usd": 1618384.4,
+      "total_residual_ale_usd": 159549.61,
+      "risk_reduction_usd": 1458834.79,
+      "annual_control_opex_usd": 203000.0,
+      "rosi": 6.1864,
+      "min_attack_cost_usd": 35000.0,
+      "mean_residual_prob": 0.01661,
+      "goals": [
+        {
+          "goal_id": "G1",
+          "title": "Client prompt & document exfiltration",
+          "sle_usd": 3500000.0,
+          "inherent_prob": 0.0953,
+          "residual_prob": 0.00396,
+          "naive_independent_prob": 0.00167,
+          "beta_illusion_gap": 0.00229,
+          "inherent_cost_usd": 25000.0,
+          "residual_cost_usd": 175000.0,
+          "inherent_ale_usd": 333536.0,
+          "residual_ale_usd": 13862.83,
+          "cheapest_path": [
+            "G1-AG-TELEMETRY"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G2",
+          "title": "Supply-chain weight & runtime compromise",
+          "sle_usd": 2000000.0,
+          "inherent_prob": 0.1973,
+          "residual_prob": 0.00923,
+          "naive_independent_prob": 0.00521,
+          "beta_illusion_gap": 0.00401,
+          "inherent_cost_usd": 18000.0,
+          "residual_cost_usd": 103000.0,
+          "inherent_ale_usd": 394598.4,
+          "residual_ale_usd": 18456.13,
+          "cheapest_path": [
+            "G2-CONTAINER-WHEEL"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G3",
+          "title": "Multi-tenant / cross-client isolation breach",
+          "sle_usd": 2400000.0,
+          "inherent_prob": 0.2608,
+          "residual_prob": 0.04274,
+          "naive_independent_prob": 0.04274,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 2000.0,
+          "residual_cost_usd": 35000.0,
+          "inherent_ale_usd": 625920.0,
+          "residual_ale_usd": 102574.08,
+          "cheapest_path": [
+            "G3-AG-APPSTATE"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G4",
+          "title": "Proprietary asset theft (LoRAs, golden sets, keys)",
+          "sle_usd": 1000000.0,
+          "inherent_prob": 0.04545,
+          "residual_prob": 0.00227,
+          "naive_independent_prob": 0.00035,
+          "beta_illusion_gap": 0.00192,
+          "inherent_cost_usd": 30000.0,
+          "residual_cost_usd": 195000.0,
+          "inherent_ale_usd": 45450.0,
+          "residual_ale_usd": 2269.97,
+          "cheapest_path": [
+            "G4-AG-READ",
+            "G4-AG-SMUGGLE"
+          ],
+          "min_cut_count": 1
+        },
+        {
+          "goal_id": "G5",
+          "title": "Inference availability & cost-exhaustion DoS",
+          "sle_usd": 900000.0,
+          "inherent_prob": 0.2432,
+          "residual_prob": 0.02487,
+          "naive_independent_prob": 0.02487,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 4000.0,
+          "residual_cost_usd": 64000.0,
+          "inherent_ale_usd": 218880.0,
+          "residual_ale_usd": 22386.6,
+          "cheapest_path": [
+            "G5-AG-SAT"
+          ],
+          "min_cut_count": 2
+        }
+      ]
+    },
+    "deskside_box": {
+      "mode": "deskside_box",
+      "active_control_ids": [
+        "CTRL-GW-AUTH",
+        "CTRL-EGRESS-DENY",
+        "CTRL-OUT-VAL"
+      ],
+      "total_inherent_ale_usd": 363962.42,
+      "total_residual_ale_usd": 225683.36,
+      "risk_reduction_usd": 138279.05,
+      "annual_control_opex_usd": 54000.0,
+      "rosi": 1.5607,
+      "min_attack_cost_usd": 500.0,
+      "mean_residual_prob": 0.24734,
+      "goals": [
+        {
+          "goal_id": "G1",
+          "title": "Client prompt & document exfiltration",
+          "sle_usd": 280000.0,
+          "inherent_prob": 0.3136,
+          "residual_prob": 0.19744,
+          "naive_independent_prob": 0.19744,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 3000.0,
+          "residual_cost_usd": 3000.0,
+          "inherent_ale_usd": 87808.0,
+          "residual_ale_usd": 55283.2,
+          "cheapest_path": [
+            "G1-DS-PHYS"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G2",
+          "title": "Supply-chain weight & runtime compromise",
+          "sle_usd": 220000.0,
+          "inherent_prob": 0.33179,
+          "residual_prob": 0.16298,
+          "naive_independent_prob": 0.14225,
+          "beta_illusion_gap": 0.02073,
+          "inherent_cost_usd": 18000.0,
+          "residual_cost_usd": 18000.0,
+          "inherent_ale_usd": 72994.42,
+          "residual_ale_usd": 35856.16,
+          "cheapest_path": [
+            "G2-UPSTREAM-TAMPER",
+            "G2-LOAD-EXEC"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G3",
+          "title": "Multi-tenant / cross-client isolation breach",
+          "sle_usd": 160000.0,
+          "inherent_prob": 0.303,
+          "residual_prob": 0.2112,
+          "naive_independent_prob": 0.2112,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 3500.0,
+          "residual_cost_usd": 4000.0,
+          "inherent_ale_usd": 48480.0,
+          "residual_ale_usd": 33792.0,
+          "cheapest_path": [
+            "G3-DS-RAG"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G4",
+          "title": "Proprietary asset theft (LoRAs, golden sets, keys)",
+          "sle_usd": 250000.0,
+          "inherent_prob": 0.3768,
+          "residual_prob": 0.16109,
+          "naive_independent_prob": 0.16109,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 4500.0,
+          "residual_cost_usd": 19500.0,
+          "inherent_ale_usd": 94200.0,
+          "residual_ale_usd": 40272.0,
+          "cheapest_path": [
+            "G4-DS-DISK"
+          ],
+          "min_cut_count": 2
+        },
+        {
+          "goal_id": "G5",
+          "title": "Inference availability & cost-exhaustion DoS",
+          "sle_usd": 120000.0,
+          "inherent_prob": 0.504,
+          "residual_prob": 0.504,
+          "naive_independent_prob": 0.504,
+          "beta_illusion_gap": 0.0,
+          "inherent_cost_usd": 500.0,
+          "residual_cost_usd": 500.0,
+          "inherent_ale_usd": 60480.0,
+          "residual_ale_usd": 60480.0,
+          "cheapest_path": [
+            "G5-DS-OOM"
+          ],
+          "min_cut_count": 2
+        }
+      ]
+    }
+  },
+  "saffron_hardening_delta": {
+    "baseline_residual_ale_usd": 1617180.05,
+    "hardened_residual_ale_usd": 224405.84,
+    "incremental_risk_reduction_usd": 1392774.21,
+    "incremental_opex_usd": 193000.0,
+    "incremental_rosi": 6.2164,
+    "incremental_opex_inr": 17370000.0,
+    "payback_months": 1.66
+  },
+  "saffron_cc_tee_marginal": {
+    "without_cc_residual_ale_usd": 343931.09,
+    "with_cc_residual_ale_usd": 224405.84,
+    "ale_saved_usd": 119525.25,
+    "annual_opex_usd": 48000.0,
+    "marginal_rosi": 1.4901
+  },
+  "beta_sensitivity_saffron_hardened": [
+    {
+      "beta": 0.0,
+      "total_residual_ale_usd": 194497.27,
+      "mean_residual_prob": 0.03072,
+      "G1_prob": 0.01921,
+      "G1_ale_usd": 42266.51,
+      "G2_prob": 0.0059,
+      "G2_ale_usd": 9445.63,
+      "G3_prob": 0.04224,
+      "G3_ale_usd": 76039.27,
+      "G4_prob": 0.025,
+      "G4_ale_usd": 30004.87,
+      "G5_prob": 0.06124,
+      "G5_ale_usd": 36741.0
+    },
+    {
+      "beta": 0.05,
+      "total_residual_ale_usd": 201424.78,
+      "mean_residual_prob": 0.03159,
+      "G1_prob": 0.02017,
+      "G1_ale_usd": 44365.0,
+      "G2_prob": 0.00672,
+      "G2_ale_usd": 10748.05,
+      "G3_prob": 0.04299,
+      "G3_ale_usd": 77384.39,
+      "G4_prob": 0.02682,
+      "G4_ale_usd": 32186.33,
+      "G5_prob": 0.06124,
+      "G5_ale_usd": 36741.0
+    },
+    {
+      "beta": 0.1,
+      "total_residual_ale_usd": 208352.29,
+      "mean_residual_prob": 0.03245,
+      "G1_prob": 0.02112,
+      "G1_ale_usd": 46463.49,
+      "G2_prob": 0.00753,
+      "G2_ale_usd": 12050.48,
+      "G3_prob": 0.04374,
+      "G3_ale_usd": 78729.51,
+      "G4_prob": 0.02864,
+      "G4_ale_usd": 34367.8,
+      "G5_prob": 0.06124,
+      "G5_ale_usd": 36741.0
+    },
+    {
+      "beta": 0.2,
+      "total_residual_ale_usd": 222207.3,
+      "mean_residual_prob": 0.03419,
+      "G1_prob": 0.02303,
+      "G1_ale_usd": 50660.48,
+      "G2_prob": 0.00916,
+      "G2_ale_usd": 14655.34,
+      "G3_prob": 0.04523,
+      "G3_ale_usd": 81419.76,
+      "G4_prob": 0.03228,
+      "G4_ale_usd": 38730.72,
+      "G5_prob": 0.06124,
+      "G5_ale_usd": 36741.0
+    },
+    {
+      "beta": 0.3,
+      "total_residual_ale_usd": 236062.32,
+      "mean_residual_prob": 0.03592,
+      "G1_prob": 0.02494,
+      "G1_ale_usd": 54857.46,
+      "G2_prob": 0.01079,
+      "G2_ale_usd": 17260.2,
+      "G3_prob": 0.04673,
+      "G3_ale_usd": 84110.01,
+      "G4_prob": 0.03591,
+      "G4_ale_usd": 43093.65,
+      "G5_prob": 0.06124,
+      "G5_ale_usd": 36741.0
+    },
+    {
+      "beta": 0.4,
+      "total_residual_ale_usd": 249917.33,
+      "mean_residual_prob": 0.03765,
+      "G1_prob": 0.02684,
+      "G1_ale_usd": 59054.44,
+      "G2_prob": 0.01242,
+      "G2_ale_usd": 19865.06,
+      "G3_prob": 0.04822,
+      "G3_ale_usd": 86800.26,
+      "G4_prob": 0.03955,
+      "G4_ale_usd": 47456.58,
+      "G5_prob": 0.06124,
+      "G5_ale_usd": 36741.0
+    },
+    {
+      "beta": 0.5,
+      "total_residual_ale_usd": 263772.35,
+      "mean_residual_prob": 0.03939,
+      "G1_prob": 0.02875,
+      "G1_ale_usd": 63251.43,
+      "G2_prob": 0.01404,
+      "G2_ale_usd": 22469.91,
+      "G3_prob": 0.04972,
+      "G3_ale_usd": 89490.5,
+      "G4_prob": 0.04318,
+      "G4_ale_usd": 51819.51,
+      "G5_prob": 0.06124,
+      "G5_ale_usd": 36741.0
+    }
+  ]
+}

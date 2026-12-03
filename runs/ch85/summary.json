@@ -1,0 +1,576 @@
+{
+  "lab": "Lab N \u2014 Unit 85 (Developer Experience on the Platform)",
+  "tier": "T0 CPU",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "as_of_date": "2027-03-15",
+  "synthetic_disclaimer": "All Saffron Ledger, Nilgiri Labs, and Aldermoor Health Data figures are synthetic case simulations.",
+  "section_a_catalogue_validation": {
+    "saffron_passed": true,
+    "saffron_total_entries": 6,
+    "saffron_active": 5,
+    "saffron_deprecated": 1,
+    "saffron_errors": 0,
+    "saffron_warnings": 0,
+    "broken_catalogue_passed": false,
+    "broken_catalogue_errors": 7,
+    "broken_error_codes": [
+      "CLIENT_FACING_NON_OSI",
+      "INSUFFICIENT_NOTICE_WINDOW",
+      "INVALID_REPLACEMENT_ALIAS",
+      "UNPINNED_DIGEST",
+      "UNVERSIONED_ALIAS"
+    ],
+    "aldermoor_osi_strict_passed": true,
+    "nilgiri_minimal_passed": true
+  },
+  "section_b_playground_feedback": {
+    "drafter_6k_cold": {
+      "logical_alias": "saffron/drafter:v2",
+      "system_tokens": 6000,
+      "user_tokens": 120,
+      "expected_output_tokens": 350,
+      "uncached_input_tokens": 6120,
+      "cached_input_tokens": 0,
+      "total_tokens_reserved": 6470,
+      "context_window_tokens": 32768,
+      "context_occupancy_pct": 19.74,
+      "context_overflow": false,
+      "output_limit_overflow": false,
+      "cost_per_request_usd": 0.001014,
+      "cost_per_request_inr": 0.0913,
+      "cost_per_10k_calls_usd": 10.14,
+      "estimated_ttft_ms": 522.7,
+      "estimated_decode_ms": 3325.0,
+      "estimated_total_latency_ms": 3847.7,
+      "meets_ttft_p95_slo": false,
+      "suggested_cheaper_alias": null,
+      "potential_savings_pct": 0.0,
+      "advisories": [
+        "Large system prompt (>=2,000 tokens) has 0% prefix caching; remove dynamic timestamps from prompt start.",
+        "Estimated TTFT (523 ms) breaches p95 SLO (520 ms)."
+      ]
+    },
+    "drafter_6k_warm_85pct_cache": {
+      "logical_alias": "saffron/drafter:v2",
+      "system_tokens": 6000,
+      "user_tokens": 120,
+      "expected_output_tokens": 350,
+      "uncached_input_tokens": 1020,
+      "cached_input_tokens": 5100,
+      "total_tokens_reserved": 6470,
+      "context_window_tokens": 32768,
+      "context_occupancy_pct": 19.74,
+      "context_overflow": false,
+      "output_limit_overflow": false,
+      "cost_per_request_usd": 0.000402,
+      "cost_per_request_inr": 0.0362,
+      "cost_per_10k_calls_usd": 4.02,
+      "estimated_ttft_ms": 110.9,
+      "estimated_decode_ms": 3325.0,
+      "estimated_total_latency_ms": 3435.9,
+      "meets_ttft_p95_slo": true,
+      "suggested_cheaper_alias": null,
+      "potential_savings_pct": 0.0,
+      "advisories": []
+    },
+    "triage_month_end_2_2x_spike": {
+      "logical_alias": "saffron/triage:v2",
+      "system_tokens": 1100,
+      "user_tokens": 450,
+      "expected_output_tokens": 680,
+      "uncached_input_tokens": 890,
+      "cached_input_tokens": 660,
+      "total_tokens_reserved": 2230,
+      "context_window_tokens": 32768,
+      "context_occupancy_pct": 6.81,
+      "context_overflow": false,
+      "output_limit_overflow": false,
+      "cost_per_request_usd": 0.000732,
+      "cost_per_request_inr": 0.0659,
+      "cost_per_10k_calls_usd": 7.32,
+      "estimated_ttft_ms": 302.2,
+      "estimated_decode_ms": 11233.6,
+      "estimated_total_latency_ms": 11535.8,
+      "meets_ttft_p95_slo": true,
+      "suggested_cheaper_alias": "saffron/drafter:v2",
+      "potential_savings_pct": 39.39,
+      "advisories": []
+    },
+    "contracts_eu_38k_prompt": {
+      "logical_alias": "saffron/contracts-eu:v1",
+      "system_tokens": 2000,
+      "user_tokens": 36000,
+      "expected_output_tokens": 6500,
+      "uncached_input_tokens": 37400,
+      "cached_input_tokens": 600,
+      "total_tokens_reserved": 44500,
+      "context_window_tokens": 131072,
+      "context_occupancy_pct": 33.95,
+      "context_overflow": false,
+      "output_limit_overflow": false,
+      "cost_per_request_usd": 0.6996,
+      "cost_per_request_inr": 62.964,
+      "cost_per_10k_calls_usd": 6996.0,
+      "estimated_ttft_ms": 13638.2,
+      "estimated_decode_ms": 156000.0,
+      "estimated_total_latency_ms": 169638.2,
+      "meets_ttft_p95_slo": false,
+      "suggested_cheaper_alias": null,
+      "potential_savings_pct": 0.0,
+      "advisories": [
+        "Estimated TTFT (13638 ms) breaches p95 SLO (2400 ms)."
+      ]
+    }
+  },
+  "section_c_sdk_parity": {
+    "python_triage_clean": {
+      "app_name": "tax-notice-triage",
+      "language": "python",
+      "portability_score": 100.0,
+      "is_drop_in_compatible": true,
+      "blocking_errors": [],
+      "warnings": [],
+      "dialect_gaps": [],
+      "env_only_diff": {
+        "OPENAI_BASE_URL": [
+          "http://127.0.0.1:9931/v1",
+          "https://ai.internal.saffronledger.example/v1"
+        ],
+        "OPENAI_MODEL": [
+          "saffron/triage:v2-local",
+          "saffron/triage:v2"
+        ],
+        "OPENAI_API_KEY": [
+          "local-dev-placeholder",
+          "<vault:saffron-virtual-key>"
+        ]
+      }
+    },
+    "typescript_drafter_clean": {
+      "app_name": "client-email-drafter",
+      "language": "typescript",
+      "portability_score": 100.0,
+      "is_drop_in_compatible": true,
+      "blocking_errors": [],
+      "warnings": [],
+      "dialect_gaps": [],
+      "env_only_diff": {
+        "OPENAI_BASE_URL": [
+          "http://127.0.0.1:11434/v1",
+          "https://ai.internal.saffronledger.example/v1"
+        ],
+        "OPENAI_MODEL": [
+          "saffron/drafter:v2",
+          "saffron/drafter:v2"
+        ],
+        "OPENAI_API_KEY": [
+          "local-dev-placeholder",
+          "<vault:saffron-virtual-key>"
+        ]
+      }
+    },
+    "go_legacy_broken": {
+      "app_name": "legacy-billing-worker",
+      "language": "go",
+      "portability_score": 0.0,
+      "is_drop_in_compatible": false,
+      "blocking_errors": [
+        "API key env var mismatch: local uses 'LOCAL_API_KEY' vs prod 'OPENAI_API_KEY'.",
+        "local base_url 'http://127.0.0.1:11434' omits '/v1'; Go/TS/Python OpenAI SDKs will hit 404 on /chat/completions.",
+        "local source snippet contains a hardcoded 'sk-...' secret literal.",
+        "local passes engine-specific parameters ['repeat_penalty', 'num_ctx'] outside standard OpenAI schema.",
+        "prod base_url points directly to public vendor host 'api.openai.com', bypassing platform gateway.",
+        "Production model alias 'gpt-4o-mini' is not registered in the internal model catalogue."
+      ],
+      "warnings": [
+        "Production timeout (8.0s) is dangerously tight for streaming/reasoning models.",
+        "max_retries=8 risks retry storms during GPU pool saturation; cap at 2-3."
+      ],
+      "dialect_gaps": [
+        "Local runtime 'local_ollama' lacks native reasoning_effort parameter; use local llama-server or gateway shim for full parity."
+      ],
+      "env_only_diff": {
+        "OPENAI_BASE_URL": [
+          "http://127.0.0.1:11434",
+          "https://api.openai.com/v1"
+        ],
+        "OPENAI_MODEL": [
+          "saffron/triage:v1",
+          "gpt-4o-mini"
+        ],
+        "LOCAL_API_KEY": [
+          "local-dev-placeholder",
+          "<vault:saffron-virtual-key>"
+        ]
+      }
+    },
+    "env_profiles_generated": [
+      ".env.local",
+      ".env.platform"
+    ]
+  },
+  "section_d_self_service_keys": {
+    "dev_sandbox_key": {
+      "key_id": "vk-dev-tax-automation-0eba749e",
+      "key_prefix": "sk-sl-dev-0eba749e",
+      "owner_team": "tax-automation",
+      "app_name": "triage-sandbox",
+      "environment": "dev",
+      "allowed_aliases": [
+        "saffron/triage:v2",
+        "saffron/drafter:v2"
+      ],
+      "allowed_egress_zones": [
+        "internal_pune"
+      ],
+      "monthly_budget_usd": 120.0,
+      "rpm_limit": 60,
+      "tpm_limit": 120000,
+      "issued_date": "2027-03-15",
+      "expires_date": "2027-03-29",
+      "auto_approved": true,
+      "approval_reason": "Auto-approved within self-service environment budget and clearance guardrails."
+    },
+    "eu_prod_key": {
+      "key_id": "vk-prod-legal-compliance-becdcad1",
+      "key_prefix": "sk-sl-pro-becdcad1",
+      "owner_team": "legal-compliance",
+      "app_name": "eu-contract-reviewer",
+      "environment": "prod",
+      "allowed_aliases": [
+        "saffron/contracts-eu:v1"
+      ],
+      "allowed_egress_zones": [
+        "eu_sovereign"
+      ],
+      "monthly_budget_usd": 4500.0,
+      "rpm_limit": 30,
+      "tpm_limit": 250000,
+      "issued_date": "2027-03-15",
+      "expires_date": "2027-06-13",
+      "auto_approved": false,
+      "approval_reason": "Queued for FinOps/DPO sign-off (exceeds auto-approval budget or restricted residency tier)."
+    }
+  },
+  "section_e_codemod_and_sunset": {
+    "codemod_python": {
+      "language": "python",
+      "old_alias": "saffron/triage:v1",
+      "new_alias": "saffron/triage:v2",
+      "alias_replacements": 1,
+      "param_replacements": 2,
+      "manual_review_lines": [
+        8
+      ],
+      "transformed_source": "def classify_notice(client, text, dynamic_model):\n    resp = client.chat.completions.create(\n        model=\"saffron/triage:v2\",\n        max_completion_tokens=384,\n        messages=[{\"role\": \"user\", \"content\": text}],\n    )\n    fallback = client.chat.completions.create(\n        model=dynamic_model,\n        max_completion_tokens=512,\n        messages=[{\"role\": \"user\", \"content\": text}],\n    )\n    return resp, fallback\n"
+    },
+    "sunset_notice_triage_v1": {
+      "deprecated_alias": "saffron/triage:v1",
+      "replacement_alias": "saffron/triage:v2",
+      "deprecated_date": "2027-01-15",
+      "sunset_date": "2027-04-20",
+      "days_remaining": 36,
+      "severity": "INFO",
+      "http_headers": {
+        "Deprecation": "@1799971200",
+        "Sunset": "Tue, 20 Apr 2027 23:59:59 GMT",
+        "Link": "<https://platform.internal.saffronledger.example/catalogue/migrations/saffron-triage-v1>; rel=\"sunset\"",
+        "X-Platform-Replacement-Model": "saffron/triage:v2"
+      },
+      "affected_apps": [
+        "gst-intake-worker",
+        "tds-notice-router"
+      ],
+      "codemod_cli": "shlh-codemod migrate --from saffron/triage:v1 --to saffron/triage:v2 --verify-golden"
+    }
+  },
+  "section_f_adoption_and_funnels": {
+    "before_self_service": {
+      "period_label": "2027-02 (Before Self-Service DX)",
+      "total_engineers": 45,
+      "mau_users": 41,
+      "value_active_users": 15,
+      "mau_pct": 91.11,
+      "vau_pct": 33.33,
+      "vanity_seat_inflation_ratio": 2.733,
+      "vanity_gap_pct": 63.41,
+      "attempted_tasks": 438,
+      "completed_tasks": 322,
+      "workflow_completion_rate": 0.7352,
+      "mean_retries_per_attempt": 0.779,
+      "raw_cost_per_call_usd": 0.01329,
+      "cost_per_completed_task_usd": 0.03214,
+      "retry_and_abandon_multiplier": 2.419,
+      "overall_acceptance_rate": 0.5932,
+      "latency_tax_pct": 32.59,
+      "baseline_shadow_ai_usd": 14000.0,
+      "current_shadow_ai_usd": 11400.0,
+      "platform_spend_usd": 21800.0,
+      "shadow_displacement_ratio": 0.1857,
+      "governed_spend_share_pct": 65.66
+    },
+    "after_self_service": {
+      "period_label": "2027-05 (After Self-Service DX)",
+      "total_engineers": 45,
+      "mau_users": 42,
+      "value_active_users": 37,
+      "mau_pct": 93.33,
+      "vau_pct": 82.22,
+      "vanity_seat_inflation_ratio": 1.135,
+      "vanity_gap_pct": 11.9,
+      "attempted_tasks": 945,
+      "completed_tasks": 866,
+      "workflow_completion_rate": 0.9164,
+      "mean_retries_per_attempt": 0.196,
+      "raw_cost_per_call_usd": 0.00828,
+      "cost_per_completed_task_usd": 0.01081,
+      "retry_and_abandon_multiplier": 1.305,
+      "overall_acceptance_rate": 0.8626,
+      "latency_tax_pct": 1.98,
+      "baseline_shadow_ai_usd": 14000.0,
+      "current_shadow_ai_usd": 1850.0,
+      "platform_spend_usd": 34200.0,
+      "shadow_displacement_ratio": 0.8679,
+      "governed_spend_share_pct": 94.87
+    },
+    "laar_before_buckets": [
+      {
+        "label": "0-500 ms",
+        "ttft_min_ms": 0.0,
+        "ttft_max_ms": 500.0,
+        "midpoint_ms": 250.0,
+        "requests": 0,
+        "accepted": 0,
+        "empirical_acceptance_rate": 0.0,
+        "modelled_acceptance_rate": 0.88
+      },
+      {
+        "label": "500-1200 ms",
+        "ttft_min_ms": 500.0,
+        "ttft_max_ms": 1200.0,
+        "midpoint_ms": 850.0,
+        "requests": 60,
+        "accepted": 60,
+        "empirical_acceptance_rate": 1.0,
+        "modelled_acceptance_rate": 0.88
+      },
+      {
+        "label": "1200-2500 ms",
+        "ttft_min_ms": 1200.0,
+        "ttft_max_ms": 2500.0,
+        "midpoint_ms": 1850.0,
+        "requests": 75,
+        "accepted": 60,
+        "empirical_acceptance_rate": 0.8,
+        "modelled_acceptance_rate": 0.7336
+      },
+      {
+        "label": "2500-4500 ms",
+        "ttft_min_ms": 2500.0,
+        "ttft_max_ms": 4500.0,
+        "midpoint_ms": 3500.0,
+        "requests": 116,
+        "accepted": 56,
+        "empirical_acceptance_rate": 0.4828,
+        "modelled_acceptance_rate": 0.4622
+      },
+      {
+        "label": "4500-8000 ms",
+        "ttft_min_ms": 4500.0,
+        "ttft_max_ms": 8000.0,
+        "midpoint_ms": 6250.0,
+        "requests": 71,
+        "accepted": 15,
+        "empirical_acceptance_rate": 0.2113,
+        "modelled_acceptance_rate": 0.214
+      }
+    ],
+    "laar_after_buckets": [
+      {
+        "label": "0-500 ms",
+        "ttft_min_ms": 0.0,
+        "ttft_max_ms": 500.0,
+        "midpoint_ms": 250.0,
+        "requests": 185,
+        "accepted": 164,
+        "empirical_acceptance_rate": 0.8865,
+        "modelled_acceptance_rate": 0.88
+      },
+      {
+        "label": "500-1200 ms",
+        "ttft_min_ms": 500.0,
+        "ttft_max_ms": 1200.0,
+        "midpoint_ms": 850.0,
+        "requests": 496,
+        "accepted": 438,
+        "empirical_acceptance_rate": 0.8831,
+        "modelled_acceptance_rate": 0.88
+      },
+      {
+        "label": "1200-2500 ms",
+        "ttft_min_ms": 1200.0,
+        "ttft_max_ms": 2500.0,
+        "midpoint_ms": 1850.0,
+        "requests": 185,
+        "accepted": 145,
+        "empirical_acceptance_rate": 0.7838,
+        "modelled_acceptance_rate": 0.7336
+      },
+      {
+        "label": "2500-4500 ms",
+        "ttft_min_ms": 2500.0,
+        "ttft_max_ms": 4500.0,
+        "midpoint_ms": 3500.0,
+        "requests": 0,
+        "accepted": 0,
+        "empirical_acceptance_rate": 0.0,
+        "modelled_acceptance_rate": 0.4622
+      },
+      {
+        "label": "4500-8000 ms",
+        "ttft_min_ms": 4500.0,
+        "ttft_max_ms": 8000.0,
+        "midpoint_ms": 6250.0,
+        "requests": 0,
+        "accepted": 0,
+        "empirical_acceptance_rate": 0.0,
+        "modelled_acceptance_rate": 0.214
+      }
+    ],
+    "laar_analytical_curve": [
+      {
+        "ttft_ms": 300,
+        "acceptance_rate": 0.88
+      },
+      {
+        "ttft_ms": 600,
+        "acceptance_rate": 0.88
+      },
+      {
+        "ttft_ms": 1200,
+        "acceptance_rate": 0.88
+      },
+      {
+        "ttft_ms": 2000,
+        "acceptance_rate": 0.7034
+      },
+      {
+        "ttft_ms": 3000,
+        "acceptance_rate": 0.5316
+      },
+      {
+        "ttft_ms": 4500,
+        "acceptance_rate": 0.3493
+      },
+      {
+        "ttft_ms": 6000,
+        "acceptance_rate": 0.2295
+      }
+    ],
+    "funnel_before": {
+      "label": "Ticket-Driven Onboarding (Feb 2027)",
+      "initial_cohort": 45,
+      "final_shipped": 15,
+      "end_to_end_conversion_pct": 33.33,
+      "total_median_minutes": 3270.0,
+      "total_p90_minutes": 8340.0,
+      "bottleneck_stage": "3. Local-to-platform SDK wiring",
+      "bottleneck_drop_pct": 32.26,
+      "stages": [
+        {
+          "name": "1. Model discovery (wiki/Slack)",
+          "entered": 45,
+          "completed": 41,
+          "step_conversion_pct": 91.11,
+          "median_minutes": 45.0,
+          "p90_minutes": 180.0
+        },
+        {
+          "name": "2. Key & quota approval (Jira)",
+          "entered": 41,
+          "completed": 31,
+          "step_conversion_pct": 75.61,
+          "median_minutes": 2400.0,
+          "p90_minutes": 5760.0
+        },
+        {
+          "name": "3. Local-to-platform SDK wiring",
+          "entered": 31,
+          "completed": 21,
+          "step_conversion_pct": 67.74,
+          "median_minutes": 420.0,
+          "p90_minutes": 1200.0
+        },
+        {
+          "name": "4. First streaming token in code",
+          "entered": 21,
+          "completed": 18,
+          "step_conversion_pct": 85.71,
+          "median_minutes": 180.0,
+          "p90_minutes": 480.0
+        },
+        {
+          "name": "5. Production workflow merged",
+          "entered": 18,
+          "completed": 15,
+          "step_conversion_pct": 83.33,
+          "median_minutes": 225.0,
+          "p90_minutes": 720.0
+        }
+      ]
+    },
+    "funnel_after": {
+      "label": "Self-Service Platform DX (May 2027)",
+      "initial_cohort": 45,
+      "final_shipped": 37,
+      "end_to_end_conversion_pct": 82.22,
+      "total_median_minutes": 11.5,
+      "total_p90_minutes": 44.0,
+      "bottleneck_stage": "5. Production workflow merged",
+      "bottleneck_drop_pct": 5.13,
+      "stages": [
+        {
+          "name": "1. Internal model catalogue",
+          "entered": 45,
+          "completed": 44,
+          "step_conversion_pct": 97.78,
+          "median_minutes": 2.0,
+          "p90_minutes": 5.0
+        },
+        {
+          "name": "2. Instant self-service key",
+          "entered": 44,
+          "completed": 42,
+          "step_conversion_pct": 95.45,
+          "median_minutes": 1.5,
+          "p90_minutes": 4.0
+        },
+        {
+          "name": "3. Drop-in .env SDK parity",
+          "entered": 42,
+          "completed": 40,
+          "step_conversion_pct": 95.24,
+          "median_minutes": 3.5,
+          "p90_minutes": 12.0
+        },
+        {
+          "name": "4. First streaming token in code",
+          "entered": 40,
+          "completed": 39,
+          "step_conversion_pct": 97.5,
+          "median_minutes": 2.5,
+          "p90_minutes": 8.0
+        },
+        {
+          "name": "5. Production workflow merged",
+          "entered": 39,
+          "completed": 37,
+          "step_conversion_pct": 94.87,
+          "median_minutes": 2.0,
+          "p90_minutes": 15.0
+        }
+      ]
+    },
+    "ttftc_median_speedup_x": 284.3
+  }
+}

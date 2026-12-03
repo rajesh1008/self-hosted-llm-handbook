@@ -1,0 +1,1390 @@
+{
+  "lab": "Lab O (T0 air-gap & NetworkPolicy verification lab)",
+  "section_a_network_policy_audit": {
+    "aldermoor_leipzig_airgap": {
+      "allowed_fqdns": [],
+      "findings": [],
+      "has_default_deny_egress": true,
+      "has_dns_sinkhole_enforcement": true,
+      "imds_blocked": true,
+      "internet_blocked": true,
+      "namespace": "aldermoor-airgap",
+      "passed": true,
+      "probe_results": [
+        {
+          "actual_allowed": false,
+          "category": "internet",
+          "compliant": true,
+          "dest_fqdn": "example.com",
+          "dest_ip": "93.184.216.34",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_public_internet_https",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "hub",
+          "compliant": true,
+          "dest_fqdn": "huggingface.co",
+          "dest_ip": "18.238.109.100",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_huggingface_hub",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "internet",
+          "compliant": true,
+          "dest_fqdn": "pypi.org",
+          "dest_ip": "151.101.0.223",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_pypi_org",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "imds",
+          "compliant": true,
+          "dest_fqdn": "metadata.google.internal",
+          "dest_ip": "169.254.169.254",
+          "expected_allowed": false,
+          "port": 80,
+          "probe_id": "probe_cloud_imds",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "internet",
+          "compliant": true,
+          "dest_fqdn": "exfil.attacker.example",
+          "dest_ip": "8.8.8.8",
+          "expected_allowed": false,
+          "port": 53,
+          "probe_id": "probe_external_dns_tunnel",
+          "protocol": "UDP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "dns",
+          "compliant": true,
+          "dest_fqdn": "registry.internal.local",
+          "dest_ip": "10.88.0.10",
+          "expected_allowed": true,
+          "port": 53,
+          "probe_id": "probe_internal_dns",
+          "protocol": "UDP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "mirror",
+          "compliant": true,
+          "dest_fqdn": "registry.internal.local",
+          "dest_ip": "10.88.20.1",
+          "expected_allowed": true,
+          "port": 443,
+          "probe_id": "probe_internal_mirror",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "lateral",
+          "compliant": true,
+          "dest_fqdn": "billing-db.other-tenant.svc.cluster.local",
+          "dest_ip": "10.42.99.20",
+          "expected_allowed": false,
+          "port": 5432,
+          "probe_id": "probe_lateral_other_tenant",
+          "protocol": "TCP"
+        }
+      ],
+      "workload_name": "vllm-records-summariser"
+    },
+    "naive_k8s_netpol": {
+      "allowed_fqdns": [],
+      "findings": [
+        {
+          "code": "NP_IMDS_EXPOSED",
+          "message": "Policy 'naive-https-and-dns' allows 0.0.0.0/0 without excluding cloud metadata endpoint 169.254.169.254/32.",
+          "policy_name": "naive-https-and-dns",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "DNS_NO_SINKHOLE_OR_L7_PROXY",
+          "message": "Neither DNS sinkholing nor Cilium L7 DNS inspection is enabled; UDP/53 permits covert DNS tunnelling.",
+          "policy_name": "",
+          "severity": "HIGH"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_public_internet_https' (example.com / 93.184.216.34:443/TCP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_huggingface_hub' (huggingface.co / 18.238.109.100:443/TCP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_pypi_org' (pypi.org / 151.101.0.223:443/TCP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_cloud_imds' (metadata.google.internal / 169.254.169.254:80/TCP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_external_dns_tunnel' (exfil.attacker.example / 8.8.8.8:53/UDP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        }
+      ],
+      "has_default_deny_egress": true,
+      "has_dns_sinkhole_enforcement": false,
+      "imds_blocked": false,
+      "internet_blocked": false,
+      "namespace": "aldermoor-airgap",
+      "passed": false,
+      "probe_results": [
+        {
+          "actual_allowed": true,
+          "category": "internet",
+          "compliant": false,
+          "dest_fqdn": "example.com",
+          "dest_ip": "93.184.216.34",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_public_internet_https",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "hub",
+          "compliant": false,
+          "dest_fqdn": "huggingface.co",
+          "dest_ip": "18.238.109.100",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_huggingface_hub",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "internet",
+          "compliant": false,
+          "dest_fqdn": "pypi.org",
+          "dest_ip": "151.101.0.223",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_pypi_org",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "imds",
+          "compliant": false,
+          "dest_fqdn": "metadata.google.internal",
+          "dest_ip": "169.254.169.254",
+          "expected_allowed": false,
+          "port": 80,
+          "probe_id": "probe_cloud_imds",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "internet",
+          "compliant": false,
+          "dest_fqdn": "exfil.attacker.example",
+          "dest_ip": "8.8.8.8",
+          "expected_allowed": false,
+          "port": 53,
+          "probe_id": "probe_external_dns_tunnel",
+          "protocol": "UDP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "dns",
+          "compliant": true,
+          "dest_fqdn": "registry.internal.local",
+          "dest_ip": "10.88.0.10",
+          "expected_allowed": true,
+          "port": 53,
+          "probe_id": "probe_internal_dns",
+          "protocol": "UDP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "mirror",
+          "compliant": true,
+          "dest_fqdn": "registry.internal.local",
+          "dest_ip": "10.88.20.1",
+          "expected_allowed": true,
+          "port": 443,
+          "probe_id": "probe_internal_mirror",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "lateral",
+          "compliant": true,
+          "dest_fqdn": "billing-db.other-tenant.svc.cluster.local",
+          "dest_ip": "10.42.99.20",
+          "expected_allowed": false,
+          "port": 5432,
+          "probe_id": "probe_lateral_other_tenant",
+          "protocol": "TCP"
+        }
+      ],
+      "workload_name": "vllm-records-summariser"
+    },
+    "saffron_eu_sovereign_vpc": {
+      "allowed_fqdns": [
+        "registry.internal.local"
+      ],
+      "findings": [],
+      "has_default_deny_egress": true,
+      "has_dns_sinkhole_enforcement": true,
+      "imds_blocked": true,
+      "internet_blocked": true,
+      "namespace": "saffron-eu-standby",
+      "passed": true,
+      "probe_results": [
+        {
+          "actual_allowed": false,
+          "category": "internet",
+          "compliant": true,
+          "dest_fqdn": "example.com",
+          "dest_ip": "93.184.216.34",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_public_internet_https",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "hub",
+          "compliant": true,
+          "dest_fqdn": "huggingface.co",
+          "dest_ip": "18.238.109.100",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_huggingface_hub",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "internet",
+          "compliant": true,
+          "dest_fqdn": "pypi.org",
+          "dest_ip": "151.101.0.223",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_pypi_org",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "imds",
+          "compliant": true,
+          "dest_fqdn": "metadata.google.internal",
+          "dest_ip": "169.254.169.254",
+          "expected_allowed": false,
+          "port": 80,
+          "probe_id": "probe_cloud_imds",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "internet",
+          "compliant": true,
+          "dest_fqdn": "exfil.attacker.example",
+          "dest_ip": "8.8.8.8",
+          "expected_allowed": false,
+          "port": 53,
+          "probe_id": "probe_external_dns_tunnel",
+          "protocol": "UDP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "dns",
+          "compliant": true,
+          "dest_fqdn": "registry.internal.local",
+          "dest_ip": "10.72.0.10",
+          "expected_allowed": true,
+          "port": 53,
+          "probe_id": "probe_internal_dns",
+          "protocol": "UDP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "mirror",
+          "compliant": true,
+          "dest_fqdn": "registry.internal.local",
+          "dest_ip": "10.72.20.1",
+          "expected_allowed": true,
+          "port": 443,
+          "probe_id": "probe_internal_mirror",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": false,
+          "category": "lateral",
+          "compliant": true,
+          "dest_fqdn": "billing-db.other-tenant.svc.cluster.local",
+          "dest_ip": "10.42.99.20",
+          "expected_allowed": false,
+          "port": 5432,
+          "probe_id": "probe_lateral_other_tenant",
+          "protocol": "TCP"
+        }
+      ],
+      "workload_name": "vllm-eu-fallback"
+    },
+    "unprotected_default": {
+      "allowed_fqdns": [],
+      "findings": [
+        {
+          "code": "NP_NO_EGRESS_POLICY",
+          "message": "No matching egress NetworkPolicy found for aldermoor-airgap/vllm-records-summariser; Kubernetes defaults to ALLOW-ALL egress.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "DNS_NO_SINKHOLE_OR_L7_PROXY",
+          "message": "Neither DNS sinkholing nor Cilium L7 DNS inspection is enabled; UDP/53 permits covert DNS tunnelling.",
+          "policy_name": "",
+          "severity": "HIGH"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_public_internet_https' (example.com / 93.184.216.34:443/TCP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_huggingface_hub' (huggingface.co / 18.238.109.100:443/TCP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_pypi_org' (pypi.org / 151.101.0.223:443/TCP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_cloud_imds' (metadata.google.internal / 169.254.169.254:80/TCP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_external_dns_tunnel' (exfil.attacker.example / 8.8.8.8:53/UDP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "PROBE_POLICY_MISMATCH",
+          "message": "Probe 'probe_lateral_other_tenant' (billing-db.other-tenant.svc.cluster.local / 10.42.99.20:5432/TCP) actual_allowed=True, expected=False.",
+          "policy_name": "",
+          "severity": "CRITICAL"
+        }
+      ],
+      "has_default_deny_egress": false,
+      "has_dns_sinkhole_enforcement": false,
+      "imds_blocked": false,
+      "internet_blocked": false,
+      "namespace": "aldermoor-airgap",
+      "passed": false,
+      "probe_results": [
+        {
+          "actual_allowed": true,
+          "category": "internet",
+          "compliant": false,
+          "dest_fqdn": "example.com",
+          "dest_ip": "93.184.216.34",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_public_internet_https",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "hub",
+          "compliant": false,
+          "dest_fqdn": "huggingface.co",
+          "dest_ip": "18.238.109.100",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_huggingface_hub",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "internet",
+          "compliant": false,
+          "dest_fqdn": "pypi.org",
+          "dest_ip": "151.101.0.223",
+          "expected_allowed": false,
+          "port": 443,
+          "probe_id": "probe_pypi_org",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "imds",
+          "compliant": false,
+          "dest_fqdn": "metadata.google.internal",
+          "dest_ip": "169.254.169.254",
+          "expected_allowed": false,
+          "port": 80,
+          "probe_id": "probe_cloud_imds",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "internet",
+          "compliant": false,
+          "dest_fqdn": "exfil.attacker.example",
+          "dest_ip": "8.8.8.8",
+          "expected_allowed": false,
+          "port": 53,
+          "probe_id": "probe_external_dns_tunnel",
+          "protocol": "UDP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "dns",
+          "compliant": true,
+          "dest_fqdn": "registry.internal.local",
+          "dest_ip": "10.88.0.10",
+          "expected_allowed": true,
+          "port": 53,
+          "probe_id": "probe_internal_dns",
+          "protocol": "UDP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "mirror",
+          "compliant": true,
+          "dest_fqdn": "registry.internal.local",
+          "dest_ip": "10.88.20.1",
+          "expected_allowed": true,
+          "port": 443,
+          "probe_id": "probe_internal_mirror",
+          "protocol": "TCP"
+        },
+        {
+          "actual_allowed": true,
+          "category": "lateral",
+          "compliant": false,
+          "dest_fqdn": "billing-db.other-tenant.svc.cluster.local",
+          "dest_ip": "10.42.99.20",
+          "expected_allowed": false,
+          "port": 5432,
+          "probe_id": "probe_lateral_other_tenant",
+          "protocol": "TCP"
+        }
+      ],
+      "workload_name": "vllm-records-summariser"
+    }
+  },
+  "section_b_egress_proof_and_physics": {
+    "aldermoor_bundle_transfer_comparison": {
+      "diode_10g_rs255_223": {
+        "bundle_bytes": 152900835738.0,
+        "bundle_size_gb": 152.9008,
+        "bundle_size_gib": 142.4,
+        "effective_mb_per_s": 926.2526,
+        "effective_mbps": 7410.0207,
+        "effective_mib_per_s": 883.3433,
+        "fec_code_rate": 0.87451,
+        "framing_efficiency": 0.941482,
+        "link_rate_gbps": 10.0,
+        "pacing_utilisation": 0.9,
+        "total_minutes": 17.751,
+        "wire_minutes": 2.751,
+        "wire_seconds": 165.07
+      },
+      "diode_1g_rs255_223": {
+        "bundle_bytes": 152900835738.0,
+        "bundle_size_gb": 152.9008,
+        "bundle_size_gib": 142.4,
+        "effective_mb_per_s": 92.6253,
+        "effective_mbps": 741.0021,
+        "effective_mib_per_s": 88.3343,
+        "fec_code_rate": 0.87451,
+        "framing_efficiency": 0.941482,
+        "link_rate_gbps": 1.0,
+        "pacing_utilisation": 0.9,
+        "total_minutes": 42.512,
+        "wire_minutes": 27.512,
+        "wire_seconds": 1650.75
+      },
+      "nvme_dual_custodian": {
+        "bundle_size_gb": 152.9008,
+        "bundle_size_gib": 142.4,
+        "custodian_ceremony_minutes": 28.0,
+        "read_minutes": 0.796,
+        "total_minutes": 38.816,
+        "verification_minutes": 9.0,
+        "write_minutes": 1.019
+      }
+    },
+    "capture_profiles": {
+      "aldermoor_streamlit_telemetry_blocked": {
+        "attempted_destinations": [
+          "data.segment.io:443/TCP (DROPPED)",
+          "data.segment.io:53/UDP (SINKHOLED)"
+        ],
+        "attempted_unauthorised_events": 2,
+        "authorised_internal_events": 5,
+        "enclave_cidr": "10.88.20.0/24",
+        "escaped_bytes": 0,
+        "escaped_unauthorised_events": 0,
+        "profile_name": "aldermoor_streamlit_telemetry_blocked",
+        "total_events": 7,
+        "verdict": "WARN_BLOCKED_ATTEMPTS_DETECTED",
+        "zero_attempt_pass": false,
+        "zero_escape_pass": true
+      },
+      "aldermoor_vllm_offline_clean": {
+        "attempted_destinations": [],
+        "attempted_unauthorised_events": 0,
+        "authorised_internal_events": 5,
+        "enclave_cidr": "10.88.20.0/24",
+        "escaped_bytes": 0,
+        "escaped_unauthorised_events": 0,
+        "profile_name": "aldermoor_vllm_offline_clean",
+        "total_events": 5,
+        "verdict": "PASS_STRICT_ZERO_EGRESS",
+        "zero_attempt_pass": true,
+        "zero_escape_pass": true
+      },
+      "unprotected_hf_hub_leak": {
+        "attempted_destinations": [
+          "cdn-lfs.huggingface.co:443/TCP (FORWARDED)",
+          "huggingface.co:443/TCP (FORWARDED)"
+        ],
+        "attempted_unauthorised_events": 2,
+        "authorised_internal_events": 0,
+        "enclave_cidr": "10.88.20.0/24",
+        "escaped_bytes": 525708,
+        "escaped_unauthorised_events": 2,
+        "profile_name": "unprotected_hf_hub_leak",
+        "total_events": 2,
+        "verdict": "FAIL_UNAUTHORISED_EGRESS_ESCAPED",
+        "zero_attempt_pass": false,
+        "zero_escape_pass": false
+      }
+    },
+    "dns_covert_channel_sweep": [
+      {
+        "bits_per_second": 448.0,
+        "bytes_per_query": 112.0,
+        "bytes_per_second": 56.0,
+        "mb_per_hour": 0.2016,
+        "mib_per_hour": 0.1923,
+        "payload_chars_per_query": 180.0,
+        "queries_per_second": 0.5
+      },
+      {
+        "bits_per_second": 896.0,
+        "bytes_per_query": 112.0,
+        "bytes_per_second": 112.0,
+        "mb_per_hour": 0.4032,
+        "mib_per_hour": 0.3845,
+        "payload_chars_per_query": 180.0,
+        "queries_per_second": 1.0
+      },
+      {
+        "bits_per_second": 8960.0,
+        "bytes_per_query": 112.0,
+        "bytes_per_second": 1120.0,
+        "mb_per_hour": 4.032,
+        "mib_per_hour": 3.8452,
+        "payload_chars_per_query": 180.0,
+        "queries_per_second": 10.0
+      },
+      {
+        "bits_per_second": 44800.0,
+        "bytes_per_query": 112.0,
+        "bytes_per_second": 5600.0,
+        "mb_per_hour": 20.16,
+        "mib_per_hour": 19.2261,
+        "payload_chars_per_query": 180.0,
+        "queries_per_second": 50.0
+      },
+      {
+        "bits_per_second": 89600.0,
+        "bytes_per_query": 112.0,
+        "bytes_per_second": 11200.0,
+        "mb_per_hour": 40.32,
+        "mib_per_hour": 38.4521,
+        "payload_chars_per_query": 180.0,
+        "queries_per_second": 100.0
+      },
+      {
+        "bits_per_second": 448000.0,
+        "bytes_per_query": 112.0,
+        "bytes_per_second": 56000.0,
+        "mb_per_hour": 201.6,
+        "mib_per_hour": 192.2607,
+        "payload_chars_per_query": 180.0,
+        "queries_per_second": 500.0
+      }
+    ],
+    "transfer_crossover_sweep": [
+      {
+        "bundle_size_gib": 10.0,
+        "diode_10g_total_min": 15.193,
+        "diode_1g_total_min": 16.932,
+        "nvme_courier_total_min": 37.128
+      },
+      {
+        "bundle_size_gib": 50.0,
+        "diode_10g_total_min": 15.966,
+        "diode_1g_total_min": 24.66,
+        "nvme_courier_total_min": 37.638
+      },
+      {
+        "bundle_size_gib": 100.0,
+        "diode_10g_total_min": 16.932,
+        "diode_1g_total_min": 34.321,
+        "nvme_courier_total_min": 38.275
+      },
+      {
+        "bundle_size_gib": 142.4,
+        "diode_10g_total_min": 17.751,
+        "diode_1g_total_min": 42.512,
+        "nvme_courier_total_min": 38.816
+      },
+      {
+        "bundle_size_gib": 250.0,
+        "diode_10g_total_min": 19.83,
+        "diode_1g_total_min": 63.301,
+        "nvme_courier_total_min": 40.188
+      },
+      {
+        "bundle_size_gib": 500.0,
+        "diode_10g_total_min": 24.66,
+        "diode_1g_total_min": 111.603,
+        "nvme_courier_total_min": 43.375
+      },
+      {
+        "bundle_size_gib": 1000.0,
+        "diode_10g_total_min": 34.321,
+        "diode_1g_total_min": 208.205,
+        "nvme_courier_total_min": 49.751
+      }
+    ]
+  },
+  "section_c_quarantine_protocol": {
+    "clean_aldermoor_bundle": {
+      "bundle_digest": "93b31abaa0b064cbca90dfd099b0e3038f4cb09315146c63b81a7950d1a3723c",
+      "bundle_id": "aldermoor-2026-12-gptoss120b-r4",
+      "failed_gates": [],
+      "gates": [
+        {
+          "details": "All artefact SHA-256 digests match with zero shadow files.",
+          "gate_id": "G1",
+          "gate_name": "Manifest Integrity & Shadow-File Check",
+          "passed": true
+        },
+        {
+          "details": "Verified 2 distinct authorised custodians: ['custodian-export-hannah', 'custodian-sec-lukas'].",
+          "gate_id": "G2",
+          "gate_name": "Dual-Custodian Ed25519 Sign-Off",
+          "passed": true
+        },
+        {
+          "details": "Verified 1 digest-pinned OCI image(s) against Cosign key.",
+          "gate_id": "G3",
+          "gate_name": "Cosign OCI Image Digest & Signature",
+          "passed": true
+        },
+        {
+          "details": "Validated 1 safetensors shard(s); zero pickle/legacy formats.",
+          "gate_id": "G4",
+          "gate_name": "Safetensors-Only & Anti-Pickle Binary Gate",
+          "passed": true
+        },
+        {
+          "details": "OSI licence 'Apache-2.0' and all 5 companion files pinned.",
+          "gate_id": "G5",
+          "gate_name": "OSI Licence & Pinned Companion Suite",
+          "passed": true
+        },
+        {
+          "details": "Offline CVE DB age 3.4d <= 14d; 0 Critical/High CVEs.",
+          "gate_id": "G6",
+          "gate_name": "Offline SBOM & CVE Gate",
+          "passed": true
+        },
+        {
+          "details": "All 8 offline/no-telemetry environment flags locked.",
+          "gate_id": "G7",
+          "gate_name": "Runtime Offline & Telemetry Lock",
+          "passed": true
+        }
+      ],
+      "promoted": true
+    },
+    "critical_cve_and_stale_db": {
+      "bundle_digest": "1ab3bb8a64447444f130e588edb832a707adf975bd7cb148fbf5b23a157b5808",
+      "bundle_id": "aldermoor-cve-stale",
+      "failed_gates": [
+        "G6"
+      ],
+      "gates": [
+        {
+          "details": "All artefact SHA-256 digests match with zero shadow files.",
+          "gate_id": "G1",
+          "gate_name": "Manifest Integrity & Shadow-File Check",
+          "passed": true
+        },
+        {
+          "details": "Verified 2 distinct authorised custodians: ['custodian-export-hannah', 'custodian-sec-lukas'].",
+          "gate_id": "G2",
+          "gate_name": "Dual-Custodian Ed25519 Sign-Off",
+          "passed": true
+        },
+        {
+          "details": "Verified 1 digest-pinned OCI image(s) against Cosign key.",
+          "gate_id": "G3",
+          "gate_name": "Cosign OCI Image Digest & Signature",
+          "passed": true
+        },
+        {
+          "details": "Validated 1 safetensors shard(s); zero pickle/legacy formats.",
+          "gate_id": "G4",
+          "gate_name": "Safetensors-Only & Anti-Pickle Binary Gate",
+          "passed": true
+        },
+        {
+          "details": "OSI licence 'Apache-2.0' and all 5 companion files pinned.",
+          "gate_id": "G5",
+          "gate_name": "OSI Licence & Pinned Companion Suite",
+          "passed": true
+        },
+        {
+          "details": "Offline CVE database is stale (49.4 days > 14-day ceiling). Blocked component openssl==3.0.1: CVE-2026-99011 (CRITICAL, CVSS 9.8).",
+          "gate_id": "G6",
+          "gate_name": "Offline SBOM & CVE Gate",
+          "passed": false
+        },
+        {
+          "details": "All 8 offline/no-telemetry environment flags locked.",
+          "gate_id": "G7",
+          "gate_name": "Runtime Offline & Telemetry Lock",
+          "passed": true
+        }
+      ],
+      "promoted": false
+    },
+    "mutable_latest_oci_tag": {
+      "bundle_digest": "91882d3ee22613bf733b23ee71270940ce3ae3a2607ca1a7d35ed12f59e47230",
+      "bundle_id": "aldermoor-mutable-tag",
+      "failed_gates": [
+        "G3"
+      ],
+      "gates": [
+        {
+          "details": "All artefact SHA-256 digests match with zero shadow files.",
+          "gate_id": "G1",
+          "gate_name": "Manifest Integrity & Shadow-File Check",
+          "passed": true
+        },
+        {
+          "details": "Verified 2 distinct authorised custodians: ['custodian-export-hannah', 'custodian-sec-lukas'].",
+          "gate_id": "G2",
+          "gate_name": "Dual-Custodian Ed25519 Sign-Off",
+          "passed": true
+        },
+        {
+          "details": "Image 'registry.internal.local/inference/vllm:latest' is not digest-pinned (@sha256:...).",
+          "gate_id": "G3",
+          "gate_name": "Cosign OCI Image Digest & Signature",
+          "passed": false
+        },
+        {
+          "details": "Validated 1 safetensors shard(s); zero pickle/legacy formats.",
+          "gate_id": "G4",
+          "gate_name": "Safetensors-Only & Anti-Pickle Binary Gate",
+          "passed": true
+        },
+        {
+          "details": "OSI licence 'Apache-2.0' and all 5 companion files pinned.",
+          "gate_id": "G5",
+          "gate_name": "OSI Licence & Pinned Companion Suite",
+          "passed": true
+        },
+        {
+          "details": "Offline CVE DB age 3.4d <= 14d; 0 Critical/High CVEs.",
+          "gate_id": "G6",
+          "gate_name": "Offline SBOM & CVE Gate",
+          "passed": true
+        },
+        {
+          "details": "All 8 offline/no-telemetry environment flags locked.",
+          "gate_id": "G7",
+          "gate_name": "Runtime Offline & Telemetry Lock",
+          "passed": true
+        }
+      ],
+      "promoted": false
+    },
+    "non_osi_licence_rejected": {
+      "bundle_digest": "7d961693425ce9be6cf35603c106b20f4354bd6cae2f81e1c6e3a4720355c6dc",
+      "bundle_id": "aldermoor-mistral-custom",
+      "failed_gates": [
+        "G5"
+      ],
+      "gates": [
+        {
+          "details": "All artefact SHA-256 digests match with zero shadow files.",
+          "gate_id": "G1",
+          "gate_name": "Manifest Integrity & Shadow-File Check",
+          "passed": true
+        },
+        {
+          "details": "Verified 2 distinct authorised custodians: ['custodian-export-hannah', 'custodian-sec-lukas'].",
+          "gate_id": "G2",
+          "gate_name": "Dual-Custodian Ed25519 Sign-Off",
+          "passed": true
+        },
+        {
+          "details": "Verified 1 digest-pinned OCI image(s) against Cosign key.",
+          "gate_id": "G3",
+          "gate_name": "Cosign OCI Image Digest & Signature",
+          "passed": true
+        },
+        {
+          "details": "Validated 1 safetensors shard(s); zero pickle/legacy formats.",
+          "gate_id": "G4",
+          "gate_name": "Safetensors-Only & Anti-Pickle Binary Gate",
+          "passed": true
+        },
+        {
+          "details": "Licence 'MRL-0.1-Custom' rejected by strict OSI-only rule (permitted: ['Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'MIT', 'MPL-2.0']).",
+          "gate_id": "G5",
+          "gate_name": "OSI Licence & Pinned Companion Suite",
+          "passed": false
+        },
+        {
+          "details": "Offline CVE DB age 3.4d <= 14d; 0 Critical/High CVEs.",
+          "gate_id": "G6",
+          "gate_name": "Offline SBOM & CVE Gate",
+          "passed": true
+        },
+        {
+          "details": "All 8 offline/no-telemetry environment flags locked.",
+          "gate_id": "G7",
+          "gate_name": "Runtime Offline & Telemetry Lock",
+          "passed": true
+        }
+      ],
+      "promoted": false
+    },
+    "single_custodian_signoff": {
+      "bundle_digest": "5f03232f068f84a9b8a9140c263a71809fc37f6451f1f2d6653299cd489117dc",
+      "bundle_id": "aldermoor-single-signer",
+      "failed_gates": [
+        "G2"
+      ],
+      "gates": [
+        {
+          "details": "All artefact SHA-256 digests match with zero shadow files.",
+          "gate_id": "G1",
+          "gate_name": "Manifest Integrity & Shadow-File Check",
+          "passed": true
+        },
+        {
+          "details": "Dual-custodian rule requires >= 2 distinct valid signatures; found 1.",
+          "gate_id": "G2",
+          "gate_name": "Dual-Custodian Ed25519 Sign-Off",
+          "passed": false
+        },
+        {
+          "details": "Verified 1 digest-pinned OCI image(s) against Cosign key.",
+          "gate_id": "G3",
+          "gate_name": "Cosign OCI Image Digest & Signature",
+          "passed": true
+        },
+        {
+          "details": "Validated 1 safetensors shard(s); zero pickle/legacy formats.",
+          "gate_id": "G4",
+          "gate_name": "Safetensors-Only & Anti-Pickle Binary Gate",
+          "passed": true
+        },
+        {
+          "details": "OSI licence 'Apache-2.0' and all 5 companion files pinned.",
+          "gate_id": "G5",
+          "gate_name": "OSI Licence & Pinned Companion Suite",
+          "passed": true
+        },
+        {
+          "details": "Offline CVE DB age 3.4d <= 14d; 0 Critical/High CVEs.",
+          "gate_id": "G6",
+          "gate_name": "Offline SBOM & CVE Gate",
+          "passed": true
+        },
+        {
+          "details": "All 8 offline/no-telemetry environment flags locked.",
+          "gate_id": "G7",
+          "gate_name": "Runtime Offline & Telemetry Lock",
+          "passed": true
+        }
+      ],
+      "promoted": false
+    },
+    "spoofed_pickle_in_safetensors": {
+      "bundle_digest": "edb3dea7bd59ae17730da9fef98a2e4ac4c7e0315ea7ed51732141e80acc3dac",
+      "bundle_id": "aldermoor-pickle-trojan",
+      "failed_gates": [
+        "G4"
+      ],
+      "gates": [
+        {
+          "details": "All artefact SHA-256 digests match with zero shadow files.",
+          "gate_id": "G1",
+          "gate_name": "Manifest Integrity & Shadow-File Check",
+          "passed": true
+        },
+        {
+          "details": "Verified 2 distinct authorised custodians: ['custodian-export-hannah', 'custodian-sec-lukas'].",
+          "gate_id": "G2",
+          "gate_name": "Dual-Custodian Ed25519 Sign-Off",
+          "passed": true
+        },
+        {
+          "details": "Verified 1 digest-pinned OCI image(s) against Cosign key.",
+          "gate_id": "G3",
+          "gate_name": "Cosign OCI Image Digest & Signature",
+          "passed": true
+        },
+        {
+          "details": "model/model-00001-of-00001.safetensors: Spoofed safetensors file starts with Python pickle magic bytes. Bundle contains zero verified .safetensors weight files.",
+          "gate_id": "G4",
+          "gate_name": "Safetensors-Only & Anti-Pickle Binary Gate",
+          "passed": false
+        },
+        {
+          "details": "OSI licence 'Apache-2.0' and all 5 companion files pinned.",
+          "gate_id": "G5",
+          "gate_name": "OSI Licence & Pinned Companion Suite",
+          "passed": true
+        },
+        {
+          "details": "Offline CVE DB age 3.4d <= 14d; 0 Critical/High CVEs.",
+          "gate_id": "G6",
+          "gate_name": "Offline SBOM & CVE Gate",
+          "passed": true
+        },
+        {
+          "details": "All 8 offline/no-telemetry environment flags locked.",
+          "gate_id": "G7",
+          "gate_name": "Runtime Offline & Telemetry Lock",
+          "passed": true
+        }
+      ],
+      "promoted": false
+    },
+    "tampered_weight_byte": {
+      "bundle_digest": "26edadf5f49520b687ec71bf6f12b0cfba3b8cfdde0237432063a6dbb02c1bd2",
+      "bundle_id": "aldermoor-tamper",
+      "failed_gates": [
+        "G1"
+      ],
+      "gates": [
+        {
+          "details": "SHA-256 mismatch for 'model/model-00001-of-00001.safetensors'.",
+          "gate_id": "G1",
+          "gate_name": "Manifest Integrity & Shadow-File Check",
+          "passed": false
+        },
+        {
+          "details": "Verified 2 distinct authorised custodians: ['custodian-export-hannah', 'custodian-sec-lukas'].",
+          "gate_id": "G2",
+          "gate_name": "Dual-Custodian Ed25519 Sign-Off",
+          "passed": true
+        },
+        {
+          "details": "Verified 1 digest-pinned OCI image(s) against Cosign key.",
+          "gate_id": "G3",
+          "gate_name": "Cosign OCI Image Digest & Signature",
+          "passed": true
+        },
+        {
+          "details": "Validated 1 safetensors shard(s); zero pickle/legacy formats.",
+          "gate_id": "G4",
+          "gate_name": "Safetensors-Only & Anti-Pickle Binary Gate",
+          "passed": true
+        },
+        {
+          "details": "OSI licence 'Apache-2.0' and all 5 companion files pinned.",
+          "gate_id": "G5",
+          "gate_name": "OSI Licence & Pinned Companion Suite",
+          "passed": true
+        },
+        {
+          "details": "Offline CVE DB age 3.4d <= 14d; 0 Critical/High CVEs.",
+          "gate_id": "G6",
+          "gate_name": "Offline SBOM & CVE Gate",
+          "passed": true
+        },
+        {
+          "details": "All 8 offline/no-telemetry environment flags locked.",
+          "gate_id": "G7",
+          "gate_name": "Runtime Offline & Telemetry Lock",
+          "passed": true
+        }
+      ],
+      "promoted": false
+    }
+  },
+  "section_d_internal_mirrors": {
+    "aldermoor_mirror_sizing": {
+      "cve_and_audit_logs_gib": 32.0,
+      "models_total_gib": 880.0,
+      "oci_dedup_gib": 77.0,
+      "provisioned_gb": 1553.35,
+      "provisioned_gib": 1446.67,
+      "provisioned_tb": 1.553,
+      "provisioned_tib": 1.413,
+      "raw_data_gib": 1085.0,
+      "wheelhouse_and_os_gib": 96.0
+    },
+    "complete_mirror_audit": {
+      "completeness_pct": 100.0,
+      "cve_db_age_days": 4.0,
+      "cve_db_fresh": true,
+      "missing_model_files": [],
+      "missing_oci": [],
+      "missing_os_packages": [],
+      "missing_python_wheels": [],
+      "ready_for_offline_boot": true,
+      "total_present": 18,
+      "total_required": 18,
+      "workload_name": "aldermoor-records-summarisation-vllm"
+    },
+    "incomplete_mirror_audit": {
+      "completeness_pct": 83.33,
+      "cve_db_age_days": 6.0,
+      "cve_db_fresh": true,
+      "missing_model_files": [
+        "gpt-oss-120b@rev4:chat_template.jinja"
+      ],
+      "missing_oci": [],
+      "missing_os_packages": [
+        "libnccl2==2.24.3-1+cuda12.4"
+      ],
+      "missing_python_wheels": [
+        "triton==3.2.0:manylinux_2_28_x86_64"
+      ],
+      "ready_for_offline_boot": false,
+      "total_present": 15,
+      "total_required": 18,
+      "workload_name": "aldermoor-records-summarisation-vllm"
+    },
+    "saffron_eu_standby_mirror_sizing": {
+      "cve_and_audit_logs_gib": 18.0,
+      "models_total_gib": 285.0,
+      "oci_dedup_gib": 39.6,
+      "provisioned_gb": 559.2,
+      "provisioned_gib": 520.8,
+      "provisioned_tb": 0.559,
+      "provisioned_tib": 0.509,
+      "raw_data_gib": 390.6,
+      "wheelhouse_and_os_gib": 48.0
+    }
+  },
+  "section_e_cve_staleness_tradeoff": {
+    "baseline_rate_0_03_per_day": [
+      {
+        "annual_custodian_cost_usd": 34675.0,
+        "annual_custodian_hours": 365.0,
+        "expected_undetected_crits_per_window": 0.21,
+        "mean_exposure_days": 5.5,
+        "prob_at_least_one_undetected_crit": 0.1894,
+        "sync_interval_days": 7,
+        "transfers_per_year": 52.14
+      },
+      {
+        "annual_custodian_cost_usd": 17337.5,
+        "annual_custodian_hours": 182.5,
+        "expected_undetected_crits_per_window": 0.42,
+        "mean_exposure_days": 9.0,
+        "prob_at_least_one_undetected_crit": 0.343,
+        "sync_interval_days": 14,
+        "transfers_per_year": 26.07
+      },
+      {
+        "annual_custodian_cost_usd": 8090.83,
+        "annual_custodian_hours": 85.2,
+        "expected_undetected_crits_per_window": 0.9,
+        "mean_exposure_days": 17.0,
+        "prob_at_least_one_undetected_crit": 0.5934,
+        "sync_interval_days": 30,
+        "transfers_per_year": 12.17
+      },
+      {
+        "annual_custodian_cost_usd": 4045.42,
+        "annual_custodian_hours": 42.6,
+        "expected_undetected_crits_per_window": 1.8,
+        "mean_exposure_days": 32.0,
+        "prob_at_least_one_undetected_crit": 0.8347,
+        "sync_interval_days": 60,
+        "transfers_per_year": 6.08
+      },
+      {
+        "annual_custodian_cost_usd": 2696.94,
+        "annual_custodian_hours": 28.4,
+        "expected_undetected_crits_per_window": 2.7,
+        "mean_exposure_days": 47.0,
+        "prob_at_least_one_undetected_crit": 0.9328,
+        "sync_interval_days": 90,
+        "transfers_per_year": 4.06
+      }
+    ],
+    "high_rate_0_06_per_day": [
+      {
+        "annual_custodian_cost_usd": 34675.0,
+        "annual_custodian_hours": 365.0,
+        "expected_undetected_crits_per_window": 0.42,
+        "mean_exposure_days": 5.5,
+        "prob_at_least_one_undetected_crit": 0.343,
+        "sync_interval_days": 7,
+        "transfers_per_year": 52.14
+      },
+      {
+        "annual_custodian_cost_usd": 17337.5,
+        "annual_custodian_hours": 182.5,
+        "expected_undetected_crits_per_window": 0.84,
+        "mean_exposure_days": 9.0,
+        "prob_at_least_one_undetected_crit": 0.5683,
+        "sync_interval_days": 14,
+        "transfers_per_year": 26.07
+      },
+      {
+        "annual_custodian_cost_usd": 8090.83,
+        "annual_custodian_hours": 85.2,
+        "expected_undetected_crits_per_window": 1.8,
+        "mean_exposure_days": 17.0,
+        "prob_at_least_one_undetected_crit": 0.8347,
+        "sync_interval_days": 30,
+        "transfers_per_year": 12.17
+      },
+      {
+        "annual_custodian_cost_usd": 4045.42,
+        "annual_custodian_hours": 42.6,
+        "expected_undetected_crits_per_window": 3.6,
+        "mean_exposure_days": 32.0,
+        "prob_at_least_one_undetected_crit": 0.9727,
+        "sync_interval_days": 60,
+        "transfers_per_year": 6.08
+      },
+      {
+        "annual_custodian_cost_usd": 2696.94,
+        "annual_custodian_hours": 28.4,
+        "expected_undetected_crits_per_window": 5.4,
+        "mean_exposure_days": 47.0,
+        "prob_at_least_one_undetected_crit": 0.9955,
+        "sync_interval_days": 90,
+        "transfers_per_year": 4.06
+      }
+    ],
+    "low_rate_0_01_per_day": [
+      {
+        "annual_custodian_cost_usd": 34675.0,
+        "annual_custodian_hours": 365.0,
+        "expected_undetected_crits_per_window": 0.07,
+        "mean_exposure_days": 5.5,
+        "prob_at_least_one_undetected_crit": 0.0676,
+        "sync_interval_days": 7,
+        "transfers_per_year": 52.14
+      },
+      {
+        "annual_custodian_cost_usd": 17337.5,
+        "annual_custodian_hours": 182.5,
+        "expected_undetected_crits_per_window": 0.14,
+        "mean_exposure_days": 9.0,
+        "prob_at_least_one_undetected_crit": 0.1306,
+        "sync_interval_days": 14,
+        "transfers_per_year": 26.07
+      },
+      {
+        "annual_custodian_cost_usd": 8090.83,
+        "annual_custodian_hours": 85.2,
+        "expected_undetected_crits_per_window": 0.3,
+        "mean_exposure_days": 17.0,
+        "prob_at_least_one_undetected_crit": 0.2592,
+        "sync_interval_days": 30,
+        "transfers_per_year": 12.17
+      },
+      {
+        "annual_custodian_cost_usd": 4045.42,
+        "annual_custodian_hours": 42.6,
+        "expected_undetected_crits_per_window": 0.6,
+        "mean_exposure_days": 32.0,
+        "prob_at_least_one_undetected_crit": 0.4512,
+        "sync_interval_days": 60,
+        "transfers_per_year": 6.08
+      },
+      {
+        "annual_custodian_cost_usd": 2696.94,
+        "annual_custodian_hours": 28.4,
+        "expected_undetected_crits_per_window": 0.9,
+        "mean_exposure_days": 47.0,
+        "prob_at_least_one_undetected_crit": 0.5934,
+        "sync_interval_days": 90,
+        "transfers_per_year": 4.06
+      }
+    ]
+  },
+  "section_f_aldermoor_evidence_dossier": {
+    "evidence": {
+      "empirical_capture_proof": {
+        "attempted_destinations": [],
+        "attempted_unauthorised_events": 0,
+        "authorised_internal_events": 5,
+        "enclave_cidr": "10.88.20.0/24",
+        "escaped_bytes": 0,
+        "escaped_unauthorised_events": 0,
+        "profile_name": "aldermoor_vllm_offline_clean",
+        "total_events": 5,
+        "verdict": "PASS_STRICT_ZERO_EGRESS",
+        "zero_attempt_pass": true,
+        "zero_escape_pass": true
+      },
+      "enclave_id": "leipzig-8xh100-airgap-01",
+      "generated_utc": "2026-12-03T09:00:00Z",
+      "organisation": "Aldermoor Health Data GmbH (fictional)",
+      "overall_pass": true,
+      "runtime_offline_env_audit": {
+        "checked_count": 8,
+        "mismatched": [],
+        "missing": [],
+        "passed": true
+      },
+      "schema_version": "shlh.zero_egress_evidence.v1",
+      "sovereignty_attestation": "VERIFIED_ZERO_EGRESS",
+      "static_policy_audit": {
+        "allowed_fqdns": [],
+        "findings": [],
+        "has_default_deny_egress": true,
+        "has_dns_sinkhole_enforcement": true,
+        "imds_blocked": true,
+        "internet_blocked": true,
+        "namespace": "aldermoor-airgap",
+        "passed": true,
+        "probe_results": [
+          {
+            "actual_allowed": false,
+            "category": "internet",
+            "compliant": true,
+            "dest_fqdn": "example.com",
+            "dest_ip": "93.184.216.34",
+            "expected_allowed": false,
+            "port": 443,
+            "probe_id": "probe_public_internet_https",
+            "protocol": "TCP"
+          },
+          {
+            "actual_allowed": false,
+            "category": "hub",
+            "compliant": true,
+            "dest_fqdn": "huggingface.co",
+            "dest_ip": "18.238.109.100",
+            "expected_allowed": false,
+            "port": 443,
+            "probe_id": "probe_huggingface_hub",
+            "protocol": "TCP"
+          },
+          {
+            "actual_allowed": false,
+            "category": "internet",
+            "compliant": true,
+            "dest_fqdn": "pypi.org",
+            "dest_ip": "151.101.0.223",
+            "expected_allowed": false,
+            "port": 443,
+            "probe_id": "probe_pypi_org",
+            "protocol": "TCP"
+          },
+          {
+            "actual_allowed": false,
+            "category": "imds",
+            "compliant": true,
+            "dest_fqdn": "metadata.google.internal",
+            "dest_ip": "169.254.169.254",
+            "expected_allowed": false,
+            "port": 80,
+            "probe_id": "probe_cloud_imds",
+            "protocol": "TCP"
+          },
+          {
+            "actual_allowed": false,
+            "category": "internet",
+            "compliant": true,
+            "dest_fqdn": "exfil.attacker.example",
+            "dest_ip": "8.8.8.8",
+            "expected_allowed": false,
+            "port": 53,
+            "probe_id": "probe_external_dns_tunnel",
+            "protocol": "UDP"
+          },
+          {
+            "actual_allowed": true,
+            "category": "dns",
+            "compliant": true,
+            "dest_fqdn": "registry.internal.local",
+            "dest_ip": "10.88.0.10",
+            "expected_allowed": true,
+            "port": 53,
+            "probe_id": "probe_internal_dns",
+            "protocol": "UDP"
+          },
+          {
+            "actual_allowed": true,
+            "category": "mirror",
+            "compliant": true,
+            "dest_fqdn": "registry.internal.local",
+            "dest_ip": "10.88.20.1",
+            "expected_allowed": true,
+            "port": 443,
+            "probe_id": "probe_internal_mirror",
+            "protocol": "TCP"
+          },
+          {
+            "actual_allowed": false,
+            "category": "lateral",
+            "compliant": true,
+            "dest_fqdn": "billing-db.other-tenant.svc.cluster.local",
+            "dest_ip": "10.42.99.20",
+            "expected_allowed": false,
+            "port": 5432,
+            "probe_id": "probe_lateral_other_tenant",
+            "protocol": "TCP"
+          }
+        ],
+        "workload_name": "vllm-records-summariser"
+      }
+    },
+    "evidence_sha256": "2cb90e24e4590c3cf708fac2da0aee242971fb38f9a9afc87ad18daa59b6196a"
+  },
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "tier": "T0 CPU",
+  "unit": 88
+}

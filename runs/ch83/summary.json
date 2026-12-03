@@ -1,0 +1,726 @@
+{
+  "unit": 83,
+  "consolidated_chapter": "21.2",
+  "title": "Identity and access through the request path",
+  "lab": "Lab O (Tier T0 CPU identity/ACL lab)",
+  "synthetic_disclaimer": "All organisations (Saffron Ledger Services, Nilgiri Labs, Aldermoor Health Data GmbH), principals, tenants, workloads, and figures are synthetic/fictional.",
+  "section_a_obo_chain": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "request_id": "req-saffron-eu-83001",
+    "hops": [
+      {
+        "hop_index": 0,
+        "hop_name": "app_to_gateway",
+        "sub": "user:ananya.kulkarni@saffronledger.example",
+        "actor_chain": [],
+        "tenant_id": "tenant:eu-client-nordic",
+        "data_classification": "EU_RESTRICTED",
+        "audience": "spiffe://saffron.internal/ns/gateway/sa/ai-gateway",
+        "scope_count": 6,
+        "granted_scopes": [
+          "lora:use:saffron-eu-clauses",
+          "mcp:tool:clause_ledger_read",
+          "mcp:tool:erp_journal_post",
+          "model:invoke:gemma-4-31b-eu",
+          "profile:read",
+          "rag:read:eu_contracts"
+        ],
+        "remaining_ttl_s": 900.0,
+        "cnf_verified": true,
+        "policy_effect": "ALLOW",
+        "entry_hash_prefix": "1a9c42267681ec54"
+      },
+      {
+        "hop_index": 1,
+        "hop_name": "gateway_to_inference",
+        "sub": "user:ananya.kulkarni@saffronledger.example",
+        "actor_chain": [
+          "spiffe://saffron.internal/ns/gateway/sa/ai-gateway"
+        ],
+        "tenant_id": "tenant:eu-client-nordic",
+        "data_classification": "EU_RESTRICTED",
+        "audience": "spiffe://saffron.internal/ns/inference/sa/vllm-eu-pool",
+        "scope_count": 4,
+        "granted_scopes": [
+          "lora:use:saffron-eu-clauses",
+          "mcp:tool:clause_ledger_read",
+          "model:invoke:gemma-4-31b-eu",
+          "rag:read:eu_contracts"
+        ],
+        "remaining_ttl_s": 119.998,
+        "cnf_verified": true,
+        "policy_effect": "ALLOW",
+        "entry_hash_prefix": "383ad38fd30bbf1f"
+      },
+      {
+        "hop_index": 2,
+        "hop_name": "inference_to_rag",
+        "sub": "user:ananya.kulkarni@saffronledger.example",
+        "actor_chain": [
+          "spiffe://saffron.internal/ns/gateway/sa/ai-gateway",
+          "spiffe://saffron.internal/ns/inference/sa/vllm-eu-pool"
+        ],
+        "tenant_id": "tenant:eu-client-nordic",
+        "data_classification": "EU_RESTRICTED",
+        "audience": "spiffe://saffron.internal/ns/retrieval/sa/rag-retriever",
+        "scope_count": 2,
+        "granted_scopes": [
+          "mcp:tool:clause_ledger_read",
+          "rag:read:eu_contracts"
+        ],
+        "remaining_ttl_s": 44.999,
+        "cnf_verified": true,
+        "policy_effect": "ALLOW",
+        "entry_hash_prefix": "922af3e445be1095"
+      },
+      {
+        "hop_index": 3,
+        "hop_name": "rag_to_mcp_tool",
+        "sub": "user:ananya.kulkarni@saffronledger.example",
+        "actor_chain": [
+          "spiffe://saffron.internal/ns/gateway/sa/ai-gateway",
+          "spiffe://saffron.internal/ns/inference/sa/vllm-eu-pool",
+          "spiffe://saffron.internal/ns/retrieval/sa/rag-retriever"
+        ],
+        "tenant_id": "tenant:eu-client-nordic",
+        "data_classification": "EU_RESTRICTED",
+        "audience": "spiffe://saffron.internal/ns/tools/sa/mcp-contract-ledger",
+        "scope_count": 1,
+        "granted_scopes": [
+          "mcp:tool:clause_ledger_read"
+        ],
+        "remaining_ttl_s": 14.999,
+        "cnf_verified": true,
+        "policy_effect": "ALLOW",
+        "entry_hash_prefix": "9565f2a978214c21"
+      }
+    ],
+    "audit_report": {
+      "valid": true,
+      "hop_count": 4,
+      "hash_chain_intact": true,
+      "subject_invariant": true,
+      "tenant_invariant": true,
+      "scopes_monotonic": true,
+      "ttl_monotonic": true,
+      "classification_monotonic": true,
+      "mtls_cnf_all_verified": true,
+      "actor_chain_monotonic": true,
+      "violations": [],
+      "final_hash": "9565f2a978214c2108ebd864b9316884f8d1eb4277e1650b787a7c8f0721c794"
+    },
+    "cpu_microbenchmark_us": {
+      "iterations": 400,
+      "ed25519_verify_median_us": 47.56,
+      "ed25519_verify_p95_us": 54.83,
+      "obo_exchange_median_us": 74.33,
+      "obo_exchange_p95_us": 80.04
+    }
+  },
+  "section_b_policy_matrix": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "total_scenarios": 14,
+    "allow_count": 4,
+    "deny_count": 10,
+    "scenarios": [
+      {
+        "scenario": "saffron_eu_model_allow",
+        "resource_type": "model",
+        "resource_id": "gemma-4-31b-eu",
+        "effect": "ALLOW",
+        "reason_code": "ALLOWED",
+        "matched_rule": "model.allow"
+      },
+      {
+        "scenario": "saffron_eu_us_compulsion_deny",
+        "resource_type": "model",
+        "resource_id": "us-frontier-api",
+        "effect": "DENY",
+        "reason_code": "EU_US_COMPULSION_BLOCKED",
+        "matched_rule": "model.sovereignty_no_us_reach"
+      },
+      {
+        "scenario": "saffron_eu_pune_residency_deny",
+        "resource_type": "model",
+        "resource_id": "gpt-oss-120b-in",
+        "effect": "DENY",
+        "reason_code": "EU_RESIDENCY_VIOLATION",
+        "matched_rule": "model.sovereignty_eu_region"
+      },
+      {
+        "scenario": "aldermoor_airgap_osi_allow",
+        "resource_type": "model",
+        "resource_id": "gpt-oss-120b-airgap",
+        "effect": "ALLOW",
+        "reason_code": "ALLOWED",
+        "matched_rule": "model.allow"
+      },
+      {
+        "scenario": "aldermoor_airgap_non_osi_deny",
+        "resource_type": "model",
+        "resource_id": "mistral-large-4-airgap",
+        "effect": "DENY",
+        "reason_code": "AIRGAP_NON_OSI_LICENCE_BLOCKED",
+        "matched_rule": "model.airgap_osi_rule"
+      },
+      {
+        "scenario": "aldermoor_cloud_egress_deny",
+        "resource_type": "model",
+        "resource_id": "sovereign-cloud-eu",
+        "effect": "DENY",
+        "reason_code": "AIRGAP_RESIDENCY_VIOLATION",
+        "matched_rule": "model.sovereignty_airgap"
+      },
+      {
+        "scenario": "saffron_lora_tax_allow",
+        "resource_type": "lora",
+        "resource_id": "saffron-tax-in",
+        "effect": "ALLOW",
+        "reason_code": "ALLOWED",
+        "matched_rule": "lora.allow"
+      },
+      {
+        "scenario": "saffron_lora_mna_role_deny",
+        "resource_type": "lora",
+        "resource_id": "saffron-mna-helios",
+        "effect": "DENY",
+        "reason_code": "INSUFFICIENT_ROLE",
+        "matched_rule": "lora.rbac_check"
+      },
+      {
+        "scenario": "saffron_lora_cross_tenant_deny",
+        "resource_type": "lora",
+        "resource_id": "saffron-tax-in",
+        "effect": "DENY",
+        "reason_code": "CROSS_TENANT_LORA_DENIED",
+        "matched_rule": "lora.tenant_isolation"
+      },
+      {
+        "scenario": "saffron_rag_explicit_deny_override",
+        "resource_type": "document",
+        "resource_id": "chk-099",
+        "effect": "DENY",
+        "reason_code": "EXPLICIT_PRINCIPAL_DENY",
+        "matched_rule": "rag.explicit_deny"
+      },
+      {
+        "scenario": "saffron_rag_live_revocation_deny",
+        "resource_type": "document",
+        "resource_id": "chk-100",
+        "effect": "DENY",
+        "reason_code": "ACL_REVOKED_LIVE",
+        "matched_rule": "rag.live_acl_revocation"
+      },
+      {
+        "scenario": "saffron_mcp_mutate_no_hitl_deny",
+        "resource_type": "mcp_tool",
+        "resource_id": "erp_journal_post",
+        "effect": "DENY",
+        "reason_code": "STEP_UP_HUMAN_CONFIRMATION_REQUIRED",
+        "matched_rule": "mcp.step_up_hitl"
+      },
+      {
+        "scenario": "saffron_mcp_mutate_with_hitl_allow",
+        "resource_type": "mcp_tool",
+        "resource_id": "erp_journal_post",
+        "effect": "ALLOW",
+        "reason_code": "ALLOWED",
+        "matched_rule": "mcp.allow"
+      },
+      {
+        "scenario": "saffron_mcp_egress_agent_deny",
+        "resource_type": "mcp_tool",
+        "resource_id": "external_email_send",
+        "effect": "DENY",
+        "reason_code": "AUTONOMOUS_AGENT_FORBIDDEN",
+        "matched_rule": "mcp.no_autonomous_invocation"
+      }
+    ]
+  },
+  "section_c_confused_deputy": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "runtime_blocks": {
+      "header_spoofing_detected": true,
+      "stripped_headers": [
+        "X-User-Id",
+        "X-Tenant-Id",
+        "X-Data-Classification"
+      ],
+      "scope_escalation_blocked_by_sts": true,
+      "audience_confusion_blocked_by_verifier": true,
+      "unbound_bearer_cnf_replay_blocked": true
+    },
+    "detector_findings_count": 6,
+    "detected_attack_codes": [
+      "AUDIENCE_CONFUSION_REPLAY",
+      "HEADER_SPOOFING",
+      "INDIRECT_PROMPT_INJECTION_TOOL_ESCALATION",
+      "SCOPE_ESCALATION",
+      "SHARED_SA_IMPERSONATION",
+      "UNBOUND_BEARER_REPLAY"
+    ],
+    "privilege_lattice_cases": [
+      {
+        "case": "saffron_tax_triage_agent",
+        "subject_perm_count": 4,
+        "naive_sa_perm_count": 32,
+        "effective_obo_perm_count": 2,
+        "amplified_perm_count": 30,
+        "privilege_amplification_ratio": 15.0,
+        "blast_radius_reduction_pct": 93.75
+      },
+      {
+        "case": "saffron_ask_external_portal",
+        "subject_perm_count": 3,
+        "naive_sa_perm_count": 48,
+        "effective_obo_perm_count": 2,
+        "amplified_perm_count": 46,
+        "privilege_amplification_ratio": 23.0,
+        "blast_radius_reduction_pct": 95.83
+      },
+      {
+        "case": "aldermoor_airgap_clinical",
+        "subject_perm_count": 5,
+        "naive_sa_perm_count": 20,
+        "effective_obo_perm_count": 3,
+        "amplified_perm_count": 17,
+        "privilege_amplification_ratio": 5.6667,
+        "blast_radius_reduction_pct": 85.0
+      }
+    ]
+  },
+  "section_d_rag_acl": {
+    "status": "SIMULATED (Tier T0)",
+    "analytical_k10_rho1": [
+      {
+        "alpha": 0.005,
+        "k": 10,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.005,
+        "expected_surviving": 0.05,
+        "empty_context_prob": 0.9511101304657719,
+        "prob_at_least_target": 7.712337435350491e-10,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 2318,
+        "overfetch_multiplier_99": 231.8
+      },
+      {
+        "alpha": 0.01,
+        "k": 10,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.01,
+        "expected_surviving": 0.1,
+        "empty_context_prob": 0.9043820750088044,
+        "prob_at_least_target": 2.4167843171163383e-08,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 1157,
+        "overfetch_multiplier_99": 115.7
+      },
+      {
+        "alpha": 0.02,
+        "k": 10,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.02,
+        "expected_surviving": 0.2,
+        "empty_context_prob": 0.8170728068875467,
+        "prob_at_least_target": 7.41464037168349e-07,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 577,
+        "overfetch_multiplier_99": 57.7
+      },
+      {
+        "alpha": 0.05,
+        "k": 10,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.05,
+        "expected_surviving": 0.5,
+        "empty_context_prob": 0.5987369392383787,
+        "prob_at_least_target": 6.368983144544593e-05,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 229,
+        "overfetch_multiplier_99": 22.9
+      },
+      {
+        "alpha": 0.1,
+        "k": 10,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.1,
+        "expected_surviving": 1.0,
+        "empty_context_prob": 0.3486784401000001,
+        "prob_at_least_target": 0.0016349373999996475,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 113,
+        "overfetch_multiplier_99": 11.3
+      },
+      {
+        "alpha": 0.25,
+        "k": 10,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.25,
+        "expected_surviving": 2.5,
+        "empty_context_prob": 0.056313514709472656,
+        "prob_at_least_target": 0.07812690734863326,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 43,
+        "overfetch_multiplier_99": 4.3
+      },
+      {
+        "alpha": 0.5,
+        "k": 10,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.5,
+        "expected_surviving": 5.0,
+        "empty_context_prob": 0.0009765625,
+        "prob_at_least_target": 0.6230468750000002,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 19,
+        "overfetch_multiplier_99": 1.9
+      },
+      {
+        "alpha": 1.0,
+        "k": 10,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 1.0,
+        "expected_surviving": 10.0,
+        "empty_context_prob": 0.0,
+        "prob_at_least_target": 1.0,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 10,
+        "overfetch_multiplier_99": 1.0
+      }
+    ],
+    "analytical_k10_rho5": [
+      {
+        "alpha": 0.005,
+        "k": 10,
+        "relevance_odds_ratio": 5.0,
+        "p_auth": 0.024509803921568627,
+        "expected_surviving": 0.24509803921568626,
+        "empty_context_prob": 0.7802415785216329,
+        "prob_at_least_target": 2.010678900710161e-06,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 470,
+        "overfetch_multiplier_99": 47.0
+      },
+      {
+        "alpha": 0.01,
+        "k": 10,
+        "relevance_odds_ratio": 5.0,
+        "p_auth": 0.04807692307692308,
+        "expected_surviving": 0.4807692307692308,
+        "empty_context_prob": 0.610968124804274,
+        "prob_at_least_target": 5.278529407692911e-05,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 238,
+        "overfetch_multiplier_99": 23.8
+      },
+      {
+        "alpha": 0.02,
+        "k": 10,
+        "relevance_odds_ratio": 5.0,
+        "p_auth": 0.09259259259259259,
+        "expected_surviving": 0.9259259259259258,
+        "empty_context_prob": 0.3784628034413868,
+        "prob_at_least_target": 0.001150254922552718,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 122,
+        "overfetch_multiplier_99": 12.2
+      },
+      {
+        "alpha": 0.05,
+        "k": 10,
+        "relevance_odds_ratio": 5.0,
+        "p_auth": 0.20833333333333334,
+        "expected_surviving": 2.0833333333333335,
+        "empty_context_prob": 0.09669935836937649,
+        "prob_at_least_target": 0.038618972584241185,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 52,
+        "overfetch_multiplier_99": 5.2
+      },
+      {
+        "alpha": 0.1,
+        "k": 10,
+        "relevance_odds_ratio": 5.0,
+        "p_auth": 0.35714285714285715,
+        "expected_surviving": 3.5714285714285716,
+        "empty_context_prob": 0.012054376104299174,
+        "prob_at_least_target": 0.2643799068898146,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 29,
+        "overfetch_multiplier_99": 2.9
+      },
+      {
+        "alpha": 0.25,
+        "k": 10,
+        "relevance_odds_ratio": 5.0,
+        "p_auth": 0.625,
+        "expected_surviving": 6.25,
+        "empty_context_prob": 5.499366670846939e-05,
+        "prob_at_least_target": 0.8724920917302371,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 15,
+        "overfetch_multiplier_99": 1.5
+      },
+      {
+        "alpha": 0.5,
+        "k": 10,
+        "relevance_odds_ratio": 5.0,
+        "p_auth": 0.8333333333333334,
+        "expected_surviving": 8.333333333333334,
+        "empty_context_prob": 1.6538171687920164e-08,
+        "prob_at_least_target": 0.9975618435007367,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 10,
+        "overfetch_multiplier_99": 1.0
+      },
+      {
+        "alpha": 1.0,
+        "k": 10,
+        "relevance_odds_ratio": 5.0,
+        "p_auth": 1.0,
+        "expected_surviving": 10.0,
+        "empty_context_prob": 0.0,
+        "prob_at_least_target": 1.0,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 10,
+        "overfetch_multiplier_99": 1.0
+      }
+    ],
+    "analytical_k20_rho1": [
+      {
+        "alpha": 0.005,
+        "k": 20,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.005,
+        "expected_surviving": 0.1,
+        "empty_context_prob": 0.9046104802746175,
+        "prob_at_least_target": 4.551101939753721e-08,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 2318,
+        "overfetch_multiplier_99": 115.9
+      },
+      {
+        "alpha": 0.01,
+        "k": 20,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.01,
+        "expected_surviving": 0.2,
+        "empty_context_prob": 0.8179069375972308,
+        "prob_at_least_target": 1.367798633022943e-06,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 1157,
+        "overfetch_multiplier_99": 57.85
+      },
+      {
+        "alpha": 0.02,
+        "k": 20,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.02,
+        "expected_surviving": 0.4,
+        "empty_context_prob": 0.6676079717550942,
+        "prob_at_least_target": 3.8590903243762575e-05,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 577,
+        "overfetch_multiplier_99": 28.85
+      },
+      {
+        "alpha": 0.05,
+        "k": 20,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.05,
+        "expected_surviving": 1.0,
+        "empty_context_prob": 0.3584859224085419,
+        "prob_at_least_target": 0.002573940334653524,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 229,
+        "overfetch_multiplier_99": 11.45
+      },
+      {
+        "alpha": 0.1,
+        "k": 20,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.1,
+        "expected_surviving": 2.0,
+        "empty_context_prob": 0.12157665459056935,
+        "prob_at_least_target": 0.043174495284463044,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 113,
+        "overfetch_multiplier_99": 5.65
+      },
+      {
+        "alpha": 0.25,
+        "k": 20,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.25,
+        "expected_surviving": 5.0,
+        "empty_context_prob": 0.0031712119389339932,
+        "prob_at_least_target": 0.5851584974698189,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 43,
+        "overfetch_multiplier_99": 2.15
+      },
+      {
+        "alpha": 0.5,
+        "k": 20,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 0.5,
+        "expected_surviving": 10.0,
+        "empty_context_prob": 9.5367431640625e-07,
+        "prob_at_least_target": 0.9940910339355469,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 20,
+        "overfetch_multiplier_99": 1.0
+      },
+      {
+        "alpha": 1.0,
+        "k": 20,
+        "relevance_odds_ratio": 1.0,
+        "p_auth": 1.0,
+        "expected_surviving": 20.0,
+        "empty_context_prob": 0.0,
+        "prob_at_least_target": 1.0,
+        "target_min_chunks": 5,
+        "required_overfetch_k_99": 20,
+        "overfetch_multiplier_99": 1.0
+      }
+    ],
+    "synthetic_corpus_alpha_0_05": {
+      "corpus_chunks": 1000,
+      "authorised_chunks": 50,
+      "pre_filter_top10_returned": 10,
+      "pre_filter_top10_mean_score": 0.9453,
+      "post_filter_top10_returned": 0,
+      "post_filter_top10_dropped": 10,
+      "post_filter_top50_returned": 5,
+      "post_filter_top50_dropped": 45
+    },
+    "acl_staleness_curve": [
+      {
+        "sync_interval_s": 5.0,
+        "mean_exposure_window_s": 2.5,
+        "max_exposure_window_s": 5.0,
+        "expected_stale_reads_per_year": 0.2534722222222222,
+        "prob_at_least_one_stale_read_per_year": 0.22389869700475462
+      },
+      {
+        "sync_interval_s": 60.0,
+        "mean_exposure_window_s": 30.0,
+        "max_exposure_window_s": 60.0,
+        "expected_stale_reads_per_year": 3.0416666666666665,
+        "prob_at_least_one_stale_read_per_year": 0.952244768921173
+      },
+      {
+        "sync_interval_s": 300.0,
+        "mean_exposure_window_s": 150.0,
+        "max_exposure_window_s": 300.0,
+        "expected_stale_reads_per_year": 15.208333333333332,
+        "prob_at_least_one_stale_read_per_year": 0.9999997516267876
+      },
+      {
+        "sync_interval_s": 900.0,
+        "mean_exposure_window_s": 450.0,
+        "max_exposure_window_s": 900.0,
+        "expected_stale_reads_per_year": 45.625,
+        "prob_at_least_one_stale_read_per_year": 1.0
+      },
+      {
+        "sync_interval_s": 3600.0,
+        "mean_exposure_window_s": 1800.0,
+        "max_exposure_window_s": 3600.0,
+        "expected_stale_reads_per_year": 182.5,
+        "prob_at_least_one_stale_read_per_year": 1.0
+      },
+      {
+        "sync_interval_s": 86400.0,
+        "mean_exposure_window_s": 43200.0,
+        "max_exposure_window_s": 86400.0,
+        "expected_stale_reads_per_year": 4380.0,
+        "prob_at_least_one_stale_read_per_year": 1.0
+      }
+    ]
+  },
+  "section_e_latency_and_revocation": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "latency_profiles": [
+      {
+        "profile_name": "naive_remote_per_request",
+        "hops": 5,
+        "total_verify_ms": 22.5,
+        "total_sts_exchange_ms": 24.0,
+        "total_pdp_ms": 17.5,
+        "total_mtls_amortised_ms": 40.0,
+        "total_auth_overhead_ms": 104.0,
+        "pct_of_ttft_100ms": 104.0
+      },
+      {
+        "profile_name": "pooled_mtls_remote_sts",
+        "hops": 5,
+        "total_verify_ms": 0.75,
+        "total_sts_exchange_ms": 16.0,
+        "total_pdp_ms": 4.0,
+        "total_mtls_amortised_ms": 0.02,
+        "total_auth_overhead_ms": 20.77,
+        "pct_of_ttft_100ms": 20.77
+      },
+      {
+        "profile_name": "saffron_production_obo",
+        "hops": 5,
+        "total_verify_ms": 0.75,
+        "total_sts_exchange_ms": 5.4,
+        "total_pdp_ms": 0.6,
+        "total_mtls_amortised_ms": 0.02,
+        "total_auth_overhead_ms": 6.77,
+        "pct_of_ttft_100ms": 6.77
+      },
+      {
+        "profile_name": "aldermoor_airgap_inline",
+        "hops": 4,
+        "total_verify_ms": 0.48,
+        "total_sts_exchange_ms": 1.2,
+        "total_pdp_ms": 0.4,
+        "total_mtls_amortised_ms": 0.006,
+        "total_auth_overhead_ms": 2.086,
+        "pct_of_ttft_100ms": 2.09
+      }
+    ],
+    "revocation_windows": {
+      "static_1h_jwt": {
+        "access_token_ttl_s": 3600.0,
+        "hop_obo_ttl_s": 3600.0,
+        "max_clock_skew_s": 5.0,
+        "revocation_cache_ttl_s": 3600.0,
+        "stateless_worst_case_s": 3605.0,
+        "obo_hop_worst_case_s": 3605.0,
+        "push_revocation_worst_case_s": 3605.0
+      },
+      "short_oidc_15m_obo_60s": {
+        "access_token_ttl_s": 900.0,
+        "hop_obo_ttl_s": 60.0,
+        "max_clock_skew_s": 5.0,
+        "revocation_cache_ttl_s": 60.0,
+        "stateless_worst_case_s": 905.0,
+        "obo_hop_worst_case_s": 65.0,
+        "push_revocation_worst_case_s": 65.0
+      },
+      "short_oidc_obo_60s_push_crl_10s": {
+        "access_token_ttl_s": 900.0,
+        "hop_obo_ttl_s": 60.0,
+        "max_clock_skew_s": 5.0,
+        "revocation_cache_ttl_s": 10.0,
+        "stateless_worst_case_s": 905.0,
+        "obo_hop_worst_case_s": 65.0,
+        "push_revocation_worst_case_s": 15.0
+      },
+      "aldermoor_airgap_5m_obo_30s_push_5s": {
+        "access_token_ttl_s": 300.0,
+        "hop_obo_ttl_s": 30.0,
+        "max_clock_skew_s": 2.0,
+        "revocation_cache_ttl_s": 5.0,
+        "stateless_worst_case_s": 302.0,
+        "obo_hop_worst_case_s": 32.0,
+        "push_revocation_worst_case_s": 7.0
+      }
+    }
+  }
+}
