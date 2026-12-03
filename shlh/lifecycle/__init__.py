@@ -1,0 +1,126 @@
+"""Model lifecycle governance package for Unit 100 (Chapter 22.6).
+
+Provides:
+- Canonical enterprise lifecycle register & guarded state machine
+- Machine-checked Model Card and System Card contract validator
+- Recertification-expiry & drift-triggered demotion auditor
+- Caller-aware deprecation, shadow-parity migration, and cryptographic archival planner
+"""
+
+from shlh.lifecycle.register import (
+    ArtifactKind,
+    ArtifactRecord,
+    AuditLogEntry,
+    EvalReceipt,
+    GovernanceOwners,
+    LifecycleRegister,
+    LifecycleState,
+    RedTeamReceipt,
+    ShadowParitySummary,
+    TransitionDecision,
+    TransitionGuardError,
+    build_enterprise_register,
+    sha256_hex,
+)
+from shlh.lifecycle.model_card import (
+    ContractValidationResult,
+    ContractViolation,
+    LicenceObligation,
+    ModelCardContract,
+    ResidencyClearance,
+    SystemCardContract,
+    canonical_json_bytes,
+    sign_payload,
+    validate_model_card,
+    validate_system_card,
+    verify_payload_signature,
+)
+from shlh.lifecycle.auditor import (
+    DemotionAction,
+    DriftObservation,
+    DriftVerdict,
+    GovernanceDebtReport,
+    PortfolioSweepResult,
+    RecertificationStatus,
+    audit_portfolio_debt,
+    compute_sprt_drift,
+    enforce_governance_sweep,
+    evaluate_drift_trigger,
+    evaluate_recertification_status,
+    wilson_interval,
+)
+from shlh.lifecycle.deprecation import (
+    ArchiveBundle,
+    CallerProfile,
+    CallerTier,
+    DeprecationNotice,
+    DeprecationPlan,
+    GatewayCallRecord,
+    ShadowParityInput,
+    ShadowParityResult,
+    build_deprecation_headers,
+    build_deprecation_plan,
+    create_archive_bundle,
+    discover_gateway_callers,
+    evaluate_shadow_parity,
+    required_paired_shadow_samples,
+    verify_archive_bundle,
+)
+
+__all__ = [
+    # register
+    "ArtifactKind",
+    "ArtifactRecord",
+    "AuditLogEntry",
+    "EvalReceipt",
+    "GovernanceOwners",
+    "LifecycleRegister",
+    "LifecycleState",
+    "RedTeamReceipt",
+    "ShadowParitySummary",
+    "TransitionDecision",
+    "TransitionGuardError",
+    "build_enterprise_register",
+    "sha256_hex",
+    # model_card
+    "ContractValidationResult",
+    "ContractViolation",
+    "LicenceObligation",
+    "ModelCardContract",
+    "ResidencyClearance",
+    "SystemCardContract",
+    "canonical_json_bytes",
+    "sign_payload",
+    "validate_model_card",
+    "validate_system_card",
+    "verify_payload_signature",
+    # auditor
+    "DemotionAction",
+    "DriftObservation",
+    "DriftVerdict",
+    "GovernanceDebtReport",
+    "PortfolioSweepResult",
+    "RecertificationStatus",
+    "audit_portfolio_debt",
+    "compute_sprt_drift",
+    "enforce_governance_sweep",
+    "evaluate_drift_trigger",
+    "evaluate_recertification_status",
+    "wilson_interval",
+    # deprecation
+    "ArchiveBundle",
+    "CallerProfile",
+    "CallerTier",
+    "DeprecationNotice",
+    "DeprecationPlan",
+    "GatewayCallRecord",
+    "ShadowParityInput",
+    "ShadowParityResult",
+    "build_deprecation_headers",
+    "build_deprecation_plan",
+    "create_archive_bundle",
+    "discover_gateway_callers",
+    "evaluate_shadow_parity",
+    "required_paired_shadow_samples",
+    "verify_archive_bundle",
+]

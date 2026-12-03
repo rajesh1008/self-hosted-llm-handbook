@@ -1,0 +1,949 @@
+{
+  "unit": 100,
+  "chapter": "22.6",
+  "lab_id": "Lab R",
+  "tier": "T0 CPU",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "as_of": "2026-12-03",
+  "section_a_register": {
+    "initial_artifact_count": 10,
+    "organisations": [
+      "Aldermoor Health Data GmbH",
+      "Nilgiri Labs",
+      "Saffron Ledger Services"
+    ],
+    "artifact_kinds": [
+      "base_model",
+      "dataset",
+      "gateway_route",
+      "lora_adapter",
+      "prompt_template"
+    ],
+    "blast_radius_tpl_triage": [
+      "saffron/gpt-oss-120b-triage:v1",
+      "saffron/gpt-oss-20b-triage:v2",
+      "saffron/route-tax-triage-prod:v1"
+    ],
+    "blast_radius_incumbent_triage": [
+      "saffron/route-tax-triage-prod:v1"
+    ]
+  },
+  "section_b_model_cards": {
+    "validations": {
+      "aldermoor/gpt-oss-120b-airgap-medsum:v1": {
+        "valid": true,
+        "completeness_score": 1.0,
+        "compliance_score": 1.0,
+        "blocking_count": 0,
+        "warning_count": 0,
+        "violation_codes": []
+      },
+      "aldermoor/mistral-large-4-proposal:v1": {
+        "valid": false,
+        "completeness_score": 0.5,
+        "compliance_score": 0.44,
+        "blocking_count": 3,
+        "warning_count": 0,
+        "violation_codes": [
+          "EVAL_RECEIPT_MISSING",
+          "RED_TEAM_MISSING",
+          "NON_OSI_LICENCE_REJECTED"
+        ]
+      },
+      "nilgiri/diff-summariser-8b-q4:v2": {
+        "valid": true,
+        "completeness_score": 1.0,
+        "compliance_score": 1.0,
+        "blocking_count": 0,
+        "warning_count": 0,
+        "violation_codes": []
+      },
+      "saffron/gemma4-26b-invoice-lora:v3": {
+        "valid": false,
+        "completeness_score": 0.9,
+        "compliance_score": 0.9,
+        "blocking_count": 1,
+        "warning_count": 0,
+        "violation_codes": [
+          "RED_TEAM_EXPIRED"
+        ]
+      },
+      "saffron/gemma4-31b-eu-fallback:v1": {
+        "valid": true,
+        "completeness_score": 1.0,
+        "compliance_score": 1.0,
+        "blocking_count": 0,
+        "warning_count": 1,
+        "violation_codes": [
+          "RED_TEAM_EXPIRING_SOON"
+        ]
+      },
+      "saffron/gpt-oss-120b-triage:v1": {
+        "valid": true,
+        "completeness_score": 1.0,
+        "compliance_score": 1.0,
+        "blocking_count": 0,
+        "warning_count": 0,
+        "violation_codes": []
+      },
+      "saffron/gpt-oss-20b-triage:v2": {
+        "valid": true,
+        "completeness_score": 1.0,
+        "compliance_score": 1.0,
+        "blocking_count": 0,
+        "warning_count": 0,
+        "violation_codes": []
+      }
+    },
+    "passing_cards": 5,
+    "failing_cards": 2,
+    "system_card_eu_standby": {
+      "system_id": "saffron/sys-eu-contract-review-standby:v1",
+      "valid": true,
+      "compliance_score": 1.0,
+      "exit_days": 4,
+      "max_exit_days": 30
+    },
+    "system_card_eu_closed_api": {
+      "system_id": "saffron/sys-eu-contract-review-closed-api:v0",
+      "valid": false,
+      "compliance_score": 0.8,
+      "violation_codes": [
+        "EXIT_SLA_BREACH"
+      ],
+      "exit_days": 45,
+      "max_exit_days": 30
+    }
+  },
+  "section_c_state_machine_and_parity": {
+    "aldermoor_non_osi_blocked": true,
+    "aldermoor_block_reasons": [
+      "Strict OSI-only policy blocks non-OSI licence 'MRL-Custom-2026'."
+    ],
+    "premature_prod_blocked": true,
+    "premature_prod_reasons": [
+      "Shadow-parity migration proof required before Production."
+    ],
+    "required_paired_shadow_samples": 1855,
+    "passing_shadow_parity": {
+      "paired_requests": 4000,
+      "incumbent_pass_rate": 0.962,
+      "candidate_pass_rate": 0.9605,
+      "net_delta": -0.0015,
+      "regression_ucb_95": 0.00589,
+      "mcnemar_chi2": 0.2193,
+      "mcnemar_p_value": 0.639575,
+      "discordance_rate": 0.0285,
+      "latency_ratio_p95": 0.4767,
+      "token_expansion_k": 1.0,
+      "passed": true,
+      "failure_reasons": []
+    },
+    "failing_shadow_parity": {
+      "paired_requests": 4000,
+      "incumbent_pass_rate": 0.962,
+      "candidate_pass_rate": 0.9485,
+      "net_delta": -0.0135,
+      "regression_ucb_95": 0.018175,
+      "mcnemar_chi2": 21.6077,
+      "mcnemar_p_value": 3e-06,
+      "discordance_rate": 0.0325,
+      "latency_ratio_p95": 0.4942,
+      "token_expansion_k": 1.15,
+      "passed": false,
+      "failure_reasons": [
+        "95% UCB on regression 0.0182 exceeds margin 0.0100."
+      ]
+    },
+    "successor_promoted": true
+  },
+  "section_d_auditor_and_drift": {
+    "portfolio_debt": {
+      "saffron": {
+        "organisation": "Saffron Ledger Services",
+        "active_production_count": 4,
+        "expired_count": 1,
+        "expiring_soon_count": 1,
+        "expected_daily_drift_exposure_usd": 222.0,
+        "monthly_recertification_hours": 14.67,
+        "available_platform_hours_month": 160.0,
+        "governance_burden_ratio": 0.0917
+      },
+      "nilgiri": {
+        "organisation": "Nilgiri Labs",
+        "active_production_count": 1,
+        "expired_count": 0,
+        "expiring_soon_count": 0,
+        "expected_daily_drift_exposure_usd": 0.0,
+        "monthly_recertification_hours": 1.67,
+        "available_platform_hours_month": 40.0,
+        "governance_burden_ratio": 0.0417
+      },
+      "aldermoor": {
+        "organisation": "Aldermoor Health Data GmbH",
+        "active_production_count": 1,
+        "expired_count": 0,
+        "expiring_soon_count": 0,
+        "expected_daily_drift_exposure_usd": 0.0,
+        "monthly_recertification_hours": 6.0,
+        "available_platform_hours_month": 320.0,
+        "governance_burden_ratio": 0.0187
+      }
+    },
+    "sweep_inspected_count": 5,
+    "sweep_demotions_applied": [
+      {
+        "artifact_id": "saffron/gpt-oss-120b-triage:v1",
+        "from_state": "Production",
+        "to_state": "Shadow",
+        "reason": "Significant accuracy regression 0.0353 (SPRT=DRIFT_DETECTED, LLR=6.92 >= 4.55, p=1.49e-04)."
+      },
+      {
+        "artifact_id": "saffron/gemma4-26b-invoice-lora:v3",
+        "from_state": "Production",
+        "to_state": "Sandboxed",
+        "reason": "Certification hard-expired by 15 days (> 14-day grace); quarantine to Sandboxed immediately."
+      }
+    ],
+    "sweep_drift_verdicts": [
+      {
+        "artifact_id": "aldermoor/gpt-oss-120b-airgap-medsum:v1",
+        "live_pass_rate": 0.972,
+        "baseline_pass_rate": 0.971,
+        "observed_drop": -0.001,
+        "wilson_low": 0.953554,
+        "wilson_high": 0.983249,
+        "z_stat": 0.1094,
+        "p_value_one_sided": 0.5435623088317368,
+        "sprt_llr": -2.7715,
+        "sprt_upper_threshold": 4.5539,
+        "sprt_lower_threshold": -2.9857,
+        "sprt_decision": "CONTINUE",
+        "action": "NONE",
+        "reasons": [
+          "Telemetry within qualified baseline bounds."
+        ]
+      },
+      {
+        "artifact_id": "saffron/gpt-oss-120b-triage:v1",
+        "live_pass_rate": 0.926667,
+        "baseline_pass_rate": 0.962,
+        "observed_drop": 0.035333,
+        "wilson_low": 0.902984,
+        "wilson_high": 0.944921,
+        "z_stat": -3.6178,
+        "p_value_one_sided": 0.00014855466997375325,
+        "sprt_llr": 6.9246,
+        "sprt_upper_threshold": 4.5539,
+        "sprt_lower_threshold": -2.9857,
+        "sprt_decision": "DRIFT_DETECTED",
+        "action": "DEMOTE_TO_SHADOW",
+        "reasons": [
+          "Significant accuracy regression 0.0353 (SPRT=DRIFT_DETECTED, LLR=6.92 >= 4.55, p=1.49e-04)."
+        ]
+      }
+    ],
+    "sweep_audit_chain_valid": true,
+    "sprt_curves_simulated": {
+      "in_control_0pp": [
+        {
+          "n": 50,
+          "passes": 48,
+          "llr": -0.1627,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 100,
+          "passes": 96,
+          "llr": -0.3255,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 150,
+          "passes": 144,
+          "llr": -0.4882,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 200,
+          "passes": 192,
+          "llr": -0.6509,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 300,
+          "passes": 289,
+          "llr": -1.4202,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 400,
+          "passes": 385,
+          "llr": -1.7457,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 500,
+          "passes": 481,
+          "llr": -2.0711,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 600,
+          "passes": 577,
+          "llr": -2.3966,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 800,
+          "passes": 770,
+          "llr": -3.4914,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "IN_CONTROL"
+        },
+        {
+          "n": 1000,
+          "passes": 962,
+          "llr": -4.1423,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "IN_CONTROL"
+        }
+      ],
+      "mild_drift_2pp": [
+        {
+          "n": 50,
+          "passes": 47,
+          "llr": 0.2811,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 100,
+          "passes": 94,
+          "llr": 0.5623,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 150,
+          "passes": 141,
+          "llr": 0.8434,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 200,
+          "passes": 188,
+          "llr": 1.1246,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 300,
+          "passes": 283,
+          "llr": 1.243,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 400,
+          "passes": 377,
+          "llr": 1.8052,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 500,
+          "passes": 471,
+          "llr": 2.3675,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 600,
+          "passes": 565,
+          "llr": 2.9298,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 800,
+          "passes": 754,
+          "llr": 3.6105,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 1000,
+          "passes": 942,
+          "llr": 4.7351,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        }
+      ],
+      "moderate_drift_3_5pp": [
+        {
+          "n": 50,
+          "passes": 46,
+          "llr": 0.725,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 100,
+          "passes": 93,
+          "llr": 1.0061,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 150,
+          "passes": 139,
+          "llr": 1.7311,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 200,
+          "passes": 185,
+          "llr": 2.4562,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 300,
+          "passes": 278,
+          "llr": 3.4623,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 400,
+          "passes": 371,
+          "llr": 4.4684,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 500,
+          "passes": 464,
+          "llr": 5.4746,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        },
+        {
+          "n": 600,
+          "passes": 556,
+          "llr": 6.9246,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        },
+        {
+          "n": 800,
+          "passes": 742,
+          "llr": 8.9369,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        },
+        {
+          "n": 1000,
+          "passes": 927,
+          "llr": 11.393,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        }
+      ],
+      "severe_drift_5pp": [
+        {
+          "n": 50,
+          "passes": 46,
+          "llr": 0.725,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 100,
+          "passes": 91,
+          "llr": 1.8939,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 150,
+          "passes": 137,
+          "llr": 2.6189,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 200,
+          "passes": 182,
+          "llr": 3.7878,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "CONTINUE"
+        },
+        {
+          "n": 300,
+          "passes": 274,
+          "llr": 5.2378,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        },
+        {
+          "n": 400,
+          "passes": 365,
+          "llr": 7.1316,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        },
+        {
+          "n": 500,
+          "passes": 456,
+          "llr": 9.0255,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        },
+        {
+          "n": 600,
+          "passes": 547,
+          "llr": 10.9194,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        },
+        {
+          "n": 800,
+          "passes": 730,
+          "llr": 14.2633,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        },
+        {
+          "n": 1000,
+          "passes": 912,
+          "llr": 18.051,
+          "bound_a": 4.5539,
+          "bound_b": -2.9857,
+          "decision": "DRIFT_DETECTED"
+        }
+      ]
+    }
+  },
+  "section_e_deprecation_and_archival": {
+    "total_30d_requests_discovered": 400000,
+    "discovered_caller_count": 7,
+    "unknown_owner_count": 1,
+    "discovered_callers": [
+      {
+        "service_id": "legacy-pune-cron-classifier",
+        "team": "unknown",
+        "owner_email": "unassigned",
+        "requests_30d": 6400,
+        "traffic_share": 0.016,
+        "tier": "ZOMBIE_UNKNOWN",
+        "migration_priority": 1,
+        "pinned_model_header": true
+      },
+      {
+        "service_id": "svc-tax-intake-api",
+        "team": "Core Tax Platform",
+        "owner_email": "arjun.rao@saffronledger.example",
+        "requests_30d": 196000,
+        "traffic_share": 0.49,
+        "tier": "CRITICAL_HIGH_VOLUME",
+        "migration_priority": 2,
+        "pinned_model_header": true
+      },
+      {
+        "service_id": "svc-gst-notice-router",
+        "team": "Indirect Tax Ops",
+        "owner_email": "meera.iyer@saffronledger.example",
+        "requests_30d": 112000,
+        "traffic_share": 0.28,
+        "tier": "CRITICAL_HIGH_VOLUME",
+        "migration_priority": 2,
+        "pinned_model_header": true
+      },
+      {
+        "service_id": "svc-tds-escalation-worker",
+        "team": "Direct Tax Ops",
+        "owner_email": "kavya.menon@saffronledger.example",
+        "requests_30d": 52000,
+        "traffic_share": 0.13,
+        "tier": "CRITICAL_HIGH_VOLUME",
+        "migration_priority": 2,
+        "pinned_model_header": false
+      },
+      {
+        "service_id": "svc-client-portal-preview",
+        "team": "Client Experience",
+        "owner_email": "rohan.desai@saffronledger.example",
+        "requests_30d": 21000,
+        "traffic_share": 0.0525,
+        "tier": "STANDARD",
+        "migration_priority": 3,
+        "pinned_model_header": true
+      },
+      {
+        "service_id": "batch-month-end-reconcile",
+        "team": "Compliance Analytics",
+        "owner_email": "leena.kapoor@saffronledger.example",
+        "requests_30d": 9200,
+        "traffic_share": 0.023,
+        "tier": "STANDARD",
+        "migration_priority": 3,
+        "pinned_model_header": true
+      },
+      {
+        "service_id": "qa-staging-replay-job",
+        "team": "Platform QA",
+        "owner_email": "kavya.menon@saffronledger.example",
+        "requests_30d": 3400,
+        "traffic_share": 0.0085,
+        "tier": "LONG_TAIL_BATCH",
+        "migration_priority": 4,
+        "pinned_model_header": false
+      }
+    ],
+    "http_headers": {
+      "Deprecation": "@1796256000",
+      "Sunset": "Wed, 03 Mar 2027 23:59:59 GMT",
+      "Link": "<https://internal.saffronledger.example/llm/migrate/triage-v2>; rel=\"sunset\", <https://gateway.saffronledger.example/v1/models/saffron-triage-v2>; rel=\"successor-version\"",
+      "X-Model-Lifecycle-State": "deprecated",
+      "X-Model-Deprecated-Id": "saffron/gpt-oss-120b-triage:v1",
+      "X-Model-Replacement": "saffron/gpt-oss-20b-triage:v2"
+    },
+    "grace_days": 90,
+    "sunset_on": "2027-03-03",
+    "phases": [
+      {
+        "phase_name": "Phase 1: Announcement & Header Injection",
+        "start_date": "2026-12-03",
+        "end_date": "2027-01-02",
+        "http_behaviour": "200 OK + RFC 9745 Deprecation & RFC 8594 Sunset headers; block new API key bindings.",
+        "target_callers": "All discovered callers + owner discovery for ZOMBIE_UNKNOWN callers."
+      },
+      {
+        "phase_name": "Phase 2: Controlled Brownouts & Canary Redirect",
+        "start_date": "2027-01-03",
+        "end_date": "2027-02-01",
+        "http_behaviour": "Scheduled 15-min weekly brownouts (410 Gone) for unmigrated non-critical callers; opt-in successor alias.",
+        "target_callers": "Unmigrated LONG_TAIL_BATCH and STANDARD callers."
+      },
+      {
+        "phase_name": "Phase 3: Hard Sunset & Drain Verification",
+        "start_date": "2027-02-02",
+        "end_date": "2027-03-03",
+        "http_behaviour": "410 Gone for all callers at Sunset; route teardown once active_caller_count == 0.",
+        "target_callers": "Residual CRITICAL_HIGH_VOLUME callers with executive sign-off."
+      }
+    ],
+    "deprecated_transition_allowed": true,
+    "early_retirement_blocked": true,
+    "early_retirement_reasons": [
+      "Cannot retire before Sunset date 2027-03-03 (today 2027-02-01).",
+      "7 active gateway callers remain; drain callers or attach signed waiver."
+    ],
+    "residual_caller_retirement_blocked": true,
+    "residual_caller_reasons": [
+      "2 active gateway callers remain; drain callers or attach signed waiver."
+    ],
+    "retired_transition_allowed": true,
+    "archived_transition_allowed": true,
+    "archive_bundle_summary": {
+      "bundle_id": "arc-saffron-gpt-oss-120b-triage-v1-2027-03-03",
+      "retention_until": "2034-03-03",
+      "weight_size_bytes": 69600000000,
+      "weight_size_gb_decimal": 69.6,
+      "weight_size_gib_binary": 64.82,
+      "metadata_bundle_bytes": 4558,
+      "audit_entries_count": 3,
+      "merkle_root_sha256": "24a6a2ef1af9f061fae11ee39714e7dadafa3afa758742793f47a566873542db",
+      "archive_verified": true,
+      "tamper_detected": true
+    }
+  },
+  "section_f_lifecycle_register": {
+    "artifact_count": 10,
+    "audit_log_entries": 14,
+    "audit_chain_verified": true,
+    "audit_chain_head_hash": "6169633d5d27b28d83c736121281368a31a2e0869048fa0fdc3b2b74cb02c6fa",
+    "artifacts": [
+      {
+        "artifact_id": "aldermoor/gpt-oss-120b-airgap-medsum:v1",
+        "kind": "base_model",
+        "organisation": "Aldermoor Health Data GmbH",
+        "version": "1.0.0",
+        "state": "Production",
+        "content_sha256": "6653891d8ed9e78da219390c9c45d596f93145c12cbda15bb049e3df19494cfd",
+        "tokenizer_sha256": "59ad7f821fece0f0f70ecbb99a1e2999a429a3a7c38b59ff1df2c464eb9f52e7",
+        "owners": {
+          "model_steward": "Dr. Hannah Weber",
+          "eval_lead": "Lukas Brenner",
+          "security_reviewer": "Sabine Richter",
+          "platform_owner": "Markus Lindner",
+          "small_team_waiver": false
+        },
+        "dependencies": [],
+        "strict_osi_only": true,
+        "active_caller_count": 2,
+        "replacement_artifact_id": null,
+        "archive_manifest_sha256": null,
+        "last_transition_on": "2026-11-25"
+      },
+      {
+        "artifact_id": "aldermoor/mistral-large-4-proposal:v1",
+        "kind": "base_model",
+        "organisation": "Aldermoor Health Data GmbH",
+        "version": "1.0.0",
+        "state": "Proposed",
+        "content_sha256": "d23ee029c8237588dff622fd44035e6ac3d24e8719af69f989597c9728143ccc",
+        "tokenizer_sha256": "a75a33992f3fd085e3db6e1a48edb91aba091ca5fb899117dc23ffc88930c97b",
+        "owners": {
+          "model_steward": "Dr. Hannah Weber",
+          "eval_lead": "Lukas Brenner",
+          "security_reviewer": "Sabine Richter",
+          "platform_owner": "Markus Lindner",
+          "small_team_waiver": false
+        },
+        "dependencies": [],
+        "strict_osi_only": true,
+        "active_caller_count": 0,
+        "replacement_artifact_id": null,
+        "archive_manifest_sha256": null,
+        "last_transition_on": "2026-11-28"
+      },
+      {
+        "artifact_id": "nilgiri/diff-summariser-8b-q4:v2",
+        "kind": "base_model",
+        "organisation": "Nilgiri Labs",
+        "version": "2.0.0",
+        "state": "Production",
+        "content_sha256": "799fb8743b3860d12fa50dd94b99457c90355340ca4261e4975108781fcac07d",
+        "tokenizer_sha256": "8d268502dee545dd3dcd5f5f8533c4ed27e656deb359d7f5661a89e32ea99a28",
+        "owners": {
+          "model_steward": "Karthik Subramanian",
+          "eval_lead": "Ananya Krishnan",
+          "security_reviewer": "Karthik Subramanian",
+          "platform_owner": "Vikram Natarajan",
+          "small_team_waiver": true
+        },
+        "dependencies": [],
+        "strict_osi_only": false,
+        "active_caller_count": 3,
+        "replacement_artifact_id": null,
+        "archive_manifest_sha256": null,
+        "last_transition_on": "2026-11-30"
+      },
+      {
+        "artifact_id": "saffron/gemma4-31b-eu-fallback:v1",
+        "kind": "base_model",
+        "organisation": "Saffron Ledger Services",
+        "version": "1.0.0",
+        "state": "Production",
+        "content_sha256": "1d3c21f23f17e2e3ade6aadd7de3b83c939bfd6b28868c4c2e9d23a3370ee7fa",
+        "tokenizer_sha256": "8e8e251269655bfb6ad83fc86b90d295b828b555e79ef731c4c94a2affb10874",
+        "owners": {
+          "model_steward": "Meera Iyer",
+          "eval_lead": "Kavya Menon",
+          "security_reviewer": "Daniel Okafor",
+          "platform_owner": "Rohan Desai",
+          "small_team_waiver": false
+        },
+        "dependencies": [],
+        "strict_osi_only": false,
+        "active_caller_count": 2,
+        "replacement_artifact_id": null,
+        "archive_manifest_sha256": null,
+        "last_transition_on": "2026-11-28"
+      },
+      {
+        "artifact_id": "saffron/gpt-oss-120b-triage:v1",
+        "kind": "base_model",
+        "organisation": "Saffron Ledger Services",
+        "version": "1.0.0",
+        "state": "Archived",
+        "content_sha256": "d64e15c611ae59b3dacdc7bae575f9e3a12de16137df2c091bd85ba44acebf79",
+        "tokenizer_sha256": "59ad7f821fece0f0f70ecbb99a1e2999a429a3a7c38b59ff1df2c464eb9f52e7",
+        "owners": {
+          "model_steward": "Meera Iyer",
+          "eval_lead": "Kavya Menon",
+          "security_reviewer": "Daniel Okafor",
+          "platform_owner": "Rohan Desai",
+          "small_team_waiver": false
+        },
+        "dependencies": [
+          "saffron/ds-tax-triage-golden:v2",
+          "saffron/tpl-tax-triage:v2"
+        ],
+        "strict_osi_only": false,
+        "active_caller_count": 0,
+        "replacement_artifact_id": "saffron/gpt-oss-20b-triage:v2",
+        "archive_manifest_sha256": "24a6a2ef1af9f061fae11ee39714e7dadafa3afa758742793f47a566873542db",
+        "last_transition_on": "2027-03-03"
+      },
+      {
+        "artifact_id": "saffron/gpt-oss-20b-triage:v2",
+        "kind": "base_model",
+        "organisation": "Saffron Ledger Services",
+        "version": "2.0.0",
+        "state": "Production",
+        "content_sha256": "7a20237d61eaf55fc754a0e40b30c3a282d5f4e1077aec62316ec3baa01e4fc1",
+        "tokenizer_sha256": "59ad7f821fece0f0f70ecbb99a1e2999a429a3a7c38b59ff1df2c464eb9f52e7",
+        "owners": {
+          "model_steward": "Meera Iyer",
+          "eval_lead": "Kavya Menon",
+          "security_reviewer": "Daniel Okafor",
+          "platform_owner": "Rohan Desai",
+          "small_team_waiver": false
+        },
+        "dependencies": [
+          "saffron/ds-tax-triage-golden:v2",
+          "saffron/tpl-tax-triage:v2"
+        ],
+        "strict_osi_only": false,
+        "active_caller_count": 7,
+        "replacement_artifact_id": null,
+        "archive_manifest_sha256": null,
+        "last_transition_on": "2026-12-03"
+      },
+      {
+        "artifact_id": "saffron/ds-tax-triage-golden:v2",
+        "kind": "dataset",
+        "organisation": "Saffron Ledger Services",
+        "version": "2.0.0",
+        "state": "Production",
+        "content_sha256": "eb339a32221e0b5c0f74a3c291eded3df5b035b5a14cb433379e62e710c28e88",
+        "tokenizer_sha256": "a70bfb0d16fd09cb6fab2f091caf8b80ce8c9f1ad38fde8b3cb1dc674f2bab61",
+        "owners": {
+          "model_steward": "Meera Iyer",
+          "eval_lead": "Kavya Menon",
+          "security_reviewer": "Daniel Okafor",
+          "platform_owner": "Rohan Desai",
+          "small_team_waiver": false
+        },
+        "dependencies": [],
+        "strict_osi_only": false,
+        "active_caller_count": 0,
+        "replacement_artifact_id": null,
+        "archive_manifest_sha256": null,
+        "last_transition_on": "2026-11-20"
+      },
+      {
+        "artifact_id": "saffron/route-tax-triage-prod:v1",
+        "kind": "gateway_route",
+        "organisation": "Saffron Ledger Services",
+        "version": "1.0.0",
+        "state": "Production",
+        "content_sha256": "8e4ac29f5b82c24effb2048f279dfd391c82e208df5b1adb3fcb20a56050a3fa",
+        "tokenizer_sha256": "59ad7f821fece0f0f70ecbb99a1e2999a429a3a7c38b59ff1df2c464eb9f52e7",
+        "owners": {
+          "model_steward": "Meera Iyer",
+          "eval_lead": "Kavya Menon",
+          "security_reviewer": "Daniel Okafor",
+          "platform_owner": "Rohan Desai",
+          "small_team_waiver": false
+        },
+        "dependencies": [
+          "saffron/gpt-oss-20b-triage:v2",
+          "saffron/tpl-tax-triage:v2"
+        ],
+        "strict_osi_only": false,
+        "active_caller_count": 7,
+        "replacement_artifact_id": null,
+        "archive_manifest_sha256": null,
+        "last_transition_on": "2027-03-03"
+      },
+      {
+        "artifact_id": "saffron/gemma4-26b-invoice-lora:v3",
+        "kind": "lora_adapter",
+        "organisation": "Saffron Ledger Services",
+        "version": "3.0.0",
+        "state": "Production",
+        "content_sha256": "c3ca0459113195284db76b1078c7942283b3a8fa859306e45170dd04ee7858fa",
+        "tokenizer_sha256": "8e8e251269655bfb6ad83fc86b90d295b828b555e79ef731c4c94a2affb10874",
+        "owners": {
+          "model_steward": "Meera Iyer",
+          "eval_lead": "Kavya Menon",
+          "security_reviewer": "Daniel Okafor",
+          "platform_owner": "Rohan Desai",
+          "small_team_waiver": false
+        },
+        "dependencies": [],
+        "strict_osi_only": false,
+        "active_caller_count": 4,
+        "replacement_artifact_id": null,
+        "archive_manifest_sha256": null,
+        "last_transition_on": "2026-09-01"
+      },
+      {
+        "artifact_id": "saffron/tpl-tax-triage:v2",
+        "kind": "prompt_template",
+        "organisation": "Saffron Ledger Services",
+        "version": "2.0.0",
+        "state": "Production",
+        "content_sha256": "1e3302de78622270b7034dc1ec032d2fb370c1118174480a35e7962023726475",
+        "tokenizer_sha256": "59ad7f821fece0f0f70ecbb99a1e2999a429a3a7c38b59ff1df2c464eb9f52e7",
+        "owners": {
+          "model_steward": "Meera Iyer",
+          "eval_lead": "Kavya Menon",
+          "security_reviewer": "Daniel Okafor",
+          "platform_owner": "Rohan Desai",
+          "small_team_waiver": false
+        },
+        "dependencies": [],
+        "strict_osi_only": false,
+        "active_caller_count": 0,
+        "replacement_artifact_id": null,
+        "archive_manifest_sha256": null,
+        "last_transition_on": "2026-11-25"
+      }
+    ]
+  }
+}
