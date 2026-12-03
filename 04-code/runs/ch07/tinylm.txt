@@ -1,0 +1,20 @@
+vocabulary 458 ids; training pairs 481; distinct tokens used 189
+parameters: E 7328, W1 1024, W2 1024, U 7328; total 16704; embedding + unembedding share 87.7%
+cross-entropy: start 6.129 nats (uniform would be ln 458 = 6.127); after 600 steps 1.005; bigram-count floor 1.004
+ids used as inputs 188; rows of E bit-for-bit unchanged after training 270
+greedy (temperature 0): 'The incober 143 के तारीभाधिन'
+    step 1: top-3 'The' 0.2151, 'Please' 0.1732, '[U+FFFD]' 0.1345 -> chose 'The'
+    step 2: top-3 ' inc' 0.2012, ' notice' 0.2010, ' tax' 0.1999 -> chose ' inc'
+    step 3: top-3 'o' 0.5032, 'l' 0.4964, 't' 0.0002 -> chose 'o'
+    step 4: top-3 'ber' 0.2518, 'ce' 0.2508, 'me' 0.2486 -> chose 'ber'
+    step 5: top-3 ' ' 1.0000, ' n' 0.0000, '।' 0.0000 -> chose ' '
+    step 6: top-3 '143' 0.3319, '202' 0.1676, '44' 0.1671 -> chose '143'
+temperature 1.0, top-p 0.9, seed 1: 'Please send the outs for the due.'
+    step 1: top-3 'The' 0.2151, 'Please' 0.1732, '[U+FFFD]' 0.1345 -> chose 'Please'
+    step 2: top-3 ' pay' 0.2540, ' send' 0.2508, ' re' 0.2491 -> chose ' send'
+    step 3: top-3 ' a' 0.5215, ' the' 0.4783, ' is' 0.0001 -> chose ' the'
+    step 4: top-3 ' notice' 0.1276, ' due' 0.1231, ' pay' 0.0637 -> chose ' ou'
+    step 5: top-3 't' 1.0000, 'o' 0.0000, 'ु' 0.0000 -> chose 't'
+    step 6: top-3 '.' 0.1709, 'ta' 0.1702, 'h' 0.1664 -> chose 's'
+temperature 1.0, top-p 0.9, seed 2: 'The tax department witing the after the yea'
+seed 1 again: identical = True

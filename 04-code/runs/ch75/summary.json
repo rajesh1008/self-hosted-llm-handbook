@@ -1,0 +1,1088 @@
+{
+  "unit": 75,
+  "title": "Inference-aware routing with the Gateway API Inference Extension",
+  "tier": "T0 CPU",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "simulation_label": "SIMULATED (Tier T0)",
+  "analytical": {
+    "heterogeneous_work_100x": {
+      "token_ratio": 100.0,
+      "short_prefill_ms": 11.3886,
+      "long_prefill_ms": 1386.3636,
+      "work_time_ratio": 121.7322
+    },
+    "kv_replica_228k_tokens": {
+      "bytes": 29884416000.0,
+      "megabytes_decimal": 29884.416,
+      "mib_binary": 28500.0,
+      "gb_decimal": 29.8844,
+      "gib_binary": 27.832
+    },
+    "kv_coding_25k_tokens": {
+      "bytes": 3276800000.0,
+      "megabytes_decimal": 3276.8,
+      "mib_binary": 3125.0,
+      "gb_decimal": 3.2768,
+      "gib_binary": 3.0518
+    },
+    "kv_triage_1100_tokens": {
+      "bytes": 144179200.0,
+      "megabytes_decimal": 144.1792,
+      "mib_binary": 137.5,
+      "gb_decimal": 0.1442,
+      "gib_binary": 0.1343
+    },
+    "prefix_fragmentation_by_replicas": {
+      "1": {
+        "replicas": 1,
+        "ideal_single_turn_hit_prob": 1.0,
+        "eviction_adjusted_hit_prob_s085": 0.85,
+        "expected_unique_replicas_6_turns": 1.0,
+        "expected_unique_replicas_12_turns": 1.0,
+        "effective_cluster_kv_tokens_t12": 228000.0
+      },
+      "2": {
+        "replicas": 2,
+        "ideal_single_turn_hit_prob": 0.5,
+        "eviction_adjusted_hit_prob_s085": 0.425,
+        "expected_unique_replicas_6_turns": 1.969,
+        "expected_unique_replicas_12_turns": 2.0,
+        "effective_cluster_kv_tokens_t12": 228055.7
+      },
+      "4": {
+        "replicas": 4,
+        "ideal_single_turn_hit_prob": 0.25,
+        "eviction_adjusted_hit_prob_s085": 0.2125,
+        "expected_unique_replicas_6_turns": 3.288,
+        "expected_unique_replicas_12_turns": 3.873,
+        "effective_cluster_kv_tokens_t12": 235458.5
+      },
+      "8": {
+        "replicas": 8,
+        "ideal_single_turn_hit_prob": 0.125,
+        "eviction_adjusted_hit_prob_s085": 0.1062,
+        "expected_unique_replicas_6_turns": 4.41,
+        "expected_unique_replicas_12_turns": 6.389,
+        "effective_cluster_kv_tokens_t12": 285505.8
+      }
+    }
+  },
+  "worked_scoring": {
+    "request_id": "worked-coding-turn-7",
+    "chosen_pod": "vllm-pod-0",
+    "was_shed": false,
+    "weights": {
+      "w_queue": 0.3,
+      "w_kv": 0.22,
+      "w_prefix": 0.44,
+      "w_lora": 0.04
+    },
+    "pods": [
+      {
+        "pod_id": "vllm-pod-0",
+        "queue_waiting": 1,
+        "requests_running": 8,
+        "kv_cache_usage_perc": 0.58,
+        "warm_cache_usage_perc": 0.0,
+        "active_loras": [
+          "saffron-code-lora",
+          "saffron-policy-lora"
+        ],
+        "inflight_prefill_tokens": 0,
+        "scrape_timestamp_s": 0.0,
+        "healthy": true
+      },
+      {
+        "pod_id": "vllm-pod-1",
+        "queue_waiting": 0,
+        "requests_running": 4,
+        "kv_cache_usage_perc": 0.4,
+        "warm_cache_usage_perc": 0.0,
+        "active_loras": [
+          "saffron-tax-lora",
+          "saffron-invoice-lora"
+        ],
+        "inflight_prefill_tokens": 0,
+        "scrape_timestamp_s": 0.0,
+        "healthy": true
+      },
+      {
+        "pod_id": "vllm-pod-2",
+        "queue_waiting": 4,
+        "requests_running": 16,
+        "kv_cache_usage_perc": 0.84,
+        "warm_cache_usage_perc": 0.0,
+        "active_loras": [
+          "saffron-code-lora",
+          "saffron-tax-lora"
+        ],
+        "inflight_prefill_tokens": 0,
+        "scrape_timestamp_s": 0.0,
+        "healthy": true
+      },
+      {
+        "pod_id": "vllm-pod-3",
+        "queue_waiting": 2,
+        "requests_running": 10,
+        "kv_cache_usage_perc": 0.66,
+        "warm_cache_usage_perc": 0.0,
+        "active_loras": [
+          "saffron-policy-lora",
+          "saffron-invoice-lora"
+        ],
+        "inflight_prefill_tokens": 0,
+        "scrape_timestamp_s": 0.0,
+        "healthy": true
+      }
+    ],
+    "prefix_hits": {
+      "vllm-pod-0": 0.9,
+      "vllm-pod-1": 0.0,
+      "vllm-pod-2": 0.9,
+      "vllm-pod-3": 0.25
+    },
+    "score_breakdown": {
+      "vllm-pod-0": {
+        "s_queue": 0.5,
+        "s_kv": 0.355556,
+        "s_prefix": 0.9,
+        "s_lora": 1.0,
+        "composite": 0.664222
+      },
+      "vllm-pod-1": {
+        "s_queue": 0.833333,
+        "s_kv": 0.555556,
+        "s_prefix": 0.0,
+        "s_lora": 0.0,
+        "composite": 0.372222
+      },
+      "vllm-pod-2": {
+        "s_queue": 0.0,
+        "s_kv": 0.066667,
+        "s_prefix": 0.9,
+        "s_lora": 1.0,
+        "composite": 0.450667
+      },
+      "vllm-pod-3": {
+        "s_queue": 0.25,
+        "s_kv": 0.266667,
+        "s_prefix": 0.25,
+        "s_lora": 0.0,
+        "composite": 0.243667
+      }
+    }
+  },
+  "saffron_nominal": {
+    "workload_total_requests": 759,
+    "num_replicas": 4,
+    "policies": {
+      "round_robin": {
+        "policy": "round_robin",
+        "num_replicas": 4,
+        "total_requests": 759,
+        "admitted_requests": 759,
+        "shed_requests": 0,
+        "shed_rate": 0.0,
+        "prefix_cache_hit_rate": 0.2333,
+        "lora_cache_hit_rate": 0.6311,
+        "mean_ttft_ms": 559.74,
+        "p50_ttft_ms": 546.57,
+        "p95_ttft_ms": 1357.17,
+        "p99_ttft_ms": 1847.17,
+        "p95_tpot_ms": 16.0,
+        "slo_attainment_overall": 0.5455,
+        "critical_p95_ttft_ms": 1418.95,
+        "critical_slo_attainment": 0.4145,
+        "critical_shed_count": 0,
+        "sheddable_shed_count": 0,
+        "peak_kv_util": 0.5814,
+        "mean_kv_util": 0.2554,
+        "replica_request_counts": {
+          "vllm-pod-0": 190,
+          "vllm-pod-1": 190,
+          "vllm-pod-2": 190,
+          "vllm-pod-3": 189
+        },
+        "per_workload": {
+          "coding_assistant": {
+            "total": 292.0,
+            "admitted": 292.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.2615,
+            "lora_hit_rate": 0.7192,
+            "mean_ttft_ms": 657.57,
+            "p50_ttft_ms": 660.98,
+            "p95_ttft_ms": 1382.58,
+            "p99_ttft_ms": 1981.48,
+            "slo_attainment": 0.387
+          },
+          "invoice_eval_batch": {
+            "total": 70.0,
+            "admitted": 70.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.2504,
+            "lora_hit_rate": 0.2143,
+            "mean_ttft_ms": 368.42,
+            "p50_ttft_ms": 244.28,
+            "p95_ttft_ms": 1433.86,
+            "p99_ttft_ms": 1828.08,
+            "slo_attainment": 0.9857
+          },
+          "knowledge_assistant": {
+            "total": 287.0,
+            "admitted": 287.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.1877,
+            "lora_hit_rate": 0.7456,
+            "mean_ttft_ms": 632.25,
+            "p50_ttft_ms": 573.62,
+            "p95_ttft_ms": 1448.56,
+            "p99_ttft_ms": 1697.89,
+            "slo_attainment": 0.4425
+          },
+          "tax_notice_triage": {
+            "total": 110.0,
+            "admitted": 110.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.4188,
+            "lora_hit_rate": 0.3636,
+            "mean_ttft_ms": 232.63,
+            "p50_ttft_ms": 184.62,
+            "p95_ttft_ms": 729.08,
+            "p99_ttft_ms": 1074.16,
+            "slo_attainment": 0.9545
+          }
+        }
+      },
+      "least_connections": {
+        "policy": "least_connections",
+        "num_replicas": 4,
+        "total_requests": 759,
+        "admitted_requests": 759,
+        "shed_requests": 0,
+        "shed_rate": 0.0,
+        "prefix_cache_hit_rate": 0.222,
+        "lora_cache_hit_rate": 0.6548,
+        "mean_ttft_ms": 612.76,
+        "p50_ttft_ms": 574.43,
+        "p95_ttft_ms": 1481.93,
+        "p99_ttft_ms": 1905.77,
+        "p95_tpot_ms": 16.0,
+        "slo_attainment_overall": 0.5217,
+        "critical_p95_ttft_ms": 1547.67,
+        "critical_slo_attainment": 0.3851,
+        "critical_shed_count": 0,
+        "sheddable_shed_count": 0,
+        "peak_kv_util": 0.5156,
+        "mean_kv_util": 0.2472,
+        "replica_request_counts": {
+          "vllm-pod-0": 190,
+          "vllm-pod-1": 190,
+          "vllm-pod-2": 190,
+          "vllm-pod-3": 189
+        },
+        "per_workload": {
+          "coding_assistant": {
+            "total": 292.0,
+            "admitted": 292.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.2073,
+            "lora_hit_rate": 0.7637,
+            "mean_ttft_ms": 755.04,
+            "p50_ttft_ms": 723.31,
+            "p95_ttft_ms": 1592.42,
+            "p99_ttft_ms": 1981.84,
+            "slo_attainment": 0.3185
+          },
+          "invoice_eval_batch": {
+            "total": 70.0,
+            "admitted": 70.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.2372,
+            "lora_hit_rate": 0.2714,
+            "mean_ttft_ms": 364.43,
+            "p50_ttft_ms": 241.28,
+            "p95_ttft_ms": 1206.34,
+            "p99_ttft_ms": 1634.76,
+            "slo_attainment": 1.0
+          },
+          "knowledge_assistant": {
+            "total": 287.0,
+            "admitted": 287.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.2341,
+            "lora_hit_rate": 0.7526,
+            "mean_ttft_ms": 658.79,
+            "p50_ttft_ms": 573.84,
+            "p95_ttft_ms": 1477.89,
+            "p99_ttft_ms": 1868.75,
+            "slo_attainment": 0.453
+          },
+          "tax_notice_triage": {
+            "total": 110.0,
+            "admitted": 110.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.4066,
+            "lora_hit_rate": 0.3545,
+            "mean_ttft_ms": 273.03,
+            "p50_ttft_ms": 186.92,
+            "p95_ttft_ms": 833.48,
+            "p99_ttft_ms": 1402.06,
+            "slo_attainment": 0.9364
+          }
+        }
+      },
+      "p2c": {
+        "policy": "p2c",
+        "num_replicas": 4,
+        "total_requests": 759,
+        "admitted_requests": 759,
+        "shed_requests": 0,
+        "shed_rate": 0.0,
+        "prefix_cache_hit_rate": 0.2158,
+        "lora_cache_hit_rate": 0.6416,
+        "mean_ttft_ms": 678.11,
+        "p50_ttft_ms": 622.79,
+        "p95_ttft_ms": 1640.0,
+        "p99_ttft_ms": 2247.56,
+        "p95_tpot_ms": 16.0,
+        "slo_attainment_overall": 0.4875,
+        "critical_p95_ttft_ms": 1733.37,
+        "critical_slo_attainment": 0.3472,
+        "critical_shed_count": 0,
+        "sheddable_shed_count": 0,
+        "peak_kv_util": 0.5867,
+        "mean_kv_util": 0.2555,
+        "replica_request_counts": {
+          "vllm-pod-0": 189,
+          "vllm-pod-1": 198,
+          "vllm-pod-2": 189,
+          "vllm-pod-3": 183
+        },
+        "per_workload": {
+          "coding_assistant": {
+            "total": 292.0,
+            "admitted": 292.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.2247,
+            "lora_hit_rate": 0.7397,
+            "mean_ttft_ms": 804.08,
+            "p50_ttft_ms": 747.58,
+            "p95_ttft_ms": 1738.09,
+            "p99_ttft_ms": 2293.84,
+            "slo_attainment": 0.3048
+          },
+          "invoice_eval_batch": {
+            "total": 70.0,
+            "admitted": 70.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.246,
+            "lora_hit_rate": 0.2714,
+            "mean_ttft_ms": 450.74,
+            "p50_ttft_ms": 257.95,
+            "p95_ttft_ms": 1281.92,
+            "p99_ttft_ms": 1734.61,
+            "slo_attainment": 0.9857
+          },
+          "knowledge_assistant": {
+            "total": 287.0,
+            "admitted": 287.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.1952,
+            "lora_hit_rate": 0.7456,
+            "mean_ttft_ms": 735.7,
+            "p50_ttft_ms": 617.4,
+            "p95_ttft_ms": 1707.16,
+            "p99_ttft_ms": 2315.09,
+            "slo_attainment": 0.3902
+          },
+          "tax_notice_triage": {
+            "total": 110.0,
+            "admitted": 110.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.4025,
+            "lora_hit_rate": 0.3455,
+            "mean_ttft_ms": 338.15,
+            "p50_ttft_ms": 191.97,
+            "p95_ttft_ms": 1119.91,
+            "p99_ttft_ms": 1446.58,
+            "slo_attainment": 0.9091
+          }
+        }
+      },
+      "epp_no_shed": {
+        "policy": "epp_no_shed",
+        "num_replicas": 4,
+        "total_requests": 759,
+        "admitted_requests": 759,
+        "shed_requests": 0,
+        "shed_rate": 0.0,
+        "prefix_cache_hit_rate": 0.8188,
+        "lora_cache_hit_rate": 0.9539,
+        "mean_ttft_ms": 109.33,
+        "p50_ttft_ms": 34.0,
+        "p95_ttft_ms": 506.22,
+        "p99_ttft_ms": 807.99,
+        "p95_tpot_ms": 16.0,
+        "slo_attainment_overall": 0.9631,
+        "critical_p95_ttft_ms": 539.32,
+        "critical_slo_attainment": 0.9516,
+        "critical_shed_count": 0,
+        "sheddable_shed_count": 0,
+        "peak_kv_util": 0.6584,
+        "mean_kv_util": 0.2269,
+        "replica_request_counts": {
+          "vllm-pod-0": 203,
+          "vllm-pod-1": 150,
+          "vllm-pod-2": 235,
+          "vllm-pod-3": 171
+        },
+        "per_workload": {
+          "coding_assistant": {
+            "total": 292.0,
+            "admitted": 292.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.8488,
+            "lora_hit_rate": 0.9486,
+            "mean_ttft_ms": 135.7,
+            "p50_ttft_ms": 34.0,
+            "p95_ttft_ms": 644.7,
+            "p99_ttft_ms": 1115.61,
+            "slo_attainment": 0.9315
+          },
+          "invoice_eval_batch": {
+            "total": 70.0,
+            "admitted": 70.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.3031,
+            "lora_hit_rate": 0.8857,
+            "mean_ttft_ms": 108.81,
+            "p50_ttft_ms": 83.84,
+            "p95_ttft_ms": 266.71,
+            "p99_ttft_ms": 374.85,
+            "slo_attainment": 1.0
+          },
+          "knowledge_assistant": {
+            "total": 287.0,
+            "admitted": 287.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.8193,
+            "lora_hit_rate": 0.9617,
+            "mean_ttft_ms": 106.97,
+            "p50_ttft_ms": 34.0,
+            "p95_ttft_ms": 441.5,
+            "p99_ttft_ms": 637.38,
+            "slo_attainment": 0.9721
+          },
+          "tax_notice_triage": {
+            "total": 110.0,
+            "admitted": 110.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.4432,
+            "lora_hit_rate": 0.9909,
+            "mean_ttft_ms": 45.8,
+            "p50_ttft_ms": 29.43,
+            "p95_ttft_ms": 60.99,
+            "p99_ttft_ms": 452.74,
+            "slo_attainment": 1.0
+          }
+        }
+      },
+      "gaie_epp": {
+        "policy": "gaie_epp",
+        "num_replicas": 4,
+        "total_requests": 759,
+        "admitted_requests": 759,
+        "shed_requests": 0,
+        "shed_rate": 0.0,
+        "prefix_cache_hit_rate": 0.8188,
+        "lora_cache_hit_rate": 0.9539,
+        "mean_ttft_ms": 109.33,
+        "p50_ttft_ms": 34.0,
+        "p95_ttft_ms": 506.22,
+        "p99_ttft_ms": 807.99,
+        "p95_tpot_ms": 16.0,
+        "slo_attainment_overall": 0.9631,
+        "critical_p95_ttft_ms": 539.32,
+        "critical_slo_attainment": 0.9516,
+        "critical_shed_count": 0,
+        "sheddable_shed_count": 0,
+        "peak_kv_util": 0.6584,
+        "mean_kv_util": 0.2269,
+        "replica_request_counts": {
+          "vllm-pod-0": 203,
+          "vllm-pod-1": 150,
+          "vllm-pod-2": 235,
+          "vllm-pod-3": 171
+        },
+        "per_workload": {
+          "coding_assistant": {
+            "total": 292.0,
+            "admitted": 292.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.8488,
+            "lora_hit_rate": 0.9486,
+            "mean_ttft_ms": 135.7,
+            "p50_ttft_ms": 34.0,
+            "p95_ttft_ms": 644.7,
+            "p99_ttft_ms": 1115.61,
+            "slo_attainment": 0.9315
+          },
+          "invoice_eval_batch": {
+            "total": 70.0,
+            "admitted": 70.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.3031,
+            "lora_hit_rate": 0.8857,
+            "mean_ttft_ms": 108.81,
+            "p50_ttft_ms": 83.84,
+            "p95_ttft_ms": 266.71,
+            "p99_ttft_ms": 374.85,
+            "slo_attainment": 1.0
+          },
+          "knowledge_assistant": {
+            "total": 287.0,
+            "admitted": 287.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.8193,
+            "lora_hit_rate": 0.9617,
+            "mean_ttft_ms": 106.97,
+            "p50_ttft_ms": 34.0,
+            "p95_ttft_ms": 441.5,
+            "p99_ttft_ms": 637.38,
+            "slo_attainment": 0.9721
+          },
+          "tax_notice_triage": {
+            "total": 110.0,
+            "admitted": 110.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.4432,
+            "lora_hit_rate": 0.9909,
+            "mean_ttft_ms": 45.8,
+            "p50_ttft_ms": 29.43,
+            "p95_ttft_ms": 60.99,
+            "p99_ttft_ms": 452.74,
+            "slo_attainment": 1.0
+          }
+        }
+      }
+    },
+    "headline_gains_epp_vs_rr": {
+      "rr_prefix_hit_rate": 0.2333,
+      "epp_prefix_hit_rate": 0.8188,
+      "prefix_hit_gain_pp": 58.55,
+      "rr_interactive_p95_ttft_ms": 1418.95,
+      "epp_interactive_p95_ttft_ms": 539.32,
+      "interactive_p95_ttft_reduction_pct": 61.99,
+      "rr_lora_hit_rate": 0.6311,
+      "epp_lora_hit_rate": 0.9539
+    }
+  },
+  "overload_shedding": {
+    "workload_total_requests": 862,
+    "num_replicas": 4,
+    "policies": {
+      "round_robin": {
+        "policy": "round_robin",
+        "num_replicas": 4,
+        "total_requests": 862,
+        "admitted_requests": 862,
+        "shed_requests": 0,
+        "shed_rate": 0.0,
+        "prefix_cache_hit_rate": 0.1232,
+        "lora_cache_hit_rate": 0.6195,
+        "mean_ttft_ms": 14545.37,
+        "p50_ttft_ms": 6925.55,
+        "p95_ttft_ms": 43190.2,
+        "p99_ttft_ms": 45998.95,
+        "p95_tpot_ms": 26.1,
+        "slo_attainment_overall": 0.1972,
+        "critical_p95_ttft_ms": 43945.16,
+        "critical_slo_attainment": 0.1512,
+        "critical_shed_count": 0,
+        "sheddable_shed_count": 0,
+        "peak_kv_util": 1.0,
+        "mean_kv_util": 0.6771,
+        "replica_request_counts": {
+          "vllm-pod-0": 216,
+          "vllm-pod-1": 216,
+          "vllm-pod-2": 215,
+          "vllm-pod-3": 215
+        },
+        "per_workload": {
+          "coding_assistant": {
+            "total": 276.0,
+            "admitted": 276.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.1267,
+            "lora_hit_rate": 0.6739,
+            "mean_ttft_ms": 15377.61,
+            "p50_ttft_ms": 6526.34,
+            "p95_ttft_ms": 44775.12,
+            "p99_ttft_ms": 46376.13,
+            "slo_attainment": 0.1377
+          },
+          "invoice_eval_batch": {
+            "total": 209.0,
+            "admitted": 209.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.1016,
+            "lora_hit_rate": 0.5789,
+            "mean_ttft_ms": 13708.12,
+            "p50_ttft_ms": 7180.99,
+            "p95_ttft_ms": 40330.87,
+            "p99_ttft_ms": 43248.79,
+            "slo_attainment": 0.2632
+          },
+          "knowledge_assistant": {
+            "total": 273.0,
+            "admitted": 273.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.1198,
+            "lora_hit_rate": 0.6777,
+            "mean_ttft_ms": 13481.23,
+            "p50_ttft_ms": 4623.15,
+            "p95_ttft_ms": 42645.59,
+            "p99_ttft_ms": 45828.27,
+            "slo_attainment": 0.1648
+          },
+          "tax_notice_triage": {
+            "total": 104.0,
+            "admitted": 104.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.3673,
+            "lora_hit_rate": 0.4038,
+            "mean_ttft_ms": 16812.69,
+            "p50_ttft_ms": 15445.73,
+            "p95_ttft_ms": 43114.32,
+            "p99_ttft_ms": 45898.24,
+            "slo_attainment": 0.3077
+          }
+        }
+      },
+      "least_connections": {
+        "policy": "least_connections",
+        "num_replicas": 4,
+        "total_requests": 862,
+        "admitted_requests": 862,
+        "shed_requests": 0,
+        "shed_rate": 0.0,
+        "prefix_cache_hit_rate": 0.1445,
+        "lora_cache_hit_rate": 0.5882,
+        "mean_ttft_ms": 13549.51,
+        "p50_ttft_ms": 6268.15,
+        "p95_ttft_ms": 38077.66,
+        "p99_ttft_ms": 40193.87,
+        "p95_tpot_ms": 25.99,
+        "slo_attainment_overall": 0.1891,
+        "critical_p95_ttft_ms": 38503.39,
+        "critical_slo_attainment": 0.1421,
+        "critical_shed_count": 0,
+        "sheddable_shed_count": 0,
+        "peak_kv_util": 0.9998,
+        "mean_kv_util": 0.6744,
+        "replica_request_counts": {
+          "vllm-pod-0": 209,
+          "vllm-pod-1": 209,
+          "vllm-pod-2": 217,
+          "vllm-pod-3": 227
+        },
+        "per_workload": {
+          "coding_assistant": {
+            "total": 276.0,
+            "admitted": 276.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.1851,
+            "lora_hit_rate": 0.6196,
+            "mean_ttft_ms": 14668.52,
+            "p50_ttft_ms": 6088.33,
+            "p95_ttft_ms": 39505.41,
+            "p99_ttft_ms": 40698.62,
+            "slo_attainment": 0.1413
+          },
+          "invoice_eval_batch": {
+            "total": 209.0,
+            "admitted": 209.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.1016,
+            "lora_hit_rate": 0.5598,
+            "mean_ttft_ms": 12645.85,
+            "p50_ttft_ms": 7341.97,
+            "p95_ttft_ms": 35570.96,
+            "p99_ttft_ms": 37580.01,
+            "slo_attainment": 0.2536
+          },
+          "knowledge_assistant": {
+            "total": 273.0,
+            "admitted": 273.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.1026,
+            "lora_hit_rate": 0.6447,
+            "mean_ttft_ms": 12526.75,
+            "p50_ttft_ms": 4565.32,
+            "p95_ttft_ms": 38109.19,
+            "p99_ttft_ms": 39141.04,
+            "slo_attainment": 0.1429
+          },
+          "tax_notice_triage": {
+            "total": 104.0,
+            "admitted": 104.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.3844,
+            "lora_hit_rate": 0.4135,
+            "mean_ttft_ms": 15080.58,
+            "p50_ttft_ms": 10126.39,
+            "p95_ttft_ms": 38028.73,
+            "p99_ttft_ms": 38935.78,
+            "slo_attainment": 0.3077
+          }
+        }
+      },
+      "epp_no_shed": {
+        "policy": "epp_no_shed",
+        "num_replicas": 4,
+        "total_requests": 862,
+        "admitted_requests": 862,
+        "shed_requests": 0,
+        "shed_rate": 0.0,
+        "prefix_cache_hit_rate": 0.4071,
+        "lora_cache_hit_rate": 0.8318,
+        "mean_ttft_ms": 3193.6,
+        "p50_ttft_ms": 814.98,
+        "p95_ttft_ms": 15423.23,
+        "p99_ttft_ms": 20011.28,
+        "p95_tpot_ms": 23.97,
+        "slo_attainment_overall": 0.4896,
+        "critical_p95_ttft_ms": 7771.77,
+        "critical_slo_attainment": 0.4171,
+        "critical_shed_count": 0,
+        "sheddable_shed_count": 0,
+        "peak_kv_util": 0.9997,
+        "mean_kv_util": 0.4998,
+        "replica_request_counts": {
+          "vllm-pod-0": 255,
+          "vllm-pod-1": 211,
+          "vllm-pod-2": 198,
+          "vllm-pod-3": 198
+        },
+        "per_workload": {
+          "coding_assistant": {
+            "total": 276.0,
+            "admitted": 276.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.5543,
+            "lora_hit_rate": 0.8333,
+            "mean_ttft_ms": 2325.41,
+            "p50_ttft_ms": 756.89,
+            "p95_ttft_ms": 8070.45,
+            "p99_ttft_ms": 11892.21,
+            "slo_attainment": 0.4384
+          },
+          "invoice_eval_batch": {
+            "total": 209.0,
+            "admitted": 209.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.1006,
+            "lora_hit_rate": 0.799,
+            "mean_ttft_ms": 5644.9,
+            "p50_ttft_ms": 1073.94,
+            "p95_ttft_ms": 19400.11,
+            "p99_ttft_ms": 20766.34,
+            "slo_attainment": 0.5742
+          },
+          "knowledge_assistant": {
+            "total": 273.0,
+            "admitted": 273.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.3595,
+            "lora_hit_rate": 0.8791,
+            "mean_ttft_ms": 2266.35,
+            "p50_ttft_ms": 1086.14,
+            "p95_ttft_ms": 7498.55,
+            "p99_ttft_ms": 9301.08,
+            "slo_attainment": 0.3956
+          },
+          "tax_notice_triage": {
+            "total": 104.0,
+            "admitted": 104.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.4228,
+            "lora_hit_rate": 0.7692,
+            "mean_ttft_ms": 3005.5,
+            "p50_ttft_ms": 110.38,
+            "p95_ttft_ms": 19037.1,
+            "p99_ttft_ms": 20639.62,
+            "slo_attainment": 0.7019
+          }
+        }
+      },
+      "gaie_epp": {
+        "policy": "gaie_epp",
+        "num_replicas": 4,
+        "total_requests": 862,
+        "admitted_requests": 740,
+        "shed_requests": 122,
+        "shed_rate": 0.1415,
+        "prefix_cache_hit_rate": 0.6951,
+        "lora_cache_hit_rate": 0.7622,
+        "mean_ttft_ms": 271.72,
+        "p50_ttft_ms": 98.04,
+        "p95_ttft_ms": 860.06,
+        "p99_ttft_ms": 1843.86,
+        "p95_tpot_ms": 17.6,
+        "slo_attainment_overall": 0.8689,
+        "critical_p95_ttft_ms": 1046.17,
+        "critical_slo_attainment": 0.8233,
+        "critical_shed_count": 0,
+        "sheddable_shed_count": 122,
+        "peak_kv_util": 0.7484,
+        "mean_kv_util": 0.2555,
+        "replica_request_counts": {
+          "vllm-pod-0": 231,
+          "vllm-pod-1": 169,
+          "vllm-pod-2": 178,
+          "vllm-pod-3": 162
+        },
+        "per_workload": {
+          "coding_assistant": {
+            "total": 276.0,
+            "admitted": 276.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.7655,
+            "lora_hit_rate": 0.8116,
+            "mean_ttft_ms": 307.2,
+            "p50_ttft_ms": 39.56,
+            "p95_ttft_ms": 1160.02,
+            "p99_ttft_ms": 2109.81,
+            "slo_attainment": 0.8188
+          },
+          "invoice_eval_batch": {
+            "total": 209.0,
+            "admitted": 87.0,
+            "shed": 122.0,
+            "shed_rate": 0.5837,
+            "prefix_hit_rate": 0.1144,
+            "lora_hit_rate": 0.4253,
+            "mean_ttft_ms": 351.68,
+            "p50_ttft_ms": 361.55,
+            "p95_ttft_ms": 599.67,
+            "p99_ttft_ms": 648.95,
+            "slo_attainment": 0.4163
+          },
+          "knowledge_assistant": {
+            "total": 273.0,
+            "admitted": 273.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.7101,
+            "lora_hit_rate": 0.8242,
+            "mean_ttft_ms": 272.1,
+            "p50_ttft_ms": 66.67,
+            "p95_ttft_ms": 827.74,
+            "p99_ttft_ms": 1814.99,
+            "slo_attainment": 0.8278
+          },
+          "tax_notice_triage": {
+            "total": 104.0,
+            "admitted": 104.0,
+            "shed": 0.0,
+            "shed_rate": 0.0,
+            "prefix_hit_rate": 0.4399,
+            "lora_hit_rate": 0.75,
+            "mean_ttft_ms": 109.66,
+            "p50_ttft_ms": 37.1,
+            "p95_ttft_ms": 389.71,
+            "p99_ttft_ms": 544.9,
+            "slo_attainment": 1.0
+          }
+        }
+      }
+    }
+  },
+  "scrape_staleness": {
+    "total_burst_requests": 216,
+    "sweep": [
+      {
+        "scrape_interval_ms": 50.0,
+        "optimistic_inflight": true,
+        "critical_p95_ttft_ms": 889.6,
+        "p99_ttft_ms": 931.96,
+        "mean_ttft_ms": 527.7,
+        "replica_imbalance_ratio": 1.0
+      },
+      {
+        "scrape_interval_ms": 50.0,
+        "optimistic_inflight": false,
+        "critical_p95_ttft_ms": 2772.03,
+        "p99_ttft_ms": 2948.97,
+        "mean_ttft_ms": 1259.56,
+        "replica_imbalance_ratio": 1.298
+      },
+      {
+        "scrape_interval_ms": 100.0,
+        "optimistic_inflight": true,
+        "critical_p95_ttft_ms": 884.7,
+        "p99_ttft_ms": 956.48,
+        "mean_ttft_ms": 528.74,
+        "replica_imbalance_ratio": 1.038
+      },
+      {
+        "scrape_interval_ms": 100.0,
+        "optimistic_inflight": false,
+        "critical_p95_ttft_ms": 3157.16,
+        "p99_ttft_ms": 3424.74,
+        "mean_ttft_ms": 1528.84,
+        "replica_imbalance_ratio": 2.8
+      },
+      {
+        "scrape_interval_ms": 500.0,
+        "optimistic_inflight": true,
+        "critical_p95_ttft_ms": 881.59,
+        "p99_ttft_ms": 943.28,
+        "mean_ttft_ms": 528.74,
+        "replica_imbalance_ratio": 1.038
+      },
+      {
+        "scrape_interval_ms": 500.0,
+        "optimistic_inflight": false,
+        "critical_p95_ttft_ms": 3281.35,
+        "p99_ttft_ms": 3603.0,
+        "mean_ttft_ms": 1634.51,
+        "replica_imbalance_ratio": 1.432
+      },
+      {
+        "scrape_interval_ms": 2000.0,
+        "optimistic_inflight": true,
+        "critical_p95_ttft_ms": 881.59,
+        "p99_ttft_ms": 943.28,
+        "mean_ttft_ms": 528.74,
+        "replica_imbalance_ratio": 1.038
+      },
+      {
+        "scrape_interval_ms": 2000.0,
+        "optimistic_inflight": false,
+        "critical_p95_ttft_ms": 3281.35,
+        "p99_ttft_ms": 3603.0,
+        "mean_ttft_ms": 1582.25,
+        "replica_imbalance_ratio": 1.235
+      }
+    ]
+  },
+  "replica_scaling": {
+    "scaling_sweep": [
+      {
+        "num_replicas": 1,
+        "total_requests": 189,
+        "rr_prefix_hit_rate": 0.8632,
+        "lc_prefix_hit_rate": 0.8632,
+        "epp_prefix_hit_rate": 0.8632,
+        "rr_critical_p95_ttft_ms": 506.0,
+        "lc_critical_p95_ttft_ms": 506.0,
+        "epp_critical_p95_ttft_ms": 507.4,
+        "rr_lora_hit_rate": 0.582,
+        "epp_lora_hit_rate": 0.582
+      },
+      {
+        "num_replicas": 2,
+        "total_requests": 368,
+        "rr_prefix_hit_rate": 0.463,
+        "lc_prefix_hit_rate": 0.5038,
+        "epp_prefix_hit_rate": 0.8583,
+        "rr_critical_p95_ttft_ms": 891.48,
+        "lc_critical_p95_ttft_ms": 958.07,
+        "epp_critical_p95_ttft_ms": 497.52,
+        "rr_lora_hit_rate": 0.6766,
+        "epp_lora_hit_rate": 0.731
+      },
+      {
+        "num_replicas": 4,
+        "total_requests": 772,
+        "rr_prefix_hit_rate": 0.2584,
+        "lc_prefix_hit_rate": 0.2261,
+        "epp_prefix_hit_rate": 0.7977,
+        "rr_critical_p95_ttft_ms": 1076.62,
+        "lc_critical_p95_ttft_ms": 1432.4,
+        "epp_critical_p95_ttft_ms": 618.81,
+        "rr_lora_hit_rate": 0.6412,
+        "epp_lora_hit_rate": 0.8303
+      },
+      {
+        "num_replicas": 8,
+        "total_requests": 1526,
+        "rr_prefix_hit_rate": 0.1247,
+        "lc_prefix_hit_rate": 0.11,
+        "epp_prefix_hit_rate": 0.7994,
+        "rr_critical_p95_ttft_ms": 982.81,
+        "lc_critical_p95_ttft_ms": 1238.73,
+        "epp_critical_p95_ttft_ms": 688.3,
+        "rr_lora_hit_rate": 0.6291,
+        "epp_lora_hit_rate": 0.9758
+      }
+    ]
+  },
+  "manifests": {
+    "saffron_yaml_bytes": 3321,
+    "saffron_lint_findings": [],
+    "aldermoor_yaml_bytes": 2445,
+    "aldermoor_lint_findings": [],
+    "broken_sample_findings": [
+      {
+        "code": "GAIE-006",
+        "severity": "ERROR",
+        "resource": "InferencePool/broken-pool",
+        "message": "FailOpen is forbidden in air-gapped or strict-SLO pools: EPP outage would bypass shedding and overload GPUs."
+      },
+      {
+        "code": "GAIE-007",
+        "severity": "WARN",
+        "resource": "InferencePool/broken-pool",
+        "message": "EPP configured with < 2 replicas (single point of failure on ext-proc critical path)."
+      },
+      {
+        "code": "GAIE-014",
+        "severity": "WARN",
+        "resource": "HTTPRoute/bypass-route",
+        "message": "Rule 0 omits timeouts.request/backendRequest; Envoy default 15s timeout will terminate long reasoning SSE streams."
+      },
+      {
+        "code": "GAIE-016",
+        "severity": "ERROR",
+        "resource": "HTTPRoute/bypass-route",
+        "message": "Rule 0 routes directly to core Service 'vllm-raw-svc', bypassing InferencePool and Endpoint Picker."
+      }
+    ]
+  }
+}

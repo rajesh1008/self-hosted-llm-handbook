@@ -1,0 +1,34 @@
+# Licence register entry (Chapter 6). One entry per licence TEXT at a pinned revision, read clause by clause.
+# Educational, not legal advice: the register makes the reading explicit so a qualified person reviews open items only.
+licence:
+  key: example-licence            # your identifier
+  name: Example Model Licence     # as the publisher gives it
+  spdx: unknown                   # SPDX identifier if one exists
+  osi_approved: unknown           # the licence (not the model) is on the OSI-approved list
+  text_opened: unknown            # URL of the LICENSE file at the pinned revision
+  fingerprint_sha256: unknown     # shlh.licence.register.fingerprint(text); recomputed at every refresh
+  opened_on: unknown              # date; inspection level (P/S/A/C) as in the source register
+  covers: unknown                 # weights, code, documentation, outputs?
+clauses:
+  commercial: unknown             # yes | conditional | no
+  use_policy: unknown             # none | law-only | incorporated | linked (record the version read)
+  notice_on_redistribution: unknown
+  change_notice: unknown
+  display_attribution: unknown    # none | on distribution or service | above thresholds (state them)
+  name_prefix: unknown            # derivative model names must start with ...
+  maas_clause: unknown            # none | above USD X combined trailing 12-month revenue | always
+  maas_definition: unknown        # copy the definition and its exclusions verbatim
+  internal_use_definition: unknown  # does it exclude OUTPUTS reaching third parties?
+  scale_threshold: unknown        # users or revenue; measured once (release date) or rolling?
+  output_terms: unknown           # silent | ownership disclaimed | restrictions on use of outputs
+  training_other_models: unknown  # allowed | conditions | forbidden
+  litigation_termination: unknown # none | patent | patent or copyright, including output
+  indemnity: unknown
+  governing_law: unknown
+  export_clause: unknown
+uses:                             # one row per planned use; verdict from shlh.licence.register.check
+  - use: example-internal
+    access: none                  # none | outputs | feature | freeform | api
+    verdict: unknown              # ok | obligation | review | blocked
+    open_items: []                # each with an owner and a date
+    decided_by: unknown           # name and role of the person who closed the review

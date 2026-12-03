@@ -1,0 +1,8 @@
+layer,on_device,desk_side,rented_gpu,own_cluster,managed_serverless,managed_dedicated,frontier_api
+data,D,O,S,O,S,S,S
+weights,D,O,S,O,V,S,X
+compute,O,O,V,O,V,S,V
+runtime,D,O,O,O,V,S,V
+control_plane,D,O,O,O,S,S,S
+supply_chain,O,O,S,O,V,S,X
+jurisdiction,D,O,S,O,S,S,S

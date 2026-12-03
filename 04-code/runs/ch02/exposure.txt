@@ -1,0 +1,51 @@
+Plaintext exposure of one knowledge-assistant prompt (modelled from configuration, not measured)
+
+on-device engine on a managed laptop
+    laptop application and local engine    run by the laptop's user      plaintext=yes retained=days
+    outside parties able to read: 0; outside parties storing for days: 0
+
+desk-side engine, own logs
+    browser and application                run by Saffron Ledger         plaintext=yes retained=request
+    gateway                                run by Saffron Ledger         plaintext=yes retained=days
+    inference engine on owned hardware     run by Saffron Ledger         plaintext=yes retained=minutes
+    outside parties able to read: 0; outside parties storing for days: 0
+
+rented GPU, firm's own telemetry
+    browser and application                run by Saffron Ledger         plaintext=yes retained=request
+    gateway                                run by Saffron Ledger         plaintext=yes retained=days
+    inference engine on rented GPU         run by Saffron Ledger         plaintext=yes retained=minutes
+    host, hypervisor and volumes           run by GPU provider           plaintext=yes retained=request
+    outside parties able to read: 1; outside parties storing for days: 0
+
+rented GPU, hosted tracing captures prompts
+    browser and application                run by Saffron Ledger         plaintext=yes retained=request
+    gateway                                run by Saffron Ledger         plaintext=yes retained=days
+    inference engine on rented GPU         run by Saffron Ledger         plaintext=yes retained=minutes
+    host, hypervisor and volumes           run by GPU provider           plaintext=yes retained=request
+    hosted tracing service                 run by observability vendor   plaintext=yes retained=days
+    outside parties able to read: 2; outside parties storing for days: 1
+
+managed endpoint, zero retention
+    browser and application                run by Saffron Ledger         plaintext=yes retained=request
+    gateway                                run by Saffron Ledger         plaintext=yes retained=days
+    provider's inference service           run by endpoint provider      plaintext=yes retained=minutes
+    outside parties able to read: 1; outside parties storing for days: 0
+
+managed endpoint, stored responses (30 days)
+    browser and application                run by Saffron Ledger         plaintext=yes retained=request
+    gateway                                run by Saffron Ledger         plaintext=yes retained=days
+    provider's inference service           run by endpoint provider      plaintext=yes retained=days
+    outside parties able to read: 1; outside parties storing for days: 1
+
+frontier API with 30-day abuse retention
+    browser and application                run by Saffron Ledger         plaintext=yes retained=request
+    gateway                                run by Saffron Ledger         plaintext=yes retained=days
+    vendor's model service                 run by frontier vendor        plaintext=yes retained=days
+    outside parties able to read: 1; outside parties storing for days: 1
+
+frontier API and hosted tracing
+    browser and application                run by Saffron Ledger         plaintext=yes retained=request
+    gateway                                run by Saffron Ledger         plaintext=yes retained=days
+    vendor's model service                 run by frontier vendor        plaintext=yes retained=days
+    hosted tracing service                 run by observability vendor   plaintext=yes retained=days
+    outside parties able to read: 2; outside parties storing for days: 2

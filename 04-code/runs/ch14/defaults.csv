@@ -1,0 +1,6 @@
+setting,temperature,top_k,top_p,min_p,order,kept,entropy_bits,p_max,source
+Ollama Modelfile,0.8,40,0.9,0.0,llama.cpp,4,1.595,0.55,S-0197
+llama-server CLI,0.8,40,0.95,0.05,llama.cpp,5,1.698,0.5398,S-0196
+vLLM SamplingParams,1.0,0,1.0,0.0,temperature-first,12,2.104,0.4583,S-0199
+mlx_lm.server,0.0,0,1.0,0.0,temperature-first,1,-0.0,1.0,S-0201
+"Qwen3 card, non-thinking",0.7,20,0.8,0.0,temperature-first,2,0.879,0.7021,S-0205

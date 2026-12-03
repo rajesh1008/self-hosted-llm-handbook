@@ -1,0 +1,6 @@
+Word counts: tax 6, taxes 3, taxed 2, fax 2
+merge 1: 'a' + 'x' -> 'ax' (id 256), pair count 13
+merge 2: 't' + 'ax' -> 'tax' (id 257), pair count 11
+merge 3: 'tax' + 'e' -> 'taxe' (id 258), pair count 5
+merge 4: 'taxe' + 's' -> 'taxes' (id 259), pair count 3
+merge 5: 'f' + 'ax' -> 'fax' (id 260), pair count 2

@@ -1,0 +1,6 @@
+typed,full,manifest path (relative to the models directory)
+gemma4,registry.ollama.ai/library/gemma4:latest,manifests/registry.ollama.ai/library/gemma4/latest
+gemma4:26b,registry.ollama.ai/library/gemma4:26b,manifests/registry.ollama.ai/library/gemma4/26b
+saffron/triage:v1,registry.ollama.ai/saffron/triage:v1,manifests/registry.ollama.ai/saffron/triage/v1
+mirror.aldermoor.example/eval/gemma4:31b-q4,mirror.aldermoor.example/eval/gemma4:31b-q4,manifests/mirror.aldermoor.example/eval/gemma4/31b-q4
+qwen3.6:35b-a3b,registry.ollama.ai/library/qwen3.6:35b-a3b,manifests/registry.ollama.ai/library/qwen3.6/35b-a3b

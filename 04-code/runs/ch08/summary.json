@@ -1,0 +1,31 @@
+{
+ "handworked_row3": [
+  0.7259,
+  0.7259,
+  0.2741,
+  0.2741
+ ],
+ "cache_equivalence_max_diff": 1.5543122344752192e-15,
+ "same_tokens": true,
+ "kv_bytes_per_token_bf16": {
+  "8B-class dense, GQA (illustrative)": 131072,
+  "70B-class dense, GQA (illustrative)": 327680,
+  "gpt-oss-120b": 36864,
+  "Gemma 4 31B": 40960,
+  "Qwen3.5-397B-A17B": 30720,
+  "DeepSeek-V3 (MLA)": 70272,
+  "DeepSeek-V3.2-style (MLA + indexer)": 85888
+ },
+ "kv_32x16k_bf16_gb": {
+  "8B-class dense, GQA (illustrative)": 68.72,
+  "70B-class dense, GQA (illustrative)": 171.8,
+  "gpt-oss-120b": 19.48,
+  "Gemma 4 31B": 48.32,
+  "Qwen3.5-397B-A17B": 19.13,
+  "DeepSeek-V3 (MLA)": 36.84,
+  "DeepSeek-V3.2-style (MLA + indexer)": 45.03
+ },
+ "h100_ridge": 295.2,
+ "gemma_32k_int8_gb": 1.091,
+ "v32_style_1m_gib": 83.88
+}

@@ -1,0 +1,9 @@
+model,context,parallel,per_request_tok_s,aggregate_tok_s,step_ms
+Gemma 4 26B-A4B,8192,1,99.9,99.9,10.01
+Gemma 4 26B-A4B,8192,2,69.8,139.7,14.32
+Gemma 4 26B-A4B,8192,4,44.7,178.9,22.36
+Gemma 4 26B-A4B,8192,8,27.4,219.2,36.49
+Gemma 4 31B,8192,1,13.2,13.2,75.95
+Gemma 4 31B,8192,2,12.4,24.8,80.78
+Gemma 4 31B,8192,4,11.1,44.2,90.46
+Gemma 4 31B,8192,8,9.1,72.9,109.8

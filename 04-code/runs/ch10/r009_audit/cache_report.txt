@@ -1,0 +1,11 @@
+huggingface  files    11  logical     0.032 GiB  on disk     0.027 GiB  incomplete   0.001  unreferenced   0.000
+ollama       files     2  logical     0.011 GiB  on disk     0.011 GiB  incomplete   0.000  unreferenced   0.000
+lmstudio     files     3  logical     0.023 GiB  on disk     0.023 GiB  incomplete   0.000  unreferenced   0.000
+hub revisions no branch names (hf cache prune would delete): models--synthetic--coder-26b-mlx-4bit@7e1c0000
+  LOCKED by models.lock.json, keep (do not run hf cache prune; use hf cache rm on the others): models--synthetic--coder-26b-mlx-4bit@7e1c0000
+  bytes only unlocked detached revisions hold: 0.000 GiB
+duplicate 0.008 GiB x 3 sha256 256fa90e3987: huggingface:hf/hub/models--synthetic--coder-31b-gguf/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/coder-31b-q4.gguf; lmstudio:lmstudio/models/synthetic/coder-31b-gguf/coder-31b-q4.gguf; ollama:ollama/models/blobs/sha256-256fa90e39874a454eea9823dec7d958d69f99e820e1929f2229a1c59a295ee0
+reclaimable by keeping one copy of each: 0.016 GiB
+hashed 0.041 GiB (stage 2 0.010, stage 3 0.031) of 0.049 GiB a full hash of every file would read
+size groups with two or more files: 1; partial-hash groups: 1; duplicate groups confirmed by full hash: 1
+hub cache: logical 32.88 MiB counts tokenizer and shard 1 twice; on disk 28.09 MiB

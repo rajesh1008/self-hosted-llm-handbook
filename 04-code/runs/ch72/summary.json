@@ -1,0 +1,1719 @@
+{
+  "unit": 72,
+  "title": "GPUs in Kubernetes",
+  "lab_id": "Lab N",
+  "execution_tier": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "analytical_curves_label": "SIMULATED (Tier T0)",
+  "section_a_mig": {
+    "architectures": {
+      "H100-80GB": {
+        "product_name": "NVIDIA H100 80GB HBM3",
+        "compute_capability": "sm_90",
+        "min_driver_major": 525,
+        "total_sms": 132,
+        "advertised_hbm_gb": 80.0,
+        "usable_hbm_gib": 78.0,
+        "usable_hbm_decimal_gb": 83.75,
+        "hbm_bandwidth_gbps": 3350.0,
+        "nvlink_bw_gbps": 900.0,
+        "monthly_usd_reference": 4008.0,
+        "profiles": [
+          {
+            "name": "1g.10gb",
+            "compute_slices": 1,
+            "memory_slices": 1,
+            "sms": 16,
+            "usable_vram_gib": 9.25,
+            "advertised_vram_gb": 10.0,
+            "hbm_bandwidth_gbps": 418.75,
+            "l2_cache_mib": 6.25,
+            "valid_starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "max_instances": 7
+          },
+          {
+            "name": "1g.20gb",
+            "compute_slices": 1,
+            "memory_slices": 2,
+            "sms": 16,
+            "usable_vram_gib": 19.0,
+            "advertised_vram_gb": 20.0,
+            "hbm_bandwidth_gbps": 837.5,
+            "l2_cache_mib": 12.5,
+            "valid_starts": [
+              0,
+              2,
+              4,
+              6
+            ],
+            "max_instances": 4
+          },
+          {
+            "name": "2g.20gb",
+            "compute_slices": 2,
+            "memory_slices": 2,
+            "sms": 32,
+            "usable_vram_gib": 19.0,
+            "advertised_vram_gb": 20.0,
+            "hbm_bandwidth_gbps": 837.5,
+            "l2_cache_mib": 12.5,
+            "valid_starts": [
+              0,
+              2,
+              4
+            ],
+            "max_instances": 3
+          },
+          {
+            "name": "3g.40gb",
+            "compute_slices": 3,
+            "memory_slices": 4,
+            "sms": 48,
+            "usable_vram_gib": 38.75,
+            "advertised_vram_gb": 40.0,
+            "hbm_bandwidth_gbps": 1675.0,
+            "l2_cache_mib": 25.0,
+            "valid_starts": [
+              0,
+              4
+            ],
+            "max_instances": 2
+          },
+          {
+            "name": "4g.40gb",
+            "compute_slices": 4,
+            "memory_slices": 4,
+            "sms": 64,
+            "usable_vram_gib": 38.75,
+            "advertised_vram_gb": 40.0,
+            "hbm_bandwidth_gbps": 1675.0,
+            "l2_cache_mib": 25.0,
+            "valid_starts": [
+              0
+            ],
+            "max_instances": 1
+          },
+          {
+            "name": "7g.80gb",
+            "compute_slices": 7,
+            "memory_slices": 8,
+            "sms": 132,
+            "usable_vram_gib": 78.0,
+            "advertised_vram_gb": 80.0,
+            "hbm_bandwidth_gbps": 3350.0,
+            "l2_cache_mib": 50.0,
+            "valid_starts": [
+              0
+            ],
+            "max_instances": 1
+          }
+        ]
+      },
+      "H200-141GB": {
+        "product_name": "NVIDIA H200 141GB HBM3e",
+        "compute_capability": "sm_90",
+        "min_driver_major": 550,
+        "total_sms": 132,
+        "advertised_hbm_gb": 141.0,
+        "usable_hbm_gib": 136.0,
+        "usable_hbm_decimal_gb": 146.03,
+        "hbm_bandwidth_gbps": 4800.0,
+        "nvlink_bw_gbps": 900.0,
+        "monthly_usd_reference": 5650.0,
+        "profiles": [
+          {
+            "name": "1g.18gb",
+            "compute_slices": 1,
+            "memory_slices": 1,
+            "sms": 16,
+            "usable_vram_gib": 16.5,
+            "advertised_vram_gb": 18.0,
+            "hbm_bandwidth_gbps": 600.0,
+            "l2_cache_mib": 6.25,
+            "valid_starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "max_instances": 7
+          },
+          {
+            "name": "1g.35gb",
+            "compute_slices": 1,
+            "memory_slices": 2,
+            "sms": 16,
+            "usable_vram_gib": 33.5,
+            "advertised_vram_gb": 35.0,
+            "hbm_bandwidth_gbps": 1200.0,
+            "l2_cache_mib": 12.5,
+            "valid_starts": [
+              0,
+              2,
+              4,
+              6
+            ],
+            "max_instances": 4
+          },
+          {
+            "name": "2g.35gb",
+            "compute_slices": 2,
+            "memory_slices": 2,
+            "sms": 32,
+            "usable_vram_gib": 33.5,
+            "advertised_vram_gb": 35.0,
+            "hbm_bandwidth_gbps": 1200.0,
+            "l2_cache_mib": 12.5,
+            "valid_starts": [
+              0,
+              2,
+              4
+            ],
+            "max_instances": 3
+          },
+          {
+            "name": "3g.71gb",
+            "compute_slices": 3,
+            "memory_slices": 4,
+            "sms": 48,
+            "usable_vram_gib": 67.5,
+            "advertised_vram_gb": 71.0,
+            "hbm_bandwidth_gbps": 2400.0,
+            "l2_cache_mib": 25.0,
+            "valid_starts": [
+              0,
+              4
+            ],
+            "max_instances": 2
+          },
+          {
+            "name": "4g.71gb",
+            "compute_slices": 4,
+            "memory_slices": 4,
+            "sms": 64,
+            "usable_vram_gib": 67.5,
+            "advertised_vram_gb": 71.0,
+            "hbm_bandwidth_gbps": 2400.0,
+            "l2_cache_mib": 25.0,
+            "valid_starts": [
+              0
+            ],
+            "max_instances": 1
+          },
+          {
+            "name": "7g.141gb",
+            "compute_slices": 7,
+            "memory_slices": 8,
+            "sms": 132,
+            "usable_vram_gib": 136.0,
+            "advertised_vram_gb": 141.0,
+            "hbm_bandwidth_gbps": 4800.0,
+            "l2_cache_mib": 50.0,
+            "valid_starts": [
+              0
+            ],
+            "max_instances": 1
+          }
+        ]
+      },
+      "B200-180GB": {
+        "product_name": "NVIDIA B200 180GB HBM3e",
+        "compute_capability": "sm_100",
+        "min_driver_major": 570,
+        "total_sms": 148,
+        "advertised_hbm_gb": 180.0,
+        "usable_hbm_gib": 173.0,
+        "usable_hbm_decimal_gb": 185.76,
+        "hbm_bandwidth_gbps": 8000.0,
+        "nvlink_bw_gbps": 1800.0,
+        "monthly_usd_reference": 7900.0,
+        "profiles": [
+          {
+            "name": "1g.23gb",
+            "compute_slices": 1,
+            "memory_slices": 1,
+            "sms": 18,
+            "usable_vram_gib": 21.0,
+            "advertised_vram_gb": 23.0,
+            "hbm_bandwidth_gbps": 1000.0,
+            "l2_cache_mib": 15.75,
+            "valid_starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "max_instances": 7
+          },
+          {
+            "name": "1g.45gb",
+            "compute_slices": 1,
+            "memory_slices": 2,
+            "sms": 18,
+            "usable_vram_gib": 42.5,
+            "advertised_vram_gb": 45.0,
+            "hbm_bandwidth_gbps": 2000.0,
+            "l2_cache_mib": 31.5,
+            "valid_starts": [
+              0,
+              2,
+              4,
+              6
+            ],
+            "max_instances": 4
+          },
+          {
+            "name": "2g.45gb",
+            "compute_slices": 2,
+            "memory_slices": 2,
+            "sms": 36,
+            "usable_vram_gib": 42.5,
+            "advertised_vram_gb": 45.0,
+            "hbm_bandwidth_gbps": 2000.0,
+            "l2_cache_mib": 31.5,
+            "valid_starts": [
+              0,
+              2,
+              4
+            ],
+            "max_instances": 3
+          },
+          {
+            "name": "3g.90gb",
+            "compute_slices": 3,
+            "memory_slices": 4,
+            "sms": 54,
+            "usable_vram_gib": 85.5,
+            "advertised_vram_gb": 90.0,
+            "hbm_bandwidth_gbps": 4000.0,
+            "l2_cache_mib": 63.0,
+            "valid_starts": [
+              0,
+              4
+            ],
+            "max_instances": 2
+          },
+          {
+            "name": "4g.90gb",
+            "compute_slices": 4,
+            "memory_slices": 4,
+            "sms": 72,
+            "usable_vram_gib": 85.5,
+            "advertised_vram_gb": 90.0,
+            "hbm_bandwidth_gbps": 4000.0,
+            "l2_cache_mib": 63.0,
+            "valid_starts": [
+              0
+            ],
+            "max_instances": 1
+          },
+          {
+            "name": "7g.180gb",
+            "compute_slices": 7,
+            "memory_slices": 8,
+            "sms": 148,
+            "usable_vram_gib": 173.0,
+            "advertised_vram_gb": 180.0,
+            "hbm_bandwidth_gbps": 8000.0,
+            "l2_cache_mib": 126.0,
+            "valid_starts": [
+              0
+            ],
+            "max_instances": 1
+          }
+        ]
+      }
+    },
+    "slot7_paradox": {
+      "bad_placement_3g_at_0": {
+        "arch_key": "H100-80GB",
+        "valid": true,
+        "errors": [],
+        "used_compute_slices": 6,
+        "used_memory_slices": 7,
+        "free_slots": [
+          7
+        ],
+        "slot7_stranded_unusable_for_1g": true,
+        "placed": [
+          {
+            "profile": "3g.40gb",
+            "start_slot": 0,
+            "end_slot_exclusive": 4,
+            "compute_slices": 3,
+            "memory_slices": 4,
+            "usable_vram_gib": 38.75
+          },
+          {
+            "profile": "2g.20gb",
+            "start_slot": 4,
+            "end_slot_exclusive": 6,
+            "compute_slices": 2,
+            "memory_slices": 2,
+            "usable_vram_gib": 19.0
+          },
+          {
+            "profile": "1g.10gb",
+            "start_slot": 6,
+            "end_slot_exclusive": 7,
+            "compute_slices": 1,
+            "memory_slices": 1,
+            "usable_vram_gib": 9.25
+          }
+        ]
+      },
+      "bad_placement_attempt_slot7": {
+        "arch_key": "H100-80GB",
+        "valid": false,
+        "errors": [
+          "Illegal start slot 7 for 1g.10gb; valid starts are [0, 1, 2, 3, 4, 5, 6]."
+        ],
+        "used_compute_slices": 6,
+        "used_memory_slices": 7,
+        "free_slots": [
+          7
+        ],
+        "slot7_stranded_unusable_for_1g": true,
+        "placed": [
+          {
+            "profile": "3g.40gb",
+            "start_slot": 0,
+            "end_slot_exclusive": 4,
+            "compute_slices": 3,
+            "memory_slices": 4,
+            "usable_vram_gib": 38.75
+          },
+          {
+            "profile": "2g.20gb",
+            "start_slot": 4,
+            "end_slot_exclusive": 6,
+            "compute_slices": 2,
+            "memory_slices": 2,
+            "usable_vram_gib": 19.0
+          },
+          {
+            "profile": "1g.10gb",
+            "start_slot": 6,
+            "end_slot_exclusive": 7,
+            "compute_slices": 1,
+            "memory_slices": 1,
+            "usable_vram_gib": 9.25
+          }
+        ]
+      },
+      "optimal_placement_3g_at_4": {
+        "arch_key": "H100-80GB",
+        "valid": true,
+        "errors": [],
+        "used_compute_slices": 7,
+        "used_memory_slices": 8,
+        "free_slots": [],
+        "slot7_stranded_unusable_for_1g": false,
+        "placed": [
+          {
+            "profile": "2g.20gb",
+            "start_slot": 0,
+            "end_slot_exclusive": 2,
+            "compute_slices": 2,
+            "memory_slices": 2,
+            "usable_vram_gib": 19.0
+          },
+          {
+            "profile": "1g.10gb",
+            "start_slot": 2,
+            "end_slot_exclusive": 3,
+            "compute_slices": 1,
+            "memory_slices": 1,
+            "usable_vram_gib": 9.25
+          },
+          {
+            "profile": "1g.10gb",
+            "start_slot": 3,
+            "end_slot_exclusive": 4,
+            "compute_slices": 1,
+            "memory_slices": 1,
+            "usable_vram_gib": 9.25
+          },
+          {
+            "profile": "3g.40gb",
+            "start_slot": 4,
+            "end_slot_exclusive": 8,
+            "compute_slices": 3,
+            "memory_slices": 4,
+            "usable_vram_gib": 38.75
+          }
+        ]
+      }
+    },
+    "saffron_small_pool_packing": {
+      "arch_key": "H100-80GB",
+      "gpus_with_mig": 1,
+      "gpus_without_mig": 4,
+      "mig_partitioned_gpus": 1,
+      "dedicated_whole_gpus": 0,
+      "gpu_reduction_count": 3,
+      "monthly_cost_with_mig_usd": 4008.0,
+      "monthly_cost_without_mig_usd": 16032.0,
+      "monthly_savings_usd": 12024.0,
+      "mean_vram_utilisation_pct": 78.21,
+      "total_internal_fragmentation_gib": 15.25,
+      "total_external_free_memory_slices": 0,
+      "packed_gpus": [
+        {
+          "gpu_index": 0,
+          "arch_key": "H100-80GB",
+          "whole_gpu_dedicated": false,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 61.0,
+          "allocated_vram_gib": 76.25,
+          "vram_utilisation_pct": 78.21,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_bge_reranker_and_embed",
+              "replica_index": 1,
+              "profile_name": "2g.20gb",
+              "start_slot": 0,
+              "memory_slices": 2,
+              "compute_slices": 2,
+              "required_gib": 15.6,
+              "allocated_gib": 19.0
+            },
+            {
+              "workload_name": "saffron_guardrail_classifier_4b",
+              "replica_index": 1,
+              "profile_name": "1g.10gb",
+              "start_slot": 2,
+              "memory_slices": 1,
+              "compute_slices": 1,
+              "required_gib": 7.8,
+              "allocated_gib": 9.25
+            },
+            {
+              "workload_name": "saffron_pii_redactor_3b",
+              "replica_index": 1,
+              "profile_name": "1g.10gb",
+              "start_slot": 3,
+              "memory_slices": 1,
+              "compute_slices": 1,
+              "required_gib": 6.6,
+              "allocated_gib": 9.25
+            },
+            {
+              "workload_name": "saffron_staging_eval_14b_fp8",
+              "replica_index": 1,
+              "profile_name": "3g.40gb",
+              "start_slot": 4,
+              "memory_slices": 4,
+              "compute_slices": 3,
+              "required_gib": 31.0,
+              "allocated_gib": 38.75
+            }
+          ]
+        }
+      ]
+    },
+    "saffron_full_fleet_h100": {
+      "arch_key": "H100-80GB",
+      "gpus_with_mig": 3,
+      "gpus_without_mig": 6,
+      "mig_partitioned_gpus": 1,
+      "dedicated_whole_gpus": 2,
+      "gpu_reduction_count": 3,
+      "monthly_cost_with_mig_usd": 12024.0,
+      "monthly_cost_without_mig_usd": 24048.0,
+      "monthly_savings_usd": 12024.0,
+      "mean_vram_utilisation_pct": 86.37,
+      "total_internal_fragmentation_gib": 30.15,
+      "total_external_free_memory_slices": 0,
+      "packed_gpus": [
+        {
+          "gpu_index": 0,
+          "arch_key": "H100-80GB",
+          "whole_gpu_dedicated": false,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 61.0,
+          "allocated_vram_gib": 76.25,
+          "vram_utilisation_pct": 78.21,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_bge_reranker_and_embed",
+              "replica_index": 1,
+              "profile_name": "2g.20gb",
+              "start_slot": 0,
+              "memory_slices": 2,
+              "compute_slices": 2,
+              "required_gib": 15.6,
+              "allocated_gib": 19.0
+            },
+            {
+              "workload_name": "saffron_guardrail_classifier_4b",
+              "replica_index": 1,
+              "profile_name": "1g.10gb",
+              "start_slot": 2,
+              "memory_slices": 1,
+              "compute_slices": 1,
+              "required_gib": 7.8,
+              "allocated_gib": 9.25
+            },
+            {
+              "workload_name": "saffron_pii_redactor_3b",
+              "replica_index": 1,
+              "profile_name": "1g.10gb",
+              "start_slot": 3,
+              "memory_slices": 1,
+              "compute_slices": 1,
+              "required_gib": 6.6,
+              "allocated_gib": 9.25
+            },
+            {
+              "workload_name": "saffron_staging_eval_14b_fp8",
+              "replica_index": 1,
+              "profile_name": "3g.40gb",
+              "start_slot": 4,
+              "memory_slices": 4,
+              "compute_slices": 3,
+              "required_gib": 31.0,
+              "allocated_gib": 38.75
+            }
+          ]
+        },
+        {
+          "gpu_index": 1,
+          "arch_key": "H100-80GB",
+          "whole_gpu_dedicated": true,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 70.55,
+          "allocated_vram_gib": 78.0,
+          "vram_utilisation_pct": 90.45,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_gemma4_31b_fp8_eu_fallback",
+              "replica_index": 1,
+              "profile_name": "7g.80gb",
+              "start_slot": 0,
+              "memory_slices": 8,
+              "compute_slices": 7,
+              "required_gib": 70.55,
+              "allocated_gib": 78.0
+            }
+          ]
+        },
+        {
+          "gpu_index": 2,
+          "arch_key": "H100-80GB",
+          "whole_gpu_dedicated": true,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 70.55,
+          "allocated_vram_gib": 78.0,
+          "vram_utilisation_pct": 90.45,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_gemma4_31b_fp8_eu_fallback",
+              "replica_index": 2,
+              "profile_name": "7g.80gb",
+              "start_slot": 0,
+              "memory_slices": 8,
+              "compute_slices": 7,
+              "required_gib": 70.55,
+              "allocated_gib": 78.0
+            }
+          ]
+        }
+      ]
+    },
+    "saffron_full_fleet_h200": {
+      "arch_key": "H200-141GB",
+      "gpus_with_mig": 3,
+      "gpus_without_mig": 6,
+      "mig_partitioned_gpus": 1,
+      "dedicated_whole_gpus": 2,
+      "gpu_reduction_count": 3,
+      "monthly_cost_with_mig_usd": 16950.0,
+      "monthly_cost_without_mig_usd": 33900.0,
+      "monthly_savings_usd": 16950.0,
+      "mean_vram_utilisation_pct": 49.53,
+      "total_internal_fragmentation_gib": 203.9,
+      "total_external_free_memory_slices": 0,
+      "packed_gpus": [
+        {
+          "gpu_index": 0,
+          "arch_key": "H200-141GB",
+          "whole_gpu_dedicated": false,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 61.0,
+          "allocated_vram_gib": 134.0,
+          "vram_utilisation_pct": 44.85,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_bge_reranker_and_embed",
+              "replica_index": 1,
+              "profile_name": "2g.35gb",
+              "start_slot": 0,
+              "memory_slices": 2,
+              "compute_slices": 2,
+              "required_gib": 15.6,
+              "allocated_gib": 33.5
+            },
+            {
+              "workload_name": "saffron_guardrail_classifier_4b",
+              "replica_index": 1,
+              "profile_name": "1g.18gb",
+              "start_slot": 2,
+              "memory_slices": 1,
+              "compute_slices": 1,
+              "required_gib": 7.8,
+              "allocated_gib": 16.5
+            },
+            {
+              "workload_name": "saffron_pii_redactor_3b",
+              "replica_index": 1,
+              "profile_name": "1g.18gb",
+              "start_slot": 3,
+              "memory_slices": 1,
+              "compute_slices": 1,
+              "required_gib": 6.6,
+              "allocated_gib": 16.5
+            },
+            {
+              "workload_name": "saffron_staging_eval_14b_fp8",
+              "replica_index": 1,
+              "profile_name": "3g.71gb",
+              "start_slot": 4,
+              "memory_slices": 4,
+              "compute_slices": 3,
+              "required_gib": 31.0,
+              "allocated_gib": 67.5
+            }
+          ]
+        },
+        {
+          "gpu_index": 1,
+          "arch_key": "H200-141GB",
+          "whole_gpu_dedicated": true,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 70.55,
+          "allocated_vram_gib": 136.0,
+          "vram_utilisation_pct": 51.88,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_gemma4_31b_fp8_eu_fallback",
+              "replica_index": 1,
+              "profile_name": "7g.141gb",
+              "start_slot": 0,
+              "memory_slices": 8,
+              "compute_slices": 7,
+              "required_gib": 70.55,
+              "allocated_gib": 136.0
+            }
+          ]
+        },
+        {
+          "gpu_index": 2,
+          "arch_key": "H200-141GB",
+          "whole_gpu_dedicated": true,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 70.55,
+          "allocated_vram_gib": 136.0,
+          "vram_utilisation_pct": 51.88,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_gemma4_31b_fp8_eu_fallback",
+              "replica_index": 2,
+              "profile_name": "7g.141gb",
+              "start_slot": 0,
+              "memory_slices": 8,
+              "compute_slices": 7,
+              "required_gib": 70.55,
+              "allocated_gib": 136.0
+            }
+          ]
+        }
+      ]
+    },
+    "saffron_full_fleet_b200": {
+      "arch_key": "B200-180GB",
+      "gpus_with_mig": 3,
+      "gpus_without_mig": 6,
+      "mig_partitioned_gpus": 1,
+      "dedicated_whole_gpus": 2,
+      "gpu_reduction_count": 3,
+      "monthly_cost_with_mig_usd": 23700.0,
+      "monthly_cost_without_mig_usd": 47400.0,
+      "monthly_savings_usd": 23700.0,
+      "mean_vram_utilisation_pct": 38.94,
+      "total_internal_fragmentation_gib": 313.9,
+      "total_external_free_memory_slices": 0,
+      "packed_gpus": [
+        {
+          "gpu_index": 0,
+          "arch_key": "B200-180GB",
+          "whole_gpu_dedicated": false,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 61.0,
+          "allocated_vram_gib": 170.0,
+          "vram_utilisation_pct": 35.26,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_bge_reranker_and_embed",
+              "replica_index": 1,
+              "profile_name": "2g.45gb",
+              "start_slot": 0,
+              "memory_slices": 2,
+              "compute_slices": 2,
+              "required_gib": 15.6,
+              "allocated_gib": 42.5
+            },
+            {
+              "workload_name": "saffron_guardrail_classifier_4b",
+              "replica_index": 1,
+              "profile_name": "1g.23gb",
+              "start_slot": 2,
+              "memory_slices": 1,
+              "compute_slices": 1,
+              "required_gib": 7.8,
+              "allocated_gib": 21.0
+            },
+            {
+              "workload_name": "saffron_pii_redactor_3b",
+              "replica_index": 1,
+              "profile_name": "1g.23gb",
+              "start_slot": 3,
+              "memory_slices": 1,
+              "compute_slices": 1,
+              "required_gib": 6.6,
+              "allocated_gib": 21.0
+            },
+            {
+              "workload_name": "saffron_staging_eval_14b_fp8",
+              "replica_index": 1,
+              "profile_name": "3g.90gb",
+              "start_slot": 4,
+              "memory_slices": 4,
+              "compute_slices": 3,
+              "required_gib": 31.0,
+              "allocated_gib": 85.5
+            }
+          ]
+        },
+        {
+          "gpu_index": 1,
+          "arch_key": "B200-180GB",
+          "whole_gpu_dedicated": true,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 70.55,
+          "allocated_vram_gib": 173.0,
+          "vram_utilisation_pct": 40.78,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_gemma4_31b_fp8_eu_fallback",
+              "replica_index": 1,
+              "profile_name": "7g.180gb",
+              "start_slot": 0,
+              "memory_slices": 8,
+              "compute_slices": 7,
+              "required_gib": 70.55,
+              "allocated_gib": 173.0
+            }
+          ]
+        },
+        {
+          "gpu_index": 2,
+          "arch_key": "B200-180GB",
+          "whole_gpu_dedicated": true,
+          "used_memory_slices": 8,
+          "used_compute_slices": 7,
+          "free_memory_slices": 0,
+          "free_compute_slices": 0,
+          "occupied_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "required_vram_gib": 70.55,
+          "allocated_vram_gib": 173.0,
+          "vram_utilisation_pct": 40.78,
+          "slice_utilisation_pct": 100.0,
+          "placements": [
+            {
+              "workload_name": "saffron_gemma4_31b_fp8_eu_fallback",
+              "replica_index": 2,
+              "profile_name": "7g.180gb",
+              "start_slot": 0,
+              "memory_slices": 8,
+              "compute_slices": 7,
+              "required_gib": 70.55,
+              "allocated_gib": 173.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "section_b_sharing": {
+    "label": "SIMULATED (Tier T0)",
+    "comparison_rows": [
+      {
+        "mode": "Dedicated",
+        "co_resident_workloads": 1,
+        "memory_isolation": true,
+        "bandwidth_isolation": true,
+        "fault_isolation": true,
+        "compute_qos_enforcement": "hardware_whole_gpu",
+        "effective_throughput_efficiency": 1.0,
+        "p99_latency_multiplier": 1.0,
+        "oom_blast_radius_pods": 1,
+        "max_safe_multi_tenant": true
+      },
+      {
+        "mode": "MIG",
+        "co_resident_workloads": 1,
+        "memory_isolation": true,
+        "bandwidth_isolation": true,
+        "fault_isolation": true,
+        "compute_qos_enforcement": "hardware_sm_l2_hbm_slices",
+        "effective_throughput_efficiency": 1.0,
+        "p99_latency_multiplier": 1.0,
+        "oom_blast_radius_pods": 1,
+        "max_safe_multi_tenant": true
+      },
+      {
+        "mode": "MPS",
+        "co_resident_workloads": 1,
+        "memory_isolation": false,
+        "bandwidth_isolation": false,
+        "fault_isolation": false,
+        "compute_qos_enforcement": "active_thread_pct_soft_qos",
+        "effective_throughput_efficiency": 0.975,
+        "p99_latency_multiplier": 1.0,
+        "oom_blast_radius_pods": 1,
+        "max_safe_multi_tenant": false
+      },
+      {
+        "mode": "Time-Slicing",
+        "co_resident_workloads": 1,
+        "memory_isolation": false,
+        "bandwidth_isolation": false,
+        "fault_isolation": false,
+        "compute_qos_enforcement": "none_preemptive_quanta",
+        "effective_throughput_efficiency": 1.0,
+        "p99_latency_multiplier": 1.0,
+        "oom_blast_radius_pods": 1,
+        "max_safe_multi_tenant": false
+      },
+      {
+        "mode": "MIG",
+        "co_resident_workloads": 2,
+        "memory_isolation": true,
+        "bandwidth_isolation": true,
+        "fault_isolation": true,
+        "compute_qos_enforcement": "hardware_sm_l2_hbm_slices",
+        "effective_throughput_efficiency": 0.981,
+        "p99_latency_multiplier": 1.0,
+        "oom_blast_radius_pods": 1,
+        "max_safe_multi_tenant": true
+      },
+      {
+        "mode": "MPS",
+        "co_resident_workloads": 2,
+        "memory_isolation": false,
+        "bandwidth_isolation": false,
+        "fault_isolation": false,
+        "compute_qos_enforcement": "active_thread_pct_soft_qos",
+        "effective_throughput_efficiency": 0.947,
+        "p99_latency_multiplier": 1.155,
+        "oom_blast_radius_pods": 2,
+        "max_safe_multi_tenant": false
+      },
+      {
+        "mode": "Time-Slicing",
+        "co_resident_workloads": 2,
+        "memory_isolation": false,
+        "bandwidth_isolation": false,
+        "fault_isolation": false,
+        "compute_qos_enforcement": "none_preemptive_quanta",
+        "effective_throughput_efficiency": 0.968,
+        "p99_latency_multiplier": 1.6012,
+        "oom_blast_radius_pods": 2,
+        "max_safe_multi_tenant": false
+      },
+      {
+        "mode": "MIG",
+        "co_resident_workloads": 4,
+        "memory_isolation": true,
+        "bandwidth_isolation": true,
+        "fault_isolation": true,
+        "compute_qos_enforcement": "hardware_sm_l2_hbm_slices",
+        "effective_throughput_efficiency": 0.973,
+        "p99_latency_multiplier": 1.0,
+        "oom_blast_radius_pods": 1,
+        "max_safe_multi_tenant": true
+      },
+      {
+        "mode": "MPS",
+        "co_resident_workloads": 4,
+        "memory_isolation": false,
+        "bandwidth_isolation": false,
+        "fault_isolation": false,
+        "compute_qos_enforcement": "active_thread_pct_soft_qos",
+        "effective_throughput_efficiency": 0.891,
+        "p99_latency_multiplier": 1.555,
+        "oom_blast_radius_pods": 4,
+        "max_safe_multi_tenant": false
+      },
+      {
+        "mode": "Time-Slicing",
+        "co_resident_workloads": 4,
+        "memory_isolation": false,
+        "bandwidth_isolation": false,
+        "fault_isolation": false,
+        "compute_qos_enforcement": "none_preemptive_quanta",
+        "effective_throughput_efficiency": 0.8737,
+        "p99_latency_multiplier": 3.0332,
+        "oom_blast_radius_pods": 4,
+        "max_safe_multi_tenant": false
+      },
+      {
+        "mode": "MIG",
+        "co_resident_workloads": 7,
+        "memory_isolation": true,
+        "bandwidth_isolation": true,
+        "fault_isolation": true,
+        "compute_qos_enforcement": "hardware_sm_l2_hbm_slices",
+        "effective_throughput_efficiency": 0.961,
+        "p99_latency_multiplier": 1.0,
+        "oom_blast_radius_pods": 1,
+        "max_safe_multi_tenant": true
+      },
+      {
+        "mode": "MPS",
+        "co_resident_workloads": 7,
+        "memory_isolation": false,
+        "bandwidth_isolation": false,
+        "fault_isolation": false,
+        "compute_qos_enforcement": "active_thread_pct_soft_qos",
+        "effective_throughput_efficiency": 0.807,
+        "p99_latency_multiplier": 2.38,
+        "oom_blast_radius_pods": 7,
+        "max_safe_multi_tenant": false
+      },
+      {
+        "mode": "Time-Slicing",
+        "co_resident_workloads": 7,
+        "memory_isolation": false,
+        "bandwidth_isolation": false,
+        "fault_isolation": false,
+        "compute_qos_enforcement": "none_preemptive_quanta",
+        "effective_throughput_efficiency": 0.6995,
+        "p99_latency_multiplier": 6.1472,
+        "oom_blast_radius_pods": 7,
+        "max_safe_multi_tenant": false
+      }
+    ],
+    "aldermoor_clinical_policies": [
+      {
+        "organisation": "Aldermoor Health Data GmbH",
+        "mode": "Dedicated",
+        "admitted": true,
+        "reasons": [
+          "ADMITTED: Full physical GPU dedication gives maximal fault, memory, and NVLink isolation."
+        ]
+      },
+      {
+        "organisation": "Aldermoor Health Data GmbH",
+        "mode": "MIG",
+        "admitted": true,
+        "reasons": [
+          "ADMITTED: Hardware-enforced SM, L2 cache, memory-controller, and HBM isolation eliminates cross-tenant OOM and noisy-neighbour bandwidth leakage."
+        ]
+      },
+      {
+        "organisation": "Aldermoor Health Data GmbH",
+        "mode": "MPS",
+        "admitted": false,
+        "reasons": [
+          "REJECTED: MPS couples all co-resident clients into a shared CUDA fault domain; an unrecoverable exception in one process terminates the MPS daemon and every peer."
+        ]
+      },
+      {
+        "organisation": "Aldermoor Health Data GmbH",
+        "mode": "Time-Slicing",
+        "admitted": false,
+        "reasons": [
+          "REJECTED: Time-Slicing provides zero HBM memory isolation and shares a single GPU fault domain; any tenant can trigger cross-pod OOM kills or leak timing channels.",
+          "REJECTED: Preemptive GPU context switching induces super-linear p99 latency spikes (1.60x at k=2, 3.03x at k=4, 6.15x at k=7 in Tier T0 simulation)."
+        ]
+      }
+    ],
+    "saffron_internal_dev_policies": [
+      {
+        "organisation": "Saffron Ledger Services (Internal Dev/Staging)",
+        "mode": "Dedicated",
+        "admitted": true,
+        "reasons": [
+          "ADMITTED: Full physical GPU dedication gives maximal fault, memory, and NVLink isolation."
+        ]
+      },
+      {
+        "organisation": "Saffron Ledger Services (Internal Dev/Staging)",
+        "mode": "MIG",
+        "admitted": true,
+        "reasons": [
+          "ADMITTED: Hardware-enforced SM, L2 cache, memory-controller, and HBM isolation eliminates cross-tenant OOM and noisy-neighbour bandwidth leakage."
+        ]
+      },
+      {
+        "organisation": "Saffron Ledger Services (Internal Dev/Staging)",
+        "mode": "MPS",
+        "admitted": true,
+        "reasons": [
+          "ADMITTED: Permitted for trusted single-tenant internal microservice co-location with CUDA_MPS_PINNED_DEVICE_MEM_LIMIT enforced."
+        ]
+      },
+      {
+        "organisation": "Saffron Ledger Services (Internal Dev/Staging)",
+        "mode": "Time-Slicing",
+        "admitted": true,
+        "reasons": [
+          "ADMITTED WITH CAUTION: Acceptable only for non-production single-tenant dev/CI notebooks."
+        ]
+      }
+    ]
+  },
+  "section_c_dra": {
+    "label_explosion": {
+      "gpu_architectures": 3,
+      "vram_tiers": 3,
+      "topology_domains": 2,
+      "mig_configurations": 4,
+      "driver_branches": 2,
+      "legacy_node_pool_combinations": 144,
+      "dra_device_classes_needed": 4,
+      "reduction_factor": 36.0
+    },
+    "saffron_mig_validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "document_kinds": [
+        "DeviceClass",
+        "ResourceClaimTemplate",
+        "Pod"
+      ]
+    },
+    "aldermoor_tp4_validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "document_kinds": [
+        "DeviceClass",
+        "ResourceClaimTemplate",
+        "Pod"
+      ]
+    },
+    "broken_manifest_validation": {
+      "valid": false,
+      "errors": [
+        "DeviceClass uses unsupported/deprecated apiVersion 'resource.k8s.io/v1alpha3'; expected 'resource.k8s.io/v1' (GA) or 'resource.k8s.io/v1beta1'.",
+        "DeviceClass 'legacy-bad-class' CEL expression must constrain device.driver.",
+        "Container 'engine' mixes legacy extended resource nvidia.com/* with DRA resourceClaims (double-allocation bug).",
+        "Container 'engine' is not Guaranteed QoS (requests and limits must both specify cpu and memory for TopologyManager single-numa-node)."
+      ],
+      "warnings": [
+        "DeviceClass 'legacy-bad-class' uses decimal 'G' quantity instead of binary 'Gi'.",
+        "Pod enables hostIPC=true; verify this is not exposing an MPS daemon across untrusted tenants."
+      ],
+      "document_kinds": [
+        "DeviceClass",
+        "Pod"
+      ]
+    },
+    "saffron_mig_yaml": "apiVersion: resource.k8s.io/v1\nkind: DeviceClass\nmetadata:\n  name: h100-mig-2g20gb\n  labels:\n    shlh.io/managed-by: k8sgpu\n    shlh.io/min-driver: 550.54.15\nspec:\n  selectors:\n  - cel:\n      expression: device.driver == \"gpu.nvidia.com\" && device.attributes[\"gpu.nvidia.com\"].productName\n        == \"NVIDIA H100 80GB HBM3\" && device.capacity[\"gpu.nvidia.com\"].memory.compareTo(quantity(\"18Gi\"))\n        >= 0 && device.attributes[\"gpu.nvidia.com\"].migProfile == \"2g.20gb\"\n---\napiVersion: resource.k8s.io/v1\nkind: ResourceClaimTemplate\nmetadata:\n  name: saffron-reranker-mig-claim\n  namespace: saffron-inference\nspec:\n  spec:\n    devices:\n      requests:\n      - name: gpu\n        deviceClassName: h100-mig-2g20gb\n        allocationMode: ExactCount\n        count: 1\n      config:\n      - requests:\n        - gpu\n        opaque:\n          driver: gpu.nvidia.com\n          parameters:\n            apiVersion: resource.nvidia.com/v1beta1\n            kind: MigDeviceConfig\n            sharing:\n              strategy: None\n---\napiVersion: v1\nkind: Pod\nmetadata:\n  name: saffron-reranker-pod\n  namespace: saffron-inference\n  annotations:\n    shlh.io/topology-policy: single-numa-node\nspec:\n  restartPolicy: Always\n  hostIPC: false\n  containers:\n  - name: inference-engine\n    image: registry.saffron.internal/vllm/vllm-openai:v0.7.3-cu124\n    resources:\n      claims:\n      - name: gpu-claim\n      requests:\n        cpu: '8'\n        memory: 32Gi\n      limits:\n        cpu: '8'\n        memory: 32Gi\n  resourceClaims:\n  - name: gpu-claim\n    resourceClaimTemplateName: saffron-reranker-mig-claim\n",
+    "aldermoor_tp4_yaml": "apiVersion: resource.k8s.io/v1\nkind: DeviceClass\nmetadata:\n  name: h100-nvswitch-whole-gpu\n  labels:\n    shlh.io/managed-by: k8sgpu\n    shlh.io/min-driver: 550.54.15\nspec:\n  selectors:\n  - cel:\n      expression: device.driver == \"gpu.nvidia.com\" && device.attributes[\"gpu.nvidia.com\"].productName\n        == \"NVIDIA H100 80GB HBM3\" && device.capacity[\"gpu.nvidia.com\"].memory.compareTo(quantity(\"74Gi\"))\n        >= 0 && device.attributes[\"gpu.nvidia.com\"].type == \"gpu\" && device.attributes[\"gpu.nvidia.com\"].nvlinkDomain\n        != \"\"\n---\napiVersion: resource.k8s.io/v1\nkind: ResourceClaimTemplate\nmetadata:\n  name: aldermoor-gptoss-120b-tp4\n  namespace: aldermoor-airgap-clinical\nspec:\n  spec:\n    devices:\n      requests:\n      - name: gpu\n        deviceClassName: h100-nvswitch-whole-gpu\n        allocationMode: ExactCount\n        count: 4\n      constraints:\n      - requests:\n        - gpu\n        matchAttribute: gpu.nvidia.com/nvlinkDomain\n      config:\n      - requests:\n        - gpu\n        opaque:\n          driver: gpu.nvidia.com\n          parameters:\n            apiVersion: resource.nvidia.com/v1beta1\n            kind: GpuConfig\n            sharing:\n              strategy: None\n---\napiVersion: v1\nkind: Pod\nmetadata:\n  name: aldermoor-summariser-tp4\n  namespace: aldermoor-airgap-clinical\n  annotations:\n    shlh.io/topology-policy: single-numa-node\nspec:\n  restartPolicy: Always\n  hostIPC: false\n  containers:\n  - name: inference-engine\n    image: mirror.aldermoor.local/vllm/vllm-openai:v0.7.3-cu124-airgap\n    resources:\n      claims:\n      - name: gpu-claim\n      requests:\n        cpu: '32'\n        memory: 256Gi\n      limits:\n        cpu: '32'\n        memory: 256Gi\n  resourceClaims:\n  - name: gpu-claim\n    resourceClaimTemplateName: aldermoor-gptoss-120b-tp4\n"
+  },
+  "section_d_topology_cuda": {
+    "topology_label": "SIMULATED (Tier T0)",
+    "topology_scenarios": [
+      {
+        "interconnect": "hgx_nvswitch",
+        "topology_policy": "single-numa-node",
+        "pod_qos": "Guaranteed",
+        "tp_degree": 4,
+        "numa_aligned": true,
+        "effective_h2d_gbps": 52.0,
+        "effective_allreduce_busbw_gbps": 380.0,
+        "allreduce_step_ms": 0.2999,
+        "relative_decode_slowdown": 1.0,
+        "notes": "NVSwitch keeps inter-GPU collectives flat across sockets; NUMA alignment still protects CPU tokenisation, KV-cache offload, and PCIe H2D transfers."
+      },
+      {
+        "interconnect": "hgx_nvswitch",
+        "topology_policy": "single-numa-node",
+        "pod_qos": "Burstable",
+        "tp_degree": 4,
+        "numa_aligned": false,
+        "effective_h2d_gbps": 31.0,
+        "effective_allreduce_busbw_gbps": 380.0,
+        "allreduce_step_ms": 0.2999,
+        "relative_decode_slowdown": 1.03,
+        "notes": "NVSwitch keeps inter-GPU collectives flat across sockets; NUMA alignment still protects CPU tokenisation, KV-cache offload, and PCIe H2D transfers."
+      },
+      {
+        "interconnect": "pcie_gen5_dual_socket",
+        "topology_policy": "single-numa-node",
+        "pod_qos": "Guaranteed",
+        "tp_degree": 4,
+        "numa_aligned": true,
+        "effective_h2d_gbps": 48.0,
+        "effective_allreduce_busbw_gbps": 46.0,
+        "allreduce_step_ms": 2.2233,
+        "relative_decode_slowdown": 2.1544,
+        "notes": "Without NVSwitch, unaligned scheduling (or Burstable/BestEffort QoS bypassing TopologyManager) forces TP AllReduce across CPU UPI/xGMI, cutting busbw from 46 to 19 GB/s."
+      },
+      {
+        "interconnect": "pcie_gen5_dual_socket",
+        "topology_policy": "none",
+        "pod_qos": "Burstable",
+        "tp_degree": 4,
+        "numa_aligned": false,
+        "effective_h2d_gbps": 26.0,
+        "effective_allreduce_busbw_gbps": 19.0,
+        "allreduce_step_ms": 5.3331,
+        "relative_decode_slowdown": 4.0509,
+        "notes": "Without NVSwitch, unaligned scheduling (or Burstable/BestEffort QoS bypassing TopologyManager) forces TP AllReduce across CPU UPI/xGMI, cutting busbw from 46 to 19 GB/s."
+      }
+    ],
+    "cuda_compatibility_matrix": [
+      {
+        "host_driver_branch": 550,
+        "host_max_native_cuda": "12.4",
+        "container_cuda": "12.4",
+        "gpu_arch": "H100",
+        "datacenter_driver": true,
+        "cuda_compat_installed": false,
+        "status": "NATIVE_COMPATIBLE",
+        "admitted": true,
+        "remediation": "None; native CUDA backward minor-version compatibility applies."
+      },
+      {
+        "host_driver_branch": 550,
+        "host_max_native_cuda": "12.4",
+        "container_cuda": "12.1",
+        "gpu_arch": "H100",
+        "datacenter_driver": true,
+        "cuda_compat_installed": false,
+        "status": "NATIVE_COMPATIBLE",
+        "admitted": true,
+        "remediation": "None; native CUDA backward minor-version compatibility applies."
+      },
+      {
+        "host_driver_branch": 550,
+        "host_max_native_cuda": "12.4",
+        "container_cuda": "12.8",
+        "gpu_arch": "H100",
+        "datacenter_driver": true,
+        "cuda_compat_installed": false,
+        "status": "FORWARD_COMPAT_REQUIRED",
+        "admitted": false,
+        "remediation": "Container requires CUDA 12.8 > host R550 native 12.4; install matching cuda-compat-12-8 package in image and set LD_LIBRARY_PATH, or upgrade host driver."
+      },
+      {
+        "host_driver_branch": 550,
+        "host_max_native_cuda": "12.4",
+        "container_cuda": "12.8",
+        "gpu_arch": "H100",
+        "datacenter_driver": true,
+        "cuda_compat_installed": true,
+        "status": "FORWARD_COMPAT_OK",
+        "admitted": true,
+        "remediation": "Container runs CUDA 12.8 on R550 via cuda-compat user-mode libcuda.so; verify no new kernel-driver-only APIs are invoked."
+      },
+      {
+        "host_driver_branch": 550,
+        "host_max_native_cuda": "12.4",
+        "container_cuda": "12.8",
+        "gpu_arch": "H100",
+        "datacenter_driver": false,
+        "cuda_compat_installed": true,
+        "status": "INCOMPATIBLE_DRIVER",
+        "admitted": false,
+        "remediation": "CUDA Forward Compatibility is only supported on NVIDIA Data Center / Tesla LTS driver branches, not consumer GeForce drivers. Upgrade host driver."
+      },
+      {
+        "host_driver_branch": 550,
+        "host_max_native_cuda": "12.4",
+        "container_cuda": "12.8",
+        "gpu_arch": "B200",
+        "datacenter_driver": true,
+        "cuda_compat_installed": true,
+        "status": "INCOMPATIBLE_ARCH",
+        "admitted": false,
+        "remediation": "B200 requires host driver branch >= R570; upgrade GPU Operator driver DaemonSet before scheduling."
+      },
+      {
+        "host_driver_branch": 550,
+        "host_max_native_cuda": "12.4",
+        "container_cuda": "13.0",
+        "gpu_arch": "H100",
+        "datacenter_driver": true,
+        "cuda_compat_installed": true,
+        "status": "INCOMPATIBLE_DRIVER",
+        "admitted": false,
+        "remediation": "Major CUDA mismatch (container 13.0 vs host native 12.4); cross-major execution requires upgrading the host driver DaemonSet."
+      },
+      {
+        "host_driver_branch": 570,
+        "host_max_native_cuda": "12.8",
+        "container_cuda": "12.8",
+        "gpu_arch": "B200",
+        "datacenter_driver": true,
+        "cuda_compat_installed": false,
+        "status": "NATIVE_COMPATIBLE",
+        "admitted": true,
+        "remediation": "None; native CUDA backward minor-version compatibility applies."
+      }
+    ]
+  },
+  "section_e_health_remediation": {
+    "xid_catalog": [
+      {
+        "xid": 31,
+        "name": "GPU memory page fault",
+        "category": "SOFTWARE_FAULT",
+        "severity": "SOFTWARE_FAULT",
+        "recommended_action": "RESTART_OFFENDING_POD_ONLY",
+        "taint_node": false,
+        "cordon_node": false,
+        "drain_all_pods": false,
+        "force_terminate_stuck_pods": false,
+        "requires_gpu_reset": false,
+        "requires_rma_on_first_hit": false,
+        "expected_auto_mttr_minutes": 1.5,
+        "rationale": "Typically an illegal address dereference from application/kernel code (e.g. bad custom Triton kernel or OOB tensor index). Do NOT cordon or RMA an 8-GPU node on a single XID 31; attribute to pod and escalate only if recurring across distinct workloads."
+      },
+      {
+        "xid": 48,
+        "name": "Double-bit ECC error (DBE)",
+        "category": "HARDWARE_MEMORY",
+        "severity": "FATAL_HARDWARE",
+        "recommended_action": "TAINT_CORDON_DRAIN_RESET_DCGM_L3",
+        "taint_node": true,
+        "cordon_node": true,
+        "drain_all_pods": true,
+        "force_terminate_stuck_pods": false,
+        "requires_gpu_reset": true,
+        "requires_rma_on_first_hit": false,
+        "expected_auto_mttr_minutes": 14.0,
+        "rationale": "Uncorrectable HBM/SRAM memory bit flip. Taint and cordon node immediately, drain active workloads gracefully, reset GPU (activating dynamic row remapping), and pass DCGM Level 3 diagnostics before uncordon."
+      },
+      {
+        "xid": 63,
+        "name": "ECC page retirement or row remapping recording event",
+        "category": "HARDWARE_MEMORY",
+        "severity": "WARNING_DEGRADED",
+        "recommended_action": "ALERT_AND_SCHEDULE_MAINTENANCE_RESET",
+        "taint_node": false,
+        "cordon_node": false,
+        "drain_all_pods": false,
+        "force_terminate_stuck_pods": false,
+        "requires_gpu_reset": true,
+        "requires_rma_on_first_hit": false,
+        "expected_auto_mttr_minutes": 10.0,
+        "rationale": "Hardware successfully recorded a bad HBM row for remapping into spare capacity. Healthy pods may finish; schedule proactive drain and GPU reset at next maintenance window unless remapped-row budget approaches exhaustion or XID 64 follows."
+      },
+      {
+        "xid": 64,
+        "name": "ECC page retirement or row remapping recording failure",
+        "category": "HARDWARE_MEMORY",
+        "severity": "FATAL_HARDWARE",
+        "recommended_action": "TAINT_CORDON_DRAIN_AND_RMA",
+        "taint_node": true,
+        "cordon_node": true,
+        "drain_all_pods": true,
+        "force_terminate_stuck_pods": false,
+        "requires_gpu_reset": false,
+        "requires_rma_on_first_hit": true,
+        "expected_auto_mttr_minutes": 240.0,
+        "rationale": "Hardware failed to record or remap a failing HBM row (spare rows exhausted or infoROM write failure). Software reset cannot heal this fault; immediately cordon, drain, and open hardware RMA."
+      },
+      {
+        "xid": 74,
+        "name": "NVLink error",
+        "category": "HARDWARE_FABRIC",
+        "severity": "FATAL_HARDWARE",
+        "recommended_action": "TAINT_CORDON_DRAIN_FABRIC_DIAG",
+        "taint_node": true,
+        "cordon_node": true,
+        "drain_all_pods": true,
+        "force_terminate_stuck_pods": false,
+        "requires_gpu_reset": true,
+        "requires_rma_on_first_hit": false,
+        "expected_auto_mttr_minutes": 18.0,
+        "rationale": "NVLink link/CRC/replay error degrades or severs tensor-parallel collectives across the NVSwitch domain. Cordon node, drain multi-GPU pods, reset fabric/GPUs, and verify NVLink active lane bandwidth via DCGM."
+      },
+      {
+        "xid": 79,
+        "name": "GPU has fallen off the bus",
+        "category": "HARDWARE_BUS",
+        "severity": "CRITICAL_BUS_LOSS",
+        "recommended_action": "TAINT_CORDON_FORCE_EVICT_IPMI_CYCLE",
+        "taint_node": true,
+        "cordon_node": true,
+        "drain_all_pods": true,
+        "force_terminate_stuck_pods": true,
+        "requires_gpu_reset": true,
+        "requires_rma_on_first_hit": false,
+        "expected_auto_mttr_minutes": 22.0,
+        "rationale": "PCIe link lost due to power brownout, thermal trip, or board failure. Driver ioctls hang in uninterruptible D-state; gracefully draining stalls forever. Immediately taint, cordon, force-evict stuck pods, perform host IPMI power cycle, and RMA if recurring."
+      },
+      {
+        "xid": 94,
+        "name": "Contained ECC error",
+        "category": "HARDWARE_MEMORY",
+        "severity": "CONTAINED_FAULT",
+        "recommended_action": "RESTART_AFFECTED_SLICE_CHECK_REMAP",
+        "taint_node": false,
+        "cordon_node": false,
+        "drain_all_pods": false,
+        "force_terminate_stuck_pods": false,
+        "requires_gpu_reset": false,
+        "requires_rma_on_first_hit": false,
+        "expected_auto_mttr_minutes": 3.0,
+        "rationale": "Hopper/Ampere error containment isolated the uncorrectable ECC fault to the offending process or MIG slice; unaffected co-resident slices remain unpoisoned. Restart only the affected pod/slice, and schedule drain/reset only if ROW_REMAP_PENDING is set or recurrence exceeds threshold."
+      },
+      {
+        "xid": 95,
+        "name": "Uncontained ECC error",
+        "category": "HARDWARE_MEMORY",
+        "severity": "FATAL_UNCONTAINED",
+        "recommended_action": "TAINT_CORDON_IMMEDIATE_QUARANTINE_RESET",
+        "taint_node": true,
+        "cordon_node": true,
+        "drain_all_pods": true,
+        "force_terminate_stuck_pods": true,
+        "requires_gpu_reset": true,
+        "requires_rma_on_first_hit": false,
+        "expected_auto_mttr_minutes": 16.0,
+        "rationale": "Hardware error containment failed; poisoned memory state may have propagated across processes, MIG slices, or NVLink peers. Immediately quarantine node, terminate all co-resident pods, reset all GPUs, and pass DCGM Level 3 before return to service."
+      }
+    ],
+    "xid_escalations": {
+      "xid_63_high_remapped_rows": {
+        "xid": 63,
+        "name": "ECC page retirement or row remapping recording event (remapped-row threshold exceeded: 52)",
+        "category": "HARDWARE_MEMORY",
+        "severity": "FATAL_HARDWARE",
+        "recommended_action": "TAINT_CORDON_DRAIN_AND_RMA",
+        "taint_node": true,
+        "cordon_node": true,
+        "drain_all_pods": true,
+        "force_terminate_stuck_pods": false,
+        "requires_gpu_reset": false,
+        "requires_rma_on_first_hit": true,
+        "expected_auto_mttr_minutes": 240.0,
+        "rationale": "Remapped rows (52) reached threshold (48); HBM bank degradation imminent\u2014cordon and RMA."
+      },
+      "xid_94_row_remap_pending": {
+        "xid": 94,
+        "name": "Contained ECC error (escalated: remap_pending=True, hits_24h=1)",
+        "category": "HARDWARE_MEMORY",
+        "severity": "FATAL_HARDWARE",
+        "recommended_action": "TAINT_CORDON_DRAIN_RESET_DCGM_L3",
+        "taint_node": true,
+        "cordon_node": true,
+        "drain_all_pods": true,
+        "force_terminate_stuck_pods": false,
+        "requires_gpu_reset": true,
+        "requires_rma_on_first_hit": false,
+        "expected_auto_mttr_minutes": 14.0,
+        "rationale": "Contained ECC error requires GPU reset to activate pending HBM row remap (or repeated >= 3 times in 24h); escalate from slice restart to full node cordon."
+      },
+      "xid_48_recurring_twice": {
+        "xid": 48,
+        "name": "Double-bit ECC error (DBE) (recurring: 2x in 24h)",
+        "category": "HARDWARE_MEMORY",
+        "severity": "FATAL_HARDWARE",
+        "recommended_action": "TAINT_CORDON_DRAIN_AND_RMA",
+        "taint_node": true,
+        "cordon_node": true,
+        "drain_all_pods": true,
+        "force_terminate_stuck_pods": false,
+        "requires_gpu_reset": false,
+        "requires_rma_on_first_hit": true,
+        "expected_auto_mttr_minutes": 240.0,
+        "rationale": "Recurring XID 48 (2x in 24h) survived reset; hardware board/HBM replacement required."
+      }
+    },
+    "saffron_remediation": {
+      "cluster_name": "saffron-prod-k8s",
+      "total_nodes": 4,
+      "gpus_per_node": 8,
+      "max_unhealthy_node_fraction": 0.25,
+      "cordoned_nodes": [
+        "gpu-node-03"
+      ],
+      "healthy_nodes_remaining": 3,
+      "circuit_breaker_trips": 1,
+      "decisions": [
+        {
+          "event_id": "ev-01",
+          "node_name": "gpu-node-01",
+          "xid": 31,
+          "severity": "SOFTWARE_FAULT",
+          "action_taken": "RESTART_OFFENDING_POD_ONLY",
+          "node_cordoned": false,
+          "circuit_breaker_tripped": false,
+          "human_page_required": false,
+          "taint_applied": null,
+          "expected_mttr_minutes": 1.5,
+          "explanation": "Typically an illegal address dereference from application/kernel code (e.g. bad custom Triton kernel or OOB tensor index). Do NOT cordon or RMA an 8-GPU node on a single XID 31; attribute to pod and escalate only if recurring across distinct workloads."
+        },
+        {
+          "event_id": "ev-02",
+          "node_name": "gpu-node-02",
+          "xid": 94,
+          "severity": "CONTAINED_FAULT",
+          "action_taken": "RESTART_AFFECTED_SLICE_CHECK_REMAP",
+          "node_cordoned": false,
+          "circuit_breaker_tripped": false,
+          "human_page_required": false,
+          "taint_applied": null,
+          "expected_mttr_minutes": 3.0,
+          "explanation": "Hopper/Ampere error containment isolated the uncorrectable ECC fault to the offending process or MIG slice; unaffected co-resident slices remain unpoisoned. Restart only the affected pod/slice, and schedule drain/reset only if ROW_REMAP_PENDING is set or recurrence exceeds threshold."
+        },
+        {
+          "event_id": "ev-03",
+          "node_name": "gpu-node-03",
+          "xid": 48,
+          "severity": "FATAL_HARDWARE",
+          "action_taken": "TAINT_CORDON_DRAIN_RESET_DCGM_L3",
+          "node_cordoned": true,
+          "circuit_breaker_tripped": false,
+          "human_page_required": false,
+          "taint_applied": "nvidia.com/gpu-health=xid-48:NoSchedule",
+          "expected_mttr_minutes": 14.0,
+          "explanation": "Uncorrectable HBM/SRAM memory bit flip. Taint and cordon node immediately, drain active workloads gracefully, reset GPU (activating dynamic row remapping), and pass DCGM Level 3 diagnostics before uncordon."
+        },
+        {
+          "event_id": "ev-04",
+          "node_name": "gpu-node-04",
+          "xid": 79,
+          "severity": "CRITICAL_BUS_LOSS",
+          "action_taken": "CIRCUIT_BREAKER_HOLD_AND_PAGE_HUMAN",
+          "node_cordoned": false,
+          "circuit_breaker_tripped": true,
+          "human_page_required": true,
+          "taint_applied": null,
+          "expected_mttr_minutes": 60.0,
+          "explanation": "CIRCUIT BREAKER: Auto-cordon budget exhausted (1/1 nodes already cordoned under 25% cap); halted automated drain and paged SRE to rule out fleet-wide driver/power fault."
+        }
+      ]
+    },
+    "aldermoor_remediation": {
+      "cluster_name": "aldermoor-airgap-leipzig",
+      "total_nodes": 1,
+      "gpus_per_node": 8,
+      "max_unhealthy_node_fraction": 0.25,
+      "cordoned_nodes": [],
+      "healthy_nodes_remaining": 1,
+      "circuit_breaker_trips": 1,
+      "decisions": [
+        {
+          "event_id": "ald-01",
+          "node_name": "leipzig-hgx-01",
+          "xid": 63,
+          "severity": "WARNING_DEGRADED",
+          "action_taken": "ALERT_AND_SCHEDULE_MAINTENANCE_RESET",
+          "node_cordoned": false,
+          "circuit_breaker_tripped": false,
+          "human_page_required": true,
+          "taint_applied": null,
+          "expected_mttr_minutes": 10.0,
+          "explanation": "Hardware successfully recorded a bad HBM row for remapping into spare capacity. Healthy pods may finish; schedule proactive drain and GPU reset at next maintenance window unless remapped-row budget approaches exhaustion or XID 64 follows."
+        },
+        {
+          "event_id": "ald-02",
+          "node_name": "leipzig-hgx-01",
+          "xid": 48,
+          "severity": "FATAL_HARDWARE",
+          "action_taken": "CIRCUIT_BREAKER_HOLD_AND_PAGE_HUMAN",
+          "node_cordoned": false,
+          "circuit_breaker_tripped": true,
+          "human_page_required": true,
+          "taint_applied": null,
+          "expected_mttr_minutes": 60.0,
+          "explanation": "CIRCUIT BREAKER: Refused auto-cordon/drain of sole surviving cluster node; applied warning annotation and paged on-call operator immediately."
+        }
+      ]
+    },
+    "availability_comparison": {
+      "manual_oncall_ch2_baseline": {
+        "failures_per_month": 1.0,
+        "mttr_minutes": 480.0,
+        "downtime_minutes_per_month": 480.0,
+        "availability_pct": 98.8889
+      },
+      "automated_xid48_reset_single_node": {
+        "failures_per_month": 1.0,
+        "mttr_minutes": 14.0,
+        "downtime_minutes_per_month": 14.0,
+        "availability_pct": 99.9676
+      },
+      "automated_ha_failover_taint_readiness": {
+        "failures_per_month": 1.0,
+        "mttr_minutes": 0.25,
+        "downtime_minutes_per_month": 0.25,
+        "availability_pct": 99.9994
+      },
+      "automated_xid79_bus_loss_single_node": {
+        "failures_per_month": 1.0,
+        "mttr_minutes": 22.0,
+        "downtime_minutes_per_month": 22.0,
+        "availability_pct": 99.9491
+      }
+    }
+  }
+}

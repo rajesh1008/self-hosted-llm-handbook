@@ -1,0 +1,51 @@
+Chapter 4 derived quantities (synthetic case; every input named)
+
+A. Compulsion sets (union of jurisdictions of every party that holds or can read the data, plus parents)
+  cr_api_eu                  {'EU': 'direct', 'IN': 'direct', 'US': 'direct'}   data sovereignty: fail (compellable under US)   external changers: ['frontier vendor (EU processing tier)']
+  cr_dedicated_eu            {'EU': 'direct', 'IN': 'direct', 'US': 'direct'}   data sovereignty: fail (compellable under US)   external changers: ['managed endpoint provider (US-headquartered, EU region)']
+  cr_partition_serverless    {'EU': 'direct', 'IN': 'direct', 'US': 'contested'}   data sovereignty: unknown (reach of US law through the parent is contested)   external changers: ['sovereign cloud partition (EU subsidiary, EU-resident operators)']
+  cr_selfhost_eu             {'EU': 'direct', 'IN': 'direct'}   data sovereignty: pass (EU (direct), IN (direct))   external changers: none
+  cr_eu_vendor_api           {'EU': 'direct', 'IN': 'direct'}   data sovereignty: pass (EU (direct), IN (direct))   external changers: ['EU-headquartered model vendor (closed weights)']
+  tn_serverless              {'IN': 'direct', 'US': 'direct'}   data sovereignty: not required (IN (direct), US (direct))   external changers: ['serverless open-weight provider (US-headquartered)']
+  al_airgap_cluster          {'DE': 'direct'}   data sovereignty: unknown (evidence only 'claimed')   external changers: none
+  al_airgap_first_try        {'DE': 'direct'}   data sovereignty: unknown (evidence only 'claimed')   external changers: ['public model hub (unpinned download at start-up)']
+  al_partition_hints         {'DE': 'direct', 'US': 'contested'}   data sovereignty: unknown (evidence only 'claimed')   external changers: ['sovereign cloud partition (EU subsidiary, EU-resident operators)']
+
+B. Weakest-link evidence for EU contract review
+  cr_api_eu                  residency rests on {'data': 'contractual', 'compute': 'contractual', 'jurisdiction': 'contractual'} -> contractual
+  cr_dedicated_eu            residency rests on {'data': 'claimed', 'compute': 'contractual', 'jurisdiction': 'contractual'} -> claimed
+  cr_partition_serverless    residency rests on {'data': 'claimed', 'compute': 'claimed', 'jurisdiction': 'claimed'} -> claimed
+  cr_selfhost_eu             residency rests on {'data': 'verified', 'compute': 'contractual', 'jurisdiction': 'contractual'} -> contractual
+  cr_eu_vendor_api           residency rests on {'data': 'contractual', 'compute': 'contractual', 'jurisdiction': 'contractual'} -> contractual
+
+C. Cost of a day on the fallback for EU contract review
+  EU contracts per working day = 6000 x 0.4 / 21 = 114.29
+  cost per day on manual first-pass review = 114.29 x USD 25 = USD 2,857.1
+  exit times (working days): closed API 45; open weights, no standby 24; open weights, standby 4; pre-qualified second API 3
+  incumbent API cost per call = 4349.98 / 6240 = USD 0.6971
+  engineer-day = FTE-month 2828.7 / 21 = USD 134.7; two a quarter = USD 269.4
+  standby self-operated EU path: (8 GPU-h x 3.99 = 31.92 + 269.4) / 3 = USD 100.4 a month
+  pre-qualified EU-vendor API: (300 x 0.6971 = 209.1 + 269.4) / 3 = USD 159.5 a month
+  moving all contract review to self-operated (Chapter 3 ledger, x1): 5741 - 4660 = USD 1081 a month
+
+D. Break-even forced-exit rate  lambda* = 12 x premium / ((T_incumbent - T_option) x cost per day)
+  full move to self-operated EU GPU            12 x 1,081.0 / ((45 - 24) x 2,857.1) = 0.2162 a year (one forced exit every 4.6 years)
+  incumbent + standby self-operated EU path    12 x 100.4 / ((45 - 4) x 2,857.1) = 0.0103 a year (one forced exit every 97.2 years)
+  incumbent + pre-qualified EU-vendor API      12 x 159.5 / ((45 - 3) x 2,857.1) = 0.016 a year (one forced exit every 62.7 years)
+  Expected monthly cost of forced exits at an illustrative 0.2 a year: lambda x T x c_day / 12
+  incumbent API, no fallback                   0.2 x 45 x 2,857.1 / 12 = USD 2,142.9
+  full move to self-operated EU GPU            0.2 x 24 x 2,857.1 / 12 = USD 1,142.9
+  incumbent + standby self-operated EU path    0.2 x 4 x 2,857.1 / 12 = USD 190.5
+  incumbent + pre-qualified EU-vendor API      0.2 x 3 x 2,857.1 / 12 = USD 142.9
+
+E. Export-control arithmetic
+  H100 SXM, dense FP16 989.4 TFLOPS        TPP    15,830   GPUs at the 12,000,000 TPP remote-access threshold: 758
+  H100 SXM, dense FP8 1,978.9 TFLOPS       TPP    15,831   GPUs at the 12,000,000 TPP remote-access threshold: 758
+  B200 HGX, dense FP8 4,500 TFLOPS         TPP    36,000   GPUs at the 12,000,000 TPP remote-access threshold: 333
+  B200 in GB200, dense FP8 5,000 TFLOPS    TPP    40,000   GPUs at the 12,000,000 TPP remote-access threshold: 300
+  
+  Aldermoor air-gapped node, 8 x H100: TPP 126,650 = 1.06% of the threshold
+  Saffron contract-review rental, 2 x H100: TPP 31,662 = 0.26% of the threshold
+
+F. IndiaAI subsidised compute (S-0018, S-0037), at the case rate Rs 90 per USD
+  Rs 65 to 92 per GPU-hour = USD 0.72 to 1.02; against USD 3.99 on demand (S-0012) = 18% to 26%

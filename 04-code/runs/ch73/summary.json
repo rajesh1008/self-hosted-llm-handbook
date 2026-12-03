@@ -1,0 +1,1182 @@
+{
+  "unit": 73,
+  "lab": "Lab N \u2014 Deploying vLLM on Kubernetes",
+  "tier": "T0 CPU",
+  "status": {
+    "section_a_cold_start_and_probes": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "section_b_qos_and_shm_sizing": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "section_c_static_manifest_validation": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "section_d_graceful_drain_and_rollout_sim": "SIMULATED (Tier T0)",
+    "section_e_worked_problems": "EXECUTED \u2014 PASS (Tier T0 CPU)"
+  },
+  "section_a": {
+    "saffron_warm_cold_start": {
+      "t_image_pull_s": 0.0,
+      "t_weights_load_s": 61.4,
+      "t_nccl_init_s": 0.0,
+      "t_cuda_graph_s": 22.0,
+      "t_engine_overhead_s": 11.6,
+      "t_expected_s": 95.0,
+      "t_worst_case_s": 133.0
+    },
+    "saffron_cold_image_cold_start": {
+      "t_image_pull_s": 60.13,
+      "t_weights_load_s": 61.4,
+      "t_nccl_init_s": 0.0,
+      "t_cuda_graph_s": 22.0,
+      "t_engine_overhead_s": 11.6,
+      "t_expected_s": 155.13,
+      "t_worst_case_s": 217.181
+    },
+    "aldermoor_warm_cold_start": {
+      "t_image_pull_s": 0.0,
+      "t_weights_load_s": 87.0,
+      "t_nccl_init_s": 14.0,
+      "t_cuda_graph_s": 28.0,
+      "t_engine_overhead_s": 16.0,
+      "t_expected_s": 145.0,
+      "t_worst_case_s": 203.0
+    },
+    "saffron_probes_warm": {
+      "startup_initial_delay_s": 10,
+      "startup_period_s": 10,
+      "startup_timeout_s": 5,
+      "startup_failure_threshold": 13,
+      "startup_budget_s": 140,
+      "readiness_period_s": 5,
+      "readiness_timeout_s": 5,
+      "readiness_failure_threshold": 2,
+      "readiness_evict_s": 10,
+      "liveness_period_s": 20,
+      "liveness_timeout_s": 10,
+      "liveness_failure_threshold": 4,
+      "liveness_stall_tolerance_s": 80
+    },
+    "saffron_probes_cold": {
+      "startup_initial_delay_s": 10,
+      "startup_period_s": 10,
+      "startup_timeout_s": 5,
+      "startup_failure_threshold": 21,
+      "startup_budget_s": 220,
+      "readiness_period_s": 5,
+      "readiness_timeout_s": 5,
+      "readiness_failure_threshold": 2,
+      "readiness_evict_s": 10,
+      "liveness_period_s": 20,
+      "liveness_timeout_s": 10,
+      "liveness_failure_threshold": 4,
+      "liveness_stall_tolerance_s": 80
+    },
+    "aldermoor_probes": {
+      "startup_initial_delay_s": 15,
+      "startup_period_s": 10,
+      "startup_timeout_s": 5,
+      "startup_failure_threshold": 19,
+      "startup_budget_s": 205,
+      "readiness_period_s": 5,
+      "readiness_timeout_s": 5,
+      "readiness_failure_threshold": 2,
+      "readiness_evict_s": 10,
+      "liveness_period_s": 20,
+      "liveness_timeout_s": 10,
+      "liveness_failure_threshold": 5,
+      "liveness_stall_tolerance_s": 100
+    },
+    "staging_crashloop_sim": {
+      "cold_start_s": 95.0,
+      "startup_budget_s": null,
+      "liveness_deadline_s": 30.0,
+      "became_ready": false,
+      "ready_at_s": null,
+      "restarts": 7,
+      "total_elapsed_s": 900.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "start_s": 0.0,
+          "kill_s": 30.0,
+          "ready_s": null,
+          "backoff_after_s": 10.0,
+          "outcome": "KILLED_BY_LIVENESS_PROBE"
+        },
+        {
+          "attempt": 2,
+          "start_s": 40.0,
+          "kill_s": 70.0,
+          "ready_s": null,
+          "backoff_after_s": 20.0,
+          "outcome": "KILLED_BY_LIVENESS_PROBE"
+        },
+        {
+          "attempt": 3,
+          "start_s": 90.0,
+          "kill_s": 120.0,
+          "ready_s": null,
+          "backoff_after_s": 40.0,
+          "outcome": "KILLED_BY_LIVENESS_PROBE"
+        },
+        {
+          "attempt": 4,
+          "start_s": 160.0,
+          "kill_s": 190.0,
+          "ready_s": null,
+          "backoff_after_s": 80.0,
+          "outcome": "KILLED_BY_LIVENESS_PROBE"
+        },
+        {
+          "attempt": 5,
+          "start_s": 270.0,
+          "kill_s": 300.0,
+          "ready_s": null,
+          "backoff_after_s": 160.0,
+          "outcome": "KILLED_BY_LIVENESS_PROBE"
+        },
+        {
+          "attempt": 6,
+          "start_s": 460.0,
+          "kill_s": 490.0,
+          "ready_s": null,
+          "backoff_after_s": 300.0,
+          "outcome": "KILLED_BY_LIVENESS_PROBE"
+        },
+        {
+          "attempt": 7,
+          "start_s": 790.0,
+          "kill_s": 820.0,
+          "ready_s": null,
+          "backoff_after_s": 300.0,
+          "outcome": "KILLED_BY_LIVENESS_PROBE"
+        }
+      ]
+    },
+    "prod_startup_probe_sim": {
+      "cold_start_s": 95.0,
+      "startup_budget_s": 250.0,
+      "liveness_deadline_s": 80.0,
+      "became_ready": true,
+      "ready_at_s": 100.0,
+      "restarts": 0,
+      "total_elapsed_s": 100.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "start_s": 0.0,
+          "kill_s": null,
+          "ready_s": 100.0,
+          "backoff_after_s": 0.0,
+          "outcome": "READY"
+        }
+      ]
+    }
+  },
+  "section_b": {
+    "saffron_guaranteed_resources": {
+      "gpus": 1,
+      "cpu_cores": 8,
+      "weights_gib": 28.592,
+      "process_rss_gib": 27.444,
+      "shm_gib": 8,
+      "kv_swap_gib": 4.0,
+      "headroom_gib": 7.889,
+      "memory_limit_gib": 48,
+      "memory_limit_gb_decimal": 51.54
+    },
+    "aldermoor_guaranteed_resources": {
+      "gpus": 4,
+      "cpu_cores": 32,
+      "weights_gib": 64.82,
+      "process_rss_gib": 95.856,
+      "shm_gib": 32,
+      "kv_swap_gib": 8.0,
+      "headroom_gib": 27.171,
+      "memory_limit_gib": 168,
+      "memory_limit_gb_decimal": 180.389
+    }
+  },
+  "section_c": {
+    "audit_saffron_staging_broken": {
+      "deployment_name": "vllm-gemma4-31b-staging",
+      "passed": false,
+      "critical_failures": 7,
+      "high_failures": 4,
+      "medium_failures": 2,
+      "total_rules": 14,
+      "passed_rules": 1,
+      "findings": [
+        {
+          "rule_id": "K8S-001",
+          "severity": "CRITICAL",
+          "passed": false,
+          "summary": "Container image pinned by immutable @sha256 digest",
+          "measured": "vllm/vllm-openai:latest",
+          "required": "image@sha256:<64-hex>",
+          "remediation": "Pin the exact container image digest rather than :latest or mutable tags."
+        },
+        {
+          "rule_id": "K8S-002",
+          "severity": "HIGH",
+          "passed": false,
+          "summary": "Pod configured for Guaranteed QoS (requests == limits)",
+          "measured": "req=(4,32Gi) lim=(8,64Gi)",
+          "required": "requests == limits for cpu, memory, and gpu",
+          "remediation": "Set CPU and memory requests equal to limits so kubelet places the pod in Guaranteed QoS."
+        },
+        {
+          "rule_id": "K8S-003",
+          "severity": "CRITICAL",
+          "passed": false,
+          "summary": "/dev/shm memory-backed emptyDir sized above NCCL/PyTorch floor",
+          "measured": "default 64Mi (unmounted)",
+          "required": ">= 4.0Gi emptyDir(medium: Memory)",
+          "remediation": "Mount an emptyDir volume with medium: Memory at /dev/shm to prevent SIGBUS (exit 135) crashes."
+        },
+        {
+          "rule_id": "K8S-004",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Container memory limit accounts for both process RSS and /dev/shm tmpfs",
+          "measured": "limit=64.0Gi vs rss(27.4Gi)+shm(0.0Gi)=27.4Gi",
+          "required": ">= 27.4Gi",
+          "remediation": "Increase memory limit because tmpfs (/dev/shm) usage counts toward the pod cgroup memory limit."
+        },
+        {
+          "rule_id": "K8S-005",
+          "severity": "CRITICAL",
+          "passed": false,
+          "summary": "startupProbe budget exceeds worst-case model cold-start duration",
+          "measured": "missing (0s)",
+          "required": "> 217.2s",
+          "remediation": "Add startupProbe with initialDelaySeconds + failureThreshold*periodSeconds > T_cold_worst."
+        },
+        {
+          "rule_id": "K8S-006",
+          "severity": "CRITICAL",
+          "passed": false,
+          "summary": "livenessProbe protects against false kills during long prefill/GC pauses",
+          "measured": "window=15s, timeout=1s, startup_present=False",
+          "required": "window >= 60s, timeout >= 5s, guarded by startupProbe",
+          "remediation": "Increase livenessProbe period/failureThreshold/timeout and guard it with a startupProbe."
+        },
+        {
+          "rule_id": "K8S-007",
+          "severity": "HIGH",
+          "passed": false,
+          "summary": "readinessProbe verifies serving endpoint with safe timeout",
+          "measured": "path=/health, timeout=1s",
+          "required": "httpGet /health or /v1/models, timeoutSeconds >= 3",
+          "remediation": "Configure readinessProbe on /health or /v1/models with timeoutSeconds >= 3."
+        },
+        {
+          "rule_id": "K8S-008",
+          "severity": "HIGH",
+          "passed": false,
+          "summary": "preStop hook delays SIGTERM until kube-proxy/LB endpoint removal propagates",
+          "measured": "0s",
+          "required": ">= 10s",
+          "remediation": "Add lifecycle.preStop exec sleep (>= 10-15s) to prevent 502/503 endpoint-race errors."
+        },
+        {
+          "rule_id": "K8S-009",
+          "severity": "CRITICAL",
+          "passed": false,
+          "summary": "terminationGracePeriodSeconds covers preStop + p99 SSE stream + flush margin",
+          "measured": "30s",
+          "required": ">= 139.3s (preStop 0s + p99 124.3s + flush 15.0s)",
+          "remediation": "Raise terminationGracePeriodSeconds so active SSE streams finish cleanly before SIGKILL."
+        },
+        {
+          "rule_id": "K8S-010",
+          "severity": "CRITICAL",
+          "passed": false,
+          "summary": "Hardened non-root container securityContext",
+          "measured": "runAsNonRoot=False, allowPrivEsc=True, drop=[], seccomp=None",
+          "required": "runAsNonRoot=True, allowPrivilegeEscalation=False, drop=[ALL], seccomp=RuntimeDefault",
+          "remediation": "Enforce non-root UID, disable privilege escalation, drop ALL capabilities, and set RuntimeDefault seccomp."
+        },
+        {
+          "rule_id": "K8S-011",
+          "severity": "CRITICAL",
+          "passed": false,
+          "summary": "RollingUpdate strategy avoids GPU scheduling deadlock and full-outage drop",
+          "measured": "maxSurge=1, maxUnavailable=0, spare_gpus=0, gpus_per_pod=1",
+          "required": "If spare_gpus < gpus_per_pod use maxSurge=0,maxUnavailable=1; never maxUnavailable >= replicas",
+          "remediation": "Align maxSurge/maxUnavailable with actual spare GPU capacity in the node pool."
+        },
+        {
+          "rule_id": "K8S-012",
+          "severity": "HIGH",
+          "passed": false,
+          "summary": "PodDisruptionBudget protects availability without deadlocking node drains",
+          "measured": "missing PDB",
+          "required": "1 <= minAvailable < 2",
+          "remediation": "Attach a PDB with minAvailable = replicas - 1 (or maxUnavailable = 1) for multi-replica pools."
+        },
+        {
+          "rule_id": "K8S-013",
+          "severity": "MEDIUM",
+          "passed": false,
+          "summary": "Air-gap offline flags, read-only rootfs, and telemetry-off guard",
+          "measured": "HF_HUB_OFFLINE=None, VLLM_DO_NOT_TRACK=None, readOnlyRootFS=False",
+          "required": "VLLM_DO_NOT_TRACK=1",
+          "remediation": "Set offline env vars, disable usage telemetry, enable readOnlyRootFilesystem, and mirror images."
+        },
+        {
+          "rule_id": "K8S-014",
+          "severity": "MEDIUM",
+          "passed": false,
+          "summary": "GPU nodeSelector and multi-node podAntiAffinity hygiene",
+          "measured": "nodeSelector=True, podAntiAffinity=False",
+          "required": "nodeSelector present; podAntiAffinity present on multi-node multi-replica deployments",
+          "remediation": "Spread replicas across GPU nodes using podAntiAffinity and explicit GPU nodeSelector."
+        }
+      ]
+    },
+    "audit_saffron_prod_surge": {
+      "deployment_name": "vllm-gemma4-31b",
+      "passed": true,
+      "critical_failures": 0,
+      "high_failures": 0,
+      "medium_failures": 0,
+      "total_rules": 14,
+      "passed_rules": 14,
+      "findings": [
+        {
+          "rule_id": "K8S-001",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Container image pinned by immutable @sha256 digest",
+          "measured": "registry.saffron-ledger.internal/ml/vllm-openai@sha256:8f4c1a2d9e7b6053c841f0b2a9d3e517c6f8a2b4d0e9f1a3b5c7d9e1f2a4b6c8",
+          "required": "image@sha256:<64-hex>",
+          "remediation": "Pin the exact container image digest rather than :latest or mutable tags."
+        },
+        {
+          "rule_id": "K8S-002",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "Pod configured for Guaranteed QoS (requests == limits)",
+          "measured": "req=(8,48Gi) lim=(8,48Gi)",
+          "required": "requests == limits for cpu, memory, and gpu",
+          "remediation": "Set CPU and memory requests equal to limits so kubelet places the pod in Guaranteed QoS."
+        },
+        {
+          "rule_id": "K8S-003",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "/dev/shm memory-backed emptyDir sized above NCCL/PyTorch floor",
+          "measured": "8.00Gi (medium_memory=True)",
+          "required": ">= 4.0Gi emptyDir(medium: Memory)",
+          "remediation": "Mount an emptyDir volume with medium: Memory at /dev/shm to prevent SIGBUS (exit 135) crashes."
+        },
+        {
+          "rule_id": "K8S-004",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Container memory limit accounts for both process RSS and /dev/shm tmpfs",
+          "measured": "limit=48.0Gi vs rss(27.4Gi)+shm(8.0Gi)=35.4Gi",
+          "required": ">= 35.4Gi",
+          "remediation": "Increase memory limit because tmpfs (/dev/shm) usage counts toward the pod cgroup memory limit."
+        },
+        {
+          "rule_id": "K8S-005",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "startupProbe budget exceeds worst-case model cold-start duration",
+          "measured": "250s",
+          "required": "> 217.2s",
+          "remediation": "Add startupProbe with initialDelaySeconds + failureThreshold*periodSeconds > T_cold_worst."
+        },
+        {
+          "rule_id": "K8S-006",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "livenessProbe protects against false kills during long prefill/GC pauses",
+          "measured": "window=80s, timeout=10s, startup_present=True",
+          "required": "window >= 60s, timeout >= 5s, guarded by startupProbe",
+          "remediation": "Increase livenessProbe period/failureThreshold/timeout and guard it with a startupProbe."
+        },
+        {
+          "rule_id": "K8S-007",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "readinessProbe verifies serving endpoint with safe timeout",
+          "measured": "path=/health, timeout=5s",
+          "required": "httpGet /health or /v1/models, timeoutSeconds >= 3",
+          "remediation": "Configure readinessProbe on /health or /v1/models with timeoutSeconds >= 3."
+        },
+        {
+          "rule_id": "K8S-008",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "preStop hook delays SIGTERM until kube-proxy/LB endpoint removal propagates",
+          "measured": "15s",
+          "required": ">= 10s",
+          "remediation": "Add lifecycle.preStop exec sleep (>= 10-15s) to prevent 502/503 endpoint-race errors."
+        },
+        {
+          "rule_id": "K8S-009",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "terminationGracePeriodSeconds covers preStop + p99 SSE stream + flush margin",
+          "measured": "180s",
+          "required": ">= 154.3s (preStop 15s + p99 124.3s + flush 15.0s)",
+          "remediation": "Raise terminationGracePeriodSeconds so active SSE streams finish cleanly before SIGKILL."
+        },
+        {
+          "rule_id": "K8S-010",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Hardened non-root container securityContext",
+          "measured": "runAsNonRoot=True, allowPrivEsc=False, drop=['ALL'], seccomp=RuntimeDefault",
+          "required": "runAsNonRoot=True, allowPrivilegeEscalation=False, drop=[ALL], seccomp=RuntimeDefault",
+          "remediation": "Enforce non-root UID, disable privilege escalation, drop ALL capabilities, and set RuntimeDefault seccomp."
+        },
+        {
+          "rule_id": "K8S-011",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "RollingUpdate strategy avoids GPU scheduling deadlock and full-outage drop",
+          "measured": "maxSurge=1, maxUnavailable=0, spare_gpus=1, gpus_per_pod=1",
+          "required": "If spare_gpus < gpus_per_pod use maxSurge=0,maxUnavailable=1; never maxUnavailable >= replicas",
+          "remediation": "Align maxSurge/maxUnavailable with actual spare GPU capacity in the node pool."
+        },
+        {
+          "rule_id": "K8S-012",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "PodDisruptionBudget protects availability without deadlocking node drains",
+          "measured": "minAvailable=1 on replicas=2",
+          "required": "1 <= minAvailable < 2",
+          "remediation": "Attach a PDB with minAvailable = replicas - 1 (or maxUnavailable = 1) for multi-replica pools."
+        },
+        {
+          "rule_id": "K8S-013",
+          "severity": "MEDIUM",
+          "passed": true,
+          "summary": "Air-gap offline flags, read-only rootfs, and telemetry-off guard",
+          "measured": "HF_HUB_OFFLINE=None, VLLM_DO_NOT_TRACK=1, readOnlyRootFS=True",
+          "required": "VLLM_DO_NOT_TRACK=1",
+          "remediation": "Set offline env vars, disable usage telemetry, enable readOnlyRootFilesystem, and mirror images."
+        },
+        {
+          "rule_id": "K8S-014",
+          "severity": "MEDIUM",
+          "passed": true,
+          "summary": "GPU nodeSelector and multi-node podAntiAffinity hygiene",
+          "measured": "nodeSelector=True, podAntiAffinity=True",
+          "required": "nodeSelector present; podAntiAffinity present on multi-node multi-replica deployments",
+          "remediation": "Spread replicas across GPU nodes using podAntiAffinity and explicit GPU nodeSelector."
+        }
+      ]
+    },
+    "audit_saffron_prod_zero_spare": {
+      "deployment_name": "vllm-gemma4-31b",
+      "passed": true,
+      "critical_failures": 0,
+      "high_failures": 0,
+      "medium_failures": 0,
+      "total_rules": 14,
+      "passed_rules": 14,
+      "findings": [
+        {
+          "rule_id": "K8S-001",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Container image pinned by immutable @sha256 digest",
+          "measured": "registry.saffron-ledger.internal/ml/vllm-openai@sha256:8f4c1a2d9e7b6053c841f0b2a9d3e517c6f8a2b4d0e9f1a3b5c7d9e1f2a4b6c8",
+          "required": "image@sha256:<64-hex>",
+          "remediation": "Pin the exact container image digest rather than :latest or mutable tags."
+        },
+        {
+          "rule_id": "K8S-002",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "Pod configured for Guaranteed QoS (requests == limits)",
+          "measured": "req=(8,48Gi) lim=(8,48Gi)",
+          "required": "requests == limits for cpu, memory, and gpu",
+          "remediation": "Set CPU and memory requests equal to limits so kubelet places the pod in Guaranteed QoS."
+        },
+        {
+          "rule_id": "K8S-003",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "/dev/shm memory-backed emptyDir sized above NCCL/PyTorch floor",
+          "measured": "8.00Gi (medium_memory=True)",
+          "required": ">= 4.0Gi emptyDir(medium: Memory)",
+          "remediation": "Mount an emptyDir volume with medium: Memory at /dev/shm to prevent SIGBUS (exit 135) crashes."
+        },
+        {
+          "rule_id": "K8S-004",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Container memory limit accounts for both process RSS and /dev/shm tmpfs",
+          "measured": "limit=48.0Gi vs rss(27.4Gi)+shm(8.0Gi)=35.4Gi",
+          "required": ">= 35.4Gi",
+          "remediation": "Increase memory limit because tmpfs (/dev/shm) usage counts toward the pod cgroup memory limit."
+        },
+        {
+          "rule_id": "K8S-005",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "startupProbe budget exceeds worst-case model cold-start duration",
+          "measured": "250s",
+          "required": "> 217.2s",
+          "remediation": "Add startupProbe with initialDelaySeconds + failureThreshold*periodSeconds > T_cold_worst."
+        },
+        {
+          "rule_id": "K8S-006",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "livenessProbe protects against false kills during long prefill/GC pauses",
+          "measured": "window=80s, timeout=10s, startup_present=True",
+          "required": "window >= 60s, timeout >= 5s, guarded by startupProbe",
+          "remediation": "Increase livenessProbe period/failureThreshold/timeout and guard it with a startupProbe."
+        },
+        {
+          "rule_id": "K8S-007",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "readinessProbe verifies serving endpoint with safe timeout",
+          "measured": "path=/health, timeout=5s",
+          "required": "httpGet /health or /v1/models, timeoutSeconds >= 3",
+          "remediation": "Configure readinessProbe on /health or /v1/models with timeoutSeconds >= 3."
+        },
+        {
+          "rule_id": "K8S-008",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "preStop hook delays SIGTERM until kube-proxy/LB endpoint removal propagates",
+          "measured": "15s",
+          "required": ">= 10s",
+          "remediation": "Add lifecycle.preStop exec sleep (>= 10-15s) to prevent 502/503 endpoint-race errors."
+        },
+        {
+          "rule_id": "K8S-009",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "terminationGracePeriodSeconds covers preStop + p99 SSE stream + flush margin",
+          "measured": "180s",
+          "required": ">= 154.3s (preStop 15s + p99 124.3s + flush 15.0s)",
+          "remediation": "Raise terminationGracePeriodSeconds so active SSE streams finish cleanly before SIGKILL."
+        },
+        {
+          "rule_id": "K8S-010",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Hardened non-root container securityContext",
+          "measured": "runAsNonRoot=True, allowPrivEsc=False, drop=['ALL'], seccomp=RuntimeDefault",
+          "required": "runAsNonRoot=True, allowPrivilegeEscalation=False, drop=[ALL], seccomp=RuntimeDefault",
+          "remediation": "Enforce non-root UID, disable privilege escalation, drop ALL capabilities, and set RuntimeDefault seccomp."
+        },
+        {
+          "rule_id": "K8S-011",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "RollingUpdate strategy avoids GPU scheduling deadlock and full-outage drop",
+          "measured": "maxSurge=0, maxUnavailable=1, spare_gpus=0, gpus_per_pod=1",
+          "required": "If spare_gpus < gpus_per_pod use maxSurge=0,maxUnavailable=1; never maxUnavailable >= replicas",
+          "remediation": "Align maxSurge/maxUnavailable with actual spare GPU capacity in the node pool."
+        },
+        {
+          "rule_id": "K8S-012",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "PodDisruptionBudget protects availability without deadlocking node drains",
+          "measured": "minAvailable=1 on replicas=2",
+          "required": "1 <= minAvailable < 2",
+          "remediation": "Attach a PDB with minAvailable = replicas - 1 (or maxUnavailable = 1) for multi-replica pools."
+        },
+        {
+          "rule_id": "K8S-013",
+          "severity": "MEDIUM",
+          "passed": true,
+          "summary": "Air-gap offline flags, read-only rootfs, and telemetry-off guard",
+          "measured": "HF_HUB_OFFLINE=None, VLLM_DO_NOT_TRACK=1, readOnlyRootFS=True",
+          "required": "VLLM_DO_NOT_TRACK=1",
+          "remediation": "Set offline env vars, disable usage telemetry, enable readOnlyRootFilesystem, and mirror images."
+        },
+        {
+          "rule_id": "K8S-014",
+          "severity": "MEDIUM",
+          "passed": true,
+          "summary": "GPU nodeSelector and multi-node podAntiAffinity hygiene",
+          "measured": "nodeSelector=True, podAntiAffinity=True",
+          "required": "nodeSelector present; podAntiAffinity present on multi-node multi-replica deployments",
+          "remediation": "Spread replicas across GPU nodes using podAntiAffinity and explicit GPU nodeSelector."
+        }
+      ]
+    },
+    "audit_aldermoor_airgap": {
+      "deployment_name": "vllm-gpt-oss-120b-airgap",
+      "passed": true,
+      "critical_failures": 0,
+      "high_failures": 0,
+      "medium_failures": 0,
+      "total_rules": 14,
+      "passed_rules": 14,
+      "findings": [
+        {
+          "rule_id": "K8S-001",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Container image pinned by immutable @sha256 digest",
+          "measured": "mirror.airgap.aldermoor.internal/inference/vllm-openai@sha256:3a91e7c4b2d805f6e1a9c3b5d7f2e4a6c8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8",
+          "required": "image@sha256:<64-hex>",
+          "remediation": "Pin the exact container image digest rather than :latest or mutable tags."
+        },
+        {
+          "rule_id": "K8S-002",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "Pod configured for Guaranteed QoS (requests == limits)",
+          "measured": "req=(32,168Gi) lim=(32,168Gi)",
+          "required": "requests == limits for cpu, memory, and gpu",
+          "remediation": "Set CPU and memory requests equal to limits so kubelet places the pod in Guaranteed QoS."
+        },
+        {
+          "rule_id": "K8S-003",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "/dev/shm memory-backed emptyDir sized above NCCL/PyTorch floor",
+          "measured": "32.00Gi (medium_memory=True)",
+          "required": ">= 16.0Gi emptyDir(medium: Memory)",
+          "remediation": "Mount an emptyDir volume with medium: Memory at /dev/shm to prevent SIGBUS (exit 135) crashes."
+        },
+        {
+          "rule_id": "K8S-004",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Container memory limit accounts for both process RSS and /dev/shm tmpfs",
+          "measured": "limit=168.0Gi vs rss(95.9Gi)+shm(32.0Gi)=127.9Gi",
+          "required": ">= 127.9Gi",
+          "remediation": "Increase memory limit because tmpfs (/dev/shm) usage counts toward the pod cgroup memory limit."
+        },
+        {
+          "rule_id": "K8S-005",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "startupProbe budget exceeds worst-case model cold-start duration",
+          "measured": "255s",
+          "required": "> 203.0s",
+          "remediation": "Add startupProbe with initialDelaySeconds + failureThreshold*periodSeconds > T_cold_worst."
+        },
+        {
+          "rule_id": "K8S-006",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "livenessProbe protects against false kills during long prefill/GC pauses",
+          "measured": "window=100s, timeout=10s, startup_present=True",
+          "required": "window >= 60s, timeout >= 5s, guarded by startupProbe",
+          "remediation": "Increase livenessProbe period/failureThreshold/timeout and guard it with a startupProbe."
+        },
+        {
+          "rule_id": "K8S-007",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "readinessProbe verifies serving endpoint with safe timeout",
+          "measured": "path=/health, timeout=5s",
+          "required": "httpGet /health or /v1/models, timeoutSeconds >= 3",
+          "remediation": "Configure readinessProbe on /health or /v1/models with timeoutSeconds >= 3."
+        },
+        {
+          "rule_id": "K8S-008",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "preStop hook delays SIGTERM until kube-proxy/LB endpoint removal propagates",
+          "measured": "15s",
+          "required": ">= 10s",
+          "remediation": "Add lifecycle.preStop exec sleep (>= 10-15s) to prevent 502/503 endpoint-race errors."
+        },
+        {
+          "rule_id": "K8S-009",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "terminationGracePeriodSeconds covers preStop + p99 SSE stream + flush margin",
+          "measured": "210s",
+          "required": ">= 193.0s (preStop 15s + p99 163.0s + flush 15.0s)",
+          "remediation": "Raise terminationGracePeriodSeconds so active SSE streams finish cleanly before SIGKILL."
+        },
+        {
+          "rule_id": "K8S-010",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Hardened non-root container securityContext",
+          "measured": "runAsNonRoot=True, allowPrivEsc=False, drop=['ALL'], seccomp=RuntimeDefault",
+          "required": "runAsNonRoot=True, allowPrivilegeEscalation=False, drop=[ALL], seccomp=RuntimeDefault",
+          "remediation": "Enforce non-root UID, disable privilege escalation, drop ALL capabilities, and set RuntimeDefault seccomp."
+        },
+        {
+          "rule_id": "K8S-011",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "RollingUpdate strategy avoids GPU scheduling deadlock and full-outage drop",
+          "measured": "maxSurge=0, maxUnavailable=1, spare_gpus=0, gpus_per_pod=4",
+          "required": "If spare_gpus < gpus_per_pod use maxSurge=0,maxUnavailable=1; never maxUnavailable >= replicas",
+          "remediation": "Align maxSurge/maxUnavailable with actual spare GPU capacity in the node pool."
+        },
+        {
+          "rule_id": "K8S-012",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "PodDisruptionBudget protects availability without deadlocking node drains",
+          "measured": "minAvailable=1 on replicas=2",
+          "required": "1 <= minAvailable < 2",
+          "remediation": "Attach a PDB with minAvailable = replicas - 1 (or maxUnavailable = 1) for multi-replica pools."
+        },
+        {
+          "rule_id": "K8S-013",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Air-gap offline flags, read-only rootfs, and telemetry-off guard",
+          "measured": "HF_HUB_OFFLINE=1, VLLM_DO_NOT_TRACK=1, readOnlyRootFS=True",
+          "required": "HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, VLLM_DO_NOT_TRACK=1, readOnlyRootFS=True, internal mirror",
+          "remediation": "Set offline env vars, disable usage telemetry, enable readOnlyRootFilesystem, and mirror images."
+        },
+        {
+          "rule_id": "K8S-014",
+          "severity": "MEDIUM",
+          "passed": true,
+          "summary": "GPU nodeSelector and multi-node podAntiAffinity hygiene",
+          "measured": "nodeSelector=True, podAntiAffinity=False",
+          "required": "nodeSelector present; podAntiAffinity present on multi-node multi-replica deployments",
+          "remediation": "Spread replicas across GPU nodes using podAntiAffinity and explicit GPU nodeSelector."
+        }
+      ]
+    },
+    "audit_saffron_surge_deadlock": {
+      "deployment_name": "vllm-gemma4-31b",
+      "passed": false,
+      "critical_failures": 1,
+      "high_failures": 0,
+      "medium_failures": 0,
+      "total_rules": 14,
+      "passed_rules": 13,
+      "findings": [
+        {
+          "rule_id": "K8S-001",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Container image pinned by immutable @sha256 digest",
+          "measured": "registry.saffron-ledger.internal/ml/vllm-openai@sha256:8f4c1a2d9e7b6053c841f0b2a9d3e517c6f8a2b4d0e9f1a3b5c7d9e1f2a4b6c8",
+          "required": "image@sha256:<64-hex>",
+          "remediation": "Pin the exact container image digest rather than :latest or mutable tags."
+        },
+        {
+          "rule_id": "K8S-002",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "Pod configured for Guaranteed QoS (requests == limits)",
+          "measured": "req=(8,48Gi) lim=(8,48Gi)",
+          "required": "requests == limits for cpu, memory, and gpu",
+          "remediation": "Set CPU and memory requests equal to limits so kubelet places the pod in Guaranteed QoS."
+        },
+        {
+          "rule_id": "K8S-003",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "/dev/shm memory-backed emptyDir sized above NCCL/PyTorch floor",
+          "measured": "8.00Gi (medium_memory=True)",
+          "required": ">= 4.0Gi emptyDir(medium: Memory)",
+          "remediation": "Mount an emptyDir volume with medium: Memory at /dev/shm to prevent SIGBUS (exit 135) crashes."
+        },
+        {
+          "rule_id": "K8S-004",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Container memory limit accounts for both process RSS and /dev/shm tmpfs",
+          "measured": "limit=48.0Gi vs rss(27.4Gi)+shm(8.0Gi)=35.4Gi",
+          "required": ">= 35.4Gi",
+          "remediation": "Increase memory limit because tmpfs (/dev/shm) usage counts toward the pod cgroup memory limit."
+        },
+        {
+          "rule_id": "K8S-005",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "startupProbe budget exceeds worst-case model cold-start duration",
+          "measured": "250s",
+          "required": "> 217.2s",
+          "remediation": "Add startupProbe with initialDelaySeconds + failureThreshold*periodSeconds > T_cold_worst."
+        },
+        {
+          "rule_id": "K8S-006",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "livenessProbe protects against false kills during long prefill/GC pauses",
+          "measured": "window=80s, timeout=10s, startup_present=True",
+          "required": "window >= 60s, timeout >= 5s, guarded by startupProbe",
+          "remediation": "Increase livenessProbe period/failureThreshold/timeout and guard it with a startupProbe."
+        },
+        {
+          "rule_id": "K8S-007",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "readinessProbe verifies serving endpoint with safe timeout",
+          "measured": "path=/health, timeout=5s",
+          "required": "httpGet /health or /v1/models, timeoutSeconds >= 3",
+          "remediation": "Configure readinessProbe on /health or /v1/models with timeoutSeconds >= 3."
+        },
+        {
+          "rule_id": "K8S-008",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "preStop hook delays SIGTERM until kube-proxy/LB endpoint removal propagates",
+          "measured": "15s",
+          "required": ">= 10s",
+          "remediation": "Add lifecycle.preStop exec sleep (>= 10-15s) to prevent 502/503 endpoint-race errors."
+        },
+        {
+          "rule_id": "K8S-009",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "terminationGracePeriodSeconds covers preStop + p99 SSE stream + flush margin",
+          "measured": "180s",
+          "required": ">= 154.3s (preStop 15s + p99 124.3s + flush 15.0s)",
+          "remediation": "Raise terminationGracePeriodSeconds so active SSE streams finish cleanly before SIGKILL."
+        },
+        {
+          "rule_id": "K8S-010",
+          "severity": "CRITICAL",
+          "passed": true,
+          "summary": "Hardened non-root container securityContext",
+          "measured": "runAsNonRoot=True, allowPrivEsc=False, drop=['ALL'], seccomp=RuntimeDefault",
+          "required": "runAsNonRoot=True, allowPrivilegeEscalation=False, drop=[ALL], seccomp=RuntimeDefault",
+          "remediation": "Enforce non-root UID, disable privilege escalation, drop ALL capabilities, and set RuntimeDefault seccomp."
+        },
+        {
+          "rule_id": "K8S-011",
+          "severity": "CRITICAL",
+          "passed": false,
+          "summary": "RollingUpdate strategy avoids GPU scheduling deadlock and full-outage drop",
+          "measured": "maxSurge=1, maxUnavailable=0, spare_gpus=0, gpus_per_pod=1",
+          "required": "If spare_gpus < gpus_per_pod use maxSurge=0,maxUnavailable=1; never maxUnavailable >= replicas",
+          "remediation": "Align maxSurge/maxUnavailable with actual spare GPU capacity in the node pool."
+        },
+        {
+          "rule_id": "K8S-012",
+          "severity": "HIGH",
+          "passed": true,
+          "summary": "PodDisruptionBudget protects availability without deadlocking node drains",
+          "measured": "minAvailable=1 on replicas=2",
+          "required": "1 <= minAvailable < 2",
+          "remediation": "Attach a PDB with minAvailable = replicas - 1 (or maxUnavailable = 1) for multi-replica pools."
+        },
+        {
+          "rule_id": "K8S-013",
+          "severity": "MEDIUM",
+          "passed": true,
+          "summary": "Air-gap offline flags, read-only rootfs, and telemetry-off guard",
+          "measured": "HF_HUB_OFFLINE=None, VLLM_DO_NOT_TRACK=1, readOnlyRootFS=True",
+          "required": "VLLM_DO_NOT_TRACK=1",
+          "remediation": "Set offline env vars, disable usage telemetry, enable readOnlyRootFilesystem, and mirror images."
+        },
+        {
+          "rule_id": "K8S-014",
+          "severity": "MEDIUM",
+          "passed": true,
+          "summary": "GPU nodeSelector and multi-node podAntiAffinity hygiene",
+          "measured": "nodeSelector=True, podAntiAffinity=True",
+          "required": "nodeSelector present; podAntiAffinity present on multi-node multi-replica deployments",
+          "remediation": "Spread replicas across GPU nodes using podAntiAffinity and explicit GPU nodeSelector."
+        }
+      ]
+    },
+    "feasibility_matrix": {
+      "saffron_surge_1spare": {
+        "replicas": 2,
+        "gpus_per_pod": 1,
+        "spare_gpus": 1,
+        "max_surge": 1,
+        "max_unavailable": 0,
+        "pdb_min_available": 1,
+        "surge_deadlock": false,
+        "pdb_eviction_deadlock": false,
+        "zero_downtime_capacity": true,
+        "min_serving_replicas_during_rollout": 2,
+        "min_capacity_fraction": 1.0,
+        "verdict": "ZERO_DOWNTIME_FULL_CAPACITY"
+      },
+      "saffron_zerospare_safe": {
+        "replicas": 2,
+        "gpus_per_pod": 1,
+        "spare_gpus": 0,
+        "max_surge": 0,
+        "max_unavailable": 1,
+        "pdb_min_available": 1,
+        "surge_deadlock": false,
+        "pdb_eviction_deadlock": false,
+        "zero_downtime_capacity": false,
+        "min_serving_replicas_during_rollout": 1,
+        "min_capacity_fraction": 0.5,
+        "verdict": "DEGRADED_CAPACITY_ZERO_OUTAGE"
+      },
+      "saffron_surge_deadlock": {
+        "replicas": 2,
+        "gpus_per_pod": 1,
+        "spare_gpus": 0,
+        "max_surge": 1,
+        "max_unavailable": 0,
+        "pdb_min_available": 1,
+        "surge_deadlock": true,
+        "pdb_eviction_deadlock": false,
+        "zero_downtime_capacity": false,
+        "min_serving_replicas_during_rollout": 2,
+        "min_capacity_fraction": 1.0,
+        "verdict": "DEADLOCK_INSUFFICIENT_GPU"
+      },
+      "saffron_pdb_deadlock": {
+        "replicas": 2,
+        "gpus_per_pod": 1,
+        "spare_gpus": 1,
+        "max_surge": 1,
+        "max_unavailable": 0,
+        "pdb_min_available": 2,
+        "surge_deadlock": false,
+        "pdb_eviction_deadlock": true,
+        "zero_downtime_capacity": true,
+        "min_serving_replicas_during_rollout": 2,
+        "min_capacity_fraction": 1.0,
+        "verdict": "DEADLOCK_PDB_BLOCKS_EVICTION"
+      },
+      "aldermoor_airgap_8gpu": {
+        "replicas": 2,
+        "gpus_per_pod": 4,
+        "spare_gpus": 0,
+        "max_surge": 0,
+        "max_unavailable": 1,
+        "pdb_min_available": 1,
+        "surge_deadlock": false,
+        "pdb_eviction_deadlock": false,
+        "zero_downtime_capacity": false,
+        "min_serving_replicas_during_rollout": 1,
+        "min_capacity_fraction": 0.5,
+        "verdict": "DEGRADED_CAPACITY_ZERO_OUTAGE"
+      }
+    },
+    "artifacts_generated": {
+      "saffron_service_kind": "Service",
+      "saffron_helm_qos": "Guaranteed",
+      "saffron_kustomize_env": "prod-eu",
+      "aldermoor_netpol_egress_rules": 0
+    }
+  },
+  "section_d": {
+    "saffron_drain_budget": {
+      "t_endpoint_prop_s": 12.0,
+      "prestop_sleep_s": 15,
+      "t_queue_p99_s": 4.0,
+      "t_prefill_p99_s": 6.0,
+      "t_decode_p99_s": 114.286,
+      "t_stream_p99_s": 124.286,
+      "t_flush_margin_s": 15.0,
+      "min_termination_grace_s": 155,
+      "recommended_termination_grace_s": 180
+    },
+    "aldermoor_drain_budget": {
+      "t_endpoint_prop_s": 12.0,
+      "prestop_sleep_s": 15,
+      "t_queue_p99_s": 5.0,
+      "t_prefill_p99_s": 8.0,
+      "t_decode_p99_s": 150.0,
+      "t_stream_p99_s": 163.0,
+      "t_flush_margin_s": 15.0,
+      "min_termination_grace_s": 193,
+      "recommended_termination_grace_s": 210
+    },
+    "scenarios": {
+      "naive": {
+        "scenario_name": "naive_no_prestop_30s_grace",
+        "deadlocked": false,
+        "rollout_duration_s": 250.0,
+        "total_requests": 587,
+        "completed_cleanly": 555,
+        "endpoint_race_502": 19,
+        "severed_sse_sigkill": 13,
+        "error_rate_pct": 5.4514,
+        "min_ready_replicas": 1,
+        "min_capacity_pct": 50.0,
+        "time_below_full_capacity_s": 250.0,
+        "p99_stream_duration_s": 109.19
+      },
+      "zero_spare_graceful": {
+        "scenario_name": "graceful_zero_spare_180s",
+        "deadlocked": false,
+        "rollout_duration_s": 345.65,
+        "total_requests": 787,
+        "completed_cleanly": 787,
+        "endpoint_race_502": 0,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 0.0,
+        "min_ready_replicas": 1,
+        "min_capacity_pct": 50.0,
+        "time_below_full_capacity_s": 345.65,
+        "p99_stream_duration_s": 109.19
+      },
+      "surge_zero_downtime": {
+        "scenario_name": "surge_zero_downtime_180s",
+        "deadlocked": false,
+        "rollout_duration_s": 374.61,
+        "total_requests": 828,
+        "completed_cleanly": 828,
+        "endpoint_race_502": 0,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 0.0,
+        "min_ready_replicas": 2,
+        "min_capacity_pct": 100.0,
+        "time_below_full_capacity_s": 0,
+        "p99_stream_duration_s": 109.19
+      },
+      "surge_deadlock": {
+        "scenario_name": "surge_deadlock_0spare",
+        "deadlocked": true,
+        "rollout_duration_s": null,
+        "total_requests": 0,
+        "completed_cleanly": 0,
+        "endpoint_race_502": 0,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 0.0,
+        "min_ready_replicas": 2,
+        "min_capacity_pct": 100.0,
+        "time_below_full_capacity_s": 0.0,
+        "p99_stream_duration_s": 0.0
+      }
+    },
+    "grace_period_sweep": [
+      {
+        "termination_grace_s": 30,
+        "severed_sse_sigkill": 26,
+        "endpoint_race_502": 0,
+        "error_rate_pct": 4.4293,
+        "rollout_duration_s": 250.0
+      },
+      {
+        "termination_grace_s": 45,
+        "severed_sse_sigkill": 13,
+        "endpoint_race_502": 0,
+        "error_rate_pct": 2.0124,
+        "rollout_duration_s": 280.0
+      },
+      {
+        "termination_grace_s": 60,
+        "severed_sse_sigkill": 7,
+        "endpoint_race_502": 0,
+        "error_rate_pct": 1.0014,
+        "rollout_duration_s": 310.0
+      },
+      {
+        "termination_grace_s": 90,
+        "severed_sse_sigkill": 1,
+        "endpoint_race_502": 0,
+        "error_rate_pct": 0.1258,
+        "rollout_duration_s": 351.94
+      },
+      {
+        "termination_grace_s": 120,
+        "severed_sse_sigkill": 0,
+        "endpoint_race_502": 0,
+        "error_rate_pct": 0.0,
+        "rollout_duration_s": 374.61
+      },
+      {
+        "termination_grace_s": 150,
+        "severed_sse_sigkill": 0,
+        "endpoint_race_502": 0,
+        "error_rate_pct": 0.0,
+        "rollout_duration_s": 374.61
+      },
+      {
+        "termination_grace_s": 180,
+        "severed_sse_sigkill": 0,
+        "endpoint_race_502": 0,
+        "error_rate_pct": 0.0,
+        "rollout_duration_s": 374.61
+      },
+      {
+        "termination_grace_s": 210,
+        "severed_sse_sigkill": 0,
+        "endpoint_race_502": 0,
+        "error_rate_pct": 0.0,
+        "rollout_duration_s": 374.61
+      }
+    ],
+    "prestop_sweep": [
+      {
+        "prestop_sleep_s": 0,
+        "endpoint_race_502": 31,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 4.416
+      },
+      {
+        "prestop_sleep_s": 3,
+        "endpoint_race_502": 17,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 2.3035
+      },
+      {
+        "prestop_sleep_s": 6,
+        "endpoint_race_502": 11,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 1.423
+      },
+      {
+        "prestop_sleep_s": 9,
+        "endpoint_race_502": 7,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 0.9056
+      },
+      {
+        "prestop_sleep_s": 12,
+        "endpoint_race_502": 0,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 0.0
+      },
+      {
+        "prestop_sleep_s": 15,
+        "endpoint_race_502": 0,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 0.0
+      },
+      {
+        "prestop_sleep_s": 20,
+        "endpoint_race_502": 0,
+        "severed_sse_sigkill": 0,
+        "error_rate_pct": 0.0
+      }
+    ]
+  },
+  "section_e_worked_problems": {
+    "wp_73_1_cold_start_and_startup_probe": {
+      "saffron_warm_expected_s": 95.0,
+      "saffron_warm_worst_s": 133.0,
+      "saffron_cold_image_pull_s": 60.13,
+      "saffron_cold_worst_s": 217.181,
+      "min_failure_threshold_cold_10s": 21,
+      "startup_budget_cold_s": 220
+    },
+    "wp_73_2_binary_vs_decimal_and_shm_cgroup": {
+      "weights_30_7gb_in_gib": 28.592,
+      "saffron_memory_limit_gib": 48,
+      "saffron_memory_limit_gb_decimal": 51.54,
+      "saffron_shm_gib": 8,
+      "saffron_process_rss_gib": 27.444,
+      "aldermoor_weights_69_6gb_in_gib": 64.82,
+      "aldermoor_memory_limit_gib": 168,
+      "aldermoor_shm_gib": 32,
+      "tmpfs_oom_example_total_gib": 70.0,
+      "tmpfs_oom_example_limit_gib": 64.0,
+      "tmpfs_oom_exceeds_by_gib": 6.0
+    },
+    "wp_73_3_graceful_sse_drain_budget": {
+      "saffron_decode_p99_s": 114.286,
+      "saffron_stream_p99_s": 124.286,
+      "saffron_prestop_s": 15,
+      "saffron_min_grace_s": 155,
+      "saffron_recommended_grace_s": 180,
+      "aldermoor_recommended_grace_s": 210
+    },
+    "wp_73_4_rollout_capacity_and_deadlock": {
+      "aldermoor_zero_spare_verdict": "DEGRADED_CAPACITY_ZERO_OUTAGE",
+      "aldermoor_min_capacity_pct": 50.0,
+      "saffron_surge_deadlock_verdict": "DEADLOCK_INSUFFICIENT_GPU",
+      "saffron_surge_1spare_verdict": "ZERO_DOWNTIME_FULL_CAPACITY"
+    }
+  }
+}

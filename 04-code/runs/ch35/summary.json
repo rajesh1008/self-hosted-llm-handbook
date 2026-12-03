@@ -1,0 +1,928 @@
+{
+  "unit": 35,
+  "title": "Your first vLLM endpoint",
+  "lab_id": "Lab F / Lab 35.1",
+  "execution_status": {
+    "cpu_t0_validation_and_loopback": "EXECUTED — PASS (Tier T0 CPU)",
+    "live_gpu_vllm_serving": "NOT EXECUTED (requires Tier T2 H100 GPU)"
+  },
+  "section_a_saffron_baseline": {
+    "validation": {
+      "config_name": "saffron-gemma4-31b-fp8-h100",
+      "passed": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": [],
+      "vllm_pool_gib": 65.565,
+      "vllm_pool_gb": 70.4,
+      "weights_per_gpu_gib": 29.911,
+      "weights_per_gpu_gb": 32.117,
+      "available_kv_cache_gib": 32.642,
+      "available_kv_cache_gb": 35.049,
+      "estimated_cuda_graph_gib": 2.053,
+      "headroom_outside_pool_gib": 8.941,
+      "required_outside_pool_gib": 3.916,
+      "kv_bytes_per_token_per_gpu": 92160.0,
+      "total_kv_tokens_capacity": 380304,
+      "total_kv_blocks_capacity": 23769,
+      "max_concurrency_at_max_model_len": 23.21,
+      "max_concurrency_at_p95_seq": 35.09,
+      "framework4_fits_target": true
+    },
+    "cli_command": "vllm serve /srv/models/gemma-4-31b-fp8-rev20261128 --served-model-name saffron/gemma4-31b-fp8 --host 127.0.0.1 --port 8000 --dtype bfloat16 --quantization fp8 --max-model-len 16384 --max-num-seqs 64 --max-num-batched-tokens 8192 --gpu-memory-utilization 0.88 --block-size 16 --enable-prefix-caching --enable-chunked-prefill",
+    "yaml_config": "# vLLM production serve configuration: saffron-gemma4-31b-fp8-h100\n# Container image: vllm/vllm-openai:v0.11.2@sha256:8f4d9c2a1b7e6f03d5a8c4e9b2f1073a6d8c5e4b2a190f8e7d6c5b4a3f2e1d0c\n# Secret injection: pass VLLM_API_KEY via environment (never store keys in YAML)\nmodel: /srv/models/gemma-4-31b-fp8-rev20261128\nserved-model-name: saffron/gemma4-31b-fp8\nhost: 127.0.0.1\nport: 8000\ndtype: bfloat16\nquantization: fp8\ntensor-parallel-size: 1\nmax-model-len: 16384\nmax-num-seqs: 64\nmax-num-batched-tokens: 8192\ngpu-memory-utilization: 0.88\nblock-size: 16\nenable-prefix-caching: true\nenable-chunked-prefill: true\nenforce-eager: false\n",
+    "gpu_memory_utilization_sweep": [
+      {
+        "gpu_memory_utilization": 0.75,
+        "vllm_pool_gib": 55.879,
+        "available_kv_gib": 22.956,
+        "headroom_outside_pool_gib": 18.626,
+        "required_outside_no_sidecar_gib": 3.916,
+        "required_outside_3gib_sidecar_gib": 6.916,
+        "max_concurrency_16k": 16.32,
+        "max_concurrency_invoice_p95": 24.68,
+        "passed_no_sidecar": true,
+        "passed_with_3gib_sidecar": true,
+        "error_codes_no_sidecar": [],
+        "error_codes_with_3gib_sidecar": []
+      },
+      {
+        "gpu_memory_utilization": 0.8,
+        "vllm_pool_gib": 59.605,
+        "available_kv_gib": 26.682,
+        "headroom_outside_pool_gib": 14.901,
+        "required_outside_no_sidecar_gib": 3.916,
+        "required_outside_3gib_sidecar_gib": 6.916,
+        "max_concurrency_16k": 18.97,
+        "max_concurrency_invoice_p95": 28.68,
+        "passed_no_sidecar": true,
+        "passed_with_3gib_sidecar": true,
+        "error_codes_no_sidecar": [],
+        "error_codes_with_3gib_sidecar": []
+      },
+      {
+        "gpu_memory_utilization": 0.85,
+        "vllm_pool_gib": 63.33,
+        "available_kv_gib": 30.407,
+        "headroom_outside_pool_gib": 11.176,
+        "required_outside_no_sidecar_gib": 3.916,
+        "required_outside_3gib_sidecar_gib": 6.916,
+        "max_concurrency_16k": 21.62,
+        "max_concurrency_invoice_p95": 32.69,
+        "passed_no_sidecar": true,
+        "passed_with_3gib_sidecar": true,
+        "error_codes_no_sidecar": [],
+        "error_codes_with_3gib_sidecar": []
+      },
+      {
+        "gpu_memory_utilization": 0.88,
+        "vllm_pool_gib": 65.565,
+        "available_kv_gib": 32.642,
+        "headroom_outside_pool_gib": 8.941,
+        "required_outside_no_sidecar_gib": 3.916,
+        "required_outside_3gib_sidecar_gib": 6.916,
+        "max_concurrency_16k": 23.21,
+        "max_concurrency_invoice_p95": 35.09,
+        "passed_no_sidecar": true,
+        "passed_with_3gib_sidecar": true,
+        "error_codes_no_sidecar": [],
+        "error_codes_with_3gib_sidecar": []
+      },
+      {
+        "gpu_memory_utilization": 0.9,
+        "vllm_pool_gib": 67.055,
+        "available_kv_gib": 34.132,
+        "headroom_outside_pool_gib": 7.451,
+        "required_outside_no_sidecar_gib": 3.916,
+        "required_outside_3gib_sidecar_gib": 6.916,
+        "max_concurrency_16k": 24.27,
+        "max_concurrency_invoice_p95": 36.69,
+        "passed_no_sidecar": true,
+        "passed_with_3gib_sidecar": true,
+        "error_codes_no_sidecar": [],
+        "error_codes_with_3gib_sidecar": []
+      },
+      {
+        "gpu_memory_utilization": 0.92,
+        "vllm_pool_gib": 68.545,
+        "available_kv_gib": 35.622,
+        "headroom_outside_pool_gib": 5.96,
+        "required_outside_no_sidecar_gib": 3.916,
+        "required_outside_3gib_sidecar_gib": 6.916,
+        "max_concurrency_16k": 25.33,
+        "max_concurrency_invoice_p95": 38.3,
+        "passed_no_sidecar": true,
+        "passed_with_3gib_sidecar": false,
+        "error_codes_no_sidecar": [],
+        "error_codes_with_3gib_sidecar": [
+          "ERR_ZERO_HEADROOM_OOM"
+        ]
+      },
+      {
+        "gpu_memory_utilization": 0.94,
+        "vllm_pool_gib": 70.035,
+        "available_kv_gib": 37.112,
+        "headroom_outside_pool_gib": 4.47,
+        "required_outside_no_sidecar_gib": 3.916,
+        "required_outside_3gib_sidecar_gib": 6.916,
+        "max_concurrency_16k": 26.39,
+        "max_concurrency_invoice_p95": 39.9,
+        "passed_no_sidecar": true,
+        "passed_with_3gib_sidecar": false,
+        "error_codes_no_sidecar": [],
+        "error_codes_with_3gib_sidecar": [
+          "ERR_SILENT_CUDA_GRAPH_OOM"
+        ]
+      },
+      {
+        "gpu_memory_utilization": 0.96,
+        "vllm_pool_gib": 71.526,
+        "available_kv_gib": 38.603,
+        "headroom_outside_pool_gib": 2.98,
+        "required_outside_no_sidecar_gib": 3.916,
+        "required_outside_3gib_sidecar_gib": 6.916,
+        "max_concurrency_16k": 27.45,
+        "max_concurrency_invoice_p95": 41.5,
+        "passed_no_sidecar": false,
+        "passed_with_3gib_sidecar": false,
+        "error_codes_no_sidecar": [
+          "ERR_ZERO_HEADROOM_OOM"
+        ],
+        "error_codes_with_3gib_sidecar": [
+          "ERR_SILENT_CUDA_GRAPH_OOM"
+        ]
+      },
+      {
+        "gpu_memory_utilization": 0.98,
+        "vllm_pool_gib": 73.016,
+        "available_kv_gib": 40.093,
+        "headroom_outside_pool_gib": 1.49,
+        "required_outside_no_sidecar_gib": 3.916,
+        "required_outside_3gib_sidecar_gib": 6.916,
+        "max_concurrency_16k": 28.51,
+        "max_concurrency_invoice_p95": 43.1,
+        "passed_no_sidecar": false,
+        "passed_with_3gib_sidecar": false,
+        "error_codes_no_sidecar": [
+          "ERR_SILENT_CUDA_GRAPH_OOM"
+        ],
+        "error_codes_with_3gib_sidecar": [
+          "ERR_SILENT_CUDA_GRAPH_OOM"
+        ]
+      }
+    ],
+    "max_model_len_sweep": [
+      {
+        "max_model_len": 4096,
+        "available_kv_gib": 33.402,
+        "max_concurrency_at_max_len": 35.63,
+        "passed": true,
+        "error_codes": []
+      },
+      {
+        "max_model_len": 8192,
+        "available_kv_gib": 32.642,
+        "max_concurrency_at_max_len": 29.84,
+        "passed": true,
+        "error_codes": []
+      },
+      {
+        "max_model_len": 16384,
+        "available_kv_gib": 32.642,
+        "max_concurrency_at_max_len": 23.21,
+        "passed": true,
+        "error_codes": []
+      },
+      {
+        "max_model_len": 32768,
+        "available_kv_gib": 32.642,
+        "max_concurrency_at_max_len": 16.07,
+        "passed": true,
+        "error_codes": []
+      },
+      {
+        "max_model_len": 65536,
+        "available_kv_gib": 32.642,
+        "max_concurrency_at_max_len": 9.95,
+        "passed": true,
+        "error_codes": []
+      },
+      {
+        "max_model_len": 131072,
+        "available_kv_gib": 32.642,
+        "max_concurrency_at_max_len": 5.65,
+        "passed": true,
+        "error_codes": []
+      },
+      {
+        "max_model_len": 262144,
+        "available_kv_gib": 32.642,
+        "max_concurrency_at_max_len": 3.03,
+        "passed": true,
+        "error_codes": []
+      },
+      {
+        "max_model_len": 300000,
+        "available_kv_gib": 32.642,
+        "max_concurrency_at_max_len": 2.67,
+        "passed": false,
+        "error_codes": [
+          "ERR_MAX_MODEL_LEN_EXCEEDS_ROPE"
+        ]
+      }
+    ]
+  },
+  "section_b_failure_traps": [
+    {
+      "config_name": "trap-1-unpinned-latest-image",
+      "passed": false,
+      "error_count": 1,
+      "warning_count": 0,
+      "errors": [
+        {
+          "code": "ERR_UNPINNED_IMAGE",
+          "severity": "ERROR",
+          "field": "container_image",
+          "message": "Container image 'vllm/vllm-openai:latest' is not pinned by immutable sha256 digest; upstream tag rebuilds silently alter CUDA/FlashInfer kernels and break reproducibility.",
+          "remediation": "Pin the exact release digest, e.g. vllm/vllm-openai:v0.11.2@sha256:<64-hex-chars>."
+        }
+      ],
+      "warnings": [],
+      "vllm_pool_gib": 65.565,
+      "vllm_pool_gb": 70.4,
+      "weights_per_gpu_gib": 29.911,
+      "weights_per_gpu_gb": 32.117,
+      "available_kv_cache_gib": 32.642,
+      "available_kv_cache_gb": 35.049,
+      "estimated_cuda_graph_gib": 2.053,
+      "headroom_outside_pool_gib": 8.941,
+      "required_outside_pool_gib": 3.916,
+      "kv_bytes_per_token_per_gpu": 92160.0,
+      "total_kv_tokens_capacity": 380304,
+      "total_kv_blocks_capacity": 23769,
+      "max_concurrency_at_max_model_len": 23.21,
+      "max_concurrency_at_p95_seq": 35.09,
+      "framework4_fits_target": true
+    },
+    {
+      "config_name": "trap-2-old-driver-cuda128",
+      "passed": false,
+      "error_count": 1,
+      "warning_count": 0,
+      "errors": [
+        {
+          "code": "ERR_DRIVER_CUDA_MISMATCH",
+          "severity": "ERROR",
+          "field": "host_driver_version",
+          "message": "Host NVIDIA driver 550.54.15 is older than the minimum 570.26 required by container CUDA 12.8.",
+          "remediation": "Upgrade host driver to >= 570.26 or select a vLLM image built against an older CUDA toolkit."
+        }
+      ],
+      "warnings": [],
+      "vllm_pool_gib": 65.565,
+      "vllm_pool_gb": 70.4,
+      "weights_per_gpu_gib": 29.911,
+      "weights_per_gpu_gb": 32.117,
+      "available_kv_cache_gib": 32.642,
+      "available_kv_cache_gb": 35.049,
+      "estimated_cuda_graph_gib": 2.053,
+      "headroom_outside_pool_gib": 8.941,
+      "required_outside_pool_gib": 3.916,
+      "kv_bytes_per_token_per_gpu": 92160.0,
+      "total_kv_tokens_capacity": 380304,
+      "total_kv_blocks_capacity": 23769,
+      "max_concurrency_at_max_model_len": 23.21,
+      "max_concurrency_at_p95_seq": 35.09,
+      "framework4_fits_target": true
+    },
+    {
+      "config_name": "trap-3-rope-and-vram-maxlen",
+      "passed": false,
+      "error_count": 1,
+      "warning_count": 0,
+      "errors": [
+        {
+          "code": "ERR_MAX_MODEL_LEN_EXCEEDS_ROPE",
+          "severity": "ERROR",
+          "field": "max_model_len",
+          "message": "max_model_len (300,000) exceeds model native RoPE ceiling (262,144 = 262,144 x 1.00).",
+          "remediation": "Lower --max-model-len to <= 262144 or supply validated --rope-scaling parameters."
+        }
+      ],
+      "warnings": [],
+      "vllm_pool_gib": 65.565,
+      "vllm_pool_gb": 70.4,
+      "weights_per_gpu_gib": 29.911,
+      "weights_per_gpu_gb": 32.117,
+      "available_kv_cache_gib": 32.642,
+      "available_kv_cache_gb": 35.049,
+      "estimated_cuda_graph_gib": 2.053,
+      "headroom_outside_pool_gib": 8.941,
+      "required_outside_pool_gib": 3.916,
+      "kv_bytes_per_token_per_gpu": 43756.2,
+      "total_kv_tokens_capacity": 801008,
+      "total_kv_blocks_capacity": 50063,
+      "max_concurrency_at_max_model_len": 2.67,
+      "max_concurrency_at_p95_seq": 35.09,
+      "framework4_fits_target": true
+    },
+    {
+      "config_name": "trap-4-silent-cudagraph-oom",
+      "passed": false,
+      "error_count": 1,
+      "warning_count": 0,
+      "errors": [
+        {
+          "code": "ERR_SILENT_CUDA_GRAPH_OOM",
+          "severity": "ERROR",
+          "field": "gpu_memory_utilization",
+          "message": "gpu_memory_utilization=0.98 leaves only 1.49 GiB outside vLLM's KV pool, which is smaller than CUDA graph capture (2.54 GiB) + sidecars (1.50 GiB). Boot will OOM silently during 'Capturing CUDA graphs' after weights load.",
+          "remediation": "Lower --gpu-memory-utilization (typically 0.85-0.90 without sidecars, or <= 0.80 with sidecars), reduce --max-num-seqs, or test with --enforce-eager."
+        }
+      ],
+      "warnings": [],
+      "vllm_pool_gib": 73.016,
+      "vllm_pool_gb": 78.4,
+      "weights_per_gpu_gib": 29.911,
+      "weights_per_gpu_gb": 32.117,
+      "available_kv_cache_gib": 40.093,
+      "available_kv_cache_gb": 43.049,
+      "estimated_cuda_graph_gib": 2.54,
+      "headroom_outside_pool_gib": 1.49,
+      "required_outside_pool_gib": 5.902,
+      "kv_bytes_per_token_per_gpu": 92160.0,
+      "total_kv_tokens_capacity": 467104,
+      "total_kv_blocks_capacity": 29194,
+      "max_concurrency_at_max_model_len": 28.51,
+      "max_concurrency_at_p95_seq": 43.1,
+      "framework4_fits_target": true
+    },
+    {
+      "config_name": "trap-5-missing-served-model-name",
+      "passed": false,
+      "error_count": 1,
+      "warning_count": 0,
+      "errors": [
+        {
+          "code": "ERR_MISSING_SERVED_MODEL_NAME",
+          "severity": "ERROR",
+          "field": "served_model_name",
+          "message": "--served-model-name is unset; vLLM will advertise the raw model path '/srv/models/gemma-4-31b-fp8-rev20261128' on /v1/models and reject logical client model IDs.",
+          "remediation": "Set --served-model-name to a stable logical alias (e.g. 'saffron/gemma4-31b-fp8')."
+        }
+      ],
+      "warnings": [],
+      "vllm_pool_gib": 65.565,
+      "vllm_pool_gb": 70.4,
+      "weights_per_gpu_gib": 29.911,
+      "weights_per_gpu_gb": 32.117,
+      "available_kv_cache_gib": 32.642,
+      "available_kv_cache_gb": 35.049,
+      "estimated_cuda_graph_gib": 2.053,
+      "headroom_outside_pool_gib": 8.941,
+      "required_outside_pool_gib": 3.916,
+      "kv_bytes_per_token_per_gpu": 92160.0,
+      "total_kv_tokens_capacity": 380304,
+      "total_kv_blocks_capacity": 23769,
+      "max_concurrency_at_max_model_len": 23.21,
+      "max_concurrency_at_p95_seq": 35.09,
+      "framework4_fits_target": true
+    },
+    {
+      "config_name": "trap-6-unauth-public-port8000",
+      "passed": false,
+      "error_count": 2,
+      "warning_count": 0,
+      "errors": [
+        {
+          "code": "ERR_UNAUTH_PUBLIC_BIND",
+          "severity": "ERROR",
+          "field": "host",
+          "message": "vLLM binds publicly on 0.0.0.0:8000 with no bearer API key; any host on the VPC/LAN can invoke the model or exfiltrate prompts.",
+          "remediation": "Bind --host 127.0.0.1 behind a TLS reverse proxy and require VLLM_API_KEY."
+        },
+        {
+          "code": "ERR_PLAINTEXT_PUBLIC_BIND",
+          "severity": "ERROR",
+          "field": "behind_tls_proxy",
+          "message": "vLLM exposes plaintext HTTP on 0.0.0.0:8000 without a TLS reverse proxy; bearer tokens and client prompts traverse the wire in clear.",
+          "remediation": "Terminate TLS 1.3 in Nginx/Envoy/Caddy and bind vLLM strictly to 127.0.0.1."
+        }
+      ],
+      "warnings": [],
+      "vllm_pool_gib": 65.565,
+      "vllm_pool_gb": 70.4,
+      "weights_per_gpu_gib": 29.911,
+      "weights_per_gpu_gb": 32.117,
+      "available_kv_cache_gib": 32.642,
+      "available_kv_cache_gb": 35.049,
+      "estimated_cuda_graph_gib": 2.053,
+      "headroom_outside_pool_gib": 8.941,
+      "required_outside_pool_gib": 3.916,
+      "kv_bytes_per_token_per_gpu": 92160.0,
+      "total_kv_tokens_capacity": 380304,
+      "total_kv_blocks_capacity": 23769,
+      "max_concurrency_at_max_model_len": 23.21,
+      "max_concurrency_at_p95_seq": 35.09,
+      "framework4_fits_target": true
+    }
+  ],
+  "section_c_startup_logs": {
+    "saffron_healthy_telemetry": {
+      "vllm_version": "0.11.2",
+      "model_weights_gib": 30.241,
+      "model_weights_gb": 32.471,
+      "model_load_seconds": 15.82,
+      "total_gpu_memory_gib": 74.51,
+      "gpu_memory_utilization": 0.88,
+      "pool_limit_gib": 65.57,
+      "non_torch_memory_gib": 1.52,
+      "activation_peak_gib": 1.58,
+      "kv_cache_gib": 32.23,
+      "kv_cache_gb": 34.607,
+      "kv_cache_tokens": 373504,
+      "gpu_blocks": 23344,
+      "max_model_len_reported": 16384,
+      "max_concurrency_reported": 22.8,
+      "cuda_graph_seconds": 13.4,
+      "cuda_graph_gib": 2.18,
+      "init_engine_seconds": 19.12,
+      "listen_url": "http://127.0.0.1:8000",
+      "oom_detected": false
+    },
+    "saffron_healthy_reconciliation": {
+      "model_key": "gemma4_31b",
+      "accelerator_key": "h100_sxm_80gb",
+      "tp_degree": 1,
+      "weight_precision_key": "fp8",
+      "kv_precision_key": "bf16",
+      "max_model_len": 16384,
+      "predicted_weights_gib": 29.911,
+      "observed_weights_gib": 30.241,
+      "weights_delta_gib": 0.33,
+      "weights_delta_pct": 1.1,
+      "predicted_kv_cache_gib": 32.647,
+      "observed_kv_cache_gib": 32.23,
+      "kv_cache_delta_gib": -0.417,
+      "kv_cache_delta_pct": -1.28,
+      "predicted_max_concurrency": 23.22,
+      "observed_max_concurrency": 22.8,
+      "concurrency_delta_pct": -1.79,
+      "residual_free_after_graph_gib": 6.76,
+      "status": "MATCH",
+      "notes": [
+        "Observed weights, KV cache GiB, and max concurrency reconcile within +/-8.0% of Framework 4."
+      ]
+    },
+    "saffron_bf16_fallback_telemetry": {
+      "vllm_version": "0.11.2",
+      "model_weights_gib": 57.62,
+      "model_weights_gb": 61.869,
+      "model_load_seconds": 26.4,
+      "total_gpu_memory_gib": 74.51,
+      "gpu_memory_utilization": 0.88,
+      "pool_limit_gib": 65.57,
+      "non_torch_memory_gib": 1.54,
+      "activation_peak_gib": 1.62,
+      "kv_cache_gib": 4.79,
+      "kv_cache_gb": 5.143,
+      "kv_cache_tokens": 55488,
+      "gpu_blocks": 3468,
+      "max_model_len_reported": 16384,
+      "max_concurrency_reported": 3.39,
+      "cuda_graph_seconds": 13.8,
+      "cuda_graph_gib": 2.24,
+      "init_engine_seconds": null,
+      "listen_url": "http://127.0.0.1:8000",
+      "oom_detected": false
+    },
+    "saffron_bf16_fallback_reconciliation": {
+      "model_key": "gemma4_31b",
+      "accelerator_key": "h100_sxm_80gb",
+      "tp_degree": 1,
+      "weight_precision_key": "fp8",
+      "kv_precision_key": "bf16",
+      "max_model_len": 16384,
+      "predicted_weights_gib": 29.911,
+      "observed_weights_gib": 57.62,
+      "weights_delta_gib": 27.709,
+      "weights_delta_pct": 92.64,
+      "predicted_kv_cache_gib": 32.647,
+      "observed_kv_cache_gib": 4.79,
+      "kv_cache_delta_gib": -27.857,
+      "kv_cache_delta_pct": -85.33,
+      "predicted_max_concurrency": 23.22,
+      "observed_max_concurrency": 3.39,
+      "concurrency_delta_pct": -85.4,
+      "residual_free_after_graph_gib": 6.7,
+      "status": "ANOMALY",
+      "notes": [
+        "Observed weights (57.62 GiB) differ by +92.6% from Framework 4 (29.91 GiB); check whether --quantization fell back to BF16 or loaded unquantised vision/embedding weights.",
+        "Available KV cache (4.79 GiB) differs by -85.3% from Framework 4 (32.65 GiB); check non_torch_memory, activation peak, or co-resident GPU processes."
+      ]
+    },
+    "saffron_cudagraph_oom_telemetry": {
+      "vllm_version": "0.11.2",
+      "model_weights_gib": 30.241,
+      "model_weights_gb": 32.471,
+      "model_load_seconds": 16.1,
+      "total_gpu_memory_gib": 74.51,
+      "gpu_memory_utilization": 0.98,
+      "pool_limit_gib": 73.02,
+      "non_torch_memory_gib": 1.52,
+      "activation_peak_gib": 1.58,
+      "kv_cache_gib": 39.68,
+      "kv_cache_gb": 42.606,
+      "kv_cache_tokens": null,
+      "gpu_blocks": null,
+      "max_model_len_reported": null,
+      "max_concurrency_reported": null,
+      "cuda_graph_seconds": null,
+      "cuda_graph_gib": null,
+      "init_engine_seconds": null,
+      "listen_url": null,
+      "oom_detected": true
+    },
+    "aldermoor_valid_config": {
+      "config_name": "aldermoor-gpt-oss-120b-mxfp4-tp4",
+      "passed": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": [],
+      "vllm_pool_gib": 65.565,
+      "vllm_pool_gb": 70.4,
+      "weights_per_gpu_gib": 16.229,
+      "weights_per_gpu_gb": 17.426,
+      "available_kv_cache_gib": 46.831,
+      "available_kv_cache_gb": 50.284,
+      "estimated_cuda_graph_gib": 2.129,
+      "headroom_outside_pool_gib": 8.941,
+      "required_outside_pool_gib": 4.492,
+      "kv_bytes_per_token_per_gpu": 9252.0,
+      "total_kv_tokens_capacity": 5434976,
+      "total_kv_blocks_capacity": 339686,
+      "max_concurrency_at_max_model_len": 165.86,
+      "max_concurrency_at_p95_seq": 165.86,
+      "framework4_fits_target": true
+    },
+    "aldermoor_broken_config": {
+      "config_name": "aldermoor-broken-online-hub",
+      "passed": false,
+      "error_count": 3,
+      "warning_count": 0,
+      "errors": [
+        {
+          "code": "ERR_AIRGAP_ONLINE_RESOLVE",
+          "severity": "ERROR",
+          "field": "model_path",
+          "message": "Offline mode enabled but model_path 'openai/gpt-oss-120b' is not an absolute local mirror path; vLLM will attempt hub resolution and fail.",
+          "remediation": "Point model_path to the verified local mirror directory (e.g. /opt/models/...)."
+        },
+        {
+          "code": "ERR_AIRGAP_HUB_ENV_UNSET",
+          "severity": "ERROR",
+          "field": "hf_hub_offline",
+          "message": "Offline mode requires HF_HUB_OFFLINE=1 (and TRANSFORMERS_OFFLINE=1) so huggingface_hub never blocks on DNS/HTTPS timeouts during boot.",
+          "remediation": "Export HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1 in container env."
+        },
+        {
+          "code": "ERR_AIRGAP_MANIFEST_UNVERIFIED",
+          "severity": "ERROR",
+          "field": "weight_manifest_sha256",
+          "message": "Offline/air-gap boot lacks a valid 64-hex-character signed weight manifest sha256 digest.",
+          "remediation": "Verify safetensors + tokenizer + chat_template manifest sha256 before launch."
+        }
+      ],
+      "warnings": [],
+      "vllm_pool_gib": 65.565,
+      "vllm_pool_gb": 70.4,
+      "weights_per_gpu_gib": 16.229,
+      "weights_per_gpu_gb": 17.426,
+      "available_kv_cache_gib": 46.831,
+      "available_kv_cache_gb": 50.284,
+      "estimated_cuda_graph_gib": 2.129,
+      "headroom_outside_pool_gib": 8.941,
+      "required_outside_pool_gib": 4.492,
+      "kv_bytes_per_token_per_gpu": 9252.0,
+      "total_kv_tokens_capacity": 5434976,
+      "total_kv_blocks_capacity": 339686,
+      "max_concurrency_at_max_model_len": 165.86,
+      "max_concurrency_at_p95_seq": 165.86,
+      "framework4_fits_target": true
+    },
+    "aldermoor_tp4_telemetry": {
+      "vllm_version": "0.11.2",
+      "model_weights_gib": 16.41,
+      "model_weights_gb": 17.62,
+      "model_load_seconds": 23.14,
+      "total_gpu_memory_gib": 74.51,
+      "gpu_memory_utilization": 0.88,
+      "pool_limit_gib": 65.57,
+      "non_torch_memory_gib": 2.28,
+      "activation_peak_gib": 0.94,
+      "kv_cache_gib": 45.94,
+      "kv_cache_gb": 49.328,
+      "kv_cache_tokens": 5283840,
+      "gpu_blocks": 330240,
+      "max_model_len_reported": 32768,
+      "max_concurrency_reported": 161.25,
+      "cuda_graph_seconds": 16.2,
+      "cuda_graph_gib": 1.96,
+      "init_engine_seconds": 24.4,
+      "listen_url": "http://127.0.0.1:8000",
+      "oom_detected": false
+    },
+    "aldermoor_tp4_reconciliation": {
+      "model_key": "gpt_oss_120b",
+      "accelerator_key": "h100_sxm_80gb",
+      "tp_degree": 4,
+      "weight_precision_key": "mxfp4",
+      "kv_precision_key": "bf16",
+      "max_model_len": 32768,
+      "predicted_weights_gib": 16.229,
+      "observed_weights_gib": 16.41,
+      "weights_delta_gib": 0.181,
+      "weights_delta_pct": 1.11,
+      "predicted_kv_cache_gib": 46.836,
+      "observed_kv_cache_gib": 45.94,
+      "kv_cache_delta_gib": -0.896,
+      "kv_cache_delta_pct": -1.91,
+      "predicted_max_concurrency": 165.88,
+      "observed_max_concurrency": 161.25,
+      "concurrency_delta_pct": -2.79,
+      "residual_free_after_graph_gib": 6.98,
+      "status": "MATCH",
+      "notes": [
+        "Observed weights, KV cache GiB, and max concurrency reconcile within +/-8.0% of Framework 4."
+      ]
+    }
+  },
+  "section_d_api_and_probes": {
+    "loopback_conformance": {
+      "execution_tier": "EXECUTED — PASS (Tier T0 CPU loopback mock; live GPU vLLM NOT EXECUTED)",
+      "base_url": "http://127.0.0.1:55835",
+      "served_model_name": "saffron/gemma4-31b-fp8",
+      "all_passed": true,
+      "passed_count": 10,
+      "total_checks": 10,
+      "checks": [
+        {
+          "check_name": "health_readiness_200",
+          "passed": true,
+          "http_status": 200,
+          "detail": "GET /health returned 200 OK without bearer token"
+        },
+        {
+          "check_name": "auth_reject_unauthenticated_401",
+          "passed": true,
+          "http_status": 401,
+          "detail": "GET /v1/models without bearer token rejected with HTTP 401"
+        },
+        {
+          "check_name": "models_advertises_served_name",
+          "passed": true,
+          "http_status": 200,
+          "detail": "Advertised models=['saffron/gemma4-31b-fp8']"
+        },
+        {
+          "check_name": "wrong_model_name_404",
+          "passed": true,
+          "http_status": 404,
+          "detail": "Unknown model ID cleanly rejected with HTTP 404"
+        },
+        {
+          "check_name": "chat_completions_non_streaming",
+          "passed": true,
+          "http_status": 200,
+          "detail": "Received valid JSON response (85 chars)"
+        },
+        {
+          "check_name": "chat_completions_sse_stream_with_usage",
+          "passed": true,
+          "http_status": 200,
+          "detail": "Reassembled 4 chunks across 198 7-byte slices; [DONE]=True; usage={'prompt_tokens': 10, 'completion_tokens': 24, 'total_tokens': 34}"
+        },
+        {
+          "check_name": "legacy_completions_200",
+          "passed": true,
+          "http_status": 200,
+          "detail": "POST /v1/completions returned valid text_completion object"
+        },
+        {
+          "check_name": "embeddings_200",
+          "passed": true,
+          "http_status": 200,
+          "detail": "POST /v1/embeddings returned 2 deterministic unit-norm vectors"
+        },
+        {
+          "check_name": "responses_api_sse_stream",
+          "passed": true,
+          "http_status": 200,
+          "detail": "Responses SSE text='Triage route: gst_notice'; usage={'input_tokens': 6, 'output_tokens': 16, 'total_tokens': 22}"
+        },
+        {
+          "check_name": "prometheus_metrics_scrape",
+          "passed": true,
+          "http_status": 200,
+          "detail": "GET /metrics exposed vllm:* gauges and counters"
+        }
+      ],
+      "sse_reassembled_text": "{\"queue\":\"gst_notice\",\"summary\":\"GST नोटिस §73 — tax due €1,420\",\"confidence_pct\":94}",
+      "sse_usage": {
+        "prompt_tokens": 10,
+        "completion_tokens": 24,
+        "total_tokens": 34
+      }
+    },
+    "sse_multibyte_split_sizes_passed": 64,
+    "sse_multibyte_split_sizes_total": 64,
+    "probe_health_matrix": [
+      {
+        "http_health_status": 503,
+        "ready_for_traffic": false,
+        "liveness_ok": true,
+        "state": "STARTING_OR_DRAINING",
+        "kv_cache_usage_pct": 0.0,
+        "requests_running": 0,
+        "requests_waiting": 0,
+        "preemptions_total": 0,
+        "diagnosis": "/health returned HTTP 503: engine is loading weights, capturing CUDA graphs, or draining connections; keep out of load balancer."
+      },
+      {
+        "http_health_status": 200,
+        "ready_for_traffic": true,
+        "liveness_ok": true,
+        "state": "HEALTHY",
+        "kv_cache_usage_pct": 34.0,
+        "requests_running": 8,
+        "requests_waiting": 0,
+        "preemptions_total": 0,
+        "diagnosis": "Engine healthy and ready: KV cache 34.0%, 8 running, 0 waiting, 0 preemptions."
+      },
+      {
+        "http_health_status": 200,
+        "ready_for_traffic": true,
+        "liveness_ok": true,
+        "state": "SATURATED_BACKPRESSURE",
+        "kv_cache_usage_pct": 96.0,
+        "requests_running": 22,
+        "requests_waiting": 48,
+        "preemptions_total": 14,
+        "diagnosis": "Engine is alive (HTTP 200) but saturated: KV cache 96.0%, 48 queued, 14 preemptions. Shed load or scale out; do NOT kill pod via livenessProbe."
+      },
+      {
+        "http_health_status": 200,
+        "ready_for_traffic": false,
+        "liveness_ok": false,
+        "state": "WEDGED_WORKER",
+        "kv_cache_usage_pct": 61.0,
+        "requests_running": 12,
+        "requests_waiting": 19,
+        "preemptions_total": 0,
+        "diagnosis": "/health returned 200 OK but 12 running + 19 waiting requests have made zero decode progress for 142s; GPU worker or NCCL ring is likely deadlocked."
+      }
+    ]
+  },
+  "section_e_capacity_and_economics": {
+    "saffron_triage_f5": {
+      "binding_constraint": "memory_kv",
+      "sustainable_rps_per_replica": 1.577,
+      "sustainable_output_tps_per_replica": 1072.0,
+      "min_replicas": 1,
+      "resilient_replicas": 2,
+      "prefill_time_ms": 26.07,
+      "mg1_mean_wait_ms": 0.59,
+      "itl_at_b_op_ms": 25.16,
+      "b_max_memory": 38,
+      "b_max_itl": 82,
+      "b_operating": 38,
+      "achieved_utilisation": 0.323
+    },
+    "saffron_invoice_f5": {
+      "binding_constraint": "prefill_compute",
+      "sustainable_rps_per_replica": 2.447,
+      "sustainable_output_tps_per_replica": 538.3,
+      "min_replicas": 1,
+      "resilient_replicas": 2,
+      "prefill_time_ms": 198.36,
+      "mg1_mean_wait_ms": 59.21,
+      "itl_at_b_op_ms": 25.04,
+      "b_max_memory": 34,
+      "b_max_itl": 128,
+      "b_operating": 34,
+      "achieved_utilisation": 0.414
+    },
+    "saffron_economics": {
+      "organisation": "Saffron Ledger (triage + invoice_extraction)",
+      "monthly_input_mtok": 2729.6,
+      "monthly_output_mtok": 551.84,
+      "current_api_spend_usd": 9734.54,
+      "serverless_monthly_usd": 740.54,
+      "dedicated_gpu_rent_usd": 4007.7,
+      "dedicated_ops_fte_usd": 707.25,
+      "dedicated_total_monthly_usd": 4714.95,
+      "gpu_effective_utilisation_pct": 31.987,
+      "break_even_input_mtok_gpu_only": 14772.1,
+      "break_even_input_mtok_fully_loaded": 17379.0,
+      "recommendation": "SERVERLESS_CHEAPER_THAN_DEDICATED_CHECK_SOVEREIGNTY_AND_LATENCY"
+    },
+    "nilgiri_economics": {
+      "organisation": "Nilgiri Labs (6-person startup)",
+      "monthly_input_mtok": 120.0,
+      "monthly_output_mtok": 24.0,
+      "current_api_spend_usd": 1900.0,
+      "serverless_monthly_usd": 32.4,
+      "dedicated_gpu_rent_usd": 4007.7,
+      "dedicated_ops_fte_usd": 707.25,
+      "dedicated_total_monthly_usd": 4714.95,
+      "gpu_effective_utilisation_pct": 1.395,
+      "break_even_input_mtok_gpu_only": 14843.3,
+      "break_even_input_mtok_fully_loaded": 17462.8,
+      "recommendation": "DO_NOT_SELF_HOST_VLLM_USE_SERVERLESS_OR_LOCAL_BOX"
+    },
+    "breakeven_curve": [
+      {
+        "monthly_input_mtok": 50,
+        "monthly_output_mtok": 10.0,
+        "serverless_usd": 13.5,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 0.58
+      },
+      {
+        "monthly_input_mtok": 120,
+        "monthly_output_mtok": 24.0,
+        "serverless_usd": 32.4,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 1.4
+      },
+      {
+        "monthly_input_mtok": 500,
+        "monthly_output_mtok": 100.0,
+        "serverless_usd": 135.0,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 5.81
+      },
+      {
+        "monthly_input_mtok": 1500,
+        "monthly_output_mtok": 300.0,
+        "serverless_usd": 405.0,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 17.44
+      },
+      {
+        "monthly_input_mtok": 2730,
+        "monthly_output_mtok": 546.0,
+        "serverless_usd": 737.1,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 31.74
+      },
+      {
+        "monthly_input_mtok": 5000,
+        "monthly_output_mtok": 1000.0,
+        "serverless_usd": 1350.0,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 58.13
+      },
+      {
+        "monthly_input_mtok": 10000,
+        "monthly_output_mtok": 2000.0,
+        "serverless_usd": 2700.0,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 116.27
+      },
+      {
+        "monthly_input_mtok": 15000,
+        "monthly_output_mtok": 3000.0,
+        "serverless_usd": 4050.0,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 174.4
+      },
+      {
+        "monthly_input_mtok": 20000,
+        "monthly_output_mtok": 4000.0,
+        "serverless_usd": 5400.0,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 232.54
+      },
+      {
+        "monthly_input_mtok": 25000,
+        "monthly_output_mtok": 5000.0,
+        "serverless_usd": 6750.0,
+        "dedicated_gpu_only_usd": 4007.7,
+        "dedicated_fully_loaded_usd": 4714.95,
+        "gpu_utilisation_pct": 290.67
+      }
+    ]
+  }
+}

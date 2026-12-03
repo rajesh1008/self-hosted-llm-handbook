@@ -1,0 +1,1994 @@
+{
+  "unit": 36,
+  "title": "Inside a modern inference engine",
+  "tier": "T0_CPU_DETERMINISTIC",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU); roofline curves SIMULATED (Tier T0)",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "section_a_paged_kv": {
+    "saffron_pool_sizing": {
+      "model_name": "Gemma-4-31B (10 global layers BF16 KV)",
+      "num_gpus_tp": 1,
+      "gpu_vram_gb": 80.0,
+      "gpu_memory_utilization": 0.9,
+      "weights_gb": 30.7,
+      "activation_and_graph_reserve_gb": 2.0,
+      "usable_kv_gb": 39.3,
+      "usable_kv_gib": 36.601,
+      "block_size": 16,
+      "bytes_per_token": 40960,
+      "bytes_per_block": 655360,
+      "num_physical_blocks": 59967,
+      "max_total_kv_tokens": 959472
+    },
+    "llama70_pool_sizing": {
+      "model_name": "Llama-3-70B-class (80 layers GQA-8 BF16 KV)",
+      "num_gpus_tp": 2,
+      "gpu_vram_gb": 80.0,
+      "gpu_memory_utilization": 0.9,
+      "weights_gb": 70.0,
+      "activation_and_graph_reserve_gb": 4.0,
+      "usable_kv_gb": 70.0,
+      "usable_kv_gib": 65.1926,
+      "block_size": 16,
+      "bytes_per_token": 327680,
+      "bytes_per_block": 5242880,
+      "num_physical_blocks": 13351,
+      "max_total_kv_tokens": 213616
+    },
+    "contiguous_vs_paged": {
+      "num_sequences": 100,
+      "block_size": 16,
+      "max_model_len": 32768,
+      "actual_tokens_total": 252200,
+      "mean_actual_tokens": 2522.0,
+      "static_contiguous": {
+        "allocated_tokens": 3276800,
+        "waste_tokens": 3024600,
+        "waste_pct": 92.3,
+        "utilisation_pct": 7.7,
+        "max_concurrency_in_budget": 29
+      },
+      "request_reserved_contiguous": {
+        "allocated_tokens": 384576,
+        "waste_tokens": 132376,
+        "waste_pct": 34.42,
+        "utilisation_pct": 65.58,
+        "max_concurrency_in_budget": 249
+      },
+      "paged_attention": {
+        "allocated_tokens": 252928,
+        "internal_waste_tokens": 728,
+        "internal_waste_pct": 0.288,
+        "utilisation_pct": 99.712,
+        "max_internal_waste_per_seq": 15,
+        "theoretical_upper_bound_per_seq": 15,
+        "max_concurrency_in_budget": 379,
+        "concurrency_gain_vs_static_x": 13.07,
+        "concurrency_gain_vs_req_reserved_x": 1.52
+      }
+    },
+    "cow_n4_aligned": {
+      "prompt_tokens": 4096,
+      "decode_tokens": 256,
+      "num_candidates": 4,
+      "block_size": 16,
+      "physical_blocks_without_cow": 1088,
+      "physical_blocks_with_cow": 320,
+      "physical_blocks_saved": 768,
+      "analytical_blocks_saved": 768,
+      "memory_saved_pct": 70.59,
+      "cow_copy_events": 0
+    },
+    "cow_n8_unaligned": {
+      "prompt_tokens": 4005,
+      "decode_tokens": 256,
+      "num_candidates": 8,
+      "block_size": 16,
+      "physical_blocks_without_cow": 2136,
+      "physical_blocks_with_cow": 386,
+      "physical_blocks_saved": 1750,
+      "analytical_blocks_saved": 1750,
+      "memory_saved_pct": 81.93,
+      "cow_copy_events": 7
+    },
+    "block_size_sweep": [
+      {
+        "block_size": 8,
+        "total_blocks": 31568,
+        "allocated_tokens": 252544,
+        "internal_waste_tokens": 344,
+        "internal_waste_pct": 0.136,
+        "mean_waste_tokens_per_seq": 3.44,
+        "expected_uniform_waste_per_seq": 3.5,
+        "block_table_bytes": 126272
+      },
+      {
+        "block_size": 16,
+        "total_blocks": 15808,
+        "allocated_tokens": 252928,
+        "internal_waste_tokens": 728,
+        "internal_waste_pct": 0.288,
+        "mean_waste_tokens_per_seq": 7.28,
+        "expected_uniform_waste_per_seq": 7.5,
+        "block_table_bytes": 63232
+      },
+      {
+        "block_size": 32,
+        "total_blocks": 7925,
+        "allocated_tokens": 253600,
+        "internal_waste_tokens": 1400,
+        "internal_waste_pct": 0.552,
+        "mean_waste_tokens_per_seq": 14.0,
+        "expected_uniform_waste_per_seq": 15.5,
+        "block_table_bytes": 31700
+      },
+      {
+        "block_size": 64,
+        "total_blocks": 3988,
+        "allocated_tokens": 255232,
+        "internal_waste_tokens": 3032,
+        "internal_waste_pct": 1.188,
+        "mean_waste_tokens_per_seq": 30.32,
+        "expected_uniform_waste_per_seq": 31.5,
+        "block_table_bytes": 15952
+      },
+      {
+        "block_size": 128,
+        "total_blocks": 2017,
+        "allocated_tokens": 258176,
+        "internal_waste_tokens": 5976,
+        "internal_waste_pct": 2.315,
+        "mean_waste_tokens_per_seq": 59.76,
+        "expected_uniform_waste_per_seq": 63.5,
+        "block_table_bytes": 8068
+      }
+    ]
+  },
+  "section_b_scheduler": {
+    "hardware_profile": {
+      "name": "Gemma-4-31B-FP8 on 1x H100 SXM (Tier T0 synthetic)",
+      "active_params": 30700000000.0,
+      "weights_bytes": 30700000000.0,
+      "num_full_attn_layers": 10,
+      "d_model": 5120,
+      "kv_bytes_per_token": 40960,
+      "effective_flops": 990000000000000.0,
+      "effective_hbm_bw": 2500000000000.0,
+      "step_overhead_ms": 0.28,
+      "swap_bw_bytes_per_s": 48000000000.0,
+      "fixed_sw_kv_bytes_per_seq": 0
+    },
+    "ridge_tokens": 198.0,
+    "trace_summary": {
+      "total_requests": 39,
+      "triage_requests": 36,
+      "contract_requests": 3,
+      "contract_prompt_tokens": 38000
+    },
+    "static": {
+      "policy": "static",
+      "max_num_batched_tokens": null,
+      "static_batch_size": 8,
+      "requests_total": 39,
+      "requests_finished": 39,
+      "requests_aborted": 0,
+      "makespan_s": 24.214,
+      "total_iterations": 1104,
+      "compute_bound_pct": 0.63,
+      "mean_active_batch": 4.37,
+      "gpu_busy_pct": 100.0,
+      "peak_kv_blocks_used": 2938,
+      "kv_pool_blocks": 59967,
+      "preemption_count": 0,
+      "swap_pause_ms": 0.0,
+      "output_tok_per_s": 199.31,
+      "total_tok_per_s": 6546.74,
+      "all_ttft_p50_ms": 7009.05,
+      "all_ttft_p95_ms": 10364.31,
+      "short_ttft_p50_ms": 7074.65,
+      "short_ttft_p95_ms": 10393.31,
+      "long_ttft_p50_ms": 5909.05,
+      "long_ttft_p95_ms": 9265.4,
+      "all_itl_p50_ms": 13.29,
+      "all_itl_p95_ms": 13.33,
+      "all_itl_p99_ms": 13.33,
+      "all_itl_max_ms": 13.33,
+      "short_itl_p50_ms": 13.28,
+      "short_itl_p95_ms": 13.33,
+      "short_itl_p99_ms": 13.33,
+      "short_itl_max_ms": 13.33,
+      "short_goodput_pct": 13.89,
+      "lifecycle_audit_sample": [
+        {
+          "request_id": "triage-000",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 0.0,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 70.495,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 1491.974,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "triage-001",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 1491.974,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 1768.71,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 3512.678,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "triage-002",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 1491.974,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 1768.71,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 3651.734,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        }
+      ]
+    },
+    "continuous_unchunked": {
+      "policy": "continuous",
+      "max_num_batched_tokens": null,
+      "static_batch_size": null,
+      "requests_total": 39,
+      "requests_finished": 39,
+      "requests_aborted": 0,
+      "makespan_s": 15.544,
+      "total_iterations": 429,
+      "compute_bound_pct": 4.66,
+      "mean_active_batch": 11.25,
+      "gpu_busy_pct": 100.0,
+      "peak_kv_blocks_used": 9081,
+      "kv_pool_blocks": 59967,
+      "preemption_count": 0,
+      "swap_pause_ms": 0.0,
+      "output_tok_per_s": 310.47,
+      "total_tok_per_s": 10198.07,
+      "all_ttft_p50_ms": 1113.65,
+      "all_ttft_p95_ms": 2720.13,
+      "short_ttft_p50_ms": 861.67,
+      "short_ttft_p95_ms": 2744.05,
+      "long_ttft_p50_ms": 2511.25,
+      "long_ttft_p95_ms": 2529.98,
+      "all_itl_p50_ms": 14.2,
+      "all_itl_p95_ms": 14.92,
+      "all_itl_p99_ms": 165.23,
+      "all_itl_max_ms": 3134.65,
+      "short_itl_p50_ms": 14.2,
+      "short_itl_p95_ms": 14.92,
+      "short_itl_p99_ms": 165.23,
+      "short_itl_max_ms": 3134.65,
+      "short_goodput_pct": 13.89,
+      "lifecycle_audit_sample": [
+        {
+          "request_id": "triage-000",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 0.0,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 70.495,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 1837.886,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "triage-001",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 359.806,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 431.546,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 5715.896,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "triage-002",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 708.705,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 793.212,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 9346.689,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        }
+      ]
+    },
+    "chunked_prefill_sweep": [
+      {
+        "policy": "chunked_prefill",
+        "max_num_batched_tokens": 256,
+        "static_batch_size": null,
+        "requests_total": 39,
+        "requests_finished": 39,
+        "requests_aborted": 0,
+        "makespan_s": 15.199,
+        "total_iterations": 985,
+        "compute_bound_pct": 61.52,
+        "mean_active_batch": 5.51,
+        "gpu_busy_pct": 100.0,
+        "peak_kv_blocks_used": 3799,
+        "kv_pool_blocks": 59967,
+        "preemption_count": 0,
+        "swap_pause_ms": 0.0,
+        "output_tok_per_s": 317.52,
+        "total_tok_per_s": 10429.95,
+        "all_ttft_p50_ms": 1131.79,
+        "all_ttft_p95_ms": 2580.89,
+        "short_ttft_p50_ms": 937.16,
+        "short_ttft_p95_ms": 2422.38,
+        "long_ttft_p50_ms": 2616.55,
+        "long_ttft_p95_ms": 2620.81,
+        "all_itl_p50_ms": 16.17,
+        "all_itl_p95_ms": 17.02,
+        "all_itl_p99_ms": 17.64,
+        "all_itl_max_ms": 18.03,
+        "short_itl_p50_ms": 16.17,
+        "short_itl_p95_ms": 17.01,
+        "short_itl_p99_ms": 17.67,
+        "short_itl_max_ms": 18.03,
+        "short_goodput_pct": 83.33,
+        "lifecycle_audit_sample": [
+          {
+            "request_id": "triage-000",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 0.0,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 77.317,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 1559.835,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-001",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 354.049,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 431.386,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 2296.884,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-002",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 708.547,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 802.124,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 2946.228,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "policy": "chunked_prefill",
+        "max_num_batched_tokens": 512,
+        "static_batch_size": null,
+        "requests_total": 39,
+        "requests_finished": 39,
+        "requests_aborted": 0,
+        "makespan_s": 15.276,
+        "total_iterations": 693,
+        "compute_bound_pct": 44.01,
+        "mean_active_batch": 7.4,
+        "gpu_busy_pct": 100.0,
+        "peak_kv_blocks_used": 5526,
+        "kv_pool_blocks": 59967,
+        "preemption_count": 0,
+        "swap_pause_ms": 0.0,
+        "output_tok_per_s": 315.92,
+        "total_tok_per_s": 10377.27,
+        "all_ttft_p50_ms": 1127.96,
+        "all_ttft_p95_ms": 2563.97,
+        "short_ttft_p50_ms": 910.24,
+        "short_ttft_p95_ms": 2402.5,
+        "long_ttft_p50_ms": 2593.73,
+        "long_ttft_p95_ms": 2602.19,
+        "all_itl_p50_ms": 13.96,
+        "all_itl_p95_ms": 35.05,
+        "all_itl_p99_ms": 35.75,
+        "all_itl_max_ms": 35.97,
+        "short_itl_p50_ms": 13.96,
+        "short_itl_p95_ms": 35.04,
+        "short_itl_p99_ms": 35.71,
+        "short_itl_max_ms": 35.97,
+        "short_goodput_pct": 83.33,
+        "lifecycle_audit_sample": [
+          {
+            "request_id": "triage-000",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 0.0,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 76.757,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 1653.569,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-001",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 353.489,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 430.266,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 2826.162,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-002",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 707.426,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 792.867,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 4061.979,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "policy": "chunked_prefill",
+        "max_num_batched_tokens": 1024,
+        "static_batch_size": null,
+        "requests_total": 39,
+        "requests_finished": 39,
+        "requests_aborted": 0,
+        "makespan_s": 15.396,
+        "total_iterations": 552,
+        "compute_bound_pct": 27.72,
+        "mean_active_batch": 9.01,
+        "gpu_busy_pct": 100.0,
+        "peak_kv_blocks_used": 6645,
+        "kv_pool_blocks": 59967,
+        "preemption_count": 0,
+        "swap_pause_ms": 0.0,
+        "output_tok_per_s": 313.45,
+        "total_tok_per_s": 10296.13,
+        "all_ttft_p50_ms": 1113.58,
+        "all_ttft_p95_ms": 2580.48,
+        "short_ttft_p50_ms": 911.02,
+        "short_ttft_p95_ms": 2395.23,
+        "long_ttft_p50_ms": 2583.99,
+        "long_ttft_p95_ms": 2595.77,
+        "all_itl_p50_ms": 14.06,
+        "all_itl_p95_ms": 69.68,
+        "all_itl_p99_ms": 71.31,
+        "all_itl_max_ms": 71.64,
+        "short_itl_p50_ms": 14.07,
+        "short_itl_p95_ms": 69.82,
+        "short_itl_p99_ms": 71.31,
+        "short_itl_max_ms": 71.64,
+        "short_goodput_pct": 8.33,
+        "lifecycle_audit_sample": [
+          {
+            "request_id": "triage-000",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 0.0,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 76.477,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 1702.403,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-001",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 353.209,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 429.706,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 3946.892,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-002",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 706.866,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 791.902,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 5427.214,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "policy": "chunked_prefill",
+        "max_num_batched_tokens": 2048,
+        "static_batch_size": null,
+        "requests_total": 39,
+        "requests_finished": 39,
+        "requests_aborted": 0,
+        "makespan_s": 15.46,
+        "total_iterations": 484,
+        "compute_bound_pct": 16.94,
+        "mean_active_batch": 10.11,
+        "gpu_busy_pct": 100.0,
+        "peak_kv_blocks_used": 8537,
+        "kv_pool_blocks": 59967,
+        "preemption_count": 0,
+        "swap_pause_ms": 0.0,
+        "output_tok_per_s": 312.16,
+        "total_tok_per_s": 10253.62,
+        "all_ttft_p50_ms": 1103.91,
+        "all_ttft_p95_ms": 2576.01,
+        "short_ttft_p50_ms": 905.75,
+        "short_ttft_p95_ms": 2456.5,
+        "long_ttft_p50_ms": 2573.63,
+        "long_ttft_p95_ms": 2595.01,
+        "all_itl_p50_ms": 14.12,
+        "all_itl_p95_ms": 137.16,
+        "all_itl_p99_ms": 141.44,
+        "all_itl_max_ms": 142.41,
+        "short_itl_p50_ms": 14.12,
+        "short_itl_p95_ms": 137.16,
+        "short_itl_p99_ms": 141.44,
+        "short_itl_max_ms": 142.41,
+        "short_goodput_pct": 8.33,
+        "lifecycle_audit_sample": [
+          {
+            "request_id": "triage-000",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 0.0,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 70.495,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 1724.099,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-001",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 359.806,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 431.608,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 5225.27,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-002",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 708.767,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 793.399,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 5786.879,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "policy": "chunked_prefill",
+        "max_num_batched_tokens": 4096,
+        "static_batch_size": null,
+        "requests_total": 39,
+        "requests_finished": 39,
+        "requests_aborted": 0,
+        "makespan_s": 15.497,
+        "total_iterations": 453,
+        "compute_bound_pct": 10.6,
+        "mean_active_batch": 10.73,
+        "gpu_busy_pct": 100.0,
+        "peak_kv_blocks_used": 8726,
+        "kv_pool_blocks": 59967,
+        "preemption_count": 0,
+        "swap_pause_ms": 0.0,
+        "output_tok_per_s": 311.41,
+        "total_tok_per_s": 10229.26,
+        "all_ttft_p50_ms": 1100.81,
+        "all_ttft_p95_ms": 2695.01,
+        "short_ttft_p50_ms": 921.54,
+        "short_ttft_p95_ms": 2447.57,
+        "long_ttft_p50_ms": 2696.0,
+        "long_ttft_p95_ms": 2713.21,
+        "all_itl_p50_ms": 14.15,
+        "all_itl_p95_ms": 264.3,
+        "all_itl_p99_ms": 280.19,
+        "all_itl_max_ms": 283.74,
+        "short_itl_p50_ms": 14.15,
+        "short_itl_p95_ms": 264.72,
+        "short_itl_p99_ms": 280.19,
+        "short_itl_max_ms": 283.74,
+        "short_goodput_pct": 11.11,
+        "lifecycle_audit_sample": [
+          {
+            "request_id": "triage-000",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 0.0,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 70.495,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 1724.099,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-001",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 359.806,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 431.608,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 5430.916,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-002",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 708.767,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 793.399,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 5940.604,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "policy": "chunked_prefill",
+        "max_num_batched_tokens": 8192,
+        "static_batch_size": null,
+        "requests_total": 39,
+        "requests_finished": 39,
+        "requests_aborted": 0,
+        "makespan_s": 15.521,
+        "total_iterations": 439,
+        "compute_bound_pct": 7.29,
+        "mean_active_batch": 11.03,
+        "gpu_busy_pct": 100.0,
+        "peak_kv_blocks_used": 8881,
+        "kv_pool_blocks": 59967,
+        "preemption_count": 0,
+        "swap_pause_ms": 0.0,
+        "output_tok_per_s": 310.94,
+        "total_tok_per_s": 10213.66,
+        "all_ttft_p50_ms": 1132.45,
+        "all_ttft_p95_ms": 2695.24,
+        "short_ttft_p50_ms": 896.62,
+        "short_ttft_p95_ms": 2446.23,
+        "long_ttft_p50_ms": 2701.03,
+        "long_ttft_p95_ms": 2710.27,
+        "all_itl_p50_ms": 14.16,
+        "all_itl_p95_ms": 294.17,
+        "all_itl_p99_ms": 547.51,
+        "all_itl_max_ms": 556.88,
+        "short_itl_p50_ms": 14.16,
+        "short_itl_p95_ms": 314.66,
+        "short_itl_p99_ms": 547.51,
+        "short_itl_max_ms": 556.88,
+        "short_goodput_pct": 11.11,
+        "lifecycle_audit_sample": [
+          {
+            "request_id": "triage-000",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 0.0,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 70.495,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 1724.099,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-001",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 359.806,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 431.608,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 5495.443,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          },
+          {
+            "request_id": "triage-002",
+            "workload_class": "tax_notice_triage",
+            "final_state": "FINISHED",
+            "preemptions": 0,
+            "transitions": [
+              {
+                "t_ms": 708.767,
+                "from": "WAITING",
+                "to": "PREFILLING"
+              },
+              {
+                "t_ms": 793.399,
+                "from": "PREFILLING",
+                "to": "DECODING"
+              },
+              {
+                "t_ms": 7607.134,
+                "from": "DECODING",
+                "to": "FINISHED"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "preemption_recompute_stress": {
+      "policy": "chunked_prefill",
+      "max_num_batched_tokens": 1024,
+      "static_batch_size": null,
+      "requests_total": 5,
+      "requests_finished": 4,
+      "requests_aborted": 1,
+      "makespan_s": 2.765,
+      "total_iterations": 207,
+      "compute_bound_pct": 1.93,
+      "mean_active_batch": 2.33,
+      "gpu_busy_pct": 100.0,
+      "peak_kv_blocks_used": 170,
+      "kv_pool_blocks": 170,
+      "preemption_count": 2,
+      "swap_pause_ms": 0.0,
+      "output_tok_per_s": 173.6,
+      "total_tok_per_s": 1099.44,
+      "all_ttft_p50_ms": 115.79,
+      "all_ttft_p95_ms": 146.22,
+      "short_ttft_p50_ms": 115.79,
+      "short_ttft_p95_ms": 146.22,
+      "long_ttft_p50_ms": 0.0,
+      "long_ttft_p95_ms": 0.0,
+      "all_itl_p50_ms": 12.6,
+      "all_itl_p95_ms": 12.6,
+      "all_itl_p99_ms": 42.19,
+      "all_itl_max_ms": 1112.79,
+      "short_itl_p50_ms": 12.6,
+      "short_itl_p95_ms": 12.6,
+      "short_itl_p99_ms": 42.19,
+      "short_itl_max_ms": 1112.79,
+      "short_goodput_pct": 75.0,
+      "lifecycle_audit_sample": [
+        {
+          "request_id": "req-0",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 0.0,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 40.015,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 1641.618,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "req-1",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 40.015,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 103.862,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 1683.809,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "req-2",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 40.015,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 167.722,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 1696.393,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "req-3",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 1,
+          "transitions": [
+            {
+              "t_ms": 103.862,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 167.722,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 571.022,
+              "from": "DECODING",
+              "to": "PREEMPTED"
+            },
+            {
+              "t_ms": 571.022,
+              "from": "PREEMPTED",
+              "to": "WAITING"
+            },
+            {
+              "t_ms": 1641.618,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 1683.809,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 2765.039,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "req-abort",
+          "workload_class": "tax_notice_triage",
+          "final_state": "ABORTED",
+          "preemptions": 1,
+          "transitions": [
+            {
+              "t_ms": 103.862,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 167.722,
+              "from": "PREFILLING",
+              "to": "PREEMPTED"
+            },
+            {
+              "t_ms": 167.722,
+              "from": "PREEMPTED",
+              "to": "WAITING"
+            },
+            {
+              "t_ms": 255.938,
+              "from": "WAITING",
+              "to": "ABORTED"
+            }
+          ]
+        }
+      ]
+    },
+    "preemption_swap_stress": {
+      "policy": "chunked_prefill",
+      "max_num_batched_tokens": 1024,
+      "static_batch_size": null,
+      "requests_total": 5,
+      "requests_finished": 4,
+      "requests_aborted": 1,
+      "makespan_s": 2.767,
+      "total_iterations": 207,
+      "compute_bound_pct": 1.93,
+      "mean_active_batch": 2.33,
+      "gpu_busy_pct": 99.95,
+      "peak_kv_blocks_used": 170,
+      "kv_pool_blocks": 170,
+      "preemption_count": 2,
+      "swap_pause_ms": 1.36,
+      "output_tok_per_s": 173.45,
+      "total_tok_per_s": 1098.54,
+      "all_ttft_p50_ms": 115.79,
+      "all_ttft_p95_ms": 146.22,
+      "short_ttft_p50_ms": 115.79,
+      "short_ttft_p95_ms": 146.22,
+      "long_ttft_p50_ms": 0.0,
+      "long_ttft_p95_ms": 0.0,
+      "all_itl_p50_ms": 12.6,
+      "all_itl_p95_ms": 12.6,
+      "all_itl_p99_ms": 42.19,
+      "all_itl_max_ms": 1113.93,
+      "short_itl_p50_ms": 12.6,
+      "short_itl_p95_ms": 12.6,
+      "short_itl_p99_ms": 42.19,
+      "short_itl_max_ms": 1113.93,
+      "short_goodput_pct": 75.0,
+      "lifecycle_audit_sample": [
+        {
+          "request_id": "req-0",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 0.0,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 40.015,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 1642.98,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "req-1",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 40.015,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 103.862,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 1685.171,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "req-2",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 0,
+          "transitions": [
+            {
+              "t_ms": 40.015,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 167.722,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 1697.765,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "req-3",
+          "workload_class": "tax_notice_triage",
+          "final_state": "FINISHED",
+          "preemptions": 1,
+          "transitions": [
+            {
+              "t_ms": 103.862,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 167.722,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 571.236,
+              "from": "DECODING",
+              "to": "PREEMPTED"
+            },
+            {
+              "t_ms": 571.236,
+              "from": "PREEMPTED",
+              "to": "WAITING"
+            },
+            {
+              "t_ms": 1642.98,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 1685.171,
+              "from": "PREFILLING",
+              "to": "DECODING"
+            },
+            {
+              "t_ms": 2767.302,
+              "from": "DECODING",
+              "to": "FINISHED"
+            }
+          ]
+        },
+        {
+          "request_id": "req-abort",
+          "workload_class": "tax_notice_triage",
+          "final_state": "ABORTED",
+          "preemptions": 1,
+          "transitions": [
+            {
+              "t_ms": 103.862,
+              "from": "WAITING",
+              "to": "PREFILLING"
+            },
+            {
+              "t_ms": 167.722,
+              "from": "PREFILLING",
+              "to": "PREEMPTED"
+            },
+            {
+              "t_ms": 167.722,
+              "from": "PREEMPTED",
+              "to": "WAITING"
+            },
+            {
+              "t_ms": 256.151,
+              "from": "WAITING",
+              "to": "ABORTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "section_c_preemption_economics": [
+    {
+      "crossover": {
+        "profile": "MoE-120B-A5.1B on H100 (shared PCIe Gen4 12 GB/s/GPU, 128 KiB/tok KV)",
+        "recompute_linear_slope_us_per_tok": 10.303,
+        "swap_linear_slope_us_per_tok": 21.845,
+        "crossover_tokens": 38773,
+        "regime": "recompute_short_swap_long"
+      },
+      "points": [
+        {
+          "seq_len_tokens": 1024,
+          "kv_footprint_mb": 134.218,
+          "recompute_linear_ms": 10.55,
+          "recompute_attn_ms": 0.312,
+          "recompute_total_ms": 10.863,
+          "swap_roundtrip_ms": 22.67,
+          "faster_policy": "recompute",
+          "speedup_ratio": 2.087
+        },
+        {
+          "seq_len_tokens": 2048,
+          "kv_footprint_mb": 268.435,
+          "recompute_linear_ms": 21.101,
+          "recompute_attn_ms": 1.249,
+          "recompute_total_ms": 22.35,
+          "swap_roundtrip_ms": 45.039,
+          "faster_policy": "recompute",
+          "speedup_ratio": 2.015
+        },
+        {
+          "seq_len_tokens": 4096,
+          "kv_footprint_mb": 536.871,
+          "recompute_linear_ms": 42.201,
+          "recompute_attn_ms": 4.998,
+          "recompute_total_ms": 47.199,
+          "swap_roundtrip_ms": 89.778,
+          "faster_policy": "recompute",
+          "speedup_ratio": 1.902
+        },
+        {
+          "seq_len_tokens": 8192,
+          "kv_footprint_mb": 1073.742,
+          "recompute_linear_ms": 84.402,
+          "recompute_attn_ms": 19.991,
+          "recompute_total_ms": 104.394,
+          "swap_roundtrip_ms": 179.257,
+          "faster_policy": "recompute",
+          "speedup_ratio": 1.717
+        },
+        {
+          "seq_len_tokens": 16384,
+          "kv_footprint_mb": 2147.484,
+          "recompute_linear_ms": 168.805,
+          "recompute_attn_ms": 79.964,
+          "recompute_total_ms": 248.769,
+          "swap_roundtrip_ms": 358.214,
+          "faster_policy": "recompute",
+          "speedup_ratio": 1.44
+        },
+        {
+          "seq_len_tokens": 32768,
+          "kv_footprint_mb": 4294.967,
+          "recompute_linear_ms": 337.61,
+          "recompute_attn_ms": 319.858,
+          "recompute_total_ms": 657.468,
+          "swap_roundtrip_ms": 716.128,
+          "faster_policy": "recompute",
+          "speedup_ratio": 1.089
+        },
+        {
+          "seq_len_tokens": 65536,
+          "kv_footprint_mb": 8589.935,
+          "recompute_linear_ms": 675.219,
+          "recompute_attn_ms": 1279.432,
+          "recompute_total_ms": 1954.651,
+          "swap_roundtrip_ms": 1431.956,
+          "faster_policy": "swap",
+          "speedup_ratio": 1.365
+        }
+      ]
+    },
+    {
+      "crossover": {
+        "profile": "Dense-8B FP8 on H100 (shared PCIe Gen4 12 GB/s/GPU, 131 KiB/tok KV)",
+        "recompute_linear_slope_us_per_tok": 16.162,
+        "swap_linear_slope_us_per_tok": 21.845,
+        "crossover_tokens": 21517,
+        "regime": "recompute_short_swap_long"
+      },
+      "points": [
+        {
+          "seq_len_tokens": 1024,
+          "kv_footprint_mb": 134.218,
+          "recompute_linear_ms": 16.549,
+          "recompute_attn_ms": 0.278,
+          "recompute_total_ms": 16.827,
+          "swap_roundtrip_ms": 22.67,
+          "faster_policy": "recompute",
+          "speedup_ratio": 1.347
+        },
+        {
+          "seq_len_tokens": 2048,
+          "kv_footprint_mb": 268.435,
+          "recompute_linear_ms": 33.099,
+          "recompute_attn_ms": 1.111,
+          "recompute_total_ms": 34.21,
+          "swap_roundtrip_ms": 45.039,
+          "faster_policy": "recompute",
+          "speedup_ratio": 1.317
+        },
+        {
+          "seq_len_tokens": 4096,
+          "kv_footprint_mb": 536.871,
+          "recompute_linear_ms": 66.198,
+          "recompute_attn_ms": 4.442,
+          "recompute_total_ms": 70.64,
+          "swap_roundtrip_ms": 89.778,
+          "faster_policy": "recompute",
+          "speedup_ratio": 1.271
+        },
+        {
+          "seq_len_tokens": 8192,
+          "kv_footprint_mb": 1073.742,
+          "recompute_linear_ms": 132.396,
+          "recompute_attn_ms": 17.77,
+          "recompute_total_ms": 150.166,
+          "swap_roundtrip_ms": 179.257,
+          "faster_policy": "recompute",
+          "speedup_ratio": 1.194
+        },
+        {
+          "seq_len_tokens": 16384,
+          "kv_footprint_mb": 2147.484,
+          "recompute_linear_ms": 264.792,
+          "recompute_attn_ms": 71.08,
+          "recompute_total_ms": 335.871,
+          "swap_roundtrip_ms": 358.214,
+          "faster_policy": "recompute",
+          "speedup_ratio": 1.067
+        },
+        {
+          "seq_len_tokens": 32768,
+          "kv_footprint_mb": 4294.967,
+          "recompute_linear_ms": 529.584,
+          "recompute_attn_ms": 284.318,
+          "recompute_total_ms": 813.902,
+          "swap_roundtrip_ms": 716.128,
+          "faster_policy": "swap",
+          "speedup_ratio": 1.137
+        },
+        {
+          "seq_len_tokens": 65536,
+          "kv_footprint_mb": 8589.935,
+          "recompute_linear_ms": 1059.168,
+          "recompute_attn_ms": 1137.273,
+          "recompute_total_ms": 2196.44,
+          "swap_roundtrip_ms": 1431.956,
+          "faster_policy": "swap",
+          "speedup_ratio": 1.534
+        }
+      ]
+    },
+    {
+      "crossover": {
+        "profile": "Gemma-4-31B FP8 on 1x H100 (dedicated PCIe Gen5 48 GB/s, 40 KiB/tok global KV)",
+        "recompute_linear_slope_us_per_tok": 62.02,
+        "swap_linear_slope_us_per_tok": 1.707,
+        "crossover_tokens": 5,
+        "regime": "swap_dominates_beyond_dma_amortisation"
+      },
+      "points": [
+        {
+          "seq_len_tokens": 1024,
+          "kv_footprint_mb": 41.943,
+          "recompute_linear_ms": 63.509,
+          "recompute_attn_ms": 0.108,
+          "recompute_total_ms": 63.617,
+          "swap_roundtrip_ms": 2.048,
+          "faster_policy": "swap",
+          "speedup_ratio": 31.069
+        },
+        {
+          "seq_len_tokens": 2048,
+          "kv_footprint_mb": 83.886,
+          "recompute_linear_ms": 127.017,
+          "recompute_attn_ms": 0.434,
+          "recompute_total_ms": 127.451,
+          "swap_roundtrip_ms": 3.795,
+          "faster_policy": "swap",
+          "speedup_ratio": 33.582
+        },
+        {
+          "seq_len_tokens": 4096,
+          "kv_footprint_mb": 167.772,
+          "recompute_linear_ms": 254.035,
+          "recompute_attn_ms": 1.735,
+          "recompute_total_ms": 255.77,
+          "swap_roundtrip_ms": 7.291,
+          "faster_policy": "swap",
+          "speedup_ratio": 35.083
+        },
+        {
+          "seq_len_tokens": 8192,
+          "kv_footprint_mb": 335.544,
+          "recompute_linear_ms": 508.069,
+          "recompute_attn_ms": 6.941,
+          "recompute_total_ms": 515.011,
+          "swap_roundtrip_ms": 14.281,
+          "faster_policy": "swap",
+          "speedup_ratio": 36.063
+        },
+        {
+          "seq_len_tokens": 16384,
+          "kv_footprint_mb": 671.089,
+          "recompute_linear_ms": 1016.139,
+          "recompute_attn_ms": 27.765,
+          "recompute_total_ms": 1043.904,
+          "swap_roundtrip_ms": 28.262,
+          "faster_policy": "swap",
+          "speedup_ratio": 36.937
+        },
+        {
+          "seq_len_tokens": 32768,
+          "kv_footprint_mb": 1342.177,
+          "recompute_linear_ms": 2032.278,
+          "recompute_attn_ms": 111.062,
+          "recompute_total_ms": 2143.34,
+          "swap_roundtrip_ms": 56.224,
+          "faster_policy": "swap",
+          "speedup_ratio": 38.121
+        },
+        {
+          "seq_len_tokens": 65536,
+          "kv_footprint_mb": 2684.355,
+          "recompute_linear_ms": 4064.556,
+          "recompute_attn_ms": 444.247,
+          "recompute_total_ms": 4508.803,
+          "swap_roundtrip_ms": 112.148,
+          "faster_policy": "swap",
+          "speedup_ratio": 40.204
+        }
+      ]
+    },
+    {
+      "crossover": {
+        "profile": "Llama-3-70B FP8 on 2x H100 TP2 (dedicated PCIe Gen5 48 GB/s, 320 KiB/tok KV)",
+        "recompute_linear_slope_us_per_tok": 70.707,
+        "swap_linear_slope_us_per_tok": 13.653,
+        "crossover_tokens": 5,
+        "regime": "swap_dominates_beyond_dma_amortisation"
+      },
+      "points": [
+        {
+          "seq_len_tokens": 1024,
+          "kv_footprint_mb": 335.544,
+          "recompute_linear_ms": 72.404,
+          "recompute_attn_ms": 0.694,
+          "recompute_total_ms": 73.098,
+          "swap_roundtrip_ms": 14.281,
+          "faster_policy": "swap",
+          "speedup_ratio": 5.119
+        },
+        {
+          "seq_len_tokens": 2048,
+          "kv_footprint_mb": 671.089,
+          "recompute_linear_ms": 144.808,
+          "recompute_attn_ms": 2.777,
+          "recompute_total_ms": 147.585,
+          "swap_roundtrip_ms": 28.262,
+          "faster_policy": "swap",
+          "speedup_ratio": 5.222
+        },
+        {
+          "seq_len_tokens": 4096,
+          "kv_footprint_mb": 1342.177,
+          "recompute_linear_ms": 289.616,
+          "recompute_attn_ms": 11.106,
+          "recompute_total_ms": 300.722,
+          "swap_roundtrip_ms": 56.224,
+          "faster_policy": "swap",
+          "speedup_ratio": 5.349
+        },
+        {
+          "seq_len_tokens": 8192,
+          "kv_footprint_mb": 2684.355,
+          "recompute_linear_ms": 579.232,
+          "recompute_attn_ms": 44.425,
+          "recompute_total_ms": 623.657,
+          "swap_roundtrip_ms": 112.148,
+          "faster_policy": "swap",
+          "speedup_ratio": 5.561
+        },
+        {
+          "seq_len_tokens": 16384,
+          "kv_footprint_mb": 5368.709,
+          "recompute_linear_ms": 1158.465,
+          "recompute_attn_ms": 177.699,
+          "recompute_total_ms": 1336.163,
+          "swap_roundtrip_ms": 223.996,
+          "faster_policy": "swap",
+          "speedup_ratio": 5.965
+        },
+        {
+          "seq_len_tokens": 32768,
+          "kv_footprint_mb": 10737.418,
+          "recompute_linear_ms": 2316.929,
+          "recompute_attn_ms": 710.795,
+          "recompute_total_ms": 3027.725,
+          "swap_roundtrip_ms": 447.692,
+          "faster_policy": "swap",
+          "speedup_ratio": 6.763
+        },
+        {
+          "seq_len_tokens": 65536,
+          "kv_footprint_mb": 21474.836,
+          "recompute_linear_ms": 4633.859,
+          "recompute_attn_ms": 2843.182,
+          "recompute_total_ms": 7477.04,
+          "swap_roundtrip_ms": 895.085,
+          "faster_policy": "swap",
+          "speedup_ratio": 8.353
+        }
+      ]
+    }
+  ],
+  "section_d_graphs_and_backends": {
+    "cuda_graph_31b": [
+      {
+        "batch_size": 1,
+        "gpu_hbm_floor_ms": 12.314,
+        "eager_host_launch_ms": 11.52,
+        "eager_step_ms": 16.346,
+        "piecewise_graph_step_ms": 12.594,
+        "full_graph_step_ms": 12.434,
+        "speedup_full_vs_eager_x": 1.31,
+        "speedup_piecewise_vs_eager_x": 1.3,
+        "eager_decode_tok_s": 61.2,
+        "piecewise_decode_tok_s": 79.4,
+        "full_graph_decode_tok_s": 80.4
+      },
+      {
+        "batch_size": 2,
+        "gpu_hbm_floor_ms": 12.347,
+        "eager_host_launch_ms": 11.52,
+        "eager_step_ms": 16.379,
+        "piecewise_graph_step_ms": 12.627,
+        "full_graph_step_ms": 12.467,
+        "speedup_full_vs_eager_x": 1.31,
+        "speedup_piecewise_vs_eager_x": 1.3,
+        "eager_decode_tok_s": 122.1,
+        "piecewise_decode_tok_s": 158.4,
+        "full_graph_decode_tok_s": 160.4
+      },
+      {
+        "batch_size": 4,
+        "gpu_hbm_floor_ms": 12.414,
+        "eager_host_launch_ms": 11.52,
+        "eager_step_ms": 16.446,
+        "piecewise_graph_step_ms": 12.694,
+        "full_graph_step_ms": 12.534,
+        "speedup_full_vs_eager_x": 1.31,
+        "speedup_piecewise_vs_eager_x": 1.3,
+        "eager_decode_tok_s": 243.2,
+        "piecewise_decode_tok_s": 315.1,
+        "full_graph_decode_tok_s": 319.1
+      },
+      {
+        "batch_size": 8,
+        "gpu_hbm_floor_ms": 12.548,
+        "eager_host_launch_ms": 11.52,
+        "eager_step_ms": 16.58,
+        "piecewise_graph_step_ms": 12.828,
+        "full_graph_step_ms": 12.668,
+        "speedup_full_vs_eager_x": 1.31,
+        "speedup_piecewise_vs_eager_x": 1.29,
+        "eager_decode_tok_s": 482.5,
+        "piecewise_decode_tok_s": 623.6,
+        "full_graph_decode_tok_s": 631.5
+      },
+      {
+        "batch_size": 16,
+        "gpu_hbm_floor_ms": 12.817,
+        "eager_host_launch_ms": 11.52,
+        "eager_step_ms": 16.849,
+        "piecewise_graph_step_ms": 13.097,
+        "full_graph_step_ms": 12.937,
+        "speedup_full_vs_eager_x": 1.3,
+        "speedup_piecewise_vs_eager_x": 1.29,
+        "eager_decode_tok_s": 949.6,
+        "piecewise_decode_tok_s": 1221.7,
+        "full_graph_decode_tok_s": 1236.8
+      },
+      {
+        "batch_size": 32,
+        "gpu_hbm_floor_ms": 13.354,
+        "eager_host_launch_ms": 11.52,
+        "eager_step_ms": 17.386,
+        "piecewise_graph_step_ms": 13.634,
+        "full_graph_step_ms": 13.474,
+        "speedup_full_vs_eager_x": 1.29,
+        "speedup_piecewise_vs_eager_x": 1.28,
+        "eager_decode_tok_s": 1840.6,
+        "piecewise_decode_tok_s": 2347.1,
+        "full_graph_decode_tok_s": 2375.0
+      },
+      {
+        "batch_size": 64,
+        "gpu_hbm_floor_ms": 14.427,
+        "eager_host_launch_ms": 11.52,
+        "eager_step_ms": 18.459,
+        "piecewise_graph_step_ms": 14.707,
+        "full_graph_step_ms": 14.547,
+        "speedup_full_vs_eager_x": 1.27,
+        "speedup_piecewise_vs_eager_x": 1.26,
+        "eager_decode_tok_s": 3467.1,
+        "piecewise_decode_tok_s": 4351.5,
+        "full_graph_decode_tok_s": 4399.4
+      },
+      {
+        "batch_size": 128,
+        "gpu_hbm_floor_ms": 16.575,
+        "eager_host_launch_ms": 11.52,
+        "eager_step_ms": 20.607,
+        "piecewise_graph_step_ms": 16.855,
+        "full_graph_step_ms": 16.695,
+        "speedup_full_vs_eager_x": 1.23,
+        "speedup_piecewise_vs_eager_x": 1.22,
+        "eager_decode_tok_s": 6211.5,
+        "piecewise_decode_tok_s": 7594.2,
+        "full_graph_decode_tok_s": 7667.0
+      }
+    ],
+    "cuda_graph_8b": [
+      {
+        "batch_size": 1,
+        "gpu_hbm_floor_ms": 3.307,
+        "eager_host_launch_ms": 6.144,
+        "eager_step_ms": 7.302,
+        "piecewise_graph_step_ms": 3.527,
+        "full_graph_step_ms": 3.407,
+        "speedup_full_vs_eager_x": 2.14,
+        "speedup_piecewise_vs_eager_x": 2.07,
+        "eager_decode_tok_s": 137.0,
+        "piecewise_decode_tok_s": 283.5,
+        "full_graph_decode_tok_s": 293.5
+      },
+      {
+        "batch_size": 2,
+        "gpu_hbm_floor_ms": 3.415,
+        "eager_host_launch_ms": 6.144,
+        "eager_step_ms": 7.339,
+        "piecewise_graph_step_ms": 3.635,
+        "full_graph_step_ms": 3.515,
+        "speedup_full_vs_eager_x": 2.09,
+        "speedup_piecewise_vs_eager_x": 2.02,
+        "eager_decode_tok_s": 272.5,
+        "piecewise_decode_tok_s": 550.2,
+        "full_graph_decode_tok_s": 569.0
+      },
+      {
+        "batch_size": 4,
+        "gpu_hbm_floor_ms": 3.629,
+        "eager_host_launch_ms": 6.144,
+        "eager_step_ms": 7.414,
+        "piecewise_graph_step_ms": 3.849,
+        "full_graph_step_ms": 3.729,
+        "speedup_full_vs_eager_x": 1.99,
+        "speedup_piecewise_vs_eager_x": 1.93,
+        "eager_decode_tok_s": 539.5,
+        "piecewise_decode_tok_s": 1039.1,
+        "full_graph_decode_tok_s": 1072.5
+      },
+      {
+        "batch_size": 8,
+        "gpu_hbm_floor_ms": 4.059,
+        "eager_host_launch_ms": 6.144,
+        "eager_step_ms": 7.565,
+        "piecewise_graph_step_ms": 4.279,
+        "full_graph_step_ms": 4.159,
+        "speedup_full_vs_eager_x": 1.82,
+        "speedup_piecewise_vs_eager_x": 1.77,
+        "eager_decode_tok_s": 1057.6,
+        "piecewise_decode_tok_s": 1869.6,
+        "full_graph_decode_tok_s": 1923.5
+      },
+      {
+        "batch_size": 16,
+        "gpu_hbm_floor_ms": 4.918,
+        "eager_host_launch_ms": 6.144,
+        "eager_step_ms": 7.865,
+        "piecewise_graph_step_ms": 5.138,
+        "full_graph_step_ms": 5.018,
+        "speedup_full_vs_eager_x": 1.57,
+        "speedup_piecewise_vs_eager_x": 1.53,
+        "eager_decode_tok_s": 2034.3,
+        "piecewise_decode_tok_s": 3114.1,
+        "full_graph_decode_tok_s": 3188.5
+      },
+      {
+        "batch_size": 32,
+        "gpu_hbm_floor_ms": 6.636,
+        "eager_host_launch_ms": 6.144,
+        "eager_step_ms": 8.786,
+        "piecewise_graph_step_ms": 6.856,
+        "full_graph_step_ms": 6.736,
+        "speedup_full_vs_eager_x": 1.3,
+        "speedup_piecewise_vs_eager_x": 1.28,
+        "eager_decode_tok_s": 3642.0,
+        "piecewise_decode_tok_s": 4667.5,
+        "full_graph_decode_tok_s": 4750.6
+      },
+      {
+        "batch_size": 64,
+        "gpu_hbm_floor_ms": 10.072,
+        "eager_host_launch_ms": 6.144,
+        "eager_step_ms": 12.222,
+        "piecewise_graph_step_ms": 10.292,
+        "full_graph_step_ms": 10.172,
+        "speedup_full_vs_eager_x": 1.2,
+        "speedup_piecewise_vs_eager_x": 1.19,
+        "eager_decode_tok_s": 5236.3,
+        "piecewise_decode_tok_s": 6218.5,
+        "full_graph_decode_tok_s": 6291.8
+      },
+      {
+        "batch_size": 128,
+        "gpu_hbm_floor_ms": 16.944,
+        "eager_host_launch_ms": 6.144,
+        "eager_step_ms": 19.094,
+        "piecewise_graph_step_ms": 17.164,
+        "full_graph_step_ms": 17.044,
+        "speedup_full_vs_eager_x": 1.12,
+        "speedup_piecewise_vs_eager_x": 1.11,
+        "eager_decode_tok_s": 6703.6,
+        "piecewise_decode_tok_s": 7457.5,
+        "full_graph_decode_tok_s": 7510.0
+      }
+    ],
+    "attention_backend_matrix": [
+      {
+        "scenario": "H100 (sm_90), BF16 KV, head_dim=128, sliding window",
+        "backend": "FlashAttention-3",
+        "rationale": "Native Hopper/Blackwell warp-specialisation overlaps softmax with WGMMA GEMMs and supports paged KV, sliding-window masks, and unified chunked prefill+decode batches.",
+        "supports_paged_kv": true,
+        "supports_fp8_kv": true,
+        "recommended_block_size": 16
+      },
+      {
+        "scenario": "H100 (sm_90), FP8 KV, head_dim=128, chunked prefill",
+        "backend": "FlashAttention-3 (Hopper) or FlashInfer",
+        "rationale": "Hopper/Blackwell asynchronous TMA + WGMMA warp-specialised kernels sustain native FP8 KV dequantisation and ragged chunked-prefill batches with minimal register spill; FlashInfer excels when combining FP8 KV with Cascade prefix sharing.",
+        "supports_paged_kv": true,
+        "supports_fp8_kv": true,
+        "recommended_block_size": 16
+      },
+      {
+        "scenario": "H100 (sm_90), MLA (DeepSeek-class), BF16 KV",
+        "backend": "FlashMLA / FlashInfer-MLA",
+        "rationale": "Multi-head Latent Attention requires absorbed latent KV projection; FlashMLA/FlashInfer-MLA uses Hopper/Blackwell WGMMA + TMA on compressed latent blocks (block_size=64) instead of expanding full K/V.",
+        "supports_paged_kv": true,
+        "supports_fp8_kv": false,
+        "recommended_block_size": 64
+      },
+      {
+        "scenario": "L40S (sm_89), FP8 KV, head_dim=128",
+        "backend": "FlashInfer",
+        "rationale": "Ada Lovelace (sm_89) lacks Hopper WGMMA needed for FA3, while FlashInfer provides native paged FP8 KV-cache kernels and ragged batch prefill+decode fusion.",
+        "supports_paged_kv": true,
+        "supports_fp8_kv": true,
+        "recommended_block_size": 16
+      },
+      {
+        "scenario": "A100 (sm_80), BF16 KV, head_dim=128",
+        "backend": "FlashAttention-2",
+        "rationale": "Mature, IO-aware SRAM tiling on Ampere (sm_80) with native paged-KV support, sliding-window attention, and unified chunked-prefill schedules.",
+        "supports_paged_kv": true,
+        "supports_fp8_kv": false,
+        "recommended_block_size": 16
+      },
+      {
+        "scenario": "T4 (sm_75), FP16 KV, head_dim=128",
+        "backend": "xFormers / PyTorch SDPA (fallback)",
+        "rationale": "Architecture sm_75 falls outside FA2/FA3/FlashInfer fast paths; expect lower memory utilisation and verify chunked-prefill compatibility.",
+        "supports_paged_kv": false,
+        "supports_fp8_kv": false,
+        "recommended_block_size": 16
+      }
+    ]
+  },
+  "section_e_aldermoor_reservation": {
+    "topology": "2 replicas x TP4 on 8x H100 (80 GB)",
+    "bytes_per_token_kv": 37018,
+    "block_size": 16,
+    "bytes_per_block": 592288,
+    "chapter8_baseline": {
+      "gpu_memory_utilization": 0.9,
+      "usable_kv_gb_per_replica": 218.4,
+      "physical_blocks_per_replica": 368739,
+      "blocks_per_32k_prompt": 2048,
+      "concurrency_per_replica": 180,
+      "node_concurrency": 360
+    },
+    "tail_overflow_risk_if_unhardened": {
+      "worst_case_seq_len": 34816,
+      "blocks_per_worst_seq": 2176,
+      "real_kv_gb_after_graph_reserve": 210.4,
+      "real_blocks_available": 355232,
+      "blocks_demanded_at_180_seqs": 391680,
+      "block_deficit": 36448,
+      "forced_preemptions_per_replica": 17
+    },
+    "hardened_zero_preemption_config": {
+      "gpu_memory_utilization": 0.85,
+      "non_kv_headroom_gb_per_gpu": 12.0,
+      "usable_kv_gb_per_replica": 202.4,
+      "usable_kv_gib_per_replica": 188.5,
+      "total_blocks_per_replica": 341725,
+      "watermark_blocks": 17087,
+      "admissible_blocks": 324638,
+      "max_model_len_reserved": 34816,
+      "safe_max_num_seqs_per_replica": 149,
+      "safe_node_concurrency": 298,
+      "mean_kv_occupancy_pct": 91.22,
+      "worst_case_kv_occupancy_pct": 94.88,
+      "guaranteed_preemptions": 0
+    }
+  }
+}

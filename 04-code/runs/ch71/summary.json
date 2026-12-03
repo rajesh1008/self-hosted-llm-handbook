@@ -1,0 +1,1844 @@
+{
+  "unit": 71,
+  "lab": "Lab N \u2014 Kubernetes for Inference Engineers (Tier T0 CPU)",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "synthetic_disclaimer": "All organisations (Saffron Ledger Services, Nilgiri Labs, Aldermoor Health Data GmbH), cluster sizes, and cost/timing curves are synthetic/simulated Tier T0 reference runs.",
+  "section_a_manifests": {
+    "base_object_count": 8,
+    "base_yaml_bytes": 7592,
+    "statefulset_object_count": 8,
+    "lws_object_count": 9,
+    "overlays": {
+      "dev_kind": {
+        "overlay_name": "dev-kind",
+        "added_objects": [],
+        "removed_objects": [],
+        "changed_field_count": 74,
+        "changed_fields": [
+          {
+            "object": "ConfigMap/saffron-gemma31b-config",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "kind-cpu-dev"
+          },
+          {
+            "object": "ConfigMap/saffron-gemma31b-config",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-dev-kind"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "kind-cpu-dev"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-dev-kind"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.replicas",
+            "base": 2,
+            "overlay": 1
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[0].name",
+            "base": "MODEL_ID",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[0].value",
+            "base": "gemma-4-31b-fp8",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[1].name",
+            "base": "MODEL_DIR",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[1].value",
+            "base": "/models",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[2].name",
+            "base": "HF_HUB_OFFLINE",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[2].value",
+            "base": "1",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[3].name",
+            "base": "TRANSFORMERS_OFFLINE",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[3].value",
+            "base": "1",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[4].name",
+            "base": "VLLM_NO_USAGE_STATS",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].env[4].value",
+            "base": "1",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].image",
+            "base": "registry.saffron.internal/inference/vllm-openai@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+            "overlay": "localhost:5001/saffron/openai-stub@sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].lifecycle.preStop.exec.command[2]",
+            "base": "sleep 15",
+            "overlay": "sleep 2"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].livenessProbe.periodSeconds",
+            "base": 30,
+            "overlay": 10
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].livenessProbe.timeoutSeconds",
+            "base": 5,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].readinessProbe.periodSeconds",
+            "base": 10,
+            "overlay": 5
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].readinessProbe.timeoutSeconds",
+            "base": 3,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].resources.limits.cpu",
+            "base": "8",
+            "overlay": "500m"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].resources.limits.memory",
+            "base": "64Gi",
+            "overlay": "512Mi"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].resources.limits.nvidia.com/gpu",
+            "base": "1",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].resources.requests.cpu",
+            "base": "8",
+            "overlay": "500m"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].resources.requests.memory",
+            "base": "64Gi",
+            "overlay": "512Mi"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].resources.requests.nvidia.com/gpu",
+            "base": "1",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].startupProbe.failureThreshold",
+            "base": 36,
+            "overlay": 15
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].startupProbe.initialDelaySeconds",
+            "base": 10,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].startupProbe.periodSeconds",
+            "base": 10,
+            "overlay": 2
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].startupProbe.timeoutSeconds",
+            "base": 5,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].volumeMounts[0].mountPath",
+            "base": "/models",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].volumeMounts[0].name",
+            "base": "model-weights",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].volumeMounts[0].readOnly",
+            "base": true,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].volumeMounts[1].mountPath",
+            "base": "/tmp",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].volumeMounts[1].name",
+            "base": "tmp-scratch",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].volumeMounts[2].mountPath",
+            "base": "/etc/inference",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].volumeMounts[2].name",
+            "base": "engine-config",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].volumeMounts[2].readOnly",
+            "base": true,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].image",
+            "base": "registry.saffron.internal/platform/otel-sidecar@sha256:4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].imagePullPolicy",
+            "base": "IfNotPresent",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].name",
+            "base": "metrics-proxy",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].ports[0].containerPort",
+            "base": 9090,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].ports[0].name",
+            "base": "metrics",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].ports[0].protocol",
+            "base": "TCP",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].resources.limits.cpu",
+            "base": "250m",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].resources.limits.memory",
+            "base": "256Mi",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].resources.requests.cpu",
+            "base": "250m",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].resources.requests.memory",
+            "base": "256Mi",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].securityContext.allowPrivilegeEscalation",
+            "base": false,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].securityContext.capabilities.drop[0]",
+            "base": "ALL",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].securityContext.readOnlyRootFilesystem",
+            "base": true,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].securityContext.runAsGroup",
+            "base": 10001,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].securityContext.runAsNonRoot",
+            "base": true,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].securityContext.runAsUser",
+            "base": 10001,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].securityContext.seccompProfile.type",
+            "base": "RuntimeDefault",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].volumeMounts[0].mountPath",
+            "base": "/etc/inference",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].volumeMounts[0].name",
+            "base": "engine-config",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].volumeMounts[0].readOnly",
+            "base": true,
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.nodeSelector.accelerator.saffron.io/pool",
+            "base": "h100-sxm",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.tolerations[0].effect",
+            "base": "NoSchedule",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.tolerations[0].key",
+            "base": "nvidia.com/gpu",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.tolerations[0].operator",
+            "base": "Exists",
+            "overlay": "<absent>"
+          },
+          {
+            "object": "Gateway/saffron-gemma31b-gateway",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "kind-cpu-dev"
+          },
+          {
+            "object": "Gateway/saffron-gemma31b-gateway",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-dev-kind"
+          },
+          {
+            "object": "GatewayClass/saffron-envoy-gateway",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "kind-cpu-dev"
+          },
+          {
+            "object": "HTTPRoute/saffron-gemma31b-route",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "kind-cpu-dev"
+          },
+          {
+            "object": "HTTPRoute/saffron-gemma31b-route",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-dev-kind"
+          },
+          {
+            "object": "PersistentVolumeClaim/saffron-gemma31b-weights",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "kind-cpu-dev"
+          },
+          {
+            "object": "PersistentVolumeClaim/saffron-gemma31b-weights",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-dev-kind"
+          },
+          {
+            "object": "PodDisruptionBudget/saffron-gemma31b-pdb",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "kind-cpu-dev"
+          },
+          {
+            "object": "PodDisruptionBudget/saffron-gemma31b-pdb",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-dev-kind"
+          },
+          {
+            "object": "Service/saffron-gemma31b",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "kind-cpu-dev"
+          },
+          {
+            "object": "Service/saffron-gemma31b",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-dev-kind"
+          }
+        ]
+      },
+      "prod_saffron": {
+        "overlay_name": "prod-saffron",
+        "added_objects": [],
+        "removed_objects": [],
+        "changed_field_count": 25,
+        "changed_fields": [
+          {
+            "object": "ConfigMap/saffron-gemma31b-config",
+            "path": "metadata.labels.cost-centre",
+            "base": "<absent>",
+            "overlay": "saffron-platform"
+          },
+          {
+            "object": "ConfigMap/saffron-gemma31b-config",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "prod-saffron"
+          },
+          {
+            "object": "ConfigMap/saffron-gemma31b-config",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-prod-saffron"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.labels.cost-centre",
+            "base": "<absent>",
+            "overlay": "saffron-platform"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "prod-saffron"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-prod-saffron"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.replicas",
+            "base": 2,
+            "overlay": 4
+          },
+          {
+            "object": "Gateway/saffron-gemma31b-gateway",
+            "path": "metadata.labels.cost-centre",
+            "base": "<absent>",
+            "overlay": "saffron-platform"
+          },
+          {
+            "object": "Gateway/saffron-gemma31b-gateway",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "prod-saffron"
+          },
+          {
+            "object": "Gateway/saffron-gemma31b-gateway",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-prod-saffron"
+          },
+          {
+            "object": "GatewayClass/saffron-envoy-gateway",
+            "path": "metadata.labels.cost-centre",
+            "base": "<absent>",
+            "overlay": "saffron-platform"
+          },
+          {
+            "object": "GatewayClass/saffron-envoy-gateway",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "prod-saffron"
+          },
+          {
+            "object": "HTTPRoute/saffron-gemma31b-route",
+            "path": "metadata.labels.cost-centre",
+            "base": "<absent>",
+            "overlay": "saffron-platform"
+          },
+          {
+            "object": "HTTPRoute/saffron-gemma31b-route",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "prod-saffron"
+          },
+          {
+            "object": "HTTPRoute/saffron-gemma31b-route",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-prod-saffron"
+          },
+          {
+            "object": "PersistentVolumeClaim/saffron-gemma31b-weights",
+            "path": "metadata.labels.cost-centre",
+            "base": "<absent>",
+            "overlay": "saffron-platform"
+          },
+          {
+            "object": "PersistentVolumeClaim/saffron-gemma31b-weights",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "prod-saffron"
+          },
+          {
+            "object": "PersistentVolumeClaim/saffron-gemma31b-weights",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-prod-saffron"
+          },
+          {
+            "object": "PodDisruptionBudget/saffron-gemma31b-pdb",
+            "path": "metadata.labels.cost-centre",
+            "base": "<absent>",
+            "overlay": "saffron-platform"
+          },
+          {
+            "object": "PodDisruptionBudget/saffron-gemma31b-pdb",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "prod-saffron"
+          },
+          {
+            "object": "PodDisruptionBudget/saffron-gemma31b-pdb",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-prod-saffron"
+          },
+          {
+            "object": "PodDisruptionBudget/saffron-gemma31b-pdb",
+            "path": "spec.minAvailable",
+            "base": 1,
+            "overlay": 3
+          },
+          {
+            "object": "Service/saffron-gemma31b",
+            "path": "metadata.labels.cost-centre",
+            "base": "<absent>",
+            "overlay": "saffron-platform"
+          },
+          {
+            "object": "Service/saffron-gemma31b",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "prod-saffron"
+          },
+          {
+            "object": "Service/saffron-gemma31b",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "inference-prod-saffron"
+          }
+        ]
+      },
+      "prod_aldermoor_airgap": {
+        "overlay_name": "prod-aldermoor-airgap",
+        "added_objects": [
+          "NetworkPolicy/saffron-gemma31b-zero-egress"
+        ],
+        "removed_objects": [],
+        "changed_field_count": 31,
+        "changed_fields": [
+          {
+            "object": "ConfigMap/saffron-gemma31b-config",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "airgap-leipzig"
+          },
+          {
+            "object": "ConfigMap/saffron-gemma31b-config",
+            "path": "metadata.labels.licence-gate",
+            "base": "<absent>",
+            "overlay": "osi-only"
+          },
+          {
+            "object": "ConfigMap/saffron-gemma31b-config",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "airgap-prod-leipzig"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.annotations.aldermoor.de/change-board-ticket",
+            "base": "<absent>",
+            "overlay": "CAB-2027-014"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.annotations.aldermoor.de/egress-policy",
+            "base": "<absent>",
+            "overlay": "deny-all"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "airgap-leipzig"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.labels.licence-gate",
+            "base": "<absent>",
+            "overlay": "osi-only"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "airgap-prod-leipzig"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].image",
+            "base": "registry.saffron.internal/inference/vllm-openai@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+            "overlay": "harbor.airgap.aldermoor.local/inference/vllm-openai@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[0].imagePullPolicy",
+            "base": "IfNotPresent",
+            "overlay": "Never"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].image",
+            "base": "registry.saffron.internal/platform/otel-sidecar@sha256:4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+            "overlay": "harbor.airgap.aldermoor.local/platform/otel-sidecar@sha256:4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.containers[1].imagePullPolicy",
+            "base": "IfNotPresent",
+            "overlay": "Never"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.initContainers[0].image",
+            "base": "registry.saffron.internal/platform/weight-verifier@sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "overlay": "harbor.airgap.aldermoor.local/platform/weight-verifier@sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "object": "Deployment/saffron-gemma31b",
+            "path": "spec.template.spec.initContainers[0].imagePullPolicy",
+            "base": "IfNotPresent",
+            "overlay": "Never"
+          },
+          {
+            "object": "Gateway/saffron-gemma31b-gateway",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "airgap-leipzig"
+          },
+          {
+            "object": "Gateway/saffron-gemma31b-gateway",
+            "path": "metadata.labels.licence-gate",
+            "base": "<absent>",
+            "overlay": "osi-only"
+          },
+          {
+            "object": "Gateway/saffron-gemma31b-gateway",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "airgap-prod-leipzig"
+          },
+          {
+            "object": "GatewayClass/saffron-envoy-gateway",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "airgap-leipzig"
+          },
+          {
+            "object": "GatewayClass/saffron-envoy-gateway",
+            "path": "metadata.labels.licence-gate",
+            "base": "<absent>",
+            "overlay": "osi-only"
+          },
+          {
+            "object": "HTTPRoute/saffron-gemma31b-route",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "airgap-leipzig"
+          },
+          {
+            "object": "HTTPRoute/saffron-gemma31b-route",
+            "path": "metadata.labels.licence-gate",
+            "base": "<absent>",
+            "overlay": "osi-only"
+          },
+          {
+            "object": "HTTPRoute/saffron-gemma31b-route",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "airgap-prod-leipzig"
+          },
+          {
+            "object": "PersistentVolumeClaim/saffron-gemma31b-weights",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "airgap-leipzig"
+          },
+          {
+            "object": "PersistentVolumeClaim/saffron-gemma31b-weights",
+            "path": "metadata.labels.licence-gate",
+            "base": "<absent>",
+            "overlay": "osi-only"
+          },
+          {
+            "object": "PersistentVolumeClaim/saffron-gemma31b-weights",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "airgap-prod-leipzig"
+          },
+          {
+            "object": "PodDisruptionBudget/saffron-gemma31b-pdb",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "airgap-leipzig"
+          },
+          {
+            "object": "PodDisruptionBudget/saffron-gemma31b-pdb",
+            "path": "metadata.labels.licence-gate",
+            "base": "<absent>",
+            "overlay": "osi-only"
+          },
+          {
+            "object": "PodDisruptionBudget/saffron-gemma31b-pdb",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "airgap-prod-leipzig"
+          },
+          {
+            "object": "Service/saffron-gemma31b",
+            "path": "metadata.labels.environment",
+            "base": "<absent>",
+            "overlay": "airgap-leipzig"
+          },
+          {
+            "object": "Service/saffron-gemma31b",
+            "path": "metadata.labels.licence-gate",
+            "base": "<absent>",
+            "overlay": "osi-only"
+          },
+          {
+            "object": "Service/saffron-gemma31b",
+            "path": "metadata.namespace",
+            "base": "inference",
+            "overlay": "airgap-prod-leipzig"
+          }
+        ]
+      }
+    }
+  },
+  "section_b_linter_qos": {
+    "naive_lift_and_shift": {
+      "passed": false,
+      "score": 0,
+      "error_count": 7,
+      "warning_count": 4,
+      "qos_by_workload": {
+        "Deployment/default/triage-naive": "Burstable"
+      },
+      "oom_score_by_workload": {
+        "Deployment/default/triage-naive": 969
+      },
+      "findings": [
+        {
+          "rule_id": "K8S-QOS-001",
+          "severity": "ERROR",
+          "object_ref": "Deployment/default/triage-naive",
+          "message": "Workload QoS class is Burstable (oom_score_adj=969), not Guaranteed; host memory pressure can OOMKill the model server and destroy KV caches.",
+          "remediation": "Set identical non-zero cpu and memory requests and limits on every container and initContainer."
+        },
+        {
+          "rule_id": "K8S-IMG-001",
+          "severity": "ERROR",
+          "object_ref": "Deployment/default/triage-naive:model-server",
+          "message": "Container image 'vllm/vllm-openai:latest' is not pinned by immutable @sha256 digest.",
+          "remediation": "Pin container images to immutable digests (image@sha256:...) so rollouts and air-gap mirrors are reproducible."
+        },
+        {
+          "rule_id": "K8S-SEC-001",
+          "severity": "ERROR",
+          "object_ref": "Deployment/default/triage-naive:model-server",
+          "message": "Container lacks hardened securityContext (runAsNonRoot=true, allowPrivilegeEscalation=false, capabilities.drop=['ALL']).",
+          "remediation": "Harden container securityContext to run non-root with zero Linux capabilities and no privilege escalation."
+        },
+        {
+          "rule_id": "K8S-GPU-002",
+          "severity": "WARNING",
+          "object_ref": "Deployment/default/triage-naive",
+          "message": "GPU pod has no toleration for nvidia.com/gpu taint; it will remain Pending on dedicated tainted GPU node pools.",
+          "remediation": "Add toleration {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule} and matching nodeSelector."
+        },
+        {
+          "rule_id": "K8S-SHM-001",
+          "severity": "ERROR",
+          "object_ref": "Deployment/default/triage-naive",
+          "message": "Multi-GPU pod (2 GPUs) has no memory-backed emptyDir for /dev/shm; default 64 MiB shm causes NCCL all-reduce crashes.",
+          "remediation": "Mount an emptyDir volume with medium: Memory (e.g. 16Gi) at /dev/shm."
+        },
+        {
+          "rule_id": "K8S-PROBE-001",
+          "severity": "ERROR",
+          "object_ref": "Deployment/default/triage-naive",
+          "message": "Missing startupProbe on model server; livenessProbe will kill the container during cold weight loading and CUDA graph capture.",
+          "remediation": "Configure startupProbe with failureThreshold * periodSeconds >= 150s."
+        },
+        {
+          "rule_id": "K8S-PROBE-002",
+          "severity": "ERROR",
+          "object_ref": "Deployment/default/triage-naive",
+          "message": "Missing readinessProbe; Service endpoints will route prompts before model weights are loaded.",
+          "remediation": "Add readinessProbe pointing to lightweight /health endpoint."
+        },
+        {
+          "rule_id": "K8S-DRAIN-001",
+          "severity": "WARNING",
+          "object_ref": "Deployment/default/triage-naive",
+          "message": "Graceful drain incomplete (terminationGracePeriodSeconds=30s, preStop=False); rolling updates may sever active SSE token streams.",
+          "remediation": "Set terminationGracePeriodSeconds >= 90 and add a preStop sleep (10-15s) so EndpointSlice removal propagates before SIGTERM."
+        },
+        {
+          "rule_id": "K8S-PDB-001",
+          "severity": "ERROR",
+          "object_ref": "Deployment/default/triage-naive",
+          "message": "Multi-replica workload (replicas=2) has no matching PodDisruptionBudget.",
+          "remediation": "Create a PodDisruptionBudget with minAvailable < replicas (e.g. minAvailable: 1) to guard capacity during node maintenance."
+        },
+        {
+          "rule_id": "K8S-TOPO-001",
+          "severity": "WARNING",
+          "object_ref": "Deployment/default/triage-naive",
+          "message": "Multi-replica workload (replicas=2) lacks topologySpreadConstraints; all replicas may land in one failure domain.",
+          "remediation": "Add topologySpreadConstraints across topology.kubernetes.io/zone or kubernetes.io/hostname."
+        },
+        {
+          "rule_id": "K8S-NET-001",
+          "severity": "WARNING",
+          "object_ref": "Ingress/default/triage-naive-ingress",
+          "message": "Legacy Ingress resource detected; prefer Gateway API (Gateway + HTTPRoute) for typed streaming timeouts and canary weight splitting.",
+          "remediation": "Migrate routing rules to gateway.networking.k8s.io/v1 HTTPRoute with explicit request and backendRequest timeouts."
+        }
+      ]
+    },
+    "prod_saffron": {
+      "passed": true,
+      "score": 100,
+      "error_count": 0,
+      "warning_count": 0,
+      "qos_by_workload": {
+        "Deployment/inference-prod-saffron/saffron-gemma31b": "Guaranteed"
+      },
+      "oom_score_by_workload": {
+        "Deployment/inference-prod-saffron/saffron-gemma31b": -997
+      },
+      "findings": []
+    },
+    "prod_aldermoor_airgap": {
+      "passed": true,
+      "score": 100,
+      "error_count": 0,
+      "warning_count": 0,
+      "qos_by_workload": {
+        "Deployment/airgap-prod-leipzig/saffron-gemma31b": "Guaranteed"
+      },
+      "oom_score_by_workload": {
+        "Deployment/airgap-prod-leipzig/saffron-gemma31b": -997
+      },
+      "findings": []
+    },
+    "lws_multinode": {
+      "passed": true,
+      "score": 100,
+      "error_count": 0,
+      "warning_count": 0,
+      "qos_by_workload": {
+        "LeaderWorkerSet/inference/saffron-frontier-lws[leader]": "Guaranteed",
+        "LeaderWorkerSet/inference/saffron-frontier-lws[worker]": "Guaranteed"
+      },
+      "oom_score_by_workload": {
+        "LeaderWorkerSet/inference/saffron-frontier-lws[leader]": -997,
+        "LeaderWorkerSet/inference/saffron-frontier-lws[worker]": -997
+      },
+      "findings": []
+    },
+    "statefulset": {
+      "passed": true,
+      "score": 100,
+      "error_count": 0,
+      "warning_count": 0,
+      "qos_by_workload": {
+        "StatefulSet/inference/saffron-weights-sts": "Guaranteed"
+      },
+      "oom_score_by_workload": {
+        "StatefulSet/inference/saffron-weights-sts": -997
+      },
+      "findings": []
+    },
+    "dev_kind": {
+      "passed": true,
+      "score": 100,
+      "error_count": 0,
+      "warning_count": 0,
+      "qos_by_workload": {
+        "Deployment/inference-dev-kind/saffron-gemma31b": "Guaranteed"
+      },
+      "oom_score_by_workload": {
+        "Deployment/inference-dev-kind/saffron-gemma31b": -997
+      },
+      "findings": []
+    },
+    "oom_score_table_512gib_node": [
+      {
+        "qos": "Guaranteed",
+        "mem_request_gib": 64,
+        "mem_limit_gib": 64,
+        "oom_score_adj": -997
+      },
+      {
+        "qos": "Burstable",
+        "mem_request_gib": 256,
+        "mem_limit_gib": 384,
+        "oom_score_adj": 500
+      },
+      {
+        "qos": "Burstable",
+        "mem_request_gib": 128,
+        "mem_limit_gib": 256,
+        "oom_score_adj": 750
+      },
+      {
+        "qos": "Burstable",
+        "mem_request_gib": 64,
+        "mem_limit_gib": 128,
+        "oom_score_adj": 875
+      },
+      {
+        "qos": "Burstable",
+        "mem_request_gib": 16,
+        "mem_limit_gib": 64,
+        "oom_score_adj": 969
+      },
+      {
+        "qos": "BestEffort",
+        "mem_request_gib": 0,
+        "mem_limit_gib": 0,
+        "oom_score_adj": 1000
+      }
+    ]
+  },
+  "section_c_scheduler": {
+    "node_allocatable_cpu_m": 124000,
+    "node_allocatable_mem_gib": 988.0,
+    "least_allocated_default": {
+      "strategy": "LeastAllocated",
+      "scheduled_count": 20,
+      "pending_count": 3,
+      "total_gpus": 32,
+      "allocated_gpus": 20,
+      "free_gpus": 12,
+      "gpu_utilisation_pct": 62.5,
+      "largest_contiguous_gpu_block": 3,
+      "stranded_for_tp4": 12,
+      "zone_distribution": {
+        "ap-south-1a": 10,
+        "ap-south-1b": 10
+      },
+      "decisions": [
+        {
+          "pod_name": "gemma31b-1gpu-00",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-01",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-02",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-03",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-3",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-04",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-05",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-06",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-07",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-3",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-08",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-09",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-10",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-11",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-3",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-12",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-13",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-14",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-15",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-3",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-16",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-17",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-18",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-19",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-3",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gpt120b-tp4-00",
+          "scheduled": false,
+          "assigned_node": null,
+          "assigned_zone": null,
+          "reason": "Pending (gpu-h100-0:insufficient-gpu; gpu-h100-1:insufficient-gpu; gpu-h100-2:insufficient-gpu; gpu-h100-3:insufficient-gpu)"
+        },
+        {
+          "pod_name": "gpt120b-tp4-01",
+          "scheduled": false,
+          "assigned_node": null,
+          "assigned_zone": null,
+          "reason": "Pending (gpu-h100-0:insufficient-gpu; gpu-h100-1:insufficient-gpu; gpu-h100-2:insufficient-gpu; gpu-h100-3:insufficient-gpu)"
+        },
+        {
+          "pod_name": "gpt120b-tp4-02",
+          "scheduled": false,
+          "assigned_node": null,
+          "assigned_zone": null,
+          "reason": "Pending (gpu-h100-0:insufficient-gpu; gpu-h100-1:insufficient-gpu; gpu-h100-2:insufficient-gpu; gpu-h100-3:insufficient-gpu)"
+        }
+      ]
+    },
+    "most_allocated_binpack": {
+      "strategy": "MostAllocated",
+      "scheduled_count": 23,
+      "pending_count": 0,
+      "total_gpus": 32,
+      "allocated_gpus": 32,
+      "free_gpus": 0,
+      "gpu_utilisation_pct": 100.0,
+      "largest_contiguous_gpu_block": 0,
+      "stranded_for_tp4": 0,
+      "zone_distribution": {
+        "ap-south-1a": 16,
+        "ap-south-1b": 7
+      },
+      "decisions": [
+        {
+          "pod_name": "gemma31b-1gpu-00",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-01",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-02",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-03",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-04",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-05",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-06",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-07",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-08",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-09",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-10",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-11",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-12",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-13",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-14",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-15",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-1",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-16",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-17",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-18",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gemma31b-1gpu-19",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gpt120b-tp4-00",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-2",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gpt120b-tp4-01",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-3",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gpt120b-tp4-02",
+          "scheduled": true,
+          "assigned_node": "gpu-h100-3",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        }
+      ]
+    },
+    "taint_and_topology_isolation": {
+      "strategy": "LeastAllocated",
+      "scheduled_count": 2,
+      "pending_count": 1,
+      "total_gpus": 16,
+      "allocated_gpus": 0,
+      "free_gpus": 16,
+      "gpu_utilisation_pct": 0.0,
+      "largest_contiguous_gpu_block": 8,
+      "stranded_for_tp4": 0,
+      "zone_distribution": {
+        "ap-south-1a": 1,
+        "ap-south-1b": 1
+      },
+      "decisions": [
+        {
+          "pod_name": "gateway-envoy-0",
+          "scheduled": true,
+          "assigned_node": "cpu-pool-0",
+          "assigned_zone": "ap-south-1a",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "gateway-envoy-1",
+          "scheduled": true,
+          "assigned_node": "cpu-pool-1",
+          "assigned_zone": "ap-south-1b",
+          "reason": "Scheduled"
+        },
+        {
+          "pod_name": "untolerated-gpu-pod",
+          "scheduled": false,
+          "assigned_node": null,
+          "assigned_zone": null,
+          "reason": "Pending (gpu-h100-0:untolerated-taint; gpu-h100-1:untolerated-taint; cpu-pool-0:nodeSelector-mismatch; cpu-pool-1:nodeSelector-mismatch)"
+        }
+      ]
+    }
+  },
+  "section_d_cold_start_and_gitops": {
+    "cold_start_scenarios": [
+      {
+        "scenario": "Cold OCI (18 GiB @ 1 Gbps) + Object Store (0.25 GB/s)",
+        "schedule_s": 1.5,
+        "image_pull_s": 154.62,
+        "weight_load_s": 122.8,
+        "engine_warmup_s": 18.0,
+        "probe_ready_s": 10.0,
+        "total_ready_s": 306.92
+      },
+      {
+        "scenario": "Warm OCI (cached) + Object Store (0.25 GB/s)",
+        "schedule_s": 1.5,
+        "image_pull_s": 0.0,
+        "weight_load_s": 122.8,
+        "engine_warmup_s": 18.0,
+        "probe_ready_s": 10.0,
+        "total_ready_s": 152.3
+      },
+      {
+        "scenario": "Warm OCI (cached) + Cluster NFS PVC (1.0 GB/s)",
+        "schedule_s": 1.5,
+        "image_pull_s": 0.0,
+        "weight_load_s": 30.7,
+        "engine_warmup_s": 18.0,
+        "probe_ready_s": 10.0,
+        "total_ready_s": 60.2
+      },
+      {
+        "scenario": "Warm OCI (cached) + Local NVMe PV (5.0 GB/s)",
+        "schedule_s": 1.5,
+        "image_pull_s": 0.0,
+        "weight_load_s": 6.14,
+        "engine_warmup_s": 18.0,
+        "probe_ready_s": 10.0,
+        "total_ready_s": 35.64
+      }
+    ],
+    "probe_crashloop_without_startup": {
+      "enters_crashloop": true,
+      "boot_budget_s": 60,
+      "cold_load_s": 140.8,
+      "ready_at_s": null,
+      "restarts": 5,
+      "wasted_s": 610,
+      "backoff_schedule_s": [
+        10,
+        20,
+        40,
+        80,
+        160
+      ]
+    },
+    "probe_with_startup_guard": {
+      "enters_crashloop": false,
+      "boot_budget_s": 360,
+      "cold_load_s": 140.8,
+      "ready_at_s": 140.8,
+      "restarts": 0,
+      "wasted_s": 0.0,
+      "backoff_schedule_s": []
+    },
+    "gitops_drift_reconciliation": [
+      {
+        "mode": "argo-selfheal-watch",
+        "drift_detected_s": 2.0,
+        "api_reconcile_s": 1.5,
+        "rollout_converged_s": 35.64,
+        "total_heal_s": 39.14,
+        "etcd_resource_versions": 6,
+        "self_healed": true
+      },
+      {
+        "mode": "flux-poll-reconcile",
+        "drift_detected_s": 90.0,
+        "api_reconcile_s": 2.0,
+        "rollout_converged_s": 35.64,
+        "total_heal_s": 127.64,
+        "etcd_resource_versions": 6,
+        "self_healed": true
+      },
+      {
+        "mode": "manual-bare-vm",
+        "drift_detected_s": null,
+        "api_reconcile_s": 0.0,
+        "rollout_converged_s": 0.0,
+        "total_heal_s": null,
+        "etcd_resource_versions": 0,
+        "self_healed": false
+      }
+    ]
+  },
+  "section_e_adoption_breakeven": {
+    "fte_monthly_usd": 2829.0,
+    "inr_per_usd": 90.0,
+    "breakeven_service_env_units": 9.33,
+    "saffron_monthly_savings_usd": 1414.5,
+    "saffron_monthly_savings_inr": 127305.0,
+    "cases": {
+      "nilgiri_labs": {
+        "organisation": "Nilgiri Labs",
+        "engineers": 6,
+        "service_env_units": 3,
+        "vm_monthly_fte": 0.48,
+        "k8s_monthly_fte": 0.955,
+        "vm_monthly_usd": 1357.92,
+        "k8s_monthly_usd": 2701.69,
+        "breakeven_units": 9.33,
+        "oncall_feasible": false,
+        "recommendation": "REJECT_K8S (fails engineering capacity / on-call gate; stay on Docker Compose + systemd)"
+      },
+      "saffron_ledger": {
+        "organisation": "Saffron Ledger Services",
+        "engineers": 45,
+        "service_env_units": 16,
+        "vm_monthly_fte": 1.91,
+        "k8s_monthly_fte": 1.41,
+        "vm_monthly_usd": 5403.39,
+        "k8s_monthly_usd": 3988.89,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      "aldermoor_airgap": {
+        "organisation": "Aldermoor Health Data GmbH (air-gap)",
+        "engineers": 14,
+        "service_env_units": 4,
+        "vm_monthly_fte": 0.59,
+        "k8s_monthly_fte": 0.99,
+        "vm_monthly_usd": 1669.11,
+        "k8s_monthly_usd": 2800.71,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_AIRGAP_K8S (audit & declarative drift mandate overrides unit break-even)"
+      }
+    },
+    "workload_sweep": [
+      {
+        "organisation": "sweep-1",
+        "engineers": 30,
+        "service_env_units": 1,
+        "vm_monthly_fte": 0.26,
+        "k8s_monthly_fte": 0.885,
+        "vm_monthly_usd": 735.54,
+        "k8s_monthly_usd": 2503.66,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "DEFER_K8S (below workload break-even; keep bare-VM Docker until fleet grows)"
+      },
+      {
+        "organisation": "sweep-2",
+        "engineers": 30,
+        "service_env_units": 2,
+        "vm_monthly_fte": 0.37,
+        "k8s_monthly_fte": 0.92,
+        "vm_monthly_usd": 1046.73,
+        "k8s_monthly_usd": 2602.68,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "DEFER_K8S (below workload break-even; keep bare-VM Docker until fleet grows)"
+      },
+      {
+        "organisation": "sweep-3",
+        "engineers": 30,
+        "service_env_units": 3,
+        "vm_monthly_fte": 0.48,
+        "k8s_monthly_fte": 0.955,
+        "vm_monthly_usd": 1357.92,
+        "k8s_monthly_usd": 2701.69,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "DEFER_K8S (below workload break-even; keep bare-VM Docker until fleet grows)"
+      },
+      {
+        "organisation": "sweep-4",
+        "engineers": 30,
+        "service_env_units": 4,
+        "vm_monthly_fte": 0.59,
+        "k8s_monthly_fte": 0.99,
+        "vm_monthly_usd": 1669.11,
+        "k8s_monthly_usd": 2800.71,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "DEFER_K8S (below workload break-even; keep bare-VM Docker until fleet grows)"
+      },
+      {
+        "organisation": "sweep-5",
+        "engineers": 30,
+        "service_env_units": 5,
+        "vm_monthly_fte": 0.7,
+        "k8s_monthly_fte": 1.025,
+        "vm_monthly_usd": 1980.3,
+        "k8s_monthly_usd": 2899.72,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "DEFER_K8S (below workload break-even; keep bare-VM Docker until fleet grows)"
+      },
+      {
+        "organisation": "sweep-6",
+        "engineers": 30,
+        "service_env_units": 6,
+        "vm_monthly_fte": 0.81,
+        "k8s_monthly_fte": 1.06,
+        "vm_monthly_usd": 2291.49,
+        "k8s_monthly_usd": 2998.74,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "DEFER_K8S (below workload break-even; keep bare-VM Docker until fleet grows)"
+      },
+      {
+        "organisation": "sweep-7",
+        "engineers": 30,
+        "service_env_units": 7,
+        "vm_monthly_fte": 0.92,
+        "k8s_monthly_fte": 1.095,
+        "vm_monthly_usd": 2602.68,
+        "k8s_monthly_usd": 3097.76,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "DEFER_K8S (below workload break-even; keep bare-VM Docker until fleet grows)"
+      },
+      {
+        "organisation": "sweep-8",
+        "engineers": 30,
+        "service_env_units": 8,
+        "vm_monthly_fte": 1.03,
+        "k8s_monthly_fte": 1.13,
+        "vm_monthly_usd": 2913.87,
+        "k8s_monthly_usd": 3196.77,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "DEFER_K8S (below workload break-even; keep bare-VM Docker until fleet grows)"
+      },
+      {
+        "organisation": "sweep-9",
+        "engineers": 30,
+        "service_env_units": 9,
+        "vm_monthly_fte": 1.14,
+        "k8s_monthly_fte": 1.165,
+        "vm_monthly_usd": 3225.06,
+        "k8s_monthly_usd": 3295.79,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "DEFER_K8S (below workload break-even; keep bare-VM Docker until fleet grows)"
+      },
+      {
+        "organisation": "sweep-10",
+        "engineers": 30,
+        "service_env_units": 10,
+        "vm_monthly_fte": 1.25,
+        "k8s_monthly_fte": 1.2,
+        "vm_monthly_usd": 3536.25,
+        "k8s_monthly_usd": 3394.8,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-11",
+        "engineers": 30,
+        "service_env_units": 11,
+        "vm_monthly_fte": 1.36,
+        "k8s_monthly_fte": 1.235,
+        "vm_monthly_usd": 3847.44,
+        "k8s_monthly_usd": 3493.81,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-12",
+        "engineers": 30,
+        "service_env_units": 12,
+        "vm_monthly_fte": 1.47,
+        "k8s_monthly_fte": 1.27,
+        "vm_monthly_usd": 4158.63,
+        "k8s_monthly_usd": 3592.83,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-13",
+        "engineers": 30,
+        "service_env_units": 13,
+        "vm_monthly_fte": 1.58,
+        "k8s_monthly_fte": 1.305,
+        "vm_monthly_usd": 4469.82,
+        "k8s_monthly_usd": 3691.85,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-14",
+        "engineers": 30,
+        "service_env_units": 14,
+        "vm_monthly_fte": 1.69,
+        "k8s_monthly_fte": 1.34,
+        "vm_monthly_usd": 4781.01,
+        "k8s_monthly_usd": 3790.86,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-15",
+        "engineers": 30,
+        "service_env_units": 15,
+        "vm_monthly_fte": 1.8,
+        "k8s_monthly_fte": 1.375,
+        "vm_monthly_usd": 5092.2,
+        "k8s_monthly_usd": 3889.88,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-16",
+        "engineers": 30,
+        "service_env_units": 16,
+        "vm_monthly_fte": 1.91,
+        "k8s_monthly_fte": 1.41,
+        "vm_monthly_usd": 5403.39,
+        "k8s_monthly_usd": 3988.89,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-17",
+        "engineers": 30,
+        "service_env_units": 17,
+        "vm_monthly_fte": 2.02,
+        "k8s_monthly_fte": 1.445,
+        "vm_monthly_usd": 5714.58,
+        "k8s_monthly_usd": 4087.91,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-18",
+        "engineers": 30,
+        "service_env_units": 18,
+        "vm_monthly_fte": 2.13,
+        "k8s_monthly_fte": 1.48,
+        "vm_monthly_usd": 6025.77,
+        "k8s_monthly_usd": 4186.92,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-19",
+        "engineers": 30,
+        "service_env_units": 19,
+        "vm_monthly_fte": 2.24,
+        "k8s_monthly_fte": 1.515,
+        "vm_monthly_usd": 6336.96,
+        "k8s_monthly_usd": 4285.94,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-20",
+        "engineers": 30,
+        "service_env_units": 20,
+        "vm_monthly_fte": 2.35,
+        "k8s_monthly_fte": 1.55,
+        "vm_monthly_usd": 6648.15,
+        "k8s_monthly_usd": 4384.95,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-21",
+        "engineers": 30,
+        "service_env_units": 21,
+        "vm_monthly_fte": 2.46,
+        "k8s_monthly_fte": 1.585,
+        "vm_monthly_usd": 6959.34,
+        "k8s_monthly_usd": 4483.97,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-22",
+        "engineers": 30,
+        "service_env_units": 22,
+        "vm_monthly_fte": 2.57,
+        "k8s_monthly_fte": 1.62,
+        "vm_monthly_usd": 7270.53,
+        "k8s_monthly_usd": 4582.98,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-23",
+        "engineers": 30,
+        "service_env_units": 23,
+        "vm_monthly_fte": 2.68,
+        "k8s_monthly_fte": 1.655,
+        "vm_monthly_usd": 7581.72,
+        "k8s_monthly_usd": 4681.99,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      },
+      {
+        "organisation": "sweep-24",
+        "engineers": 30,
+        "service_env_units": 24,
+        "vm_monthly_fte": 2.79,
+        "k8s_monthly_fte": 1.69,
+        "vm_monthly_usd": 7892.91,
+        "k8s_monthly_usd": 4781.01,
+        "breakeven_units": 9.33,
+        "oncall_feasible": true,
+        "recommendation": "ADOPT_K8S (crosses service-unit break-even and passes on-call capacity gate)"
+      }
+    ]
+  }
+}

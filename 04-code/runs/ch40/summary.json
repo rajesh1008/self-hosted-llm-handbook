@@ -1,0 +1,1237 @@
+{
+  "unit": 40,
+  "title": "Speculative decoding",
+  "consolidated_chapter": "Chapter 15 (15.1-15.2)",
+  "tier": "T0 CPU",
+  "seed": 20261203,
+  "section_a_verifier": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "vocab_labels": [
+      "def",
+      "return",
+      "if",
+      "for",
+      "record",
+      "errors",
+      "None",
+      "True"
+    ],
+    "p_target": [
+      0.34,
+      0.22,
+      0.14,
+      0.1,
+      0.08,
+      0.06,
+      0.04,
+      0.02
+    ],
+    "q_draft": [
+      0.24,
+      0.3,
+      0.18,
+      0.06,
+      0.1,
+      0.03,
+      0.06,
+      0.03
+    ],
+    "residual_p_prime": [
+      0.588235,
+      0.0,
+      0.0,
+      0.235294,
+      0.0,
+      0.176471,
+      0.0,
+      0.0
+    ],
+    "exact_acceptance_rate_beta": 0.83,
+    "exact_tvd_p_q": 0.17,
+    "exact_kl_p_q_nats": 0.065498,
+    "exact_marginal_max_abs_err": 5.551115123125783e-17,
+    "convergence": [
+      {
+        "n_samples": 200,
+        "tvd_lossless": 0.024999999999999974,
+        "l1_lossless": 0.04999999999999995,
+        "empirical_acceptance_rate": 0.865,
+        "tvd_broken_resample_p": 0.07999999999999999,
+        "tvd_broken_greedy_ratio": 0.14
+      },
+      {
+        "n_samples": 1000,
+        "tvd_lossless": 0.02700000000000001,
+        "l1_lossless": 0.05400000000000002,
+        "empirical_acceptance_rate": 0.847,
+        "tvd_broken_resample_p": 0.09900000000000003,
+        "tvd_broken_greedy_ratio": 0.16599999999999998
+      },
+      {
+        "n_samples": 5000,
+        "tvd_lossless": 0.010199999999999999,
+        "l1_lossless": 0.020399999999999998,
+        "empirical_acceptance_rate": 0.8348,
+        "tvd_broken_resample_p": 0.09120000000000003,
+        "tvd_broken_greedy_ratio": 0.1652
+      },
+      {
+        "n_samples": 20000,
+        "tvd_lossless": 0.0029499999999999978,
+        "l1_lossless": 0.0058999999999999955,
+        "empirical_acceptance_rate": 0.8341,
+        "tvd_broken_resample_p": 0.08555000000000001,
+        "tvd_broken_greedy_ratio": 0.1668
+      },
+      {
+        "n_samples": 100000,
+        "tvd_lossless": 0.004100000000000012,
+        "l1_lossless": 0.008200000000000023,
+        "empirical_acceptance_rate": 0.82972,
+        "tvd_broken_resample_p": 0.08238,
+        "tvd_broken_greedy_ratio": 0.16758
+      },
+      {
+        "n_samples": 500000,
+        "tvd_lossless": 0.001478000000000014,
+        "l1_lossless": 0.002956000000000028,
+        "empirical_acceptance_rate": 0.830796,
+        "tvd_broken_resample_p": 0.085198,
+        "tvd_broken_greedy_ratio": 0.16992800000000002
+      }
+    ],
+    "multi_token_k4_verification": {
+      "blocks": 20000,
+      "lookahead_k": 4,
+      "analytical_e_tau": 3.56527,
+      "empirical_e_tau": 3.54705,
+      "bonus_token_rate_empirical": 0.471,
+      "bonus_token_rate_analytical": 0.474583
+    }
+  },
+  "section_b_economics": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU, analytical)",
+    "families": {
+      "small_draft_model": {
+        "spec": {
+          "name": "Independent small draft model (e.g., 1.5B-3B for 31B-70B target)",
+          "cost_ratio_c": 0.12,
+          "typical_lookahead_k": 4,
+          "tree_nodes": 4,
+          "extra_vram_gb": 3.2,
+          "vocab_coupling": "Exact identical tokeniser and vocabulary required",
+          "notes": "Separate KV cache and weights; high maintenance across model upgrades."
+        },
+        "breakeven_alpha_at_typical_k": 0.3268,
+        "by_alpha": [
+          {
+            "alpha": 0.5,
+            "k_star": 2,
+            "s_star": 1.4113,
+            "e_tau_at_k_star": 1.75,
+            "s_at_typical_k": 1.3091
+          },
+          {
+            "alpha": 0.65,
+            "k_star": 3,
+            "s_star": 1.7258,
+            "e_tau_at_k_star": 2.3471,
+            "s_at_typical_k": 1.7065
+          },
+          {
+            "alpha": 0.75,
+            "k_star": 4,
+            "s_star": 2.0613,
+            "e_tau_at_k_star": 3.0508,
+            "s_at_typical_k": 2.0613
+          },
+          {
+            "alpha": 0.8,
+            "k_star": 5,
+            "s_star": 2.3058,
+            "e_tau_at_k_star": 3.6893,
+            "s_at_typical_k": 2.2714
+          },
+          {
+            "alpha": 0.85,
+            "k_star": 7,
+            "s_star": 2.6359,
+            "e_tau_at_k_star": 4.8501,
+            "s_at_typical_k": 2.5058
+          },
+          {
+            "alpha": 0.9,
+            "k_star": 9,
+            "s_star": 3.1314,
+            "e_tau_at_k_star": 6.5132,
+            "s_at_typical_k": 2.767
+          }
+        ]
+      },
+      "eagle3_tree": {
+        "spec": {
+          "name": "EAGLE-3 feature-level draft head + tree verification",
+          "cost_ratio_c": 0.045,
+          "typical_lookahead_k": 5,
+          "tree_nodes": 16,
+          "extra_vram_gb": 0.9,
+          "vocab_coupling": "Trained directly on target hidden states; shares LM head",
+          "notes": "Single lightweight transformer layer operating on target penultimate features."
+        },
+        "breakeven_alpha_at_typical_k": 0.1837,
+        "by_alpha": [
+          {
+            "alpha": 0.5,
+            "k_star": 3,
+            "s_star": 1.652,
+            "e_tau_at_k_star": 1.875,
+            "s_at_typical_k": 1.6071
+          },
+          {
+            "alpha": 0.65,
+            "k_star": 5,
+            "s_star": 2.1565,
+            "e_tau_at_k_star": 2.6417,
+            "s_at_typical_k": 2.1565
+          },
+          {
+            "alpha": 0.75,
+            "k_star": 7,
+            "s_star": 2.7373,
+            "e_tau_at_k_star": 3.5995,
+            "s_at_typical_k": 2.6842
+          },
+          {
+            "alpha": 0.8,
+            "k_star": 8,
+            "s_star": 3.183,
+            "e_tau_at_k_star": 4.3289,
+            "s_at_typical_k": 3.0117
+          },
+          {
+            "alpha": 0.85,
+            "k_star": 10,
+            "s_star": 3.8283,
+            "e_tau_at_k_star": 5.551,
+            "s_at_typical_k": 3.3897
+          },
+          {
+            "alpha": 0.9,
+            "k_star": 14,
+            "s_star": 4.8718,
+            "e_tau_at_k_star": 7.9411,
+            "s_at_typical_k": 3.825
+          }
+        ]
+      },
+      "native_mtp": {
+        "spec": {
+          "name": "Native Multi-Token Prediction (MTP) heads (DeepSeek-V3/R1 class)",
+          "cost_ratio_c": 0.03,
+          "typical_lookahead_k": 3,
+          "tree_nodes": 3,
+          "extra_vram_gb": 0.6,
+          "vocab_coupling": "Co-trained inside base checkpoint; zero tokeniser drift",
+          "notes": "Native checkpoint modules; modest depth K=1..3 with very low overhead."
+        },
+        "breakeven_alpha_at_typical_k": 0.0826,
+        "by_alpha": [
+          {
+            "alpha": 0.5,
+            "k_star": 4,
+            "s_star": 1.7299,
+            "e_tau_at_k_star": 1.9375,
+            "s_at_typical_k": 1.7202
+          },
+          {
+            "alpha": 0.65,
+            "k_star": 6,
+            "s_star": 2.3026,
+            "e_tau_at_k_star": 2.7171,
+            "s_at_typical_k": 2.1533
+          },
+          {
+            "alpha": 0.75,
+            "k_star": 8,
+            "s_star": 2.9836,
+            "e_tau_at_k_star": 3.6997,
+            "s_at_typical_k": 2.5086
+          },
+          {
+            "alpha": 0.8,
+            "k_star": 10,
+            "s_star": 3.5158,
+            "e_tau_at_k_star": 4.5705,
+            "s_at_typical_k": 2.7083
+          },
+          {
+            "alpha": 0.85,
+            "k_star": 12,
+            "s_star": 4.3093,
+            "e_tau_at_k_star": 5.8606,
+            "s_at_typical_k": 2.9235
+          },
+          {
+            "alpha": 0.9,
+            "k_star": 16,
+            "s_star": 5.6299,
+            "e_tau_at_k_star": 8.3323,
+            "s_at_typical_k": 3.155
+          }
+        ]
+      },
+      "suffix_ngram": {
+        "spec": {
+          "name": "Zero-parameter n-gram / prompt-lookup / suffix automaton",
+          "cost_ratio_c": 0.004,
+          "typical_lookahead_k": 5,
+          "tree_nodes": 5,
+          "extra_vram_gb": 0.0,
+          "vocab_coupling": "Tokeniser-agnostic (operates on target token IDs directly)",
+          "notes": "Zero VRAM, CPU-side O(1) lookup; excels on code edits, JSON, RAG citations."
+        },
+        "breakeven_alpha_at_typical_k": 0.0196,
+        "by_alpha": [
+          {
+            "alpha": 0.5,
+            "k_star": 7,
+            "s_star": 1.9379,
+            "e_tau_at_k_star": 1.9922,
+            "s_at_typical_k": 1.9301
+          },
+          {
+            "alpha": 0.65,
+            "k_star": 10,
+            "s_star": 2.7232,
+            "e_tau_at_k_star": 2.8321,
+            "s_at_typical_k": 2.5899
+          },
+          {
+            "alpha": 0.75,
+            "k_star": 14,
+            "s_star": 3.7373,
+            "e_tau_at_k_star": 3.9465,
+            "s_at_typical_k": 3.2236
+          },
+          {
+            "alpha": 0.8,
+            "k_star": 16,
+            "s_star": 4.5934,
+            "e_tau_at_k_star": 4.8874,
+            "s_at_typical_k": 3.6169
+          },
+          {
+            "alpha": 0.85,
+            "k_star": 16,
+            "s_star": 5.8702,
+            "e_tau_at_k_star": 6.2459,
+            "s_at_typical_k": 4.0709
+          },
+          {
+            "alpha": 0.9,
+            "k_star": 16,
+            "s_star": 7.8311,
+            "e_tau_at_k_star": 8.3323,
+            "s_at_typical_k": 4.5937
+          }
+        ]
+      }
+    },
+    "worked_problem_40_2": {
+      "alpha": 0.8,
+      "eagle_c": 0.05,
+      "eagle_k_star": 8,
+      "eagle_e_tau_at_k_star": 4.3289,
+      "eagle_s_star": 3.0921,
+      "eagle_s_at_k5": 2.9514,
+      "small_draft_c": 0.12,
+      "small_draft_k_star": 5,
+      "small_draft_e_tau_at_k_star": 3.6893,
+      "small_draft_s_star": 2.3058,
+      "small_draft_breakeven_k4": 0.3268,
+      "eagle_tree_depth5_bf2_yield": 4.2226
+    }
+  },
+  "section_c_roofline_crossover": {
+    "status": "SIMULATED (Tier T0 roofline planning envelope)",
+    "h100_fp8_eagle3": {
+      "hardware_name": "1x H100 SXM 80 GB (FP8 tensor core planning envelope)",
+      "model_name": "Gemma-4-31B-class FP8 + EAGLE-3 16-node tree (2k context)",
+      "lookahead_k": 5,
+      "alpha": 0.78,
+      "ridge_point_flops_per_byte": 410.24,
+      "crossover_batch_size": 64,
+      "peak_latency_speedup": 3.4036,
+      "peak_latency_speedup_batch": 8,
+      "points": [
+        {
+          "batch_size": 1,
+          "effective_verify_tokens": 16,
+          "verify_operational_intensity": 31.91,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.137,
+          "spec_draft_ms": 3.183,
+          "spec_verify_ms": 13.137,
+          "spec_itl_ms": 3.865,
+          "baseline_throughput_tps": 76.1,
+          "spec_throughput_tps": 258.7,
+          "latency_speedup": 3.399,
+          "throughput_speedup": 3.399
+        },
+        {
+          "batch_size": 2,
+          "effective_verify_tokens": 32,
+          "verify_operational_intensity": 63.66,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.172,
+          "spec_draft_ms": 3.188,
+          "spec_verify_ms": 13.172,
+          "spec_itl_ms": 3.874,
+          "baseline_throughput_tps": 151.8,
+          "spec_throughput_tps": 516.2,
+          "latency_speedup": 3.3997,
+          "throughput_speedup": 3.3997
+        },
+        {
+          "batch_size": 4,
+          "effective_verify_tokens": 64,
+          "verify_operational_intensity": 126.63,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.242,
+          "spec_draft_ms": 3.199,
+          "spec_verify_ms": 13.242,
+          "spec_itl_ms": 3.893,
+          "baseline_throughput_tps": 302.1,
+          "spec_throughput_tps": 1027.4,
+          "latency_speedup": 3.401,
+          "throughput_speedup": 3.401
+        },
+        {
+          "batch_size": 8,
+          "effective_verify_tokens": 128,
+          "verify_operational_intensity": 250.58,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.381,
+          "spec_draft_ms": 3.22,
+          "spec_verify_ms": 13.381,
+          "spec_itl_ms": 3.931,
+          "baseline_throughput_tps": 597.9,
+          "spec_throughput_tps": 2034.9,
+          "latency_speedup": 3.4036,
+          "throughput_speedup": 3.4036
+        },
+        {
+          "batch_size": 16,
+          "effective_verify_tokens": 256,
+          "verify_operational_intensity": 490.75,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 13.659,
+          "spec_draft_ms": 3.261,
+          "spec_verify_ms": 16.29,
+          "spec_itl_ms": 4.63,
+          "baseline_throughput_tps": 1171.4,
+          "spec_throughput_tps": 3455.5,
+          "latency_speedup": 2.9499,
+          "throughput_speedup": 2.9499
+        },
+        {
+          "batch_size": 24,
+          "effective_verify_tokens": 384,
+          "verify_operational_intensity": 721.16,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 13.937,
+          "spec_draft_ms": 3.303,
+          "spec_verify_ms": 24.311,
+          "spec_itl_ms": 6.54,
+          "baseline_throughput_tps": 1722.0,
+          "spec_throughput_tps": 3670.0,
+          "latency_speedup": 2.1312,
+          "throughput_speedup": 2.1312
+        },
+        {
+          "batch_size": 32,
+          "effective_verify_tokens": 512,
+          "verify_operational_intensity": 942.4,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 14.215,
+          "spec_draft_ms": 3.345,
+          "spec_verify_ms": 32.331,
+          "spec_itl_ms": 8.449,
+          "baseline_throughput_tps": 2251.1,
+          "spec_throughput_tps": 3787.5,
+          "latency_speedup": 1.6825,
+          "throughput_speedup": 1.6825
+        },
+        {
+          "batch_size": 48,
+          "effective_verify_tokens": 768,
+          "verify_operational_intensity": 1359.43,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 14.772,
+          "spec_draft_ms": 3.428,
+          "spec_verify_ms": 48.371,
+          "spec_itl_ms": 12.267,
+          "baseline_throughput_tps": 3249.4,
+          "spec_throughput_tps": 3912.8,
+          "latency_speedup": 1.2042,
+          "throughput_speedup": 1.2042
+        },
+        {
+          "batch_size": 64,
+          "effective_verify_tokens": 1024,
+          "verify_operational_intensity": 1745.68,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 15.328,
+          "spec_draft_ms": 3.512,
+          "spec_verify_ms": 64.412,
+          "spec_itl_ms": 16.086,
+          "baseline_throughput_tps": 4175.3,
+          "spec_throughput_tps": 3978.7,
+          "latency_speedup": 0.9529,
+          "throughput_speedup": 0.9529
+        },
+        {
+          "batch_size": 96,
+          "effective_verify_tokens": 1536,
+          "verify_operational_intensity": 2438.53,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 16.441,
+          "spec_draft_ms": 3.679,
+          "spec_verify_ms": 96.493,
+          "spec_itl_ms": 23.723,
+          "baseline_throughput_tps": 5839.0,
+          "spec_throughput_tps": 4046.7,
+          "latency_speedup": 0.6931,
+          "throughput_speedup": 0.6931
+        },
+        {
+          "batch_size": 128,
+          "effective_verify_tokens": 2048,
+          "verify_operational_intensity": 3042.26,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 17.554,
+          "spec_draft_ms": 3.846,
+          "spec_verify_ms": 128.573,
+          "spec_itl_ms": 31.36,
+          "baseline_throughput_tps": 7291.8,
+          "spec_throughput_tps": 4081.7,
+          "latency_speedup": 0.5598,
+          "throughput_speedup": 0.5598
+        },
+        {
+          "batch_size": 160,
+          "effective_verify_tokens": 2560,
+          "verify_operational_intensity": 3573.02,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 18.667,
+          "spec_draft_ms": 4.013,
+          "spec_verify_ms": 160.654,
+          "spec_itl_ms": 38.997,
+          "baseline_throughput_tps": 8571.3,
+          "spec_throughput_tps": 4102.9,
+          "latency_speedup": 0.4787,
+          "throughput_speedup": 0.4787
+        },
+        {
+          "batch_size": 192,
+          "effective_verify_tokens": 3072,
+          "verify_operational_intensity": 4043.3,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 19.78,
+          "spec_draft_ms": 4.179,
+          "spec_verify_ms": 192.735,
+          "spec_itl_ms": 46.634,
+          "baseline_throughput_tps": 9706.8,
+          "spec_throughput_tps": 4117.2,
+          "latency_speedup": 0.4242,
+          "throughput_speedup": 0.4242
+        },
+        {
+          "batch_size": 256,
+          "effective_verify_tokens": 4096,
+          "verify_operational_intensity": 4839.5,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 22.006,
+          "spec_draft_ms": 4.859,
+          "spec_verify_ms": 256.897,
+          "spec_itl_ms": 61.99,
+          "baseline_throughput_tps": 11633.3,
+          "spec_throughput_tps": 4129.7,
+          "latency_speedup": 0.355,
+          "throughput_speedup": 0.355
+        }
+      ]
+    },
+    "h100_fp8_ngram": {
+      "hardware_name": "1x H100 SXM 80 GB (FP8 tensor core planning envelope)",
+      "model_name": "Gemma-4-31B-class FP8 + Suffix/N-gram linear K=5 (2k context)",
+      "lookahead_k": 5,
+      "alpha": 0.8,
+      "ridge_point_flops_per_byte": 410.24,
+      "crossover_batch_size": 192,
+      "peak_latency_speedup": 3.6177,
+      "peak_latency_speedup_batch": 1,
+      "points": [
+        {
+          "batch_size": 1,
+          "effective_verify_tokens": 6,
+          "verify_operational_intensity": 11.97,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.137,
+          "spec_draft_ms": 0.26,
+          "spec_verify_ms": 13.137,
+          "spec_itl_ms": 3.631,
+          "baseline_throughput_tps": 76.1,
+          "spec_throughput_tps": 275.4,
+          "latency_speedup": 3.6177,
+          "throughput_speedup": 3.6177
+        },
+        {
+          "batch_size": 2,
+          "effective_verify_tokens": 12,
+          "verify_operational_intensity": 23.87,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.172,
+          "spec_draft_ms": 0.27,
+          "spec_verify_ms": 13.172,
+          "spec_itl_ms": 3.644,
+          "baseline_throughput_tps": 151.8,
+          "spec_throughput_tps": 548.9,
+          "latency_speedup": 3.6152,
+          "throughput_speedup": 3.6152
+        },
+        {
+          "batch_size": 4,
+          "effective_verify_tokens": 24,
+          "verify_operational_intensity": 47.49,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.242,
+          "spec_draft_ms": 0.29,
+          "spec_verify_ms": 13.242,
+          "spec_itl_ms": 3.668,
+          "baseline_throughput_tps": 302.1,
+          "spec_throughput_tps": 1090.6,
+          "latency_speedup": 3.6102,
+          "throughput_speedup": 3.6102
+        },
+        {
+          "batch_size": 8,
+          "effective_verify_tokens": 48,
+          "verify_operational_intensity": 93.97,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.381,
+          "spec_draft_ms": 0.33,
+          "spec_verify_ms": 13.381,
+          "spec_itl_ms": 3.716,
+          "baseline_throughput_tps": 597.9,
+          "spec_throughput_tps": 2152.7,
+          "latency_speedup": 3.6005,
+          "throughput_speedup": 3.6005
+        },
+        {
+          "batch_size": 16,
+          "effective_verify_tokens": 96,
+          "verify_operational_intensity": 184.03,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.659,
+          "spec_draft_ms": 0.41,
+          "spec_verify_ms": 13.659,
+          "spec_itl_ms": 3.813,
+          "baseline_throughput_tps": 1171.4,
+          "spec_throughput_tps": 4195.7,
+          "latency_speedup": 3.5818,
+          "throughput_speedup": 3.5818
+        },
+        {
+          "batch_size": 24,
+          "effective_verify_tokens": 144,
+          "verify_operational_intensity": 270.44,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 13.937,
+          "spec_draft_ms": 0.49,
+          "spec_verify_ms": 13.937,
+          "spec_itl_ms": 3.911,
+          "baseline_throughput_tps": 1722.0,
+          "spec_throughput_tps": 6137.3,
+          "latency_speedup": 3.564,
+          "throughput_speedup": 3.564
+        },
+        {
+          "batch_size": 32,
+          "effective_verify_tokens": 192,
+          "verify_operational_intensity": 353.4,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 14.215,
+          "spec_draft_ms": 0.57,
+          "spec_verify_ms": 14.215,
+          "spec_itl_ms": 4.008,
+          "baseline_throughput_tps": 2251.1,
+          "spec_throughput_tps": 7984.7,
+          "latency_speedup": 3.5471,
+          "throughput_speedup": 3.5471
+        },
+        {
+          "batch_size": 48,
+          "effective_verify_tokens": 288,
+          "verify_operational_intensity": 509.78,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 14.772,
+          "spec_draft_ms": 0.73,
+          "spec_verify_ms": 18.295,
+          "spec_itl_ms": 5.157,
+          "baseline_throughput_tps": 3249.4,
+          "spec_throughput_tps": 9307.8,
+          "latency_speedup": 2.8644,
+          "throughput_speedup": 2.8644
+        },
+        {
+          "batch_size": 64,
+          "effective_verify_tokens": 384,
+          "verify_operational_intensity": 654.63,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 15.328,
+          "spec_draft_ms": 0.89,
+          "spec_verify_ms": 24.311,
+          "spec_itl_ms": 6.831,
+          "baseline_throughput_tps": 4175.3,
+          "spec_throughput_tps": 9369.4,
+          "latency_speedup": 2.244,
+          "throughput_speedup": 2.244
+        },
+        {
+          "batch_size": 96,
+          "effective_verify_tokens": 576,
+          "verify_operational_intensity": 914.45,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 16.441,
+          "spec_draft_ms": 1.21,
+          "spec_verify_ms": 36.341,
+          "spec_itl_ms": 10.178,
+          "baseline_throughput_tps": 5839.0,
+          "spec_throughput_tps": 9431.7,
+          "latency_speedup": 1.6153,
+          "throughput_speedup": 1.6153
+        },
+        {
+          "batch_size": 128,
+          "effective_verify_tokens": 768,
+          "verify_operational_intensity": 1140.85,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 17.554,
+          "spec_draft_ms": 1.53,
+          "spec_verify_ms": 48.371,
+          "spec_itl_ms": 13.526,
+          "baseline_throughput_tps": 7291.8,
+          "spec_throughput_tps": 9463.2,
+          "latency_speedup": 1.2978,
+          "throughput_speedup": 1.2978
+        },
+        {
+          "batch_size": 160,
+          "effective_verify_tokens": 960,
+          "verify_operational_intensity": 1339.88,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 18.667,
+          "spec_draft_ms": 1.85,
+          "spec_verify_ms": 60.402,
+          "spec_itl_ms": 16.874,
+          "baseline_throughput_tps": 8571.3,
+          "spec_throughput_tps": 9482.2,
+          "latency_speedup": 1.1063,
+          "throughput_speedup": 1.1063
+        },
+        {
+          "batch_size": 192,
+          "effective_verify_tokens": 1152,
+          "verify_operational_intensity": 1516.24,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 19.78,
+          "spec_draft_ms": 2.17,
+          "spec_verify_ms": 72.432,
+          "spec_itl_ms": 20.221,
+          "baseline_throughput_tps": 9706.8,
+          "spec_throughput_tps": 9495.0,
+          "latency_speedup": 0.9782,
+          "throughput_speedup": 0.9782
+        },
+        {
+          "batch_size": 256,
+          "effective_verify_tokens": 1536,
+          "verify_operational_intensity": 1814.81,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 22.006,
+          "spec_draft_ms": 2.81,
+          "spec_verify_ms": 96.493,
+          "spec_itl_ms": 26.917,
+          "baseline_throughput_tps": 11633.3,
+          "spec_throughput_tps": 9510.9,
+          "latency_speedup": 0.8176,
+          "throughput_speedup": 0.8176
+        }
+      ]
+    },
+    "h100_bf16_invoice_eagle": {
+      "hardware_name": "1x H100 SXM 80 GB (BF16 tensor core planning envelope)",
+      "model_name": "Gemma-4-31B-class BF16 + EAGLE-3 linear K=4 (invoice_extraction, 2k context)",
+      "lookahead_k": 4,
+      "alpha": 0.72,
+      "ridge_point_flops_per_byte": 205.02,
+      "crossover_batch_size": 160,
+      "peak_latency_speedup": 2.492,
+      "peak_latency_speedup_batch": 32,
+      "points": [
+        {
+          "batch_size": 1,
+          "effective_verify_tokens": 5,
+          "verify_operational_intensity": 4.99,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 25.99,
+          "spec_draft_ms": 4.089,
+          "spec_verify_ms": 25.99,
+          "spec_itl_ms": 10.442,
+          "baseline_throughput_tps": 38.5,
+          "spec_throughput_tps": 95.8,
+          "latency_speedup": 2.4888,
+          "throughput_speedup": 2.4888
+        },
+        {
+          "batch_size": 2,
+          "effective_verify_tokens": 10,
+          "verify_operational_intensity": 9.97,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 26.024,
+          "spec_draft_ms": 4.093,
+          "spec_verify_ms": 26.024,
+          "spec_itl_ms": 10.456,
+          "baseline_throughput_tps": 76.9,
+          "spec_throughput_tps": 191.3,
+          "latency_speedup": 2.4889,
+          "throughput_speedup": 2.4889
+        },
+        {
+          "batch_size": 4,
+          "effective_verify_tokens": 20,
+          "verify_operational_intensity": 19.89,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 26.094,
+          "spec_draft_ms": 4.101,
+          "spec_verify_ms": 26.094,
+          "spec_itl_ms": 10.483,
+          "baseline_throughput_tps": 153.3,
+          "spec_throughput_tps": 381.6,
+          "latency_speedup": 2.4892,
+          "throughput_speedup": 2.4892
+        },
+        {
+          "batch_size": 8,
+          "effective_verify_tokens": 40,
+          "verify_operational_intensity": 39.57,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 26.233,
+          "spec_draft_ms": 4.118,
+          "spec_verify_ms": 26.233,
+          "spec_itl_ms": 10.537,
+          "baseline_throughput_tps": 305.0,
+          "spec_throughput_tps": 759.2,
+          "latency_speedup": 2.4896,
+          "throughput_speedup": 2.4896
+        },
+        {
+          "batch_size": 16,
+          "effective_verify_tokens": 80,
+          "verify_operational_intensity": 78.3,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 26.511,
+          "spec_draft_ms": 4.151,
+          "spec_verify_ms": 26.511,
+          "spec_itl_ms": 10.645,
+          "baseline_throughput_tps": 603.5,
+          "spec_throughput_tps": 1503.0,
+          "latency_speedup": 2.4904,
+          "throughput_speedup": 2.4904
+        },
+        {
+          "batch_size": 24,
+          "effective_verify_tokens": 120,
+          "verify_operational_intensity": 116.23,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 26.789,
+          "spec_draft_ms": 4.185,
+          "spec_verify_ms": 26.789,
+          "spec_itl_ms": 10.753,
+          "baseline_throughput_tps": 895.9,
+          "spec_throughput_tps": 2231.8,
+          "latency_speedup": 2.4912,
+          "throughput_speedup": 2.4912
+        },
+        {
+          "batch_size": 32,
+          "effective_verify_tokens": 160,
+          "verify_operational_intensity": 153.36,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 27.068,
+          "spec_draft_ms": 4.218,
+          "spec_verify_ms": 27.068,
+          "spec_itl_ms": 10.862,
+          "baseline_throughput_tps": 1182.2,
+          "spec_throughput_tps": 2946.1,
+          "latency_speedup": 2.492,
+          "throughput_speedup": 2.492
+        },
+        {
+          "batch_size": 48,
+          "effective_verify_tokens": 240,
+          "verify_operational_intensity": 225.36,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 27.624,
+          "spec_draft_ms": 4.285,
+          "spec_verify_ms": 30.341,
+          "spec_itl_ms": 12.021,
+          "baseline_throughput_tps": 1737.6,
+          "spec_throughput_tps": 3992.9,
+          "latency_speedup": 2.2979,
+          "throughput_speedup": 2.2979
+        },
+        {
+          "batch_size": 64,
+          "effective_verify_tokens": 320,
+          "verify_operational_intensity": 294.5,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 28.181,
+          "spec_draft_ms": 4.352,
+          "spec_verify_ms": 40.371,
+          "spec_itl_ms": 15.527,
+          "baseline_throughput_tps": 2271.1,
+          "spec_throughput_tps": 4121.9,
+          "latency_speedup": 1.815,
+          "throughput_speedup": 1.815
+        },
+        {
+          "batch_size": 96,
+          "effective_verify_tokens": 480,
+          "verify_operational_intensity": 424.82,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 29.294,
+          "spec_draft_ms": 4.485,
+          "spec_verify_ms": 60.432,
+          "spec_itl_ms": 22.538,
+          "baseline_throughput_tps": 3277.2,
+          "spec_throughput_tps": 4259.5,
+          "latency_speedup": 1.2998,
+          "throughput_speedup": 1.2998
+        },
+        {
+          "batch_size": 128,
+          "effective_verify_tokens": 640,
+          "verify_operational_intensity": 545.52,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 30.406,
+          "spec_draft_ms": 4.619,
+          "spec_verify_ms": 80.493,
+          "spec_itl_ms": 29.549,
+          "baseline_throughput_tps": 4209.6,
+          "spec_throughput_tps": 4331.8,
+          "latency_speedup": 1.029,
+          "throughput_speedup": 1.029
+        },
+        {
+          "batch_size": 160,
+          "effective_verify_tokens": 800,
+          "verify_operational_intensity": 657.64,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 31.519,
+          "spec_draft_ms": 4.752,
+          "spec_verify_ms": 100.553,
+          "spec_itl_ms": 36.56,
+          "baseline_throughput_tps": 5076.2,
+          "spec_throughput_tps": 4376.4,
+          "latency_speedup": 0.8621,
+          "throughput_speedup": 0.8621
+        },
+        {
+          "batch_size": 192,
+          "effective_verify_tokens": 960,
+          "verify_operational_intensity": 762.04,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 32.632,
+          "spec_draft_ms": 5.333,
+          "spec_verify_ms": 120.614,
+          "spec_itl_ms": 43.726,
+          "baseline_throughput_tps": 5883.7,
+          "spec_throughput_tps": 4391.0,
+          "latency_speedup": 0.7463,
+          "throughput_speedup": 0.7463
+        },
+        {
+          "batch_size": 256,
+          "effective_verify_tokens": 1280,
+          "verify_operational_intensity": 950.71,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 34.858,
+          "spec_draft_ms": 6.777,
+          "spec_verify_ms": 160.735,
+          "spec_itl_ms": 58.156,
+          "baseline_throughput_tps": 7344.1,
+          "spec_throughput_tps": 4401.9,
+          "latency_speedup": 0.5994,
+          "throughput_speedup": 0.5994
+        }
+      ]
+    },
+    "nilgiri_deskside_128gb_ngram": {
+      "hardware_name": "Nilgiri Labs 128 GB unified-memory desk-side box (4-bit planning envelope)",
+      "model_name": "Gemma-4-31B-class 4-bit + Suffix/N-gram (8k context)",
+      "lookahead_k": 5,
+      "alpha": 0.78,
+      "ridge_point_flops_per_byte": 71.43,
+      "crossover_batch_size": 16,
+      "peak_latency_speedup": 3.5006,
+      "peak_latency_speedup_batch": 1,
+      "points": [
+        {
+          "batch_size": 1,
+          "effective_verify_tokens": 6,
+          "verify_operational_intensity": 21.4,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 42.856,
+          "spec_draft_ms": 0.26,
+          "spec_verify_ms": 42.856,
+          "spec_itl_ms": 12.242,
+          "baseline_throughput_tps": 23.3,
+          "spec_throughput_tps": 81.7,
+          "latency_speedup": 3.5006,
+          "throughput_speedup": 3.5006
+        },
+        {
+          "batch_size": 2,
+          "effective_verify_tokens": 12,
+          "verify_operational_intensity": 41.98,
+          "verify_regime": "memory-bound",
+          "baseline_itl_ms": 43.675,
+          "spec_draft_ms": 0.27,
+          "spec_verify_ms": 43.675,
+          "spec_itl_ms": 12.478,
+          "baseline_throughput_tps": 45.8,
+          "spec_throughput_tps": 160.3,
+          "latency_speedup": 3.5002,
+          "throughput_speedup": 3.5002
+        },
+        {
+          "batch_size": 4,
+          "effective_verify_tokens": 24,
+          "verify_operational_intensity": 80.9,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 45.314,
+          "spec_draft_ms": 0.29,
+          "spec_verify_ms": 51.272,
+          "spec_itl_ms": 14.641,
+          "baseline_throughput_tps": 88.3,
+          "spec_throughput_tps": 273.2,
+          "latency_speedup": 3.0951,
+          "throughput_speedup": 3.0951
+        },
+        {
+          "batch_size": 8,
+          "effective_verify_tokens": 48,
+          "verify_operational_intensity": 150.8,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 48.591,
+          "spec_draft_ms": 0.33,
+          "spec_verify_ms": 102.144,
+          "spec_itl_ms": 29.097,
+          "baseline_throughput_tps": 164.6,
+          "spec_throughput_tps": 274.9,
+          "latency_speedup": 1.67,
+          "throughput_speedup": 1.67
+        },
+        {
+          "batch_size": 12,
+          "effective_verify_tokens": 72,
+          "verify_operational_intensity": 211.8,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 51.869,
+          "spec_draft_ms": 0.37,
+          "spec_verify_ms": 153.015,
+          "spec_itl_ms": 43.553,
+          "baseline_throughput_tps": 231.4,
+          "spec_throughput_tps": 275.5,
+          "latency_speedup": 1.1909,
+          "throughput_speedup": 1.1909
+        },
+        {
+          "batch_size": 16,
+          "effective_verify_tokens": 96,
+          "verify_operational_intensity": 265.49,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 55.147,
+          "spec_draft_ms": 0.41,
+          "spec_verify_ms": 203.887,
+          "spec_itl_ms": 58.009,
+          "baseline_throughput_tps": 290.1,
+          "spec_throughput_tps": 275.8,
+          "latency_speedup": 0.9507,
+          "throughput_speedup": 0.9507
+        },
+        {
+          "batch_size": 24,
+          "effective_verify_tokens": 144,
+          "verify_operational_intensity": 355.65,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 61.702,
+          "spec_draft_ms": 0.49,
+          "spec_verify_ms": 305.631,
+          "spec_itl_ms": 86.921,
+          "baseline_throughput_tps": 389.0,
+          "spec_throughput_tps": 276.1,
+          "latency_speedup": 0.7099,
+          "throughput_speedup": 0.7099
+        },
+        {
+          "batch_size": 32,
+          "effective_verify_tokens": 192,
+          "verify_operational_intensity": 428.4,
+          "verify_regime": "compute-bound",
+          "baseline_itl_ms": 68.257,
+          "spec_draft_ms": 0.57,
+          "spec_verify_ms": 407.374,
+          "spec_itl_ms": 115.833,
+          "baseline_throughput_tps": 468.8,
+          "spec_throughput_tps": 276.3,
+          "latency_speedup": 0.5893,
+          "throughput_speedup": 0.5893
+        }
+      ]
+    }
+  },
+  "section_d_ngram_corpora": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU, synthetic Saffron corpora)",
+    "benchmarks": [
+      {
+        "workload_name": "coding_assistant_edit",
+        "drafter_name": "prompt_lookup",
+        "lookahead_k": 5,
+        "prompt_tokens": 225,
+        "output_tokens": 242,
+        "verification_steps": 78,
+        "total_proposed_tokens": 253,
+        "total_accepted_draft_tokens": 164,
+        "draft_hit_steps": 52,
+        "mean_tokens_per_step": 3.1026,
+        "effective_alpha": 0.7242,
+        "proposal_precision": 0.6482,
+        "ideal_low_batch_speedup": 3.0617
+      },
+      {
+        "workload_name": "coding_assistant_edit",
+        "drafter_name": "suffix_automaton",
+        "lookahead_k": 5,
+        "prompt_tokens": 225,
+        "output_tokens": 242,
+        "verification_steps": 74,
+        "total_proposed_tokens": 235,
+        "total_accepted_draft_tokens": 168,
+        "draft_hit_steps": 48,
+        "mean_tokens_per_step": 3.2703,
+        "effective_alpha": 0.7476,
+        "proposal_precision": 0.7149,
+        "ideal_low_batch_speedup": 3.2284
+      },
+      {
+        "workload_name": "contract_review_redline",
+        "drafter_name": "prompt_lookup",
+        "lookahead_k": 5,
+        "prompt_tokens": 144,
+        "output_tokens": 149,
+        "verification_steps": 64,
+        "total_proposed_tokens": 158,
+        "total_accepted_draft_tokens": 85,
+        "draft_hit_steps": 32,
+        "mean_tokens_per_step": 2.3281,
+        "effective_alpha": 0.5883,
+        "proposal_precision": 0.538,
+        "ideal_low_batch_speedup": 2.3051
+      },
+      {
+        "workload_name": "contract_review_redline",
+        "drafter_name": "suffix_automaton",
+        "lookahead_k": 5,
+        "prompt_tokens": 144,
+        "output_tokens": 149,
+        "verification_steps": 61,
+        "total_proposed_tokens": 143,
+        "total_accepted_draft_tokens": 88,
+        "draft_hit_steps": 29,
+        "mean_tokens_per_step": 2.4426,
+        "effective_alpha": 0.6121,
+        "proposal_precision": 0.6154,
+        "ideal_low_batch_speedup": 2.4196
+      },
+      {
+        "workload_name": "creative_memo_novel",
+        "drafter_name": "prompt_lookup",
+        "lookahead_k": 5,
+        "prompt_tokens": 20,
+        "output_tokens": 76,
+        "verification_steps": 76,
+        "total_proposed_tokens": 10,
+        "total_accepted_draft_tokens": 0,
+        "draft_hit_steps": 2,
+        "mean_tokens_per_step": 1.0,
+        "effective_alpha": 0.0,
+        "proposal_precision": 0.0,
+        "ideal_low_batch_speedup": 0.9995
+      },
+      {
+        "workload_name": "creative_memo_novel",
+        "drafter_name": "suffix_automaton",
+        "lookahead_k": 5,
+        "prompt_tokens": 20,
+        "output_tokens": 76,
+        "verification_steps": 76,
+        "total_proposed_tokens": 10,
+        "total_accepted_draft_tokens": 0,
+        "draft_hit_steps": 2,
+        "mean_tokens_per_step": 1.0,
+        "effective_alpha": 0.0,
+        "proposal_precision": 0.0,
+        "ideal_low_batch_speedup": 0.9995
+      }
+    ]
+  },
+  "section_e_cases": {
+    "saffron_ledger": {
+      "coding_assistant_interactive_b4_ngram": {
+        "decision": "ENABLE suffix/prompt-lookup drafting (K=5) on interactive coding pool",
+        "baseline_itl_ms": 13.24,
+        "spec_itl_ms": 3.67,
+        "latency_speedup": 3.61
+      },
+      "contract_review_interactive_b4_eagle3": {
+        "decision": "ENABLE EAGLE-3 / suffix drafting on EU fallback interactive pool (B <= 16)",
+        "baseline_itl_ms": 13.24,
+        "spec_itl_ms": 3.89,
+        "latency_speedup": 3.4,
+        "crossover_batch_size": 64
+      },
+      "invoice_extraction_batch_b128_disabled": {
+        "decision": "DISABLE speculation on saturated overnight/batch invoice pool (B=128)",
+        "fp8_eagle_b128_speedup": 0.56,
+        "bf16_eagle_b128_speedup": 1.029,
+        "bf16_crossover_batch_size": 160
+      }
+    },
+    "nilgiri_labs": {
+      "deskside_128gb_coding_b1_b4": {
+        "decision": "ENABLE zero-VRAM suffix/n-gram drafting on 128 GB desk-side box (B=1..4)",
+        "b1_baseline_itl_ms": 42.86,
+        "b1_spec_itl_ms": 12.24,
+        "b1_speedup": 3.5,
+        "b4_speedup": 3.1,
+        "crossover_batch_size": 16
+      }
+    },
+    "aldermoor_health_data": {
+      "air_gapped_policy": "Permit zero-parameter n-gram/suffix drafting immediately (no new weights, no licence change, provably lossless); require separate OSI licence check, signed SHA-256 manifest entry, and nightly batch-invariant audit replay validation before approving any learned EAGLE/draft checkpoint."
+    }
+  }
+}

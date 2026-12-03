@@ -1,0 +1,1120 @@
+{
+  "unit": 76,
+  "lab": "Lab N \u2014 llm-d well-lit paths on Kubernetes",
+  "execution_tier": "Tier T0 CPU",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "live_gpu_cluster_status": "NOT EXECUTED (requires multi-node GPU Kubernetes cluster with RDMA/NIXL)",
+  "synthetic_disclaimer": "All organisational figures (Saffron Ledger, Aldermoor, Nilgiri Labs) and simulated curves are synthetic (Tier T0).",
+  "section_a_kv_payloads": {
+    "4096": {
+      "bf16_kv": {
+        "tx_tokens": 4096.0,
+        "bytes_per_token": 262144.0,
+        "total_bytes": 1073741824.0,
+        "mib": 1024.0,
+        "gib": 1.0,
+        "gb_dec": 1.073741824
+      },
+      "fp8_kv": {
+        "tx_tokens": 4096.0,
+        "bytes_per_token": 131072.0,
+        "total_bytes": 536870912.0,
+        "mib": 512.0,
+        "gib": 0.5,
+        "gb_dec": 0.536870912
+      }
+    },
+    "9000": {
+      "bf16_kv": {
+        "tx_tokens": 9000.0,
+        "bytes_per_token": 262144.0,
+        "total_bytes": 2359296000.0,
+        "mib": 2250.0,
+        "gib": 2.197265625,
+        "gb_dec": 2.359296
+      },
+      "fp8_kv": {
+        "tx_tokens": 9000.0,
+        "bytes_per_token": 131072.0,
+        "total_bytes": 1179648000.0,
+        "mib": 1125.0,
+        "gib": 1.0986328125,
+        "gb_dec": 1.179648
+      }
+    },
+    "16384": {
+      "bf16_kv": {
+        "tx_tokens": 16384.0,
+        "bytes_per_token": 262144.0,
+        "total_bytes": 4294967296.0,
+        "mib": 4096.0,
+        "gib": 4.0,
+        "gb_dec": 4.294967296
+      },
+      "fp8_kv": {
+        "tx_tokens": 16384.0,
+        "bytes_per_token": 131072.0,
+        "total_bytes": 2147483648.0,
+        "mib": 2048.0,
+        "gib": 2.0,
+        "gb_dec": 2.147483648
+      }
+    },
+    "32768": {
+      "bf16_kv": {
+        "tx_tokens": 32768.0,
+        "bytes_per_token": 262144.0,
+        "total_bytes": 8589934592.0,
+        "mib": 8192.0,
+        "gib": 8.0,
+        "gb_dec": 8.589934592
+      },
+      "fp8_kv": {
+        "tx_tokens": 32768.0,
+        "bytes_per_token": 131072.0,
+        "total_bytes": 4294967296.0,
+        "mib": 4096.0,
+        "gib": 4.0,
+        "gb_dec": 4.294967296
+      }
+    }
+  },
+  "section_a_nixl_handoff_ms": {
+    "tcp_25g": {
+      "16384_bf16": {
+        "tx_tokens": 16384.0,
+        "kv_gib": 4.0,
+        "kv_gb_dec": 4.294967296,
+        "effective_gb_s": 2.1875,
+        "effective_gib_s": 2.0372681319713593,
+        "wire_ms": 1963.4136210285715,
+        "protocol_overhead_ms": 84.53654484114286,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 2051.6501658697143
+      },
+      "16384_fp8": {
+        "tx_tokens": 16384.0,
+        "kv_gib": 2.0,
+        "kv_gb_dec": 2.147483648,
+        "effective_gb_s": 2.1875,
+        "effective_gib_s": 2.0372681319713593,
+        "wire_ms": 981.7068105142857,
+        "protocol_overhead_ms": 45.26827242057143,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 1030.6750829348573
+      },
+      "9000_fp8": {
+        "tx_tokens": 9000.0,
+        "kv_gib": 1.0986328125,
+        "kv_gb_dec": 1.179648,
+        "effective_gb_s": 2.1875,
+        "effective_gib_s": 2.0372681319713593,
+        "wire_ms": 539.2676571428572,
+        "protocol_overhead_ms": 27.570706285714287,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 570.5383634285715
+      }
+    },
+    "roce_100g": {
+      "16384_bf16": {
+        "tx_tokens": 16384.0,
+        "kv_gib": 4.0,
+        "kv_gb_dec": 4.294967296,
+        "effective_gb_s": 10.25,
+        "effective_gib_s": 9.546056389808655,
+        "wire_ms": 419.0211996097561,
+        "protocol_overhead_ms": 0.0,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 422.72119960975607
+      },
+      "16384_fp8": {
+        "tx_tokens": 16384.0,
+        "kv_gib": 2.0,
+        "kv_gb_dec": 2.147483648,
+        "effective_gb_s": 10.25,
+        "effective_gib_s": 9.546056389808655,
+        "wire_ms": 209.51059980487804,
+        "protocol_overhead_ms": 0.0,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 213.21059980487803
+      },
+      "9000_fp8": {
+        "tx_tokens": 9000.0,
+        "kv_gib": 1.0986328125,
+        "kv_gb_dec": 1.179648,
+        "effective_gb_s": 10.25,
+        "effective_gib_s": 9.546056389808655,
+        "wire_ms": 115.08760975609756,
+        "protocol_overhead_ms": 0.0,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 118.78760975609757
+      }
+    },
+    "roce_200g": {
+      "16384_bf16": {
+        "tx_tokens": 16384.0,
+        "kv_gib": 4.0,
+        "kv_gb_dec": 4.294967296,
+        "effective_gb_s": 21.25,
+        "effective_gib_s": 19.79060471057892,
+        "wire_ms": 202.11610804705882,
+        "protocol_overhead_ms": 0.0,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 205.8161080470588
+      },
+      "16384_fp8": {
+        "tx_tokens": 16384.0,
+        "kv_gib": 2.0,
+        "kv_gb_dec": 2.147483648,
+        "effective_gb_s": 21.25,
+        "effective_gib_s": 19.79060471057892,
+        "wire_ms": 101.05805402352941,
+        "protocol_overhead_ms": 0.0,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 104.75805402352941
+      },
+      "9000_fp8": {
+        "tx_tokens": 9000.0,
+        "kv_gib": 1.0986328125,
+        "kv_gb_dec": 1.179648,
+        "effective_gb_s": 21.25,
+        "effective_gib_s": 19.79060471057892,
+        "wire_ms": 55.512847058823525,
+        "protocol_overhead_ms": 0.0,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 59.21284705882353
+      }
+    },
+    "ib_400g": {
+      "16384_bf16": {
+        "tx_tokens": 16384.0,
+        "kv_gib": 4.0,
+        "kv_gb_dec": 4.294967296,
+        "effective_gb_s": 44.0,
+        "effective_gib_s": 40.978193283081055,
+        "wire_ms": 97.6128930909091,
+        "protocol_overhead_ms": 0.0,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 101.3128930909091
+      },
+      "16384_fp8": {
+        "tx_tokens": 16384.0,
+        "kv_gib": 2.0,
+        "kv_gb_dec": 2.147483648,
+        "effective_gb_s": 44.0,
+        "effective_gib_s": 40.978193283081055,
+        "wire_ms": 48.80644654545455,
+        "protocol_overhead_ms": 0.0,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 52.50644654545455
+      },
+      "9000_fp8": {
+        "tx_tokens": 9000.0,
+        "kv_gib": 1.0986328125,
+        "kv_gb_dec": 1.179648,
+        "effective_gb_s": 44.0,
+        "effective_gib_s": 40.978193283081055,
+        "wire_ms": 26.81018181818182,
+        "protocol_overhead_ms": 0.0,
+        "fixed_coord_ms": 3.7,
+        "total_handoff_ms": 30.51018181818182
+      }
+    }
+  },
+  "section_b_epp_routing": {
+    "round_robin": {
+      "policy_name": "round_robin",
+      "num_requests": 800,
+      "prefix_hit_rate": 0.5725,
+      "lora_hit_rate": 0.5887,
+      "ttft_p50_ms": 638.88,
+      "ttft_p95_ms": 2645.51,
+      "ttft_p99_ms": 3005.74,
+      "goodput_pct": 46.25,
+      "load_skew_max_over_mean": 1.0,
+      "max_queue_depth": 11
+    },
+    "least_queue": {
+      "policy_name": "least_queue",
+      "num_requests": 800,
+      "prefix_hit_rate": 0.5525,
+      "lora_hit_rate": 0.5787,
+      "ttft_p50_ms": 457.46,
+      "ttft_p95_ms": 1323.27,
+      "ttft_p99_ms": 2093.25,
+      "goodput_pct": 70.75,
+      "load_skew_max_over_mean": 1.01,
+      "max_queue_depth": 6
+    },
+    "sticky_prefix_only": {
+      "policy_name": "sticky_prefix_only",
+      "num_requests": 800,
+      "prefix_hit_rate": 0.96,
+      "lora_hit_rate": 1.0,
+      "ttft_p50_ms": 1666.3,
+      "ttft_p95_ms": 300012.84,
+      "ttft_p99_ms": 363491.46,
+      "goodput_pct": 45.25,
+      "load_skew_max_over_mean": 2.115,
+      "max_queue_depth": 252
+    },
+    "llmd_epp_composite": {
+      "policy_name": "llmd_epp_composite",
+      "num_requests": 800,
+      "prefix_hit_rate": 0.935,
+      "lora_hit_rate": 0.7475,
+      "ttft_p50_ms": 130.21,
+      "ttft_p95_ms": 590.34,
+      "ttft_p99_ms": 1284.27,
+      "goodput_pct": 93.75,
+      "load_skew_max_over_mean": 1.29,
+      "max_queue_depth": 9
+    }
+  },
+  "section_c_pd_vs_colocated": {
+    "colocated_12gpu_fp8kv": {
+      "mode": "colocated",
+      "fabric_label": "200Gbps RDMA",
+      "ttft_p50_ms": 131.57,
+      "ttft_p99_ms": 860.14,
+      "itl_p50_ms": 51.58,
+      "itl_p99_ms": 80.0,
+      "nixl_handoff_p50_ms": 0.0,
+      "nixl_handoff_p99_ms": 0.0,
+      "ttft_slo_pass_pct": 100.0,
+      "itl_slo_pass_pct": 46.67,
+      "joint_goodput_pct": 46.67
+    },
+    "pd_4p8d_25g_tcp_fp8kv": {
+      "mode": "pd_disaggregated",
+      "fabric_label": "25Gbps TCP",
+      "ttft_p50_ms": 268.31,
+      "ttft_p99_ms": 2063.35,
+      "itl_p50_ms": 13.26,
+      "itl_p99_ms": 14.8,
+      "nixl_handoff_p50_ms": 127.78,
+      "nixl_handoff_p99_ms": 838.67,
+      "ttft_slo_pass_pct": 68.67,
+      "itl_slo_pass_pct": 100.0,
+      "joint_goodput_pct": 68.67
+    },
+    "pd_4p8d_200g_rdma_fp8kv": {
+      "mode": "pd_disaggregated",
+      "fabric_label": "200Gbps RDMA",
+      "ttft_p50_ms": 172.79,
+      "ttft_p99_ms": 1400.58,
+      "itl_p50_ms": 13.38,
+      "itl_p99_ms": 14.82,
+      "nixl_handoff_p50_ms": 15.52,
+      "nixl_handoff_p99_ms": 86.05,
+      "ttft_slo_pass_pct": 95.0,
+      "itl_slo_pass_pct": 100.0,
+      "joint_goodput_pct": 95.0
+    },
+    "pd_4p8d_200g_rdma_bf16kv": {
+      "mode": "pd_disaggregated",
+      "fabric_label": "200Gbps RDMA",
+      "ttft_p50_ms": 181.48,
+      "ttft_p99_ms": 1452.66,
+      "itl_p50_ms": 13.9,
+      "itl_p99_ms": 15.37,
+      "nixl_handoff_p50_ms": 27.16,
+      "nixl_handoff_p99_ms": 168.0,
+      "ttft_slo_pass_pct": 87.83,
+      "itl_slo_pass_pct": 100.0,
+      "joint_goodput_pct": 87.83
+    }
+  },
+  "section_d_flow_control": {
+    "unprotected_fifo": {
+      "mode": "unprotected_fifo",
+      "total_arrived": 1078,
+      "total_admitted": 1078,
+      "total_shed_429": 0,
+      "overall_goodput_pct": 23.38,
+      "critical_ttft_p99_ms": 8591.51,
+      "critical_slo_pass_pct": 11.02,
+      "standard_jain_fairness": 1.0,
+      "per_tenant": {
+        "coding_assistant": {
+          "priority": 10.0,
+          "arrived": 118.0,
+          "admitted": 118.0,
+          "shed_429": 0.0,
+          "ttft_p50_ms": 5434.24,
+          "ttft_p99_ms": 8591.51,
+          "slo_pass_pct": 11.02
+        },
+        "knowledge_assistant": {
+          "priority": 5.0,
+          "arrived": 134.0,
+          "admitted": 134.0,
+          "shed_429": 0.0,
+          "ttft_p50_ms": 5107.09,
+          "ttft_p99_ms": 8813.38,
+          "slo_pass_pct": 16.42
+        },
+        "email_drafting": {
+          "priority": 5.0,
+          "arrived": 106.0,
+          "admitted": 106.0,
+          "shed_429": 0.0,
+          "ttft_p50_ms": 5226.23,
+          "ttft_p99_ms": 8714.35,
+          "slo_pass_pct": 17.92
+        },
+        "tax_notice_triage_burst": {
+          "priority": 1.0,
+          "arrived": 720.0,
+          "admitted": 720.0,
+          "shed_429": 0.0,
+          "ttft_p50_ms": 5585.66,
+          "ttft_p99_ms": 8680.79,
+          "slo_pass_pct": 27.5
+        }
+      }
+    },
+    "epp_flow_control": {
+      "mode": "epp_flow_control",
+      "total_arrived": 1078,
+      "total_admitted": 882,
+      "total_shed_429": 196,
+      "overall_goodput_pct": 81.82,
+      "critical_ttft_p99_ms": 346.25,
+      "critical_slo_pass_pct": 100.0,
+      "standard_jain_fairness": 1.0,
+      "per_tenant": {
+        "coding_assistant": {
+          "priority": 10.0,
+          "arrived": 118.0,
+          "admitted": 118.0,
+          "shed_429": 0.0,
+          "ttft_p50_ms": 223.03,
+          "ttft_p99_ms": 346.25,
+          "slo_pass_pct": 100.0
+        },
+        "knowledge_assistant": {
+          "priority": 5.0,
+          "arrived": 134.0,
+          "admitted": 134.0,
+          "shed_429": 0.0,
+          "ttft_p50_ms": 259.87,
+          "ttft_p99_ms": 450.24,
+          "slo_pass_pct": 100.0
+        },
+        "email_drafting": {
+          "priority": 5.0,
+          "arrived": 106.0,
+          "admitted": 106.0,
+          "shed_429": 0.0,
+          "ttft_p50_ms": 195.4,
+          "ttft_p99_ms": 327.62,
+          "slo_pass_pct": 100.0
+        },
+        "tax_notice_triage_burst": {
+          "priority": 1.0,
+          "arrived": 720.0,
+          "admitted": 524.0,
+          "shed_429": 196.0,
+          "ttft_p50_ms": 555.34,
+          "ttft_p99_ms": 1104.68,
+          "slo_pass_pct": 72.78
+        }
+      }
+    }
+  },
+  "section_e_wide_ep": {
+    "ep16_eplb_off": {
+      "ep_gpus": 16.0,
+      "nodes_in_gang": 2.0,
+      "experts_per_gpu": 16.0,
+      "inter_node_fraction": 0.5,
+      "bytes_per_tok_per_layer": 86016.0,
+      "step_comm_mb_dec": 1343.225856,
+      "effective_skew_alpha": 2.4,
+      "exposed_comm_ms_per_step": 32.97008919272728,
+      "gang_availability": 0.990025
+    },
+    "ep16_eplb_on": {
+      "ep_gpus": 16.0,
+      "nodes_in_gang": 2.0,
+      "experts_per_gpu": 16.0,
+      "inter_node_fraction": 0.5,
+      "bytes_per_tok_per_layer": 86016.0,
+      "step_comm_mb_dec": 1343.225856,
+      "effective_skew_alpha": 1.308,
+      "exposed_comm_ms_per_step": 17.968698610036363,
+      "gang_availability": 0.990025
+    },
+    "ep32_eplb_off": {
+      "ep_gpus": 32.0,
+      "nodes_in_gang": 4.0,
+      "experts_per_gpu": 8.0,
+      "inter_node_fraction": 0.75,
+      "bytes_per_tok_per_layer": 129024.0,
+      "step_comm_mb_dec": 2014.838784,
+      "effective_skew_alpha": 2.4,
+      "exposed_comm_ms_per_step": 49.45513378909091,
+      "gang_availability": 0.980149500625
+    },
+    "ep32_eplb_on": {
+      "ep_gpus": 32.0,
+      "nodes_in_gang": 4.0,
+      "experts_per_gpu": 8.0,
+      "inter_node_fraction": 0.75,
+      "bytes_per_tok_per_layer": 129024.0,
+      "step_comm_mb_dec": 2014.838784,
+      "effective_skew_alpha": 1.308,
+      "exposed_comm_ms_per_step": 26.953047915054547,
+      "gang_availability": 0.980149500625
+    },
+    "ep64_eplb_off": {
+      "ep_gpus": 64.0,
+      "nodes_in_gang": 8.0,
+      "experts_per_gpu": 4.0,
+      "inter_node_fraction": 0.875,
+      "bytes_per_tok_per_layer": 150528.0,
+      "step_comm_mb_dec": 2350.645248,
+      "effective_skew_alpha": 2.4,
+      "exposed_comm_ms_per_step": 57.69765608727272,
+      "gang_availability": 0.9606930435754368
+    },
+    "ep64_eplb_on": {
+      "ep_gpus": 64.0,
+      "nodes_in_gang": 8.0,
+      "experts_per_gpu": 4.0,
+      "inter_node_fraction": 0.875,
+      "bytes_per_tok_per_layer": 150528.0,
+      "step_comm_mb_dec": 2350.645248,
+      "effective_skew_alpha": 1.308,
+      "exposed_comm_ms_per_step": 31.44522256756364,
+      "gang_availability": 0.9606930435754368
+    }
+  },
+  "section_f_adoption_decisions": {
+    "saffron_q2_4gpu": {
+      "recommended_path": "PATH_1_INTELLIGENT_SCHEDULING",
+      "rationale": [
+        "Path 1 (Intelligent Inference Scheduling) delivers +43.5% goodput/GPU over plain round-robin and lowers TTFT p95 from 446.1 ms to 233.5 ms.",
+        "Path 2 (P/D) is rejected by adoption gates: Cluster has 4 GPUs (< 8 GPU minimum for viable P/D pool sizing).; Path 2 requires >= 1.0 platform FTE (available: 0.75 FTE).; NIXL handoff (276.7 ms) exceeds 25% of TTFT SLO (900 ms) on 25 Gbps fabric."
+      ],
+      "evaluations": {
+        "SINGLE_VLLM": {
+          "path_id": "SINGLE_VLLM",
+          "label": "Baseline: Plain vLLM Deployment + Kubernetes Service",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 446.07,
+          "estimated_itl_p99_ms": 45.32,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 3.222,
+          "goodput_gain_vs_baseline_pct": 0.0,
+          "ops_fte_required": 0.25,
+          "prefill_gpus": 4,
+          "decode_gpus": 4,
+          "gang_availability": 0.995,
+          "notes": [
+            "Round-robin scatters prefixes across 4 replica(s); effective hit rate ~15.50%."
+          ]
+        },
+        "PATH_1_INTELLIGENT_SCHEDULING": {
+          "path_id": "PATH_1_INTELLIGENT_SCHEDULING",
+          "label": "Well-Lit Path 1: Intelligent Inference Scheduling (EPP + KV-Cache + LoRA)",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 233.47,
+          "estimated_itl_p99_ms": 27.79,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 4.623,
+          "goodput_gain_vs_baseline_pct": 43.5,
+          "ops_fte_required": 0.4,
+          "prefill_gpus": 4,
+          "decode_gpus": 4,
+          "gang_availability": 0.995,
+          "notes": [
+            "EPP KV-event routing retains ~54.56% prefix reuse across 4 replicas.",
+            "No RDMA fabric or P/D sidecar required; runs over standard Kubernetes Ethernet."
+          ]
+        },
+        "PATH_2_PD_DISAGGREGATION": {
+          "path_id": "PATH_2_PD_DISAGGREGATION",
+          "label": "Well-Lit Path 2: Prefill/Decode (P/D) Disaggregation via NIXL",
+          "feasible": false,
+          "blockers": [
+            "Cluster has 4 GPUs (< 8 GPU minimum for viable P/D pool sizing).",
+            "Path 2 requires >= 1.0 platform FTE (available: 0.75 FTE).",
+            "NIXL handoff (276.7 ms) exceeds 25% of TTFT SLO (900 ms) on 25 Gbps fabric."
+          ],
+          "estimated_ttft_p95_ms": 530.42,
+          "estimated_itl_p99_ms": 17.56,
+          "nixl_handoff_p95_ms": 276.66,
+          "goodput_rps_per_gpu": 4.696,
+          "goodput_gain_vs_baseline_pct": 45.8,
+          "ops_fte_required": 1.0,
+          "prefill_gpus": 2,
+          "decode_gpus": 2,
+          "gang_availability": 0.995,
+          "notes": [
+            "Optimal pool split: 2P + 2D GPUs (2P + 2D replicas).",
+            "NIXL p95 KV handoff: 276.7 ms for 0.52 GiB (0.56 GB)."
+          ]
+        },
+        "PATH_3_WIDE_EP_MOE": {
+          "path_id": "PATH_3_WIDE_EP_MOE",
+          "label": "Well-Lit Path 3: Wide Expert-Parallelism (Wide-EP) via LWS + DeepEP",
+          "feasible": false,
+          "blockers": [
+            "Wide-EP applies only to large sparse MoE models (>= 32 routed experts).",
+            "Wide-EP requires multi-node gang >= 16 GPUs across >= 2 nodes (cluster: 4 GPUs, 1 node(s)).",
+            "Wide-EP DeepEP all-to-all requires >= 200 Gbps RDMA/IB fabric (found 25 Gbps, rdma=False).",
+            "Wide-EP LWS multi-node operations require >= 2.0 platform FTE (available: 0.75 FTE)."
+          ],
+          "estimated_ttft_p95_ms": 0.0,
+          "estimated_itl_p99_ms": 0.0,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 0.0,
+          "goodput_gain_vs_baseline_pct": -100.0,
+          "ops_fte_required": 2.0,
+          "prefill_gpus": 4,
+          "decode_gpus": 4,
+          "gang_availability": 0.99003,
+          "notes": [
+            "Uses LeaderWorkerSet (LWS) gang scheduling, DP-attention + EP-FFN, DeepEP, and EPLB."
+          ]
+        }
+      },
+      "next_revisit_triggers": [
+        "Re-evaluate Path 2 (P/D) once fleet crosses >= 8 GPUs on >= 100 Gbps RDMA AND interactive ITL p99 breaches SLO under long prompts."
+      ]
+    },
+    "saffron_q4_12gpu_tcp": {
+      "recommended_path": "PATH_1_INTELLIGENT_SCHEDULING",
+      "rationale": [
+        "Path 1 (Intelligent Inference Scheduling) delivers +264.8% goodput/GPU over plain round-robin and lowers TTFT p95 from 1160.0 ms to 626.4 ms.",
+        "Path 2 (P/D) is rejected by adoption gates: NIXL handoff (721.8 ms) exceeds 25% of TTFT SLO (1100 ms) on 25 Gbps fabric."
+      ],
+      "evaluations": {
+        "SINGLE_VLLM": {
+          "path_id": "SINGLE_VLLM",
+          "label": "Baseline: Plain vLLM Deployment + Kubernetes Service",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 1159.98,
+          "estimated_itl_p99_ms": 97.49,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 0.512,
+          "goodput_gain_vs_baseline_pct": 0.0,
+          "ops_fte_required": 0.25,
+          "prefill_gpus": 12,
+          "decode_gpus": 12,
+          "gang_availability": 0.995,
+          "notes": [
+            "Round-robin scatters prefixes across 12 replica(s); effective hit rate ~4.58%."
+          ]
+        },
+        "PATH_1_INTELLIGENT_SCHEDULING": {
+          "path_id": "PATH_1_INTELLIGENT_SCHEDULING",
+          "label": "Well-Lit Path 1: Intelligent Inference Scheduling (EPP + KV-Cache + LoRA)",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 626.37,
+          "estimated_itl_p99_ms": 49.97,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 1.868,
+          "goodput_gain_vs_baseline_pct": 264.8,
+          "ops_fte_required": 0.4,
+          "prefill_gpus": 12,
+          "decode_gpus": 12,
+          "gang_availability": 0.995,
+          "notes": [
+            "EPP KV-event routing retains ~48.40% prefix reuse across 12 replicas.",
+            "No RDMA fabric or P/D sidecar required; runs over standard Kubernetes Ethernet."
+          ]
+        },
+        "PATH_2_PD_DISAGGREGATION": {
+          "path_id": "PATH_2_PD_DISAGGREGATION",
+          "label": "Well-Lit Path 2: Prefill/Decode (P/D) Disaggregation via NIXL",
+          "feasible": false,
+          "blockers": [
+            "NIXL handoff (721.8 ms) exceeds 25% of TTFT SLO (1100 ms) on 25 Gbps fabric."
+          ],
+          "estimated_ttft_p95_ms": 1404.07,
+          "estimated_itl_p99_ms": 17.56,
+          "nixl_handoff_p95_ms": 721.84,
+          "goodput_rps_per_gpu": 1.482,
+          "goodput_gain_vs_baseline_pct": 189.4,
+          "ops_fte_required": 1.0,
+          "prefill_gpus": 9,
+          "decode_gpus": 3,
+          "gang_availability": 0.995,
+          "notes": [
+            "Optimal pool split: 9P + 3D GPUs (9P + 3D replicas).",
+            "NIXL p95 KV handoff: 721.8 ms for 1.40 GiB (1.50 GB)."
+          ]
+        },
+        "PATH_3_WIDE_EP_MOE": {
+          "path_id": "PATH_3_WIDE_EP_MOE",
+          "label": "Well-Lit Path 3: Wide Expert-Parallelism (Wide-EP) via LWS + DeepEP",
+          "feasible": false,
+          "blockers": [
+            "Wide-EP applies only to large sparse MoE models (>= 32 routed experts).",
+            "Wide-EP requires multi-node gang >= 16 GPUs across >= 2 nodes (cluster: 12 GPUs, 3 node(s)).",
+            "Wide-EP DeepEP all-to-all requires >= 200 Gbps RDMA/IB fabric (found 25 Gbps, rdma=False).",
+            "Wide-EP LWS multi-node operations require >= 2.0 platform FTE (available: 1.50 FTE)."
+          ],
+          "estimated_ttft_p95_ms": 0.0,
+          "estimated_itl_p99_ms": 0.0,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 0.0,
+          "goodput_gain_vs_baseline_pct": -100.0,
+          "ops_fte_required": 2.0,
+          "prefill_gpus": 12,
+          "decode_gpus": 12,
+          "gang_availability": 0.98507,
+          "notes": [
+            "Uses LeaderWorkerSet (LWS) gang scheduling, DP-attention + EP-FFN, DeepEP, and EPLB."
+          ]
+        }
+      },
+      "next_revisit_triggers": [
+        "Re-evaluate Path 2 (P/D) once fleet crosses >= 8 GPUs on >= 100 Gbps RDMA AND interactive ITL p99 breaches SLO under long prompts."
+      ]
+    },
+    "saffron_q4_12gpu_rdma": {
+      "recommended_path": "PATH_2_PD_DISAGGREGATION",
+      "rationale": [
+        "Path 2 (P/D Disaggregation) earns its operational complexity: ITL p99 drops from 50.0 ms (Path 1) to 17.6 ms (SLO 45 ms).",
+        "Goodput/GPU rises by 1.2% over Path 1 (1.868 -> 1.891 req/s/GPU) with NIXL handoff 74.2 ms."
+      ],
+      "evaluations": {
+        "SINGLE_VLLM": {
+          "path_id": "SINGLE_VLLM",
+          "label": "Baseline: Plain vLLM Deployment + Kubernetes Service",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 1159.98,
+          "estimated_itl_p99_ms": 97.49,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 0.512,
+          "goodput_gain_vs_baseline_pct": 0.0,
+          "ops_fte_required": 0.25,
+          "prefill_gpus": 12,
+          "decode_gpus": 12,
+          "gang_availability": 0.995,
+          "notes": [
+            "Round-robin scatters prefixes across 12 replica(s); effective hit rate ~4.58%."
+          ]
+        },
+        "PATH_1_INTELLIGENT_SCHEDULING": {
+          "path_id": "PATH_1_INTELLIGENT_SCHEDULING",
+          "label": "Well-Lit Path 1: Intelligent Inference Scheduling (EPP + KV-Cache + LoRA)",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 626.37,
+          "estimated_itl_p99_ms": 49.97,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 1.868,
+          "goodput_gain_vs_baseline_pct": 264.8,
+          "ops_fte_required": 0.4,
+          "prefill_gpus": 12,
+          "decode_gpus": 12,
+          "gang_availability": 0.995,
+          "notes": [
+            "EPP KV-event routing retains ~48.40% prefix reuse across 12 replicas.",
+            "No RDMA fabric or P/D sidecar required; runs over standard Kubernetes Ethernet."
+          ]
+        },
+        "PATH_2_PD_DISAGGREGATION": {
+          "path_id": "PATH_2_PD_DISAGGREGATION",
+          "label": "Well-Lit Path 2: Prefill/Decode (P/D) Disaggregation via NIXL",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 756.42,
+          "estimated_itl_p99_ms": 17.56,
+          "nixl_handoff_p95_ms": 74.19,
+          "goodput_rps_per_gpu": 1.891,
+          "goodput_gain_vs_baseline_pct": 269.4,
+          "ops_fte_required": 1.0,
+          "prefill_gpus": 9,
+          "decode_gpus": 3,
+          "gang_availability": 0.995,
+          "notes": [
+            "Optimal pool split: 9P + 3D GPUs (9P + 3D replicas).",
+            "NIXL p95 KV handoff: 74.2 ms for 1.40 GiB (1.50 GB)."
+          ]
+        },
+        "PATH_3_WIDE_EP_MOE": {
+          "path_id": "PATH_3_WIDE_EP_MOE",
+          "label": "Well-Lit Path 3: Wide Expert-Parallelism (Wide-EP) via LWS + DeepEP",
+          "feasible": false,
+          "blockers": [
+            "Wide-EP applies only to large sparse MoE models (>= 32 routed experts).",
+            "Wide-EP requires multi-node gang >= 16 GPUs across >= 2 nodes (cluster: 12 GPUs, 3 node(s)).",
+            "Wide-EP LWS multi-node operations require >= 2.0 platform FTE (available: 1.50 FTE)."
+          ],
+          "estimated_ttft_p95_ms": 0.0,
+          "estimated_itl_p99_ms": 0.0,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 0.0,
+          "goodput_gain_vs_baseline_pct": -100.0,
+          "ops_fte_required": 2.0,
+          "prefill_gpus": 12,
+          "decode_gpus": 12,
+          "gang_availability": 0.98507,
+          "notes": [
+            "Uses LeaderWorkerSet (LWS) gang scheduling, DP-attention + EP-FFN, DeepEP, and EPLB."
+          ]
+        }
+      },
+      "next_revisit_triggers": [
+        "Autoscale P and D pools independently if mean prompt/output token ratio shifts by > 30%.",
+        "Re-benchmark KV FP8 quantisation if prompt p95 exceeds 32,768 tokens."
+      ]
+    },
+    "aldermoor_airgap_8gpu": {
+      "recommended_path": "PATH_1_INTELLIGENT_SCHEDULING",
+      "rationale": [
+        "Path 1 (Intelligent Inference Scheduling) delivers +17.2% goodput/GPU over plain round-robin and lowers TTFT p95 from 410.5 ms to 337.4 ms.",
+        "Path 2 (P/D) is rejected by adoption gates: P/D split (1P + 1D replicas) lacks >= 2 replicas per pool for HA failover.; Path 2 requires >= 1.0 platform FTE (available: 0.80 FTE)."
+      ],
+      "evaluations": {
+        "SINGLE_VLLM": {
+          "path_id": "SINGLE_VLLM",
+          "label": "Baseline: Plain vLLM Deployment + Kubernetes Service",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 410.47,
+          "estimated_itl_p99_ms": 154.35,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 0.853,
+          "goodput_gain_vs_baseline_pct": 0.0,
+          "ops_fte_required": 0.25,
+          "prefill_gpus": 8,
+          "decode_gpus": 8,
+          "gang_availability": 0.995,
+          "notes": [
+            "Round-robin scatters prefixes across 2 replica(s); effective hit rate ~17.50%."
+          ]
+        },
+        "PATH_1_INTELLIGENT_SCHEDULING": {
+          "path_id": "PATH_1_INTELLIGENT_SCHEDULING",
+          "label": "Well-Lit Path 1: Intelligent Inference Scheduling (EPP + KV-Cache + LoRA)",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 337.44,
+          "estimated_itl_p99_ms": 105.64,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 1.0,
+          "goodput_gain_vs_baseline_pct": 17.2,
+          "ops_fte_required": 0.4,
+          "prefill_gpus": 8,
+          "decode_gpus": 8,
+          "gang_availability": 0.995,
+          "notes": [
+            "EPP KV-event routing retains ~30.80% prefix reuse across 2 replicas.",
+            "No RDMA fabric or P/D sidecar required; runs over standard Kubernetes Ethernet."
+          ]
+        },
+        "PATH_2_PD_DISAGGREGATION": {
+          "path_id": "PATH_2_PD_DISAGGREGATION",
+          "label": "Well-Lit Path 2: Prefill/Decode (P/D) Disaggregation via NIXL",
+          "feasible": false,
+          "blockers": [
+            "P/D split (1P + 1D replicas) lacks >= 2 replicas per pool for HA failover.",
+            "Path 2 requires >= 1.0 platform FTE (available: 0.80 FTE)."
+          ],
+          "estimated_ttft_p95_ms": 820.26,
+          "estimated_itl_p99_ms": 15.97,
+          "nixl_handoff_p95_ms": 475.4,
+          "goodput_rps_per_gpu": 0.667,
+          "goodput_gain_vs_baseline_pct": -21.8,
+          "ops_fte_required": 1.0,
+          "prefill_gpus": 4,
+          "decode_gpus": 4,
+          "gang_availability": 0.995,
+          "notes": [
+            "Optimal pool split: 4P + 4D GPUs (1P + 1D replicas).",
+            "NIXL p95 KV handoff: 475.4 ms for 0.91 GiB (0.98 GB)."
+          ]
+        },
+        "PATH_3_WIDE_EP_MOE": {
+          "path_id": "PATH_3_WIDE_EP_MOE",
+          "label": "Well-Lit Path 3: Wide Expert-Parallelism (Wide-EP) via LWS + DeepEP",
+          "feasible": false,
+          "blockers": [
+            "Wide-EP requires multi-node gang >= 16 GPUs across >= 2 nodes (cluster: 8 GPUs, 1 node(s)).",
+            "Wide-EP DeepEP all-to-all requires >= 200 Gbps RDMA/IB fabric (found 25 Gbps, rdma=False).",
+            "Wide-EP LWS multi-node operations require >= 2.0 platform FTE (available: 0.80 FTE)."
+          ],
+          "estimated_ttft_p95_ms": 344.94,
+          "estimated_itl_p99_ms": 203.96,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 2.524,
+          "goodput_gain_vs_baseline_pct": 195.9,
+          "ops_fte_required": 2.0,
+          "prefill_gpus": 8,
+          "decode_gpus": 8,
+          "gang_availability": 0.99003,
+          "notes": [
+            "Uses LeaderWorkerSet (LWS) gang scheduling, DP-attention + EP-FFN, DeepEP, and EPLB."
+          ]
+        }
+      },
+      "next_revisit_triggers": [
+        "Re-evaluate Path 2 (P/D) once fleet crosses >= 8 GPUs on >= 100 Gbps RDMA AND interactive ITL p99 breaches SLO under long prompts."
+      ]
+    },
+    "nilgiri_deskside": {
+      "recommended_path": "SINGLE_VLLM",
+      "rationale": [
+        "Plain vLLM Deployment + Kubernetes Service suffices: low replica count, minimal prefix reuse, or insufficient SRE capacity to justify EPP/control-plane overhead."
+      ],
+      "evaluations": {
+        "SINGLE_VLLM": {
+          "path_id": "SINGLE_VLLM",
+          "label": "Baseline: Plain vLLM Deployment + Kubernetes Service",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 386.09,
+          "estimated_itl_p99_ms": 42.35,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 4.942,
+          "goodput_gain_vs_baseline_pct": 0.0,
+          "ops_fte_required": 0.25,
+          "prefill_gpus": 1,
+          "decode_gpus": 1,
+          "gang_availability": 0.995,
+          "notes": [
+            "Round-robin scatters prefixes across 1 replica(s); effective hit rate ~40.00%."
+          ]
+        },
+        "PATH_1_INTELLIGENT_SCHEDULING": {
+          "path_id": "PATH_1_INTELLIGENT_SCHEDULING",
+          "label": "Well-Lit Path 1: Intelligent Inference Scheduling (EPP + KV-Cache + LoRA)",
+          "feasible": false,
+          "blockers": [
+            "Path 1 requires >= 2 serving replicas for EPP routing to add value.",
+            "Insufficient platform capacity (0.10 FTE < 0.40 FTE required)."
+          ],
+          "estimated_ttft_p95_ms": 401.67,
+          "estimated_itl_p99_ms": 37.29,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 4.975,
+          "goodput_gain_vs_baseline_pct": 0.7,
+          "ops_fte_required": 0.4,
+          "prefill_gpus": 1,
+          "decode_gpus": 1,
+          "gang_availability": 0.995,
+          "notes": [
+            "EPP KV-event routing retains ~35.20% prefix reuse across 1 replicas.",
+            "No RDMA fabric or P/D sidecar required; runs over standard Kubernetes Ethernet."
+          ]
+        },
+        "PATH_2_PD_DISAGGREGATION": {
+          "path_id": "PATH_2_PD_DISAGGREGATION",
+          "label": "Well-Lit Path 2: Prefill/Decode (P/D) Disaggregation via NIXL",
+          "feasible": false,
+          "blockers": [
+            "Cluster has 1 GPUs (< 8 GPU minimum for viable P/D pool sizing).",
+            "Path 2 requires >= 1.0 platform FTE (available: 0.10 FTE).",
+            "NIXL handoff (1081.8 ms) exceeds 25% of TTFT SLO (1500 ms) on 10 Gbps fabric."
+          ],
+          "estimated_ttft_p95_ms": 1498.34,
+          "estimated_itl_p99_ms": 17.56,
+          "nixl_handoff_p95_ms": 1081.76,
+          "goodput_rps_per_gpu": 0.0,
+          "goodput_gain_vs_baseline_pct": -100.0,
+          "ops_fte_required": 1.0,
+          "prefill_gpus": 0,
+          "decode_gpus": 0,
+          "gang_availability": 0.995,
+          "notes": [
+            "Optimal pool split: 0P + 0D GPUs (0P + 0D replicas).",
+            "NIXL p95 KV handoff: 1081.8 ms for 0.78 GiB (0.84 GB)."
+          ]
+        },
+        "PATH_3_WIDE_EP_MOE": {
+          "path_id": "PATH_3_WIDE_EP_MOE",
+          "label": "Well-Lit Path 3: Wide Expert-Parallelism (Wide-EP) via LWS + DeepEP",
+          "feasible": false,
+          "blockers": [
+            "Wide-EP applies only to large sparse MoE models (>= 32 routed experts).",
+            "Wide-EP requires multi-node gang >= 16 GPUs across >= 2 nodes (cluster: 1 GPUs, 1 node(s)).",
+            "Wide-EP DeepEP all-to-all requires >= 200 Gbps RDMA/IB fabric (found 10 Gbps, rdma=False).",
+            "Wide-EP LWS multi-node operations require >= 2.0 platform FTE (available: 0.10 FTE)."
+          ],
+          "estimated_ttft_p95_ms": 0.0,
+          "estimated_itl_p99_ms": 0.0,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 0.0,
+          "goodput_gain_vs_baseline_pct": -100.0,
+          "ops_fte_required": 2.0,
+          "prefill_gpus": 1,
+          "decode_gpus": 1,
+          "gang_availability": 0.99003,
+          "notes": [
+            "Uses LeaderWorkerSet (LWS) gang scheduling, DP-attention + EP-FFN, DeepEP, and EPLB."
+          ]
+        }
+      },
+      "next_revisit_triggers": [
+        "Adopt Path 1 (EPP + GAIE) once scaling past 2 replicas or introducing multi-tenant SLAs."
+      ]
+    },
+    "frontier_moe_32gpu": {
+      "recommended_path": "PATH_3_WIDE_EP_MOE",
+      "rationale": [
+        "Model 671B-A37B Sparse MoE (FP8, MLA) requires 16 GPUs/replica (> 8 GPUs/node); Wide-EP via LWS + DeepEP passes fabric and FTE gates."
+      ],
+      "evaluations": {
+        "SINGLE_VLLM": {
+          "path_id": "SINGLE_VLLM",
+          "label": "Baseline: Plain vLLM Deployment + Kubernetes Service",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 115.84,
+          "estimated_itl_p99_ms": 89.59,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 0.5,
+          "goodput_gain_vs_baseline_pct": 0.0,
+          "ops_fte_required": 0.25,
+          "prefill_gpus": 32,
+          "decode_gpus": 32,
+          "gang_availability": 0.995,
+          "notes": [
+            "Round-robin scatters prefixes across 2 replica(s); effective hit rate ~25.00%."
+          ]
+        },
+        "PATH_1_INTELLIGENT_SCHEDULING": {
+          "path_id": "PATH_1_INTELLIGENT_SCHEDULING",
+          "label": "Well-Lit Path 1: Intelligent Inference Scheduling (EPP + KV-Cache + LoRA)",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 82.86,
+          "estimated_itl_p99_ms": 61.54,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 0.946,
+          "goodput_gain_vs_baseline_pct": 89.3,
+          "ops_fte_required": 0.4,
+          "prefill_gpus": 32,
+          "decode_gpus": 32,
+          "gang_availability": 0.995,
+          "notes": [
+            "EPP KV-event routing retains ~44.00% prefix reuse across 2 replicas.",
+            "No RDMA fabric or P/D sidecar required; runs over standard Kubernetes Ethernet."
+          ]
+        },
+        "PATH_2_PD_DISAGGREGATION": {
+          "path_id": "PATH_2_PD_DISAGGREGATION",
+          "label": "Well-Lit Path 2: Prefill/Decode (P/D) Disaggregation via NIXL",
+          "feasible": false,
+          "blockers": [
+            "P/D split (1P + 1D replicas) lacks >= 2 replicas per pool for HA failover."
+          ],
+          "estimated_ttft_p95_ms": 102.42,
+          "estimated_itl_p99_ms": 25.77,
+          "nixl_handoff_p95_ms": 22.67,
+          "goodput_rps_per_gpu": 1.259,
+          "goodput_gain_vs_baseline_pct": 151.9,
+          "ops_fte_required": 1.0,
+          "prefill_gpus": 16,
+          "decode_gpus": 16,
+          "gang_availability": 0.995,
+          "notes": [
+            "Optimal pool split: 16P + 16D GPUs (1P + 1D replicas).",
+            "NIXL p95 KV handoff: 22.7 ms for 0.78 GiB (0.83 GB)."
+          ]
+        },
+        "PATH_3_WIDE_EP_MOE": {
+          "path_id": "PATH_3_WIDE_EP_MOE",
+          "label": "Well-Lit Path 3: Wide Expert-Parallelism (Wide-EP) via LWS + DeepEP",
+          "feasible": true,
+          "blockers": [],
+          "estimated_ttft_p95_ms": 150.72,
+          "estimated_itl_p99_ms": 47.86,
+          "nixl_handoff_p95_ms": 0.0,
+          "goodput_rps_per_gpu": 3.238,
+          "goodput_gain_vs_baseline_pct": 548.0,
+          "ops_fte_required": 2.0,
+          "prefill_gpus": 32,
+          "decode_gpus": 32,
+          "gang_availability": 0.98015,
+          "notes": [
+            "Uses LeaderWorkerSet (LWS) gang scheduling, DP-attention + EP-FFN, DeepEP, and EPLB."
+          ]
+        }
+      },
+      "next_revisit_triggers": [
+        "Revisit P/D + Wide-EP hybrid composition if prefill spikes breach interactive ITL."
+      ]
+    }
+  },
+  "section_g_manifest_validation": {
+    "saffron_path1": {
+      "passed": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "findings": [],
+      "checked_resources": 4
+    },
+    "saffron_path2_pd": {
+      "passed": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "findings": [],
+      "checked_resources": 4
+    },
+    "wide_ep_lws": {
+      "passed": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "findings": [],
+      "checked_resources": 3
+    },
+    "aldermoor_airgap_valid": {
+      "passed": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "findings": [],
+      "checked_resources": 3
+    },
+    "aldermoor_airgap_broken": {
+      "passed": false,
+      "error_count": 5,
+      "warning_count": 0,
+      "findings": [
+        {
+          "severity": "ERROR",
+          "rule_id": "LLMD-AIRGAP-001",
+          "resource": "Deployment/aldermoor-vllm-tp4",
+          "message": "Missing or non-OSI licence annotation 'Custom-Source-Available'; air-gap requires one of ['Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'MIT']."
+        },
+        {
+          "severity": "ERROR",
+          "rule_id": "LLMD-AIRGAP-002",
+          "resource": "Deployment/aldermoor-vllm-tp4:vllm-worker",
+          "message": "Container image 'ghcr.io/llm-d/llm-d-cuda:latest' must be pinned by immutable @sha256 digest in air-gapped enclave."
+        },
+        {
+          "severity": "ERROR",
+          "rule_id": "LLMD-AIRGAP-003",
+          "resource": "Deployment/aldermoor-vllm-tp4:vllm-worker",
+          "message": "Container image 'ghcr.io/llm-d/llm-d-cuda:latest' is not from an approved internal air-gap registry ['registry.aldermoor.internal/']."
+        },
+        {
+          "severity": "ERROR",
+          "rule_id": "LLMD-AIRGAP-004",
+          "resource": "Deployment/aldermoor-vllm-tp4:vllm-worker",
+          "message": "vLLM container must set HF_HUB_OFFLINE=1 in air-gapped enclave."
+        },
+        {
+          "severity": "ERROR",
+          "rule_id": "LLMD-AIRGAP-005",
+          "resource": "Deployment/aldermoor-vllm-tp4:vllm-worker",
+          "message": "External telemetry endpoint 'https://otlp.telemetry-vendor.example.com:4317' violates zero-egress air-gap policy."
+        }
+      ],
+      "checked_resources": 3
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# SYNTHETIC fixture in the documented vm_stat format (vm_stat(1), S-0137). Counter values invented for the lab; not captured from a Mac.
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                        210000.
+Pages active:                                      700000.
+Pages inactive:                                    520000.
+Pages speculative:                                  40000.
+Pages throttled:                                        0.
+Pages wired down:                                 1130000.
+Pages purgeable:                                    15000.
+"Translation faults":                           912345678.
+"Pages copy-on-write":                           12345678.
+"Pages zero filled":                            456789012.
+"Pages reactivated":                              1234567.
+"Pages purged":                                    234567.
+File-backed pages:                                 600000.
+Anonymous pages:                                   620000.
+Pages stored in compressor:                        780000.
+Pages occupied by compressor:                      260000.
+Decompressions:                                   3456789.
+Compressions:                                     5678901.
+Pageins:                                         23456789.
+Pageouts:                                           12345.
+Swapins:                                                0.
+Swapouts:                                               0.

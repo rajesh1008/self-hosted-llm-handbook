@@ -1,0 +1,146 @@
+A. MLX AFFINE QUANTISATION OF ONE GROUP BY HAND (8 weights, 4 bits; no 16-bit rounding)
+  weights [0.12, -0.31, 0.05, 0.47, -0.08, 0.22, -0.4, 0.18]
+  beta = min = -0.40; scale s = (max - min) / 15 = (0.47 - (-0.40)) / 15 = 0.058000
+  q = round((w - beta) / s) = [9, 2, 8, 15, 6, 11, 0, 10]
+  w_hat = s*q + beta = [0.122, -0.284, 0.064, 0.47, -0.052, 0.238, -0.4, 0.18]
+  errors [0.002, 0.026, 0.014, 0.0, 0.028, 0.018, 0.0, 0.0]; max |error| 0.0280 <= s/2 = 0.0290; endpoints exact: True (min), True (max)
+  bits per weight with 16-bit scale and bias, b + 32/g:
+    2-bit: g32 3.000, g64 2.500, g128 2.250
+    3-bit: g32 4.000, g64 3.500, g128 3.250
+    4-bit: g32 5.000, g64 4.500, g128 4.250
+    5-bit: g32 6.000, g64 5.500, g128 5.250
+    6-bit: g32 7.000, g64 6.500, g128 6.250
+    8-bit: g32 9.000, g64 8.500, g128 8.250
+  mxfp4 4.25 (E2M1 + 8-bit shared exponent per 32); nvfp4 4.5 (E2M1 + E4M3 scale per 16); GGUF Q4_K 4.5, Q4_0 4.5, Q8_0 8.5
+  memory: Qwen3.6-35B-A3B (35e9 parameters) at 4-bit g64 = 35e9 x 4.5 / 8 = 19.69 GB; g32 = 21.88 GB; g128 = 18.59 GB
+
+B. LAZY EVALUATION: WHAT A TIMER MEASURES, AND PEAK MEMORY AT LOAD (toy on NumPy)
+  8 layers of y = tanh(W y) + x with W 1,024 x 1,024 and y 1,024 x 256: graph of 26 nodes
+  'timing' without evaluation: 31 us; with evaluate(): 47.3 ms for 4.29 GFLOP (90.9 GFLOP/s on this CPU); ratio 1,538x  [measured, varies by run]
+  buffers materialised by evaluate(): 24 op outputs; peak bytes alive 30.4 MB (toy keeps every intermediate)
+  8B-class model (8.030e9 parameters): eager float32 init then 16-bit load peaks at 33.17 GB; lazy init peaks at 16.06 GB; ratio 0.484
+  eager peak = 4 bytes x P + 2 bytes x largest tensor (525M params) = 33.17 GB; lazy = 2 x P = 16.06 GB
+
+C. ONE SYNTHETIC LAYER (512 x 1,024, Chapter 12's layer): OUTPUT ERROR BY FORMAT, NO CALIBRATION
+  MLX affine 3-bit g128     3.250 bpw  weight err 0.2853  output err 0.2855
+  GGUF Q3_K                 3.438 bpw  weight err 0.2124  output err 0.2100
+  MLX affine 3-bit g64      3.500 bpw  weight err 0.2373  output err 0.2335
+  MLX affine 3-bit g32      4.000 bpw  weight err 0.1932  output err 0.1890
+  MLX mxfp4                 4.250 bpw  weight err 0.1267  output err 0.1271
+  MLX affine 4-bit g128     4.250 bpw  weight err 0.1332  output err 0.1326
+  GGUF Q4_K                 4.500 bpw  weight err 0.0853  output err 0.0846
+  GGUF IQ4_NL               4.500 bpw  weight err 0.0870  output err 0.0853
+  MLX nvfp4                 4.500 bpw  weight err 0.0924  output err 0.0923
+  GGUF Q4_0                 4.500 bpw  weight err 0.1086  output err 0.1064
+  MLX affine 4-bit g64      4.500 bpw  weight err 0.1107  output err 0.1099
+  MLX affine 4-bit g32      5.000 bpw  weight err 0.0902  output err 0.0885
+  MLX affine 5-bit g128     5.250 bpw  weight err 0.0644  output err 0.0644
+  MLX affine 5-bit g64      5.500 bpw  weight err 0.0535  output err 0.0523
+  MLX affine 5-bit g32      6.000 bpw  weight err 0.0437  output err 0.0424
+  MLX affine 6-bit g128     6.250 bpw  weight err 0.0317  output err 0.0316
+  MLX affine 6-bit g64      6.500 bpw  weight err 0.0264  output err 0.0258
+  GGUF Q6_K                 6.562 bpw  weight err 0.0229  output err 0.0225
+  MLX affine 6-bit g32      7.000 bpw  weight err 0.0215  output err 0.0208
+  MLX affine 8-bit g128     8.250 bpw  weight err 0.0078  output err 0.0078
+  MLX affine 8-bit g64      8.500 bpw  weight err 0.0065  output err 0.0064
+  GGUF Q8_0                 8.500 bpw  weight err 0.0068  output err 0.0067
+  MLX affine 8-bit g32      9.000 bpw  weight err 0.0053  output err 0.0051
+  at 4.5 bpw: MLX 4-bit g64 0.1099, GGUF Q4_K 0.0846, GGUF Q4_0 0.1064, nvfp4 0.0923
+  group size at 4 bits: g32 0.0885 (5.0 bpw), g64 0.1099, g128 0.1326 (4.25 bpw)
+  one more bit at g64: 4 -> 5 bits error ratio 2.10 (rule of thumb 2.0 per bit in rms)
+
+D. THE TINY TRAINED MODEL OF CHAPTER 12, QUANTISED END TO END (vocab 128, d 256, hidden 256)
+  GGUF Q3_K                 3.438 bpw  mean KLD 0.119575  p99 KLD 0.36276  same top-1 74.32%
+  MLX affine 3-bit g64      3.500 bpw  mean KLD 0.133339  p99 KLD 0.31683  same top-1 84.33%
+  MLX affine 4-bit g128     4.250 bpw  mean KLD 0.036151  p99 KLD 0.09450  same top-1 95.29%
+  MLX mxfp4                 4.250 bpw  mean KLD 0.050464  p99 KLD 0.13219  same top-1 91.49%
+  GGUF Q4_K                 4.500 bpw  mean KLD 0.018785  p99 KLD 0.06754  same top-1 97.23%
+  GGUF Q4_0                 4.500 bpw  mean KLD 0.024974  p99 KLD 0.07010  same top-1 96.08%
+  MLX affine 4-bit g64      4.500 bpw  mean KLD 0.030045  p99 KLD 0.07814  same top-1 95.75%
+  MLX nvfp4                 4.500 bpw  mean KLD 0.033620  p99 KLD 0.08546  same top-1 95.38%
+  MLX affine 4-bit g32      5.000 bpw  mean KLD 0.022532  p99 KLD 0.06551  same top-1 94.00%
+  MLX affine 6-bit g64      6.500 bpw  mean KLD 0.001774  p99 KLD 0.00499  same top-1 99.11%
+  MLX affine 8-bit g64      8.500 bpw  mean KLD 0.000093  p99 KLD 0.00024  same top-1 99.51%
+  GGUF Q8_0                 8.500 bpw  mean KLD 0.000095  p99 KLD 0.00029  same top-1 100.00%
+  KLD ratio MLX 4-bit g64 / GGUF Q4_K = 1.60; g32 / g64 = 0.75; g128 / g64 = 1.20
+
+E. MIXED-BIT RECIPES OF mlx_lm.convert ON TWO DENSE SHAPES (16-bit norms; group 64)
+  8B-class  uniform 4-bit g64  4.5004 bpw    4.52 GB
+  8B-class  mixed_2_6          3.2635 bpw    3.28 GB
+  8B-class  mixed_3_4          3.6912 bpw    3.71 GB
+  8B-class  mixed_3_6          4.0727 bpw    4.09 GB
+  8B-class  mixed_4_6          4.8819 bpw    4.90 GB
+  70B-class uniform 4-bit g64  4.5002 bpw   39.69 GB
+  70B-class mixed_2_6          3.1115 bpw   27.44 GB
+  70B-class mixed_3_4          3.6530 bpw   32.22 GB
+  70B-class mixed_3_6          3.9587 bpw   34.91 GB
+  70B-class mixed_4_6          4.8058 bpw   42.38 GB
+  hand check, 8B mixed_4_6: high-bit tensors 1532.0M of 8030.3M parameters (19.1%); bpw ~ 4.5 + 2 x 0.1908 = 4.8815 (norms at 16 bits add a little)
+  use_more_bits selects 16 of 32 layers (same rule as llama.cpp's Q4_K_M, Chapter 12: 4.8944 bpw on this shape)
+
+F. 'MLX IS ALWAYS FASTER THAN LLAMA.CPP ON A MAC': STEP-TIME ARITHMETIC
+  Qwen2.5-Coder-3B at 4.5 bits: 1.738 GB; ideal step on 800 GB/s = 2.17 ms -> ceiling 460 tok/s
+  MLX                reported ~230 tok/s: step 4.35 ms = 50.0% of the 4.5-bit ceiling; time above ideal read 2.18 ms
+  MLC-LLM            reported ~190 tok/s: step 5.26 ms = 41.3% of the 4.5-bit ceiling; time above ideal read 3.09 ms
+  llama.cpp          reported ~150 tok/s: step 6.67 ms = 32.6% of the 4.5-bit ceiling; time above ideal read 4.49 ms
+  Ollama (upper end) reported ~40 tok/s: step 25.00 ms = 8.7% of the 4.5-bit ceiling; time above ideal read 22.83 ms
+  the paper (S-0191) used each runtime's own format (MLX mixed 3/4/6/8-bit; GGUF 4/5/8/16-bit unspecified per run): bits differ,
+    at 3.0 bits the ideal step is 1.45 ms (ceiling 690 tok/s)
+    at 4.5 bits the ideal step is 2.17 ms (ceiling 460 tok/s)
+    at 8.5 bits the ideal step is 4.10 ms (ceiling 244 tok/s)
+  KV cache of Qwen2.5-3B: 2 x 36 layers x 2 KV heads x 128 x 2 B = 36,864 B/token; at 32,768 tokens 1.208 GB
+  ceiling at 32k context: (1.738 + 1.208) GB / 800 GB/s = 3.68 ms -> 272 tok/s; reported llama.cpp 1.2 tok/s = 0.44% of it
+  overhead per step if both read 4.5-bit weights at full bandwidth: MLX 2.18 ms, llama.cpp 4.49 ms (Chapter 9 inferred 5.83 ms for llama.cpp Q4_0 on M2 Ultra from the community table)
+  projected on the 40-core M5 Max (614 GB/s) with those overheads, 4.5-bit weights, empty context:
+    3B dense                               reads   1.74 GB: ceiling   353; MLX-overhead   200; llama.cpp-overhead   137; ratio 1.46
+    8B dense                               reads   4.50 GB: ceiling   136; MLX-overhead   105; llama.cpp-overhead    85; ratio 1.24
+    Qwen3.6-35B-A3B (3B active + shared)   reads   1.69 GB: ceiling   364; MLX-overhead   203; llama.cpp-overhead   138; ratio 1.47
+    31B dense                              reads  17.27 GB: ceiling    36; MLX-overhead    33; llama.cpp-overhead    31; ratio 1.08
+    70B dense                              reads  39.38 GB: ceiling    16; MLX-overhead    15; llama.cpp-overhead    15; ratio 1.03
+  review additions:
+    Qwen3.6-35B-A3B at      0 tokens: read 1.688 GB = 2.75 ms; MLX-like 203, llama.cpp-like 138 (ratio 1.47), Ollama-like (22.83 ms overhead) 39 tok/s
+    Qwen3.6-35B-A3B at  8,192 tokens: read 1.855 GB = 3.02 ms; MLX-like 192, llama.cpp-like 133 (ratio 1.45), Ollama-like (22.83 ms overhead) 39 tok/s
+    Qwen3.6-35B-A3B at 32,768 tokens: read 2.359 GB = 3.84 ms; MLX-like 166, llama.cpp-like 120 (ratio 1.39), Ollama-like (22.83 ms overhead) 37 tok/s
+    70B dense, fixed overhead: MLX 2.18 ms, llama.cpp 4.49 ms -> ratio 1.035
+    70B dense, per-layer overhead (x 80/36): MLX 4.83 ms, llama.cpp 9.99 ms -> ratio 1.075
+  padding cost as a share of the batching gain (three requests at 2,000, 4,000 and 30,000 tokens):
+    70B-class: unbatched 129.92 GB, batched 51.17 GB, padded 68.87 GB -> padding loses 22% of the gain
+    Qwen2.5-3B: unbatched 6.54 GB, batched 3.07 GB, padded 5.06 GB -> padding loses 57% of the gain
+
+G. SAFFRON CODER PERSONA (Qwen3.6-35B-A3B) ON THE M5 MAX 128 GB PILOT: WHICH CONVERSION
+  MLX 4-bit (g128)   weights  18.59 GB; fits at 32k: fits; decode ceiling   378 tok/s empty,   267 at 32k; planning (x0.791)  212 at 32k
+  MLX 4-bit (g64)    weights  19.69 GB; fits at 32k: fits; decode ceiling   357 tok/s empty,   257 at 32k; planning (x0.791)  203 at 32k
+  MLX 4-bit (g32)    weights  21.88 GB; fits at 32k: fits; decode ceiling   322 tok/s empty,   238 at 32k; planning (x0.791)  188 at 32k
+  MLX 6-bit (g64)    weights  28.44 GB; fits at 32k: fits; decode ceiling   249 tok/s empty,   196 at 32k; planning (x0.791)  155 at 32k
+  MLX 8-bit (g64)    weights  37.19 GB; fits at 32k: fits; decode ceiling   191 tok/s empty,   158 at 32k; planning (x0.791)  125 at 32k
+  g32 vs g64: +2.19 GB of scales and biases; the layer error falls by 1.24x and tiny-model KLD by 1.33x
+
+H. TWO MACS ON ONE MODEL (tensor parallel vs pipeline; parameters, not measurements)
+  70B-class 2 x M5 Max, link 80 Gb/s, latency 10 us: TP 160 all-reduces, 2621 kB, bandwidth 0.262 ms + latency 3.20 ms; step one Mac 64.1 ms vs TP two 35.5 ms; PP adds 0.012 ms per token but no speed-up for one stream
+  70B-class 2 x M5 Max, link 80 Gb/s, latency 50 us: TP 160 all-reduces, 2621 kB, bandwidth 0.262 ms + latency 16.00 ms; step one Mac 64.1 ms vs TP two 48.3 ms; PP adds 0.052 ms per token but no speed-up for one stream
+  70B-class 2 x M5 Max, link 10 Gb/s, latency 50 us: TP 160 all-reduces, 2621 kB, bandwidth 2.097 ms + latency 16.00 ms; step one Mac 64.1 ms vs TP two 50.2 ms; PP adds 0.063 ms per token but no speed-up for one stream
+  8B-class 2 x M5 Max, link 80 Gb/s, latency 10 us: TP 64 all-reduces, 524 kB, bandwidth 0.052 ms + latency 1.28 ms; step one Mac 7.3 ms vs TP two 5.0 ms; PP adds 0.011 ms per token but no speed-up for one stream
+  8B-class 2 x M5 Max, link 80 Gb/s, latency 50 us: TP 64 all-reduces, 524 kB, bandwidth 0.052 ms + latency 6.40 ms; step one Mac 7.3 ms vs TP two 10.1 ms; PP adds 0.051 ms per token but no speed-up for one stream
+  8B-class 2 x M5 Max, link 10 Gb/s, latency 50 us: TP 64 all-reduces, 524 kB, bandwidth 0.419 ms + latency 6.40 ms; step one Mac 7.3 ms vs TP two 10.5 ms; PP adds 0.057 ms per token but no speed-up for one stream
+  a model too large for one Mac: Qwen3.5-397B-A17B at MLX 4-bit (g64)
+    weights 223.3 GB; 128 GB M5 Max GPU limit 96 GB less 1 GB overhead = 95 GB per machine -> 3 machines in a pipeline; M5 Ultra 512 GB limit 384 GB -> 1 machine
+    batch-1 decode reads 9.56 GB per token in total; a 3-stage pipeline reads it stage after stage: 15.6 ms + 2 hops (0.012 ms each at 80 Gb/s, 10 us) -> 64 tok/s ceiling, no faster than one machine with enough memory
+  break-even latency for 70B TP on two Macs: saving 32.1 ms per step / 320 latency steps = 100 us per step
+
+I. LONG CONTEXTS IN mlx-lm: ROTATING CACHE, QUANTISED CACHE, PREFILL CHUNK (70B-class GQA shape and Qwen3.6-35B-A3B)
+  70B-class cache per token, BF16: 2 x 80 layers x 8 KV heads x 128 x 2 B = 327,680 B
+      4,096 tokens: BF16   1.342 GB; 8-bit g64 (8.5/16)   0.713 GB; 4-bit g64 (4.5/16)   0.377 GB
+     32,768 tokens: BF16  10.737 GB; 8-bit g64 (8.5/16)   5.704 GB; 4-bit g64 (4.5/16)   3.020 GB
+    131,072 tokens: BF16  42.950 GB; 8-bit g64 (8.5/16)  22.817 GB; 4-bit g64 (4.5/16)  12.080 GB
+    decode ceiling on M5 Max at 32,768 with BF16 cache: (39.38 + 10.74) GB / 614 GB/s = 81.6 ms -> 12.3 tok/s
+    decode ceiling on M5 Max at 32,768 with 8-bit cache: (39.38 + 5.70) GB / 614 GB/s = 73.4 ms -> 13.6 tok/s
+    decode ceiling on M5 Max at 32,768 with 4-bit cache: (39.38 + 3.02) GB / 614 GB/s = 69.0 ms -> 14.5 tok/s
+    decode ceiling on M5 Max at 131,072 with BF16 cache: (39.38 + 42.95) GB / 614 GB/s = 134.1 ms -> 7.5 tok/s
+    decode ceiling on M5 Max at 131,072 with 8-bit cache: (39.38 + 22.82) GB / 614 GB/s = 101.3 ms -> 9.9 tok/s
+    decode ceiling on M5 Max at 131,072 with 4-bit cache: (39.38 + 12.08) GB / 614 GB/s = 83.8 ms -> 11.9 tok/s
+  rotating cache --max-kv-size 4096: memory capped at 1.342 GB for any length; tokens older than the last 4,096 are no longer attended to
+  Qwen3.6-35B-A3B: 10 full-attention layers x 2 KV heads x 256 x 2 (K,V) x 2 B = 20,480 B/token; 32k = 0.671 GB; the 30 DeltaNet layers hold a fixed state
+  prefill score matrix, 70B-class, chunk 2048 vs 32,768 cached tokens, one layer, 2 B per score: 64 x 2048 x 32,768 x 2 = 8.59 GB
+  prefill score matrix, 70B-class, chunk 512 vs 32,768 cached tokens, one layer, 2 B per score: 64 x 512 x 32,768 x 2 = 2.15 GB
+  prefill score matrix, Qwen3.6-35B-A3B (16 query heads assumed), chunk 2048 vs 32,768 cached tokens, one layer, 2 B per score: 16 x 2048 x 32,768 x 2 = 2.15 GB
+  prefill score matrix, Qwen3.6-35B-A3B (16 query heads assumed), chunk 512 vs 32,768 cached tokens, one layer, 2 B per score: 16 x 512 x 32,768 x 2 = 0.54 GB

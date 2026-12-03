@@ -1,0 +1,40 @@
+{"id": "N001", "text": "Demand of tax with interest for July 2026 under the summary order; payment or appeal due. Amount involved: Rs 338,000.", "queue": "gst_demand", "urgent": true}
+{"id": "N002", "text": "Demand of tax with interest for July 2026 under the summary order; payment or appeal due. Amount involved: Rs 619,000.", "queue": "gst_demand", "urgent": true}
+{"id": "N003", "text": "Demand of tax with interest for July 2026 under the summary order; payment or appeal due. Amount involved: Rs 379,000.", "queue": "gst_demand", "urgent": true}
+{"id": "N004", "text": "Demand of tax with interest for April 2026 under the summary order; payment or appeal due. Amount involved: Rs 49,000.", "queue": "gst_demand", "urgent": true}
+{"id": "N005", "text": "Show cause notice: short payment of tax for July 2026 on outward supplies; reply within 30 days. Amount involved: Rs 541,000.", "queue": "gst_demand", "urgent": true}
+{"id": "N006", "text": "Show cause notice: short payment of tax for April 2026 on outward supplies; reply within 30 days. Amount involved: Rs 184,000.", "queue": "gst_demand", "urgent": true}
+{"id": "N007", "text": "Demand of tax with interest for April 2026 under the summary order; payment or appeal due. Amount involved: Rs 147,000.", "queue": "gst_demand", "urgent": true}
+{"id": "N008", "text": "Demand of tax with interest for April 2026 under the summary order; payment or appeal due. Amount involved: Rs 217,000.", "queue": "gst_demand", "urgent": true}
+{"id": "N009", "text": "Your application for refund of unutilised input tax credit for July 2026 has been received; deficiency memo issued for missing invoices. Amount involved: Rs 355,000.", "queue": "gst_refund", "urgent": false}
+{"id": "N010", "text": "Your application for refund of unutilised input tax credit for October 2026 has been received; deficiency memo issued for missing invoices. Amount involved: Rs 370,000.", "queue": "gst_refund", "urgent": false}
+{"id": "N011", "text": "Refund claim for October 2026 is partly admissible; the balance is rejected for want of export proof. Amount involved: Rs 156,000.", "queue": "gst_refund", "urgent": false}
+{"id": "N012", "text": "Your application for refund of unutilised input tax credit for April 2026 has been received; deficiency memo issued for missing invoices. Amount involved: Rs 331,000.", "queue": "gst_refund", "urgent": false}
+{"id": "N013", "text": "Refund claim for October 2026 is partly admissible; the balance is rejected for want of export proof. Amount involved: Rs 195,000.", "queue": "gst_refund", "urgent": false}
+{"id": "N014", "text": "Your application for refund of unutilised input tax credit for July 2026 has been received; deficiency memo issued for missing invoices. Amount involved: Rs 818,000.", "queue": "gst_refund", "urgent": false}
+{"id": "N015", "text": "Your application for refund of unutilised input tax credit for April 2026 has been received; deficiency memo issued for missing invoices. Amount involved: Rs 871,000.", "queue": "gst_refund", "urgent": false}
+{"id": "N016", "text": "Your application for refund of unutilised input tax credit for October 2026 has been received; deficiency memo issued for missing invoices. Amount involved: Rs 215,000.", "queue": "gst_refund", "urgent": false}
+{"id": "N017", "text": "Notice for non-filing of return for assessment year 2026-27; respond on the e-filing portal. Amount involved: Rs 714,000.", "queue": "income_tax", "urgent": true}
+{"id": "N018", "text": "Intimation of adjustment to the return for assessment year 2026-27; refund reduced after processing. Amount involved: Rs 137,000.", "queue": "income_tax", "urgent": false}
+{"id": "N019", "text": "Intimation of adjustment to the return for assessment year 2026-27; refund reduced after processing. Amount involved: Rs 682,000.", "queue": "income_tax", "urgent": false}
+{"id": "N020", "text": "Intimation of adjustment to the return for assessment year 2026-27; refund reduced after processing. Amount involved: Rs 890,000.", "queue": "income_tax", "urgent": false}
+{"id": "N021", "text": "Notice for non-filing of return for assessment year 2026-27; respond on the e-filing portal. Amount involved: Rs 823,000.", "queue": "income_tax", "urgent": true}
+{"id": "N022", "text": "Intimation of adjustment to the return for assessment year 2025-26; refund reduced after processing. Amount involved: Rs 188,000.", "queue": "income_tax", "urgent": false}
+{"id": "N023", "text": "Notice for non-filing of return for assessment year 2025-26; respond on the e-filing portal. Amount involved: Rs 899,000.", "queue": "income_tax", "urgent": true}
+{"id": "N024", "text": "Notice for non-filing of return for assessment year 2025-26; respond on the e-filing portal. Amount involved: Rs 440,000.", "queue": "income_tax", "urgent": true}
+{"id": "N025", "text": "Reminder: annual compliance webinar for clients on April 2026; registration link inside. Amount involved: Rs 855,000.", "queue": "other", "urgent": false}
+{"id": "N026", "text": "Change of jurisdictional office address effective July 2026; no action required. Amount involved: Rs 821,000.", "queue": "other", "urgent": false}
+{"id": "N027", "text": "Change of jurisdictional office address effective October 2026; no action required. Amount involved: Rs 734,000.", "queue": "other", "urgent": false}
+{"id": "N028", "text": "Reminder: annual compliance webinar for clients on July 2026; registration link inside. Amount involved: Rs 639,000.", "queue": "other", "urgent": false}
+{"id": "N029", "text": "Reminder: annual compliance webinar for clients on April 2026; registration link inside. Amount involved: Rs 100,000.", "queue": "other", "urgent": false}
+{"id": "N030", "text": "Change of jurisdictional office address effective July 2026; no action required. Amount involved: Rs 734,000.", "queue": "other", "urgent": false}
+{"id": "N031", "text": "Change of jurisdictional office address effective July 2026; no action required. Amount involved: Rs 538,000.", "queue": "other", "urgent": false}
+{"id": "N032", "text": "Change of jurisdictional office address effective April 2026; no action required. Amount involved: Rs 169,000.", "queue": "other", "urgent": false}
+{"id": "N033", "text": "Statement for quarter Q2 shows a short deduction against 38 deductees; correction statement required. Amount involved: Rs 476,000.", "queue": "tds_mismatch", "urgent": false}
+{"id": "N034", "text": "Late filing fee and interest computed for quarter Q2; challan details do not match the statement. Amount involved: Rs 521,000.", "queue": "tds_mismatch", "urgent": false}
+{"id": "N035", "text": "Late filing fee and interest computed for quarter Q1; challan details do not match the statement. Amount involved: Rs 649,000.", "queue": "tds_mismatch", "urgent": false}
+{"id": "N036", "text": "Statement for quarter Q2 shows a short deduction against 36 deductees; correction statement required. Amount involved: Rs 312,000.", "queue": "tds_mismatch", "urgent": false}
+{"id": "N037", "text": "Statement for quarter Q2 shows a short deduction against 34 deductees; correction statement required. Amount involved: Rs 662,000.", "queue": "tds_mismatch", "urgent": false}
+{"id": "N038", "text": "Late filing fee and interest computed for quarter Q2; challan details do not match the statement. Amount involved: Rs 165,000.", "queue": "tds_mismatch", "urgent": false}
+{"id": "N039", "text": "Late filing fee and interest computed for quarter Q1; challan details do not match the statement. Amount involved: Rs 806,000.", "queue": "tds_mismatch", "urgent": false}
+{"id": "N040", "text": "Late filing fee and interest computed for quarter Q1; challan details do not match the statement. Amount involved: Rs 888,000.", "queue": "tds_mismatch", "urgent": false}

@@ -1,0 +1,4976 @@
+{
+  "unit": 31,
+  "lab_tier": "T0_CPU",
+  "execution_status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "catalog_size": 32,
+  "workloads": {
+    "saffron_invoice_extraction": {
+      "workload_id": "invoice_extraction",
+      "organisation": "Saffron Ledger Services",
+      "title": "Saffron Ledger \u2014 Multi-Page Invoice Extraction (Internal + ERP API)",
+      "hardware": {
+        "target_id": "saffron_h100_1x",
+        "label": "Saffron 1x H100 80 GB SXM (dedicated)",
+        "num_devices": 1,
+        "total_memory_gb": 80.0,
+        "total_memory_gib": 74.51,
+        "usable_memory_gb": 72.0,
+        "usable_memory_gib": 67.06,
+        "hourly_cost_usd_total": 2.85
+      },
+      "total_candidates": 32,
+      "stage_survivor_counts": {
+        "0": 32,
+        "1": 22,
+        "2": 9,
+        "3": 7,
+        "4": 4,
+        "5": 4
+      },
+      "stage_elimination_reasons": {
+        "1": {
+          "non_osi_licence": 10,
+          "external_api_restricted": 5,
+          "non_commercial_licence": 2
+        },
+        "2": {
+          "missing_modality": 13
+        },
+        "3": {
+          "oom_weights": 2,
+          "ttft_slo_breach": 1,
+          "e2e_slo_breach": 1
+        },
+        "4": {
+          "severe_failure_veto": 3,
+          "quality_below_floor": 3,
+          "wilson_ci_below_floor": 3
+        },
+        "5": {}
+      },
+      "pareto_frontier_ids": [
+        "gemma-4-31b",
+        "qwen3.5-vl-32b",
+        "gemma-4-26b-a4b"
+      ],
+      "shortlist_ids": [
+        "gemma-4-31b",
+        "qwen3.5-vl-32b",
+        "gemma-4-26b-a4b"
+      ],
+      "promoted_winner_id": "gemma-4-31b",
+      "baseline_api_cpca_usd": 0.013352,
+      "baseline_api_monthly_economic_cost_usd": 15686.4,
+      "adr": {
+        "adr_id": "ADR-0021",
+        "recorded_date": "2026-12-03",
+        "next_review_date": "2027-03-03",
+        "content_sha256": "a3e950ca308881156c7a06ebca4f87edf7ed5dd69f9a1da9290ae45b0a8c3825",
+        "shortlist": [
+          {
+            "rank": 1,
+            "model_id": "gemma-4-31b",
+            "family": "gemma",
+            "licence": "Apache-2.0",
+            "origin": "US",
+            "quant": "fp8",
+            "weights_gb": 30.7,
+            "max_slots": 44,
+            "ttft_p95_ms": 287.4,
+            "e2e_p95_ms": 6285.2,
+            "quality_rate": 0.982,
+            "wilson_lower_95": 0.97518,
+            "severe_failure_rate": 0.002,
+            "cpca_usd": 0.007249,
+            "monthly_economic_cost_usd": 8542.03,
+            "is_pareto_optimal": true
+          },
+          {
+            "rank": 2,
+            "model_id": "qwen3.5-vl-32b",
+            "family": "qwen",
+            "licence": "Apache-2.0",
+            "origin": "CN",
+            "quant": "fp8",
+            "weights_gb": 32.8,
+            "max_slots": 259,
+            "ttft_p95_ms": 364.6,
+            "e2e_p95_ms": 5729.7,
+            "quality_rate": 0.977,
+            "wilson_lower_95": 0.96946,
+            "severe_failure_rate": 0.003,
+            "cpca_usd": 0.009196,
+            "monthly_economic_cost_usd": 10781.18,
+            "is_pareto_optimal": true
+          },
+          {
+            "rank": 3,
+            "model_id": "gemma-4-26b-a4b",
+            "family": "gemma",
+            "licence": "Apache-2.0",
+            "origin": "US",
+            "quant": "fp8",
+            "weights_gb": 25.2,
+            "max_slots": 69,
+            "ttft_p95_ms": 35.6,
+            "e2e_p95_ms": 3655.6,
+            "quality_rate": 0.971,
+            "wilson_lower_95": 0.96269,
+            "severe_failure_rate": 0.0035,
+            "cpca_usd": 0.011257,
+            "monthly_economic_cost_usd": 13116.92,
+            "is_pareto_optimal": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "model_id": "gpt-oss-120b",
+          "family": "gpt-oss",
+          "publisher": "OpenAI",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0 + usage policy",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 117.0,
+          "active_params_b": 5.1,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "gpt-oss-20b",
+          "family": "gpt-oss",
+          "publisher": "OpenAI",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0 + usage policy",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 21.0,
+          "active_params_b": 3.6,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "gemma-4-31b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 30.7,
+          "active_params_b": 30.7,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 1,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 30.7,
+            "weights_gib": 28.592,
+            "kv_per_seq_gb": 0.9184,
+            "kv_per_seq_gib": 0.8553,
+            "headroom_after_weights_gb": 41.3,
+            "max_concurrent_slots": 44,
+            "prefill_tok_per_s": 12328.5,
+            "decode_tok_per_s_batch": 1055.4,
+            "ttft_ms_p50": 110.7,
+            "ttft_ms_p95": 287.4,
+            "e2e_ms_p95": 6285.2,
+            "gpu_seconds_per_call": 0.310669
+          },
+          "economics": {
+            "quality_rate": 0.982,
+            "wilson_lower_95": 0.97518,
+            "severe_failure_rate": 0.002,
+            "fertility_k": 0.96,
+            "compute_cost_per_call_usd": 0.000458,
+            "error_cost_per_call_usd": 0.00666,
+            "total_cost_per_call_usd": 0.007118,
+            "cpca_usd": 0.007249,
+            "monthly_total_economic_cost_usd": 8542.03
+          }
+        },
+        {
+          "model_id": "gemma-4-26b-a4b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 25.2,
+          "active_params_b": 3.8,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 3,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 25.2,
+            "weights_gib": 23.469,
+            "kv_per_seq_gb": 0.6718,
+            "kv_per_seq_gib": 0.6256,
+            "headroom_after_weights_gb": 46.8,
+            "max_concurrent_slots": 69,
+            "prefill_tok_per_s": 99601.0,
+            "decode_tok_per_s_batch": 1748.6,
+            "ttft_ms_p50": 13.7,
+            "ttft_ms_p95": 35.6,
+            "e2e_ms_p95": 3655.6,
+            "gpu_seconds_per_call": 0.134375
+          },
+          "economics": {
+            "quality_rate": 0.971,
+            "wilson_lower_95": 0.96269,
+            "severe_failure_rate": 0.0035,
+            "fertility_k": 0.96,
+            "compute_cost_per_call_usd": 0.000201,
+            "error_cost_per_call_usd": 0.01073,
+            "total_cost_per_call_usd": 0.010931,
+            "cpca_usd": 0.011257,
+            "monthly_total_economic_cost_usd": 13116.92
+          }
+        },
+        {
+          "model_id": "gemma-4-e4b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 8.0,
+          "active_params_b": 4.5,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0095>0.0050",
+            "quality_below_floor:0.9240<0.9500",
+            "wilson_ci_below_floor:0.9116<0.9400"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 8.0,
+            "weights_gib": 7.451,
+            "kv_per_seq_gb": 0.0397,
+            "kv_per_seq_gib": 0.037,
+            "headroom_after_weights_gb": 64.0,
+            "max_concurrent_slots": 1611,
+            "prefill_tok_per_s": 84107.5,
+            "decode_tok_per_s_batch": 9559.0,
+            "ttft_ms_p50": 16.2,
+            "ttft_ms_p95": 42.1,
+            "e2e_ms_p95": 704.3,
+            "gpu_seconds_per_call": 0.038306
+          },
+          "economics": {
+            "quality_rate": 0.924,
+            "wilson_lower_95": 0.91156,
+            "severe_failure_rate": 0.0095,
+            "fertility_k": 0.96,
+            "compute_cost_per_call_usd": 6e-05,
+            "error_cost_per_call_usd": 0.02812,
+            "total_cost_per_call_usd": 0.02818,
+            "cpca_usd": 0.030497,
+            "monthly_total_economic_cost_usd": 33815.59
+          }
+        },
+        {
+          "model_id": "qwen3.5-397b-a17b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "hybrid-moe",
+          "total_params_b": 397.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "oom_weights:223.3GB>72.0GB"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 223.312,
+            "weights_gib": 207.976,
+            "kv_per_seq_gb": 0.1562,
+            "kv_per_seq_gib": 0.1455,
+            "headroom_after_weights_gb": -151.312,
+            "max_concurrent_slots": 0,
+            "prefill_tok_per_s": 22263.7,
+            "decode_tok_per_s_batch": 214.6,
+            "ttft_ms_p50": 75.4,
+            "ttft_ms_p95": 195.6,
+            "e2e_ms_p95": 1710.2,
+            "gpu_seconds_per_call": 1.287059
+          }
+        },
+        {
+          "model_id": "qwen3.6-35b-a3b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 35.0,
+          "active_params_b": 3.0,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.8-27b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 27.0,
+          "active_params_b": 27.0,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "deepseek-v4-pro",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 1600.0,
+          "active_params_b": 49.0,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "deepseek-v4-flash",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 284.0,
+          "active_params_b": 13.0,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "kimi-k3",
+          "family": "kimi",
+          "publisher": "Moonshot AI",
+          "origin_country": "CN",
+          "licence_name": "Kimi K3 License (custom)",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 2800.0,
+          "active_params_b": 104.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Kimi K3 License (custom)",
+            "external_api_restricted:Kimi K3 License (custom)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "mistral-large-4",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Mistral Ecosystem Open-Weight (modified MIT)",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 944.0,
+          "active_params_b": 42.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Mistral Ecosystem Open-Weight (modified MIT)",
+            "external_api_restricted:Mistral Ecosystem Open-Weight (modified MIT)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "nemotron-3-super",
+          "family": "nemotron",
+          "publisher": "NVIDIA",
+          "origin_country": "US",
+          "licence_name": "NVIDIA Open Model License (custom)",
+          "is_osi": false,
+          "arch": "hybrid-moe",
+          "total_params_b": 120.0,
+          "active_params_b": 12.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:NVIDIA Open Model License (custom)",
+            "external_api_restricted:NVIDIA Open Model License (custom)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "sarvam-105b",
+          "family": "sarvam",
+          "publisher": "Sarvam AI",
+          "origin_country": "IN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 105.0,
+          "active_params_b": 10.3,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-4-scout-109b-a17b",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 4 Community License",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 109.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 4 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-4-maverick-400b-a17b",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 4 Community License",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 400.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 4 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-3.3-70b-instruct",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 3.3 Community License",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 70.6,
+          "active_params_b": 70.6,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 3.3 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-3.2-11b-vision",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 3.2 Community License",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 10.7,
+          "active_params_b": 10.7,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 3.2 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.5-vl-32b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 2,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 32.8,
+            "weights_gib": 30.547,
+            "kv_per_seq_gb": 0.1509,
+            "kv_per_seq_gib": 0.1406,
+            "headroom_after_weights_gb": 39.2,
+            "max_concurrent_slots": 259,
+            "prefill_tok_per_s": 11539.1,
+            "decode_tok_per_s_batch": 1403.5,
+            "ttft_ms_p50": 140.5,
+            "ttft_ms_p95": 364.6,
+            "e2e_ms_p95": 5729.7,
+            "gpu_seconds_per_call": 0.319307
+          },
+          "economics": {
+            "quality_rate": 0.977,
+            "wilson_lower_95": 0.96946,
+            "severe_failure_rate": 0.003,
+            "fertility_k": 1.14,
+            "compute_cost_per_call_usd": 0.000474,
+            "error_cost_per_call_usd": 0.00851,
+            "total_cost_per_call_usd": 0.008984,
+            "cpca_usd": 0.009196,
+            "monthly_total_economic_cost_usd": 10781.18
+          }
+        },
+        {
+          "model_id": "qwen3.5-vl-72b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 72.7,
+          "active_params_b": 72.7,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "oom_weights:72.7GB>72.0GB",
+            "ttft_slo_breach:808ms>650ms",
+            "e2e_slo_breach:11824ms>7500ms"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 72.7,
+            "weights_gib": 67.707,
+            "kv_per_seq_gb": 0.3019,
+            "kv_per_seq_gib": 0.2811,
+            "headroom_after_weights_gb": -0.7,
+            "max_concurrent_slots": 0,
+            "prefill_tok_per_s": 5206.1,
+            "decode_tok_per_s_batch": 28.5,
+            "ttft_ms_p50": 311.3,
+            "ttft_ms_p95": 808.1,
+            "e2e_ms_p95": 11824.3,
+            "gpu_seconds_per_call": 9.124309
+          }
+        },
+        {
+          "model_id": "qwen3.5-vl-7b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 7.6,
+          "active_params_b": 7.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0080>0.0050",
+            "quality_below_floor:0.9360<0.9500",
+            "wilson_ci_below_floor:0.9244<0.9400"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 7.6,
+            "weights_gib": 7.078,
+            "kv_per_seq_gb": 0.066,
+            "kv_per_seq_gib": 0.0615,
+            "headroom_after_weights_gb": 64.4,
+            "max_concurrent_slots": 975,
+            "prefill_tok_per_s": 49800.5,
+            "decode_tok_per_s_batch": 5671.9,
+            "ttft_ms_p50": 32.5,
+            "ttft_ms_p95": 84.5,
+            "e2e_ms_p95": 1412.1,
+            "gpu_seconds_per_call": 0.076801
+          },
+          "economics": {
+            "quality_rate": 0.936,
+            "wilson_lower_95": 0.92442,
+            "severe_failure_rate": 0.008,
+            "fertility_k": 1.14,
+            "compute_cost_per_call_usd": 0.000119,
+            "error_cost_per_call_usd": 0.02368,
+            "total_cost_per_call_usd": 0.023799,
+            "cpca_usd": 0.025426,
+            "monthly_total_economic_cost_usd": 28558.47
+          }
+        },
+        {
+          "model_id": "qwen3-32b-instruct",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3-14b-instruct",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 14.8,
+          "active_params_b": 14.8,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "deepseek-r1-distill-qwen-32b",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "mistral-small-3.2-24b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 24.0,
+          "active_params_b": 24.0,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gemma-4-26b-a4b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 24.0,
+            "weights_gib": 22.352,
+            "kv_per_seq_gb": 0.1082,
+            "kv_per_seq_gib": 0.1008,
+            "headroom_after_weights_gb": 48.0,
+            "max_concurrent_slots": 443,
+            "prefill_tok_per_s": 15770.2,
+            "decode_tok_per_s_batch": 1921.1,
+            "ttft_ms_p50": 98.3,
+            "ttft_ms_p95": 255.1,
+            "e2e_ms_p95": 4003.0,
+            "gpu_seconds_per_call": 0.223205
+          },
+          "economics": {
+            "quality_rate": 0.959,
+            "wilson_lower_95": 0.94939,
+            "severe_failure_rate": 0.0045,
+            "fertility_k": 1.09,
+            "compute_cost_per_call_usd": 0.000337,
+            "error_cost_per_call_usd": 0.01517,
+            "total_cost_per_call_usd": 0.015507,
+            "cpca_usd": 0.01617,
+            "monthly_total_economic_cost_usd": 18608.04
+          }
+        },
+        {
+          "model_id": "pixtral-large-124b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Mistral Research License (MRL)",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 124.0,
+          "active_params_b": 124.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_commercial_licence:Mistral Research License (MRL)",
+            "non_osi_licence:Mistral Research License (MRL)",
+            "external_api_restricted:Mistral Research License (MRL)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "devstral-small-24b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 24.0,
+          "active_params_b": 24.0,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "gemma-3-27b-it",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Gemma Terms of Use (custom)",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 27.4,
+          "active_params_b": 27.4,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Gemma Terms of Use (custom)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "phi-4-14b",
+          "family": "phi",
+          "publisher": "Microsoft",
+          "origin_country": "US",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 14.7,
+          "active_params_b": 14.7,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "phi-4-multimodal-5.6b",
+          "family": "phi",
+          "publisher": "Microsoft",
+          "origin_country": "US",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 5.6,
+          "active_params_b": 5.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0140>0.0050",
+            "quality_below_floor:0.8970<0.9500",
+            "wilson_ci_below_floor:0.8829<0.9400"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 5.6,
+            "weights_gib": 5.215,
+            "kv_per_seq_gb": 0.0371,
+            "kv_per_seq_gib": 0.0345,
+            "headroom_after_weights_gb": 66.4,
+            "max_concurrent_slots": 1791,
+            "prefill_tok_per_s": 67586.4,
+            "decode_tok_per_s_batch": 7953.9,
+            "ttft_ms_p50": 23.6,
+            "ttft_ms_p95": 61.2,
+            "e2e_ms_p95": 989.0,
+            "gpu_seconds_per_call": 0.054498
+          },
+          "economics": {
+            "quality_rate": 0.897,
+            "wilson_lower_95": 0.88291,
+            "severe_failure_rate": 0.014,
+            "fertility_k": 1.12,
+            "compute_cost_per_call_usd": 8.7e-05,
+            "error_cost_per_call_usd": 0.03811,
+            "total_cost_per_call_usd": 0.038197,
+            "cpca_usd": 0.042583,
+            "monthly_total_economic_cost_usd": 45836.49
+          }
+        },
+        {
+          "model_id": "granite-3.3-8b-instruct",
+          "family": "granite",
+          "publisher": "IBM",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 8.2,
+          "active_params_b": 8.2,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "missing_modality:image"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "command-a-111b",
+          "family": "command",
+          "publisher": "Cohere",
+          "origin_country": "CA",
+          "licence_name": "CC-BY-NC-4.0",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 111.0,
+          "active_params_b": 111.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_commercial_licence:CC-BY-NC-4.0",
+            "non_osi_licence:CC-BY-NC-4.0",
+            "external_api_restricted:CC-BY-NC-4.0"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        }
+      ]
+    },
+    "saffron_knowledge_assistant": {
+      "workload_id": "knowledge_assistant",
+      "organisation": "Saffron Ledger Services",
+      "title": "Saffron Ledger \u2014 Knowledge Assistant & Saffron Ask Portal",
+      "hardware": {
+        "target_id": "saffron_h100_2x",
+        "label": "Saffron 2x H100 80 GB SXM (TP=2)",
+        "num_devices": 2,
+        "total_memory_gb": 160.0,
+        "total_memory_gib": 149.01,
+        "usable_memory_gb": 140.8,
+        "usable_memory_gib": 131.13,
+        "hourly_cost_usd_total": 5.7
+      },
+      "total_candidates": 32,
+      "stage_survivor_counts": {
+        "0": 32,
+        "1": 22,
+        "2": 20,
+        "3": 16,
+        "4": 9,
+        "5": 9
+      },
+      "stage_elimination_reasons": {
+        "1": {
+          "non_osi_licence": 10,
+          "external_api_restricted": 5,
+          "non_commercial_licence": 2
+        },
+        "2": {
+          "no_tool_calling": 2,
+          "context_too_short": 1
+        },
+        "3": {
+          "oom_weights": 3,
+          "ttft_slo_breach": 2,
+          "e2e_slo_breach": 1
+        },
+        "4": {
+          "severe_failure_veto": 7,
+          "quality_below_floor": 7,
+          "wilson_ci_below_floor": 7
+        },
+        "5": {}
+      },
+      "pareto_frontier_ids": [
+        "gpt-oss-120b",
+        "qwen3.6-35b-a3b",
+        "gemma-4-26b-a4b"
+      ],
+      "shortlist_ids": [
+        "gpt-oss-120b",
+        "qwen3.6-35b-a3b",
+        "gemma-4-26b-a4b"
+      ],
+      "promoted_winner_id": "gpt-oss-120b",
+      "baseline_api_cpca_usd": 0.234401,
+      "baseline_api_monthly_economic_cost_usd": 40167.0,
+      "adr": {
+        "adr_id": "ADR-0022",
+        "recorded_date": "2026-12-03",
+        "next_review_date": "2027-03-03",
+        "content_sha256": "be900d3299c8fda11c98346f2a65b8b1255fb821ae5c792213cfaa8a37156f30",
+        "shortlist": [
+          {
+            "rank": 1,
+            "model_id": "gpt-oss-120b",
+            "family": "gpt-oss",
+            "licence": "Apache-2.0 + usage policy",
+            "origin": "US",
+            "quant": "mxfp4",
+            "weights_gb": 65.812,
+            "max_slots": 198,
+            "ttft_p95_ms": 125.8,
+            "e2e_p95_ms": 9096.1,
+            "quality_rate": 0.946,
+            "wilson_lower_95": 0.93021,
+            "severe_failure_rate": 0.004,
+            "cpca_usd": 0.104634,
+            "monthly_economic_cost_usd": 17817.05,
+            "is_pareto_optimal": true
+          },
+          {
+            "rank": 2,
+            "model_id": "qwen3.6-35b-a3b",
+            "family": "qwen",
+            "licence": "Apache-2.0",
+            "origin": "CN",
+            "quant": "fp8",
+            "weights_gb": 35.0,
+            "max_slots": 274,
+            "ttft_p95_ms": 85.8,
+            "e2e_p95_ms": 9049.5,
+            "quality_rate": 0.922,
+            "wilson_lower_95": 0.90372,
+            "severe_failure_rate": 0.005,
+            "cpca_usd": 0.154171,
+            "monthly_economic_cost_usd": 25586.24,
+            "is_pareto_optimal": true
+          },
+          {
+            "rank": 3,
+            "model_id": "gemma-4-26b-a4b",
+            "family": "gemma",
+            "licence": "Apache-2.0",
+            "origin": "US",
+            "quant": "fp8",
+            "weights_gb": 25.2,
+            "max_slots": 145,
+            "ttft_p95_ms": 90.0,
+            "e2e_p95_ms": 8536.1,
+            "quality_rate": 0.908,
+            "wilson_lower_95": 0.88849,
+            "severe_failure_rate": 0.006,
+            "cpca_usd": 0.18422,
+            "monthly_economic_cost_usd": 30108.99,
+            "is_pareto_optimal": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "model_id": "gpt-oss-120b",
+          "family": "gpt-oss",
+          "publisher": "OpenAI",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0 + usage policy",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 117.0,
+          "active_params_b": 5.1,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 1,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 65.812,
+            "weights_gib": 61.293,
+            "kv_per_seq_gb": 0.3779,
+            "kv_per_seq_gib": 0.3519,
+            "headroom_after_weights_gb": 74.988,
+            "max_concurrent_slots": 198,
+            "prefill_tok_per_s": 153197.9,
+            "decode_tok_per_s_batch": 2787.0,
+            "ttft_ms_p50": 48.5,
+            "ttft_ms_p95": 125.8,
+            "e2e_ms_p95": 9096.1,
+            "gpu_seconds_per_call": 0.496984
+          },
+          "economics": {
+            "quality_rate": 0.946,
+            "wilson_lower_95": 0.93021,
+            "severe_failure_rate": 0.004,
+            "fertility_k": 1.0,
+            "compute_cost_per_call_usd": 0.001784,
+            "error_cost_per_call_usd": 0.0972,
+            "total_cost_per_call_usd": 0.098984,
+            "cpca_usd": 0.104634,
+            "monthly_total_economic_cost_usd": 17817.05
+          }
+        },
+        {
+          "model_id": "gpt-oss-20b",
+          "family": "gpt-oss",
+          "publisher": "OpenAI",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0 + usage policy",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 21.0,
+          "active_params_b": 3.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0090>0.0060",
+            "quality_below_floor:0.8920<0.9000",
+            "wilson_ci_below_floor:0.8712<0.8800"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 11.812,
+            "weights_gib": 11.001,
+            "kv_per_seq_gb": 0.2448,
+            "kv_per_seq_gib": 0.228,
+            "headroom_after_weights_gb": 128.988,
+            "max_concurrent_slots": 526,
+            "prefill_tok_per_s": 217030.3,
+            "decode_tok_per_s_batch": 5201.6,
+            "ttft_ms_p50": 34.2,
+            "ttft_ms_p95": 88.8,
+            "e2e_ms_p95": 3779.9,
+            "gpu_seconds_per_call": 0.218769
+          },
+          "economics": {
+            "quality_rate": 0.892,
+            "wilson_lower_95": 0.87124,
+            "severe_failure_rate": 0.009,
+            "fertility_k": 1.0,
+            "compute_cost_per_call_usd": 0.00081,
+            "error_cost_per_call_usd": 0.1944,
+            "total_cost_per_call_usd": 0.19521,
+            "cpca_usd": 0.218845,
+            "monthly_total_economic_cost_usd": 35137.76
+          }
+        },
+        {
+          "model_id": "gemma-4-31b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 30.7,
+          "active_params_b": 30.7,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b",
+            "sarvam-105b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 30.7,
+            "weights_gib": 28.592,
+            "kv_per_seq_gb": 1.2326,
+            "kv_per_seq_gib": 1.148,
+            "headroom_after_weights_gb": 110.1,
+            "max_concurrent_slots": 89,
+            "prefill_tok_per_s": 25449.8,
+            "decode_tok_per_s_batch": 1284.8,
+            "ttft_ms_p50": 280.1,
+            "ttft_ms_p95": 726.9,
+            "e2e_ms_p95": 15827.1,
+            "gpu_seconds_per_call": 1.035088
+          },
+          "economics": {
+            "quality_rate": 0.928,
+            "wilson_lower_95": 0.91029,
+            "severe_failure_rate": 0.005,
+            "fertility_k": 0.96,
+            "compute_cost_per_call_usd": 0.003744,
+            "error_cost_per_call_usd": 0.1296,
+            "total_cost_per_call_usd": 0.133344,
+            "cpca_usd": 0.14369,
+            "monthly_total_economic_cost_usd": 24001.91
+          }
+        },
+        {
+          "model_id": "gemma-4-26b-a4b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 25.2,
+          "active_params_b": 3.8,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 3,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 25.2,
+            "weights_gib": 23.469,
+            "kv_per_seq_gb": 0.7971,
+            "kv_per_seq_gib": 0.7424,
+            "headroom_after_weights_gb": 115.6,
+            "max_concurrent_slots": 145,
+            "prefill_tok_per_s": 205607.7,
+            "decode_tok_per_s_batch": 2249.6,
+            "ttft_ms_p50": 34.7,
+            "ttft_ms_p95": 90.0,
+            "e2e_ms_p95": 8536.1,
+            "gpu_seconds_per_call": 0.456974
+          },
+          "economics": {
+            "quality_rate": 0.908,
+            "wilson_lower_95": 0.88849,
+            "severe_failure_rate": 0.006,
+            "fertility_k": 0.96,
+            "compute_cost_per_call_usd": 0.001672,
+            "error_cost_per_call_usd": 0.1656,
+            "total_cost_per_call_usd": 0.167272,
+            "cpca_usd": 0.18422,
+            "monthly_total_economic_cost_usd": 30108.99
+          }
+        },
+        {
+          "model_id": "gemma-4-e4b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 8.0,
+          "active_params_b": 4.5,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0190>0.0060",
+            "quality_below_floor:0.8300<0.9000",
+            "wilson_ci_below_floor:0.8055<0.8800"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 8.0,
+            "weights_gib": 7.451,
+            "kv_per_seq_gb": 0.194,
+            "kv_per_seq_gib": 0.1807,
+            "headroom_after_weights_gb": 132.8,
+            "max_concurrent_slots": 684,
+            "prefill_tok_per_s": 173624.3,
+            "decode_tok_per_s_batch": 8558.9,
+            "ttft_ms_p50": 41.1,
+            "ttft_ms_p95": 106.6,
+            "e2e_ms_p95": 2057.7,
+            "gpu_seconds_per_call": 0.138613
+          },
+          "economics": {
+            "quality_rate": 0.83,
+            "wilson_lower_95": 0.80547,
+            "severe_failure_rate": 0.019,
+            "fertility_k": 0.96,
+            "compute_cost_per_call_usd": 0.000534,
+            "error_cost_per_call_usd": 0.306,
+            "total_cost_per_call_usd": 0.306534,
+            "cpca_usd": 0.369318,
+            "monthly_total_economic_cost_usd": 55176.13
+          }
+        },
+        {
+          "model_id": "qwen3.5-397b-a17b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "hybrid-moe",
+          "total_params_b": 397.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "oom_weights:223.3GB>140.8GB"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 223.312,
+            "weights_gib": 207.976,
+            "kv_per_seq_gb": 0.7927,
+            "kv_per_seq_gib": 0.7382,
+            "headroom_after_weights_gb": -82.512,
+            "max_concurrent_slots": 0,
+            "prefill_tok_per_s": 45959.4,
+            "decode_tok_per_s_batch": 359.6,
+            "ttft_ms_p50": 190.6,
+            "ttft_ms_p95": 494.8,
+            "e2e_ms_p95": 5621.5,
+            "gpu_seconds_per_call": 4.291983
+          }
+        },
+        {
+          "model_id": "qwen3.6-35b-a3b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 35.0,
+          "active_params_b": 3.0,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 2,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 35.0,
+            "weights_gib": 32.596,
+            "kv_per_seq_gb": 0.3851,
+            "kv_per_seq_gib": 0.3586,
+            "headroom_after_weights_gb": 105.8,
+            "max_concurrent_slots": 274,
+            "prefill_tok_per_s": 260436.4,
+            "decode_tok_per_s_batch": 2925.1,
+            "ttft_ms_p50": 33.1,
+            "ttft_ms_p95": 85.8,
+            "e2e_ms_p95": 9049.5,
+            "gpu_seconds_per_call": 0.481256
+          },
+          "economics": {
+            "quality_rate": 0.922,
+            "wilson_lower_95": 0.90372,
+            "severe_failure_rate": 0.005,
+            "fertility_k": 1.16,
+            "compute_cost_per_call_usd": 0.001746,
+            "error_cost_per_call_usd": 0.1404,
+            "total_cost_per_call_usd": 0.142146,
+            "cpca_usd": 0.154171,
+            "monthly_total_economic_cost_usd": 25586.24
+          }
+        },
+        {
+          "model_id": "qwen3.8-27b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 27.0,
+          "active_params_b": 27.0,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b",
+            "qwen3.6-35b-a3b",
+            "sarvam-105b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 27.0,
+            "weights_gib": 25.146,
+            "kv_per_seq_gb": 0.5692,
+            "kv_per_seq_gib": 0.5301,
+            "headroom_after_weights_gb": 113.8,
+            "max_concurrent_slots": 199,
+            "prefill_tok_per_s": 28937.4,
+            "decode_tok_per_s_batch": 1727.6,
+            "ttft_ms_p50": 295.1,
+            "ttft_ms_p95": 765.9,
+            "e2e_ms_p95": 15005.2,
+            "gpu_seconds_per_call": 1.007057
+          },
+          "economics": {
+            "quality_rate": 0.918,
+            "wilson_lower_95": 0.89935,
+            "severe_failure_rate": 0.006,
+            "fertility_k": 1.15,
+            "compute_cost_per_call_usd": 0.003667,
+            "error_cost_per_call_usd": 0.1476,
+            "total_cost_per_call_usd": 0.151267,
+            "cpca_usd": 0.164779,
+            "monthly_total_economic_cost_usd": 27228.13
+          }
+        },
+        {
+          "model_id": "deepseek-v4-pro",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 1600.0,
+          "active_params_b": 49.0,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "oom_weights:900.0GB>140.8GB",
+            "ttft_slo_breach:1474ms>1200ms"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 900.0,
+            "weights_gib": 838.19,
+            "kv_per_seq_gb": 0.3585,
+            "kv_per_seq_gib": 0.3339,
+            "headroom_after_weights_gb": -759.2,
+            "max_concurrent_slots": 0,
+            "prefill_tok_per_s": 15945.1,
+            "decode_tok_per_s_batch": 131.2,
+            "ttft_ms_p50": 568.1,
+            "ttft_ms_p95": 1474.5,
+            "e2e_ms_p95": 15998.4,
+            "gpu_seconds_per_call": 12.187256
+          }
+        },
+        {
+          "model_id": "deepseek-v4-flash",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 284.0,
+          "active_params_b": 13.0,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "oom_weights:159.8GB>140.8GB"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 159.75,
+            "weights_gib": 148.779,
+            "kv_per_seq_gb": 0.3023,
+            "kv_per_seq_gib": 0.2815,
+            "headroom_after_weights_gb": -18.95,
+            "max_concurrent_slots": 0,
+            "prefill_tok_per_s": 60100.7,
+            "decode_tok_per_s_batch": 484.5,
+            "ttft_ms_p50": 148.3,
+            "ttft_ms_p95": 384.8,
+            "e2e_ms_p95": 4254.7,
+            "gpu_seconds_per_call": 3.244149
+          }
+        },
+        {
+          "model_id": "kimi-k3",
+          "family": "kimi",
+          "publisher": "Moonshot AI",
+          "origin_country": "CN",
+          "licence_name": "Kimi K3 License (custom)",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 2800.0,
+          "active_params_b": 104.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Kimi K3 License (custom)",
+            "external_api_restricted:Kimi K3 License (custom)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "mistral-large-4",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Mistral Ecosystem Open-Weight (modified MIT)",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 944.0,
+          "active_params_b": 42.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Mistral Ecosystem Open-Weight (modified MIT)",
+            "external_api_restricted:Mistral Ecosystem Open-Weight (modified MIT)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "nemotron-3-super",
+          "family": "nemotron",
+          "publisher": "NVIDIA",
+          "origin_country": "US",
+          "licence_name": "NVIDIA Open Model License (custom)",
+          "is_osi": false,
+          "arch": "hybrid-moe",
+          "total_params_b": 120.0,
+          "active_params_b": 12.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:NVIDIA Open Model License (custom)",
+            "external_api_restricted:NVIDIA Open Model License (custom)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "sarvam-105b",
+          "family": "sarvam",
+          "publisher": "Sarvam AI",
+          "origin_country": "IN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 105.0,
+          "active_params_b": 10.3,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 59.062,
+            "weights_gib": 55.006,
+            "kv_per_seq_gb": 0.3389,
+            "kv_per_seq_gib": 0.3156,
+            "headroom_after_weights_gb": 81.738,
+            "max_concurrent_slots": 241,
+            "prefill_tok_per_s": 75855.3,
+            "decode_tok_per_s_batch": 1783.2,
+            "ttft_ms_p50": 80.3,
+            "ttft_ms_p95": 208.3,
+            "e2e_ms_p95": 10235.2,
+            "gpu_seconds_per_call": 0.581609
+          },
+          "economics": {
+            "quality_rate": 0.945,
+            "wilson_lower_95": 0.92909,
+            "severe_failure_rate": 0.004,
+            "fertility_k": 0.82,
+            "compute_cost_per_call_usd": 0.002091,
+            "error_cost_per_call_usd": 0.099,
+            "total_cost_per_call_usd": 0.101091,
+            "cpca_usd": 0.106975,
+            "monthly_total_economic_cost_usd": 18196.46
+          }
+        },
+        {
+          "model_id": "llama-4-scout-109b-a17b",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 4 Community License",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 109.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 4 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-4-maverick-400b-a17b",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 4 Community License",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 400.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 4 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-3.3-70b-instruct",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 3.3 Community License",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 70.6,
+          "active_params_b": 70.6,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 3.3 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-3.2-11b-vision",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 3.2 Community License",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 10.7,
+          "active_params_b": 10.7,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 3.2 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.5-vl-32b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b",
+            "gemma-4-31b",
+            "qwen3.6-35b-a3b",
+            "qwen3.8-27b",
+            "sarvam-105b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 32.8,
+            "weights_gib": 30.547,
+            "kv_per_seq_gb": 0.7516,
+            "kv_per_seq_gib": 0.7,
+            "headroom_after_weights_gb": 108.0,
+            "max_concurrent_slots": 143,
+            "prefill_tok_per_s": 23820.4,
+            "decode_tok_per_s_batch": 1397.6,
+            "ttft_ms_p50": 355.3,
+            "ttft_ms_p95": 922.3,
+            "e2e_ms_p95": 18209.2,
+            "gpu_seconds_per_call": 1.219693
+          },
+          "economics": {
+            "quality_rate": 0.91,
+            "wilson_lower_95": 0.89066,
+            "severe_failure_rate": 0.006,
+            "fertility_k": 1.14,
+            "compute_cost_per_call_usd": 0.004455,
+            "error_cost_per_call_usd": 0.162,
+            "total_cost_per_call_usd": 0.166455,
+            "cpca_usd": 0.182917,
+            "monthly_total_economic_cost_usd": 29961.83
+          }
+        },
+        {
+          "model_id": "qwen3.5-vl-72b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 72.7,
+          "active_params_b": 72.7,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "ttft_slo_breach:2044ms>1200ms",
+            "e2e_slo_breach:46457ms>24000ms"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 72.7,
+            "weights_gib": 67.707,
+            "kv_per_seq_gb": 1.5316,
+            "kv_per_seq_gib": 1.4264,
+            "headroom_after_weights_gb": 68.1,
+            "max_concurrent_slots": 44,
+            "prefill_tok_per_s": 10747.0,
+            "decode_tok_per_s_batch": 641.7,
+            "ttft_ms_p50": 787.6,
+            "ttft_ms_p95": 2044.2,
+            "e2e_ms_p95": 46457.4,
+            "gpu_seconds_per_call": 3.008273
+          }
+        },
+        {
+          "model_id": "qwen3.5-vl-7b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 7.6,
+          "active_params_b": 7.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0220>0.0060",
+            "quality_below_floor:0.8180<0.9000",
+            "wilson_ci_below_floor:0.7929<0.8800"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 7.6,
+            "weights_gib": 7.078,
+            "kv_per_seq_gb": 0.3223,
+            "kv_per_seq_gib": 0.3001,
+            "headroom_after_weights_gb": 133.2,
+            "max_concurrent_slots": 413,
+            "prefill_tok_per_s": 102803.8,
+            "decode_tok_per_s_batch": 5096.7,
+            "ttft_ms_p50": 82.3,
+            "ttft_ms_p95": 213.7,
+            "e2e_ms_p95": 4059.3,
+            "gpu_seconds_per_call": 0.274617
+          },
+          "economics": {
+            "quality_rate": 0.818,
+            "wilson_lower_95": 0.79288,
+            "severe_failure_rate": 0.022,
+            "fertility_k": 1.14,
+            "compute_cost_per_call_usd": 0.001068,
+            "error_cost_per_call_usd": 0.3276,
+            "total_cost_per_call_usd": 0.328668,
+            "cpca_usd": 0.401794,
+            "monthly_total_economic_cost_usd": 59160.19
+          }
+        },
+        {
+          "model_id": "qwen3-32b-instruct",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b",
+            "gemma-4-31b",
+            "qwen3.6-35b-a3b",
+            "qwen3.8-27b",
+            "sarvam-105b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 32.8,
+            "weights_gib": 30.547,
+            "kv_per_seq_gb": 0.7708,
+            "kv_per_seq_gib": 0.7179,
+            "headroom_after_weights_gb": 108.0,
+            "max_concurrent_slots": 140,
+            "prefill_tok_per_s": 23820.4,
+            "decode_tok_per_s_batch": 1389.9,
+            "ttft_ms_p50": 361.6,
+            "ttft_ms_p95": 938.5,
+            "e2e_ms_p95": 19961.4,
+            "gpu_seconds_per_call": 1.312726
+          },
+          "economics": {
+            "quality_rate": 0.914,
+            "wilson_lower_95": 0.895,
+            "severe_failure_rate": 0.006,
+            "fertility_k": 1.16,
+            "compute_cost_per_call_usd": 0.004785,
+            "error_cost_per_call_usd": 0.1548,
+            "total_cost_per_call_usd": 0.159585,
+            "cpca_usd": 0.174601,
+            "monthly_total_economic_cost_usd": 28725.32
+          }
+        },
+        {
+          "model_id": "qwen3-14b-instruct",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 14.8,
+          "active_params_b": 14.8,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0120>0.0060",
+            "quality_below_floor:0.8760<0.9000",
+            "wilson_ci_below_floor:0.8541<0.8800"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 14.8,
+            "weights_gib": 13.784,
+            "kv_per_seq_gb": 0.4737,
+            "kv_per_seq_gib": 0.4412,
+            "headroom_after_weights_gb": 126.0,
+            "max_concurrent_slots": 265,
+            "prefill_tok_per_s": 52791.2,
+            "decode_tok_per_s_batch": 2853.2,
+            "ttft_ms_p50": 163.2,
+            "ttft_ms_p95": 423.5,
+            "e2e_ms_p95": 8309.4,
+            "gpu_seconds_per_call": 0.557451
+          },
+          "economics": {
+            "quality_rate": 0.876,
+            "wilson_lower_95": 0.85412,
+            "severe_failure_rate": 0.012,
+            "fertility_k": 1.16,
+            "compute_cost_per_call_usd": 0.002083,
+            "error_cost_per_call_usd": 0.2232,
+            "total_cost_per_call_usd": 0.225283,
+            "cpca_usd": 0.257172,
+            "monthly_total_economic_cost_usd": 40550.94
+          }
+        },
+        {
+          "model_id": "deepseek-r1-distill-qwen-32b",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "no_tool_calling"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "mistral-small-3.2-24b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 24.0,
+          "active_params_b": 24.0,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b",
+            "gemma-4-26b-a4b",
+            "qwen3.6-35b-a3b",
+            "sarvam-105b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 24.0,
+            "weights_gib": 22.352,
+            "kv_per_seq_gb": 0.532,
+            "kv_per_seq_gib": 0.4955,
+            "headroom_after_weights_gb": 116.8,
+            "max_concurrent_slots": 219,
+            "prefill_tok_per_s": 32554.5,
+            "decode_tok_per_s_batch": 1923.5,
+            "ttft_ms_p50": 248.6,
+            "ttft_ms_p95": 645.2,
+            "e2e_ms_p95": 11188.3,
+            "gpu_seconds_per_call": 0.775744
+          },
+          "economics": {
+            "quality_rate": 0.904,
+            "wilson_lower_95": 0.88416,
+            "severe_failure_rate": 0.006,
+            "fertility_k": 1.09,
+            "compute_cost_per_call_usd": 0.002841,
+            "error_cost_per_call_usd": 0.1728,
+            "total_cost_per_call_usd": 0.175641,
+            "cpca_usd": 0.194294,
+            "monthly_total_economic_cost_usd": 31615.45
+          }
+        },
+        {
+          "model_id": "pixtral-large-124b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Mistral Research License (MRL)",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 124.0,
+          "active_params_b": 124.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_commercial_licence:Mistral Research License (MRL)",
+            "non_osi_licence:Mistral Research License (MRL)",
+            "external_api_restricted:Mistral Research License (MRL)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "devstral-small-24b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 24.0,
+          "active_params_b": 24.0,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0110>0.0060",
+            "quality_below_floor:0.8840<0.9000",
+            "wilson_ci_below_floor:0.8627<0.8800"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "q4_k_m",
+            "weights_gb": 14.16,
+            "weights_gib": 13.188,
+            "kv_per_seq_gb": 0.5207,
+            "kv_per_seq_gib": 0.4849,
+            "headroom_after_weights_gb": 126.64,
+            "max_concurrent_slots": 243,
+            "prefill_tok_per_s": 32554.5,
+            "decode_tok_per_s_batch": 2863.8,
+            "ttft_ms_p50": 244.1,
+            "ttft_ms_p95": 633.4,
+            "e2e_ms_p95": 7358.7,
+            "gpu_seconds_per_call": 0.580319
+          },
+          "economics": {
+            "quality_rate": 0.884,
+            "wilson_lower_95": 0.86267,
+            "severe_failure_rate": 0.011,
+            "fertility_k": 1.07,
+            "compute_cost_per_call_usd": 0.002154,
+            "error_cost_per_call_usd": 0.2088,
+            "total_cost_per_call_usd": 0.210954,
+            "cpca_usd": 0.238636,
+            "monthly_total_economic_cost_usd": 37971.75
+          }
+        },
+        {
+          "model_id": "gemma-3-27b-it",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Gemma Terms of Use (custom)",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 27.4,
+          "active_params_b": 27.4,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Gemma Terms of Use (custom)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "phi-4-14b",
+          "family": "phi",
+          "publisher": "Microsoft",
+          "origin_country": "US",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 14.7,
+          "active_params_b": 14.7,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "context_too_short:16384<32768",
+            "no_tool_calling"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "phi-4-multimodal-5.6b",
+          "family": "phi",
+          "publisher": "Microsoft",
+          "origin_country": "US",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 5.6,
+          "active_params_b": 5.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0270>0.0060",
+            "quality_below_floor:0.7950<0.9000",
+            "wilson_ci_below_floor:0.7689<0.8800"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 5.6,
+            "weights_gib": 5.215,
+            "kv_per_seq_gb": 0.1804,
+            "kv_per_seq_gib": 0.168,
+            "headroom_after_weights_gb": 135.2,
+            "max_concurrent_slots": 749,
+            "prefill_tok_per_s": 139519.5,
+            "decode_tok_per_s_batch": 7527.1,
+            "ttft_ms_p50": 59.6,
+            "ttft_ms_p95": 154.7,
+            "e2e_ms_p95": 2625.8,
+            "gpu_seconds_per_call": 0.183158
+          },
+          "economics": {
+            "quality_rate": 0.795,
+            "wilson_lower_95": 0.76887,
+            "severe_failure_rate": 0.027,
+            "fertility_k": 1.12,
+            "compute_cost_per_call_usd": 0.000722,
+            "error_cost_per_call_usd": 0.369,
+            "total_cost_per_call_usd": 0.369722,
+            "cpca_usd": 0.465059,
+            "monthly_total_economic_cost_usd": 66549.92
+          }
+        },
+        {
+          "model_id": "granite-3.3-8b-instruct",
+          "family": "granite",
+          "publisher": "IBM",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 8.2,
+          "active_params_b": 8.2,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0160>0.0060",
+            "quality_below_floor:0.8420<0.9000",
+            "wilson_ci_below_floor:0.8181<0.8800"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "fp8",
+            "weights_gb": 8.2,
+            "weights_gib": 7.637,
+            "kv_per_seq_gb": 0.2612,
+            "kv_per_seq_gib": 0.2432,
+            "headroom_after_weights_gb": 132.6,
+            "max_concurrent_slots": 507,
+            "prefill_tok_per_s": 95281.6,
+            "decode_tok_per_s_batch": 5156.6,
+            "ttft_ms_p50": 84.2,
+            "ttft_ms_p95": 218.4,
+            "e2e_ms_p95": 3736.2,
+            "gpu_seconds_per_call": 0.260051
+          },
+          "economics": {
+            "quality_rate": 0.842,
+            "wilson_lower_95": 0.81809,
+            "severe_failure_rate": 0.016,
+            "fertility_k": 1.08,
+            "compute_cost_per_call_usd": 0.000996,
+            "error_cost_per_call_usd": 0.2844,
+            "total_cost_per_call_usd": 0.285396,
+            "cpca_usd": 0.33895,
+            "monthly_total_economic_cost_usd": 51371.19
+          }
+        },
+        {
+          "model_id": "command-a-111b",
+          "family": "command",
+          "publisher": "Cohere",
+          "origin_country": "CA",
+          "licence_name": "CC-BY-NC-4.0",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 111.0,
+          "active_params_b": 111.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_commercial_licence:CC-BY-NC-4.0",
+            "non_osi_licence:CC-BY-NC-4.0",
+            "external_api_restricted:CC-BY-NC-4.0"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        }
+      ]
+    },
+    "nilgiri_deskside_coding": {
+      "workload_id": "nilgiri_deskside_coding",
+      "organisation": "Nilgiri Labs",
+      "title": "Nilgiri Labs \u2014 Desk-Side 128 GB Box Coding & Agent Subtasks",
+      "hardware": {
+        "target_id": "nilgiri_box_128gb",
+        "label": "Nilgiri Desk-Side 128 GB Unified Memory Box",
+        "num_devices": 1,
+        "total_memory_gb": 128.0,
+        "total_memory_gib": 119.21,
+        "usable_memory_gb": 96.0,
+        "usable_memory_gib": 89.41,
+        "hourly_cost_usd_total": 0.28
+      },
+      "total_candidates": 32,
+      "stage_survivor_counts": {
+        "0": 32,
+        "1": 22,
+        "2": 15,
+        "3": 9,
+        "4": 4,
+        "5": 4
+      },
+      "stage_elimination_reasons": {
+        "1": {
+          "non_osi_licence": 10,
+          "external_api_restricted": 5,
+          "non_commercial_licence": 2
+        },
+        "2": {
+          "unsupported_engine": 5,
+          "no_tool_calling": 2,
+          "context_too_short": 1
+        },
+        "3": {
+          "e2e_slo_breach": 6,
+          "ttft_slo_breach": 2
+        },
+        "4": {
+          "severe_failure_veto": 5,
+          "quality_below_floor": 5,
+          "wilson_ci_below_floor": 5
+        },
+        "5": {}
+      },
+      "pareto_frontier_ids": [
+        "gpt-oss-120b",
+        "qwen3.6-35b-a3b",
+        "gpt-oss-20b"
+      ],
+      "shortlist_ids": [
+        "gpt-oss-120b",
+        "qwen3.6-35b-a3b",
+        "gpt-oss-20b"
+      ],
+      "promoted_winner_id": "gpt-oss-120b",
+      "baseline_api_cpca_usd": 0.128342,
+      "baseline_api_monthly_economic_cost_usd": 5400.0,
+      "adr": {
+        "adr_id": "ADR-N004",
+        "recorded_date": "2026-12-03",
+        "next_review_date": "2027-03-03",
+        "content_sha256": "33c49951cd9829ff1c899f39a27b1f1a22d7cddafa7d389f56c6aba21b82a49d",
+        "shortlist": [
+          {
+            "rank": 1,
+            "model_id": "gpt-oss-120b",
+            "family": "gpt-oss",
+            "licence": "Apache-2.0 + usage policy",
+            "origin": "US",
+            "quant": "mxfp4",
+            "weights_gb": 65.812,
+            "max_slots": 123,
+            "ttft_p95_ms": 1535.1,
+            "e2e_p95_ms": 18344.7,
+            "quality_rate": 0.94,
+            "wilson_lower_95": 0.91564,
+            "severe_failure_rate": 0.004,
+            "cpca_usd": 0.077543,
+            "monthly_economic_cost_usd": 3280.08,
+            "is_pareto_optimal": true
+          },
+          {
+            "rank": 2,
+            "model_id": "qwen3.6-35b-a3b",
+            "family": "qwen",
+            "licence": "Apache-2.0",
+            "origin": "CN",
+            "quant": "mxfp4",
+            "weights_gb": 19.688,
+            "max_slots": 345,
+            "ttft_p95_ms": 921.0,
+            "e2e_p95_ms": 10786.3,
+            "quality_rate": 0.932,
+            "wilson_lower_95": 0.90648,
+            "severe_failure_rate": 0.004,
+            "cpca_usd": 0.088119,
+            "monthly_economic_cost_usd": 3695.71,
+            "is_pareto_optimal": true
+          },
+          {
+            "rank": 3,
+            "model_id": "gpt-oss-20b",
+            "family": "gpt-oss",
+            "licence": "Apache-2.0 + usage policy",
+            "origin": "US",
+            "quant": "mxfp4",
+            "weights_gb": 11.812,
+            "max_slots": 522,
+            "ttft_p95_ms": 1083.6,
+            "e2e_p95_ms": 10621.4,
+            "quality_rate": 0.89,
+            "wilson_lower_95": 0.85954,
+            "severe_failure_rate": 0.006,
+            "cpca_usd": 0.148912,
+            "monthly_economic_cost_usd": 5963.91,
+            "is_pareto_optimal": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "model_id": "gpt-oss-120b",
+          "family": "gpt-oss",
+          "publisher": "OpenAI",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0 + usage policy",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 117.0,
+          "active_params_b": 5.1,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 1,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 65.812,
+            "weights_gib": 61.293,
+            "kv_per_seq_gb": 0.244,
+            "kv_per_seq_gib": 0.2273,
+            "headroom_after_weights_gb": 30.188,
+            "max_concurrent_slots": 123,
+            "prefill_tok_per_s": 7529.4,
+            "decode_tok_per_s_batch": 184.4,
+            "ttft_ms_p50": 548.2,
+            "ttft_ms_p95": 1535.1,
+            "e2e_ms_p95": 18344.7,
+            "gpu_seconds_per_call": 3.91018
+          },
+          "economics": {
+            "quality_rate": 0.94,
+            "wilson_lower_95": 0.91564,
+            "severe_failure_rate": 0.004,
+            "fertility_k": 1.0,
+            "compute_cost_per_call_usd": 0.000891,
+            "error_cost_per_call_usd": 0.072,
+            "total_cost_per_call_usd": 0.072891,
+            "cpca_usd": 0.077543,
+            "monthly_total_economic_cost_usd": 3280.08
+          }
+        },
+        {
+          "model_id": "gpt-oss-20b",
+          "family": "gpt-oss",
+          "publisher": "OpenAI",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0 + usage policy",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 21.0,
+          "active_params_b": 3.6,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 3,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 11.812,
+            "weights_gib": 11.001,
+            "kv_per_seq_gb": 0.1612,
+            "kv_per_seq_gib": 0.1501,
+            "headroom_after_weights_gb": 84.188,
+            "max_concurrent_slots": 522,
+            "prefill_tok_per_s": 10666.7,
+            "decode_tok_per_s_batch": 293.6,
+            "ttft_ms_p50": 387.0,
+            "ttft_ms_p95": 1083.6,
+            "e2e_ms_p95": 10621.4,
+            "gpu_seconds_per_call": 2.294551
+          },
+          "economics": {
+            "quality_rate": 0.89,
+            "wilson_lower_95": 0.85954,
+            "severe_failure_rate": 0.006,
+            "fertility_k": 1.0,
+            "compute_cost_per_call_usd": 0.000531,
+            "error_cost_per_call_usd": 0.132,
+            "total_cost_per_call_usd": 0.132531,
+            "cpca_usd": 0.148912,
+            "monthly_total_economic_cost_usd": 5963.91
+          }
+        },
+        {
+          "model_id": "gemma-4-31b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 30.7,
+          "active_params_b": 30.7,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "e2e_slo_breach:44042ms>32000ms"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 17.269,
+            "weights_gib": 16.083,
+            "kv_per_seq_gb": 1.097,
+            "kv_per_seq_gib": 1.0216,
+            "headroom_after_weights_gb": 78.731,
+            "max_concurrent_slots": 71,
+            "prefill_tok_per_s": 1250.8,
+            "decode_tok_per_s_batch": 76.5,
+            "ttft_ms_p50": 3168.1,
+            "ttft_ms_p95": 8870.7,
+            "e2e_ms_p95": 44041.5,
+            "gpu_seconds_per_call": 10.202266
+          }
+        },
+        {
+          "model_id": "gemma-4-26b-a4b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 25.2,
+          "active_params_b": 3.8,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "qwen3.6-35b-a3b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 14.175,
+            "weights_gib": 13.201,
+            "kv_per_seq_gb": 0.745,
+            "kv_per_seq_gib": 0.6938,
+            "headroom_after_weights_gb": 81.825,
+            "max_concurrent_slots": 109,
+            "prefill_tok_per_s": 10105.3,
+            "decode_tok_per_s_batch": 210.2,
+            "ttft_ms_p50": 400.4,
+            "ttft_ms_p95": 1121.0,
+            "e2e_ms_p95": 13706.6,
+            "gpu_seconds_per_call": 2.917483
+          },
+          "economics": {
+            "quality_rate": 0.896,
+            "wilson_lower_95": 0.86616,
+            "severe_failure_rate": 0.006,
+            "fertility_k": 0.98,
+            "compute_cost_per_call_usd": 0.000674,
+            "error_cost_per_call_usd": 0.1248,
+            "total_cost_per_call_usd": 0.125474,
+            "cpca_usd": 0.140038,
+            "monthly_total_economic_cost_usd": 5646.34
+          }
+        },
+        {
+          "model_id": "gemma-4-e4b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 8.0,
+          "active_params_b": 4.5,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0180>0.0100",
+            "quality_below_floor:0.8040<0.8800",
+            "wilson_ci_below_floor:0.7669<0.8480"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 4.5,
+            "weights_gib": 4.191,
+            "kv_per_seq_gb": 0.13,
+            "kv_per_seq_gib": 0.1211,
+            "headroom_after_weights_gb": 91.5,
+            "max_concurrent_slots": 703,
+            "prefill_tok_per_s": 8533.3,
+            "decode_tok_per_s_batch": 538.3,
+            "ttft_ms_p50": 474.1,
+            "ttft_ms_p95": 1327.5,
+            "e2e_ms_p95": 5693.4,
+            "gpu_seconds_per_call": 1.347295
+          },
+          "economics": {
+            "quality_rate": 0.804,
+            "wilson_lower_95": 0.76694,
+            "severe_failure_rate": 0.018,
+            "fertility_k": 0.98,
+            "compute_cost_per_call_usd": 0.000325,
+            "error_cost_per_call_usd": 0.2352,
+            "total_cost_per_call_usd": 0.235525,
+            "cpca_usd": 0.292941,
+            "monthly_total_economic_cost_usd": 10598.62
+          }
+        },
+        {
+          "model_id": "qwen3.5-397b-a17b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "hybrid-moe",
+          "total_params_b": 397.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "unsupported_engine:need_one_of_llamacpp+mlx+ollama"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.6-35b-a3b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 35.0,
+          "active_params_b": 3.0,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 2,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 19.688,
+            "weights_gib": 18.335,
+            "kv_per_seq_gb": 0.2206,
+            "kv_per_seq_gib": 0.2054,
+            "headroom_after_weights_gb": 76.312,
+            "max_concurrent_slots": 345,
+            "prefill_tok_per_s": 12800.0,
+            "decode_tok_per_s_batch": 310.2,
+            "ttft_ms_p50": 328.9,
+            "ttft_ms_p95": 921.0,
+            "e2e_ms_p95": 10786.3,
+            "gpu_seconds_per_call": 2.30199
+          },
+          "economics": {
+            "quality_rate": 0.932,
+            "wilson_lower_95": 0.90648,
+            "severe_failure_rate": 0.004,
+            "fertility_k": 1.02,
+            "compute_cost_per_call_usd": 0.000527,
+            "error_cost_per_call_usd": 0.0816,
+            "total_cost_per_call_usd": 0.082127,
+            "cpca_usd": 0.088119,
+            "monthly_total_economic_cost_usd": 3695.71
+          }
+        },
+        {
+          "model_id": "qwen3.8-27b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 27.0,
+          "active_params_b": 27.0,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "e2e_slo_breach:42724ms>32000ms"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 15.188,
+            "weights_gib": 14.144,
+            "kv_per_seq_gb": 0.3708,
+            "kv_per_seq_gib": 0.3453,
+            "headroom_after_weights_gb": 80.812,
+            "max_concurrent_slots": 217,
+            "prefill_tok_per_s": 1422.2,
+            "decode_tok_per_s_batch": 96.5,
+            "ttft_ms_p50": 3337.9,
+            "ttft_ms_p95": 9346.1,
+            "e2e_ms_p95": 42723.7,
+            "gpu_seconds_per_call": 10.013407
+          }
+        },
+        {
+          "model_id": "deepseek-v4-pro",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 1600.0,
+          "active_params_b": 49.0,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "unsupported_engine:need_one_of_llamacpp+mlx+ollama"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "deepseek-v4-flash",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 284.0,
+          "active_params_b": 13.0,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "unsupported_engine:need_one_of_llamacpp+mlx+ollama"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "kimi-k3",
+          "family": "kimi",
+          "publisher": "Moonshot AI",
+          "origin_country": "CN",
+          "licence_name": "Kimi K3 License (custom)",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 2800.0,
+          "active_params_b": 104.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Kimi K3 License (custom)",
+            "external_api_restricted:Kimi K3 License (custom)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "mistral-large-4",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Mistral Ecosystem Open-Weight (modified MIT)",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 944.0,
+          "active_params_b": 42.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Mistral Ecosystem Open-Weight (modified MIT)",
+            "external_api_restricted:Mistral Ecosystem Open-Weight (modified MIT)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "nemotron-3-super",
+          "family": "nemotron",
+          "publisher": "NVIDIA",
+          "origin_country": "US",
+          "licence_name": "NVIDIA Open Model License (custom)",
+          "is_osi": false,
+          "arch": "hybrid-moe",
+          "total_params_b": 120.0,
+          "active_params_b": 12.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:NVIDIA Open Model License (custom)",
+            "external_api_restricted:NVIDIA Open Model License (custom)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "sarvam-105b",
+          "family": "sarvam",
+          "publisher": "Sarvam AI",
+          "origin_country": "IN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 105.0,
+          "active_params_b": 10.3,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "unsupported_engine:need_one_of_llamacpp+mlx+ollama"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-4-scout-109b-a17b",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 4 Community License",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 109.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 4 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-4-maverick-400b-a17b",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 4 Community License",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 400.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 4 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-3.3-70b-instruct",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 3.3 Community License",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 70.6,
+          "active_params_b": 70.6,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 3.3 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-3.2-11b-vision",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 3.2 Community License",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 10.7,
+          "active_params_b": 10.7,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 3.2 Community License"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.5-vl-32b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "ttft_slo_breach:11255ms>9500ms",
+            "e2e_slo_breach:51666ms>32000ms"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 18.45,
+            "weights_gib": 17.183,
+            "kv_per_seq_gb": 0.4901,
+            "kv_per_seq_gib": 0.4564,
+            "headroom_after_weights_gb": 77.55,
+            "max_concurrent_slots": 158,
+            "prefill_tok_per_s": 1170.7,
+            "decode_tok_per_s_batch": 78.9,
+            "ttft_ms_p50": 4019.8,
+            "ttft_ms_p95": 11255.4,
+            "e2e_ms_p95": 51666.5,
+            "gpu_seconds_per_call": 12.102001
+          }
+        },
+        {
+          "model_id": "qwen3.5-vl-72b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 72.7,
+          "active_params_b": 72.7,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "unsupported_engine:need_one_of_llamacpp+mlx+ollama"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.5-vl-7b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 7.6,
+          "active_params_b": 7.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0200>0.0100",
+            "quality_below_floor:0.7920<0.8800",
+            "wilson_ci_below_floor:0.7543<0.8480"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 4.275,
+            "weights_gib": 3.981,
+            "kv_per_seq_gb": 0.1895,
+            "kv_per_seq_gib": 0.1765,
+            "headroom_after_weights_gb": 91.725,
+            "max_concurrent_slots": 483,
+            "prefill_tok_per_s": 5052.6,
+            "decode_tok_per_s_batch": 324.7,
+            "ttft_ms_p50": 833.3,
+            "ttft_ms_p95": 2333.2,
+            "e2e_ms_p95": 9879.7,
+            "gpu_seconds_per_call": 2.342571
+          },
+          "economics": {
+            "quality_rate": 0.792,
+            "wilson_lower_95": 0.75426,
+            "severe_failure_rate": 0.02,
+            "fertility_k": 1.02,
+            "compute_cost_per_call_usd": 0.000567,
+            "error_cost_per_call_usd": 0.2496,
+            "total_cost_per_call_usd": 0.250167,
+            "cpca_usd": 0.315868,
+            "monthly_total_economic_cost_usd": 11257.53
+          }
+        },
+        {
+          "model_id": "qwen3-32b-instruct",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "ttft_slo_breach:11452ms>9500ms",
+            "e2e_slo_breach:52677ms>32000ms"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 18.45,
+            "weights_gib": 17.183,
+            "kv_per_seq_gb": 0.4987,
+            "kv_per_seq_gib": 0.4645,
+            "headroom_after_weights_gb": 77.55,
+            "max_concurrent_slots": 155,
+            "prefill_tok_per_s": 1170.7,
+            "decode_tok_per_s_batch": 78.8,
+            "ttft_ms_p50": 4090.0,
+            "ttft_ms_p95": 11452.0,
+            "e2e_ms_p95": 52676.8,
+            "gpu_seconds_per_call": 12.334958
+          }
+        },
+        {
+          "model_id": "qwen3-14b-instruct",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 14.8,
+          "active_params_b": 14.8,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0120>0.0100",
+            "quality_below_floor:0.8620<0.8800",
+            "wilson_ci_below_floor:0.8290<0.8480"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 8.325,
+            "weights_gib": 7.753,
+            "kv_per_seq_gb": 0.2724,
+            "kv_per_seq_gib": 0.2537,
+            "headroom_after_weights_gb": 87.675,
+            "max_concurrent_slots": 321,
+            "prefill_tok_per_s": 2594.6,
+            "decode_tok_per_s_batch": 172.0,
+            "ttft_ms_p50": 1622.7,
+            "ttft_ms_p95": 4543.5,
+            "e2e_ms_p95": 19950.2,
+            "gpu_seconds_per_call": 4.704018
+          },
+          "economics": {
+            "quality_rate": 0.862,
+            "wilson_lower_95": 0.829,
+            "severe_failure_rate": 0.012,
+            "fertility_k": 1.02,
+            "compute_cost_per_call_usd": 0.001108,
+            "error_cost_per_call_usd": 0.1656,
+            "total_cost_per_call_usd": 0.166708,
+            "cpca_usd": 0.193397,
+            "monthly_total_economic_cost_usd": 7501.86
+          }
+        },
+        {
+          "model_id": "deepseek-r1-distill-qwen-32b",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "no_tool_calling"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "mistral-small-3.2-24b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 24.0,
+          "active_params_b": 24.0,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "e2e_slo_breach:36104ms>32000ms"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 13.5,
+            "weights_gib": 12.573,
+            "kv_per_seq_gb": 0.3514,
+            "kv_per_seq_gib": 0.3273,
+            "headroom_after_weights_gb": 82.5,
+            "max_concurrent_slots": 234,
+            "prefill_tok_per_s": 1600.0,
+            "decode_tok_per_s_batch": 108.0,
+            "ttft_ms_p50": 2812.3,
+            "ttft_ms_p95": 7874.5,
+            "e2e_ms_p95": 36104.2,
+            "gpu_seconds_per_call": 8.458254
+          }
+        },
+        {
+          "model_id": "pixtral-large-124b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Mistral Research License (MRL)",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 124.0,
+          "active_params_b": 124.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_commercial_licence:Mistral Research License (MRL)",
+            "non_osi_licence:Mistral Research License (MRL)",
+            "external_api_restricted:Mistral Research License (MRL)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "devstral-small-24b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 24.0,
+          "active_params_b": 24.0,
+          "eliminated_at_stage": 3,
+          "elimination_reasons": [
+            "e2e_slo_breach:35413ms>32000ms"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 13.5,
+            "weights_gib": 12.573,
+            "kv_per_seq_gb": 0.345,
+            "kv_per_seq_gib": 0.3213,
+            "headroom_after_weights_gb": 82.5,
+            "max_concurrent_slots": 239,
+            "prefill_tok_per_s": 1600.0,
+            "decode_tok_per_s_batch": 108.2,
+            "ttft_ms_p50": 2760.4,
+            "ttft_ms_p95": 7729.1,
+            "e2e_ms_p95": 35412.9,
+            "gpu_seconds_per_call": 8.297146
+          }
+        },
+        {
+          "model_id": "gemma-3-27b-it",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Gemma Terms of Use (custom)",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 27.4,
+          "active_params_b": 27.4,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Gemma Terms of Use (custom)"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "phi-4-14b",
+          "family": "phi",
+          "publisher": "Microsoft",
+          "origin_country": "US",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 14.7,
+          "active_params_b": 14.7,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "context_too_short:16384<32768",
+            "no_tool_calling"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "phi-4-multimodal-5.6b",
+          "family": "phi",
+          "publisher": "Microsoft",
+          "origin_country": "US",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 5.6,
+          "active_params_b": 5.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0260>0.0100",
+            "quality_below_floor:0.7600<0.8800",
+            "wilson_ci_below_floor:0.7207<0.8480"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 3.15,
+            "weights_gib": 2.934,
+            "kv_per_seq_gb": 0.109,
+            "kv_per_seq_gib": 0.1015,
+            "headroom_after_weights_gb": 92.85,
+            "max_concurrent_slots": 851,
+            "prefill_tok_per_s": 6857.1,
+            "decode_tok_per_s_batch": 452.2,
+            "ttft_ms_p50": 620.1,
+            "ttft_ms_p95": 1736.3,
+            "e2e_ms_p95": 6976.8,
+            "gpu_seconds_per_call": 1.668218
+          },
+          "economics": {
+            "quality_rate": 0.76,
+            "wilson_lower_95": 0.72067,
+            "severe_failure_rate": 0.026,
+            "fertility_k": 1.03,
+            "compute_cost_per_call_usd": 0.000411,
+            "error_cost_per_call_usd": 0.288,
+            "total_cost_per_call_usd": 0.288411,
+            "cpca_usd": 0.379489,
+            "monthly_total_economic_cost_usd": 12978.52
+          }
+        },
+        {
+          "model_id": "granite-3.3-8b-instruct",
+          "family": "granite",
+          "publisher": "IBM",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 8.2,
+          "active_params_b": 8.2,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0140>0.0100",
+            "quality_below_floor:0.8240<0.8800",
+            "wilson_ci_below_floor:0.7882<0.8480"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 4.612,
+            "weights_gib": 4.296,
+            "kv_per_seq_gb": 0.1622,
+            "kv_per_seq_gib": 0.151,
+            "headroom_after_weights_gb": 91.388,
+            "max_concurrent_slots": 563,
+            "prefill_tok_per_s": 4682.9,
+            "decode_tok_per_s_batch": 308.4,
+            "ttft_ms_p50": 899.1,
+            "ttft_ms_p95": 2517.3,
+            "e2e_ms_p95": 10283.5,
+            "gpu_seconds_per_call": 2.452291
+          },
+          "economics": {
+            "quality_rate": 0.824,
+            "wilson_lower_95": 0.78819,
+            "severe_failure_rate": 0.014,
+            "fertility_k": 1.02,
+            "compute_cost_per_call_usd": 0.000586,
+            "error_cost_per_call_usd": 0.2112,
+            "total_cost_per_call_usd": 0.211786,
+            "cpca_usd": 0.257022,
+            "monthly_total_economic_cost_usd": 9530.36
+          }
+        },
+        {
+          "model_id": "command-a-111b",
+          "family": "command",
+          "publisher": "Cohere",
+          "origin_country": "CA",
+          "licence_name": "CC-BY-NC-4.0",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 111.0,
+          "active_params_b": 111.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_commercial_licence:CC-BY-NC-4.0",
+            "non_osi_licence:CC-BY-NC-4.0",
+            "external_api_restricted:CC-BY-NC-4.0"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        }
+      ]
+    },
+    "aldermoor_airgap_records": {
+      "workload_id": "aldermoor_airgap_records",
+      "organisation": "Aldermoor Health Data GmbH",
+      "title": "Aldermoor Health \u2014 Air-Gapped 8x H100 Clinical Records Summarisation",
+      "hardware": {
+        "target_id": "aldermoor_h100_8x",
+        "label": "Aldermoor Air-Gapped 8x H100 80 GB Node",
+        "num_devices": 8,
+        "total_memory_gb": 640.0,
+        "total_memory_gib": 596.05,
+        "usable_memory_gb": 576.0,
+        "usable_memory_gib": 536.44,
+        "hourly_cost_usd_total": 24.0
+      },
+      "total_candidates": 32,
+      "stage_survivor_counts": {
+        "0": 32,
+        "1": 15,
+        "2": 14,
+        "3": 14,
+        "4": 6,
+        "5": 6
+      },
+      "stage_elimination_reasons": {
+        "1": {
+          "airgap_license_not_mirrored": 17,
+          "non_osi_licence": 10,
+          "non_commercial_licence": 2
+        },
+        "2": {
+          "context_too_short": 1
+        },
+        "3": {},
+        "4": {
+          "severe_failure_veto": 8,
+          "quality_below_floor": 8,
+          "wilson_ci_below_floor": 8
+        },
+        "5": {}
+      },
+      "pareto_frontier_ids": [
+        "gpt-oss-120b",
+        "gemma-4-26b-a4b"
+      ],
+      "shortlist_ids": [
+        "gpt-oss-120b",
+        "gemma-4-26b-a4b",
+        "gemma-4-31b"
+      ],
+      "promoted_winner_id": "gpt-oss-120b",
+      "baseline_api_cpca_usd": null,
+      "baseline_api_monthly_economic_cost_usd": null,
+      "adr": {
+        "adr_id": "ADR-A007",
+        "recorded_date": "2026-12-03",
+        "next_review_date": "2027-03-03",
+        "content_sha256": "776fb76996675e75e2401b26e2990f56fd53247d2c18122875fcde0ec63f6a29",
+        "shortlist": [
+          {
+            "rank": 1,
+            "model_id": "gpt-oss-120b",
+            "family": "gpt-oss",
+            "licence": "Apache-2.0 + usage policy",
+            "origin": "US",
+            "quant": "mxfp4",
+            "weights_gb": 65.812,
+            "max_slots": 477,
+            "ttft_p95_ms": 142.8,
+            "e2e_p95_ms": 6223.8,
+            "quality_rate": 0.965,
+            "wilson_lower_95": 0.94988,
+            "severe_failure_rate": 0.0025,
+            "cpca_usd": 1.01698,
+            "monthly_economic_cost_usd": 117766.24,
+            "is_pareto_optimal": true
+          },
+          {
+            "rank": 2,
+            "model_id": "gemma-4-26b-a4b",
+            "family": "gemma",
+            "licence": "Apache-2.0",
+            "origin": "US",
+            "quant": "mxfp4",
+            "weights_gb": 14.175,
+            "max_slots": 508,
+            "ttft_p95_ms": 104.3,
+            "e2e_p95_ms": 5182.1,
+            "quality_rate": 0.9325,
+            "wilson_lower_95": 0.91297,
+            "severe_failure_rate": 0.00375,
+            "cpca_usd": 2.028004,
+            "monthly_economic_cost_usd": 226933.6,
+            "is_pareto_optimal": true
+          },
+          {
+            "rank": 3,
+            "model_id": "gemma-4-31b",
+            "family": "gemma",
+            "licence": "Apache-2.0",
+            "origin": "US",
+            "quant": "mxfp4",
+            "weights_gb": 17.269,
+            "max_slots": 279,
+            "ttft_p95_ms": 842.5,
+            "e2e_p95_ms": 10188.9,
+            "quality_rate": 0.955,
+            "wilson_lower_95": 0.93833,
+            "severe_failure_rate": 0.0025,
+            "cpca_usd": 1.324027,
+            "monthly_economic_cost_usd": 151733.5,
+            "is_pareto_optimal": false
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "model_id": "gpt-oss-120b",
+          "family": "gpt-oss",
+          "publisher": "OpenAI",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0 + usage policy",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 117.0,
+          "active_params_b": 5.1,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 1,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 65.812,
+            "weights_gib": 61.293,
+            "kv_per_seq_gb": 1.0676,
+            "kv_per_seq_gib": 0.9943,
+            "headroom_after_weights_gb": 510.188,
+            "max_concurrent_slots": 477,
+            "prefill_tok_per_s": 567246.5,
+            "decode_tok_per_s_batch": 12629.5,
+            "ttft_ms_p50": 46.8,
+            "ttft_ms_p95": 142.8,
+            "e2e_ms_p95": 6223.8,
+            "gpu_seconds_per_call": 0.122835
+          },
+          "economics": {
+            "quality_rate": 0.965,
+            "wilson_lower_95": 0.94988,
+            "severe_failure_rate": 0.0025,
+            "fertility_k": 1.0,
+            "compute_cost_per_call_usd": 0.001385,
+            "error_cost_per_call_usd": 0.98,
+            "total_cost_per_call_usd": 0.981385,
+            "cpca_usd": 1.01698,
+            "monthly_total_economic_cost_usd": 117766.24
+          }
+        },
+        {
+          "model_id": "gpt-oss-20b",
+          "family": "gpt-oss",
+          "publisher": "OpenAI",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0 + usage policy",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 21.0,
+          "active_params_b": 3.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0063>0.0040",
+            "quality_below_floor:0.9200<0.9300",
+            "wilson_ci_below_floor:0.8991<0.9100"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 11.812,
+            "weights_gib": 11.001,
+            "kv_per_seq_gb": 0.7105,
+            "kv_per_seq_gib": 0.6617,
+            "headroom_after_weights_gb": 564.188,
+            "max_concurrent_slots": 794,
+            "prefill_tok_per_s": 803599.2,
+            "decode_tok_per_s_batch": 20158.6,
+            "ttft_ms_p50": 33.1,
+            "ttft_ms_p95": 100.8,
+            "e2e_ms_p95": 3712.2,
+            "gpu_seconds_per_call": 0.078193
+          },
+          "economics": {
+            "quality_rate": 0.92,
+            "wilson_lower_95": 0.89913,
+            "severe_failure_rate": 0.00625,
+            "fertility_k": 1.0,
+            "compute_cost_per_call_usd": 0.000897,
+            "error_cost_per_call_usd": 2.24,
+            "total_cost_per_call_usd": 2.240897,
+            "cpca_usd": 2.435757,
+            "monthly_total_economic_cost_usd": 268907.59
+          }
+        },
+        {
+          "model_id": "gemma-4-31b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 30.7,
+          "active_params_b": 30.7,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b"
+          ],
+          "promoted_rank": 3,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 17.269,
+            "weights_gib": 16.083,
+            "kv_per_seq_gb": 1.9991,
+            "kv_per_seq_gib": 1.8618,
+            "headroom_after_weights_gb": 558.731,
+            "max_concurrent_slots": 279,
+            "prefill_tok_per_s": 94233.1,
+            "decode_tok_per_s_batch": 7549.4,
+            "ttft_ms_p50": 276.2,
+            "ttft_ms_p95": 842.5,
+            "e2e_ms_p95": 10188.9,
+            "gpu_seconds_per_call": 0.393048
+          },
+          "economics": {
+            "quality_rate": 0.955,
+            "wilson_lower_95": 0.93833,
+            "severe_failure_rate": 0.0025,
+            "fertility_k": 0.98,
+            "compute_cost_per_call_usd": 0.004446,
+            "error_cost_per_call_usd": 1.26,
+            "total_cost_per_call_usd": 1.264446,
+            "cpca_usd": 1.324027,
+            "monthly_total_economic_cost_usd": 151733.5
+          }
+        },
+        {
+          "model_id": "gemma-4-26b-a4b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 25.2,
+          "active_params_b": 3.8,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": true,
+          "dominated_by": [],
+          "promoted_rank": 2,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 14.175,
+            "weights_gib": 13.201,
+            "kv_per_seq_gb": 1.1039,
+            "kv_per_seq_gib": 1.0281,
+            "headroom_after_weights_gb": 561.825,
+            "max_concurrent_slots": 508,
+            "prefill_tok_per_s": 761304.6,
+            "decode_tok_per_s_batch": 13738.1,
+            "ttft_ms_p50": 34.2,
+            "ttft_ms_p95": 104.3,
+            "e2e_ms_p95": 5182.1,
+            "gpu_seconds_per_call": 0.097663
+          },
+          "economics": {
+            "quality_rate": 0.9325,
+            "wilson_lower_95": 0.91297,
+            "severe_failure_rate": 0.00375,
+            "fertility_k": 0.98,
+            "compute_cost_per_call_usd": 0.001113,
+            "error_cost_per_call_usd": 1.89,
+            "total_cost_per_call_usd": 1.891113,
+            "cpca_usd": 2.028004,
+            "monthly_total_economic_cost_usd": 226933.6
+          }
+        },
+        {
+          "model_id": "gemma-4-e4b",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 8.0,
+          "active_params_b": 4.5,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0138>0.0040",
+            "quality_below_floor:0.8550<0.9300",
+            "wilson_ci_below_floor:0.8289<0.9100"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 4.5,
+            "weights_gib": 4.191,
+            "kv_per_seq_gb": 0.578,
+            "kv_per_seq_gib": 0.5383,
+            "headroom_after_weights_gb": 571.5,
+            "max_concurrent_slots": 988,
+            "prefill_tok_per_s": 642879.4,
+            "decode_tok_per_s_batch": 28232.1,
+            "ttft_ms_p50": 40.5,
+            "ttft_ms_p95": 123.5,
+            "e2e_ms_p95": 2345.1,
+            "gpu_seconds_per_call": 0.068258
+          },
+          "economics": {
+            "quality_rate": 0.855,
+            "wilson_lower_95": 0.8289,
+            "severe_failure_rate": 0.01375,
+            "fertility_k": 0.98,
+            "compute_cost_per_call_usd": 0.00081,
+            "error_cost_per_call_usd": 4.06,
+            "total_cost_per_call_usd": 4.06081,
+            "cpca_usd": 4.749485,
+            "monthly_total_economic_cost_usd": 487297.2
+          }
+        },
+        {
+          "model_id": "qwen3.5-397b-a17b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "hybrid-moe",
+          "total_params_b": 397.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.6-35b-a3b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 35.0,
+          "active_params_b": 3.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.8-27b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 27.0,
+          "active_params_b": 27.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "deepseek-v4-pro",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 1600.0,
+          "active_params_b": 49.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "deepseek-v4-flash",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 284.0,
+          "active_params_b": 13.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "kimi-k3",
+          "family": "kimi",
+          "publisher": "Moonshot AI",
+          "origin_country": "CN",
+          "licence_name": "Kimi K3 License (custom)",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 2800.0,
+          "active_params_b": 104.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Kimi K3 License (custom)",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "mistral-large-4",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Mistral Ecosystem Open-Weight (modified MIT)",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 944.0,
+          "active_params_b": 42.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Mistral Ecosystem Open-Weight (modified MIT)",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "nemotron-3-super",
+          "family": "nemotron",
+          "publisher": "NVIDIA",
+          "origin_country": "US",
+          "licence_name": "NVIDIA Open Model License (custom)",
+          "is_osi": false,
+          "arch": "hybrid-moe",
+          "total_params_b": 120.0,
+          "active_params_b": 12.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:NVIDIA Open Model License (custom)",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "sarvam-105b",
+          "family": "sarvam",
+          "publisher": "Sarvam AI",
+          "origin_country": "IN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "moe",
+          "total_params_b": 105.0,
+          "active_params_b": 10.3,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-4-scout-109b-a17b",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 4 Community License",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 109.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 4 Community License",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-4-maverick-400b-a17b",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 4 Community License",
+          "is_osi": false,
+          "arch": "moe",
+          "total_params_b": 400.0,
+          "active_params_b": 17.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 4 Community License",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-3.3-70b-instruct",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 3.3 Community License",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 70.6,
+          "active_params_b": 70.6,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 3.3 Community License",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "llama-3.2-11b-vision",
+          "family": "llama",
+          "publisher": "Meta",
+          "origin_country": "US",
+          "licence_name": "Llama 3.2 Community License",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 10.7,
+          "active_params_b": 10.7,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Llama 3.2 Community License",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.5-vl-32b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0050>0.0040",
+            "quality_below_floor:0.9275<0.9300",
+            "wilson_ci_below_floor:0.9074<0.9100"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 18.45,
+            "weights_gib": 17.183,
+            "kv_per_seq_gb": 1.9894,
+            "kv_per_seq_gib": 1.8528,
+            "headroom_after_weights_gb": 557.55,
+            "max_concurrent_slots": 280,
+            "prefill_tok_per_s": 88199.9,
+            "decode_tok_per_s_batch": 7501.8,
+            "ttft_ms_p50": 316.2,
+            "ttft_ms_p95": 964.4,
+            "e2e_ms_p95": 11159.2,
+            "gpu_seconds_per_call": 0.443626
+          },
+          "economics": {
+            "quality_rate": 0.9275,
+            "wilson_lower_95": 0.90741,
+            "severe_failure_rate": 0.005,
+            "fertility_k": 1.05,
+            "compute_cost_per_call_usd": 0.005067,
+            "error_cost_per_call_usd": 2.03,
+            "total_cost_per_call_usd": 2.035067,
+            "cpca_usd": 2.194143,
+            "monthly_total_economic_cost_usd": 244208.06
+          }
+        },
+        {
+          "model_id": "qwen3.5-vl-72b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 72.7,
+          "active_params_b": 72.7,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "qwen3.5-vl-7b",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 7.6,
+          "active_params_b": 7.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0150>0.0040",
+            "quality_below_floor:0.8400<0.9300",
+            "wilson_ci_below_floor:0.8130<0.9100"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 4.275,
+            "weights_gib": 3.981,
+            "kv_per_seq_gb": 0.8668,
+            "kv_per_seq_gib": 0.8072,
+            "headroom_after_weights_gb": 571.725,
+            "max_concurrent_slots": 659,
+            "prefill_tok_per_s": 380652.3,
+            "decode_tok_per_s_batch": 18630.9,
+            "ttft_ms_p50": 73.3,
+            "ttft_ms_p95": 223.5,
+            "e2e_ms_p95": 3787.4,
+            "gpu_seconds_per_call": 0.117813
+          },
+          "economics": {
+            "quality_rate": 0.84,
+            "wilson_lower_95": 0.81298,
+            "severe_failure_rate": 0.015,
+            "fertility_k": 1.05,
+            "compute_cost_per_call_usd": 0.001407,
+            "error_cost_per_call_usd": 4.48,
+            "total_cost_per_call_usd": 4.481407,
+            "cpca_usd": 5.335009,
+            "monthly_total_economic_cost_usd": 537768.87
+          }
+        },
+        {
+          "model_id": "qwen3-32b-instruct",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b",
+            "gemma-4-31b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 18.45,
+            "weights_gib": 17.183,
+            "kv_per_seq_gb": 1.9914,
+            "kv_per_seq_gib": 1.8547,
+            "headroom_after_weights_gb": 557.55,
+            "max_concurrent_slots": 279,
+            "prefill_tok_per_s": 88199.9,
+            "decode_tok_per_s_batch": 7495.4,
+            "ttft_ms_p50": 316.2,
+            "ttft_ms_p95": 964.4,
+            "e2e_ms_p95": 11498.8,
+            "gpu_seconds_per_call": 0.447871
+          },
+          "economics": {
+            "quality_rate": 0.9425,
+            "wilson_lower_95": 0.92415,
+            "severe_failure_rate": 0.00375,
+            "fertility_k": 1.05,
+            "compute_cost_per_call_usd": 0.005086,
+            "error_cost_per_call_usd": 1.61,
+            "total_cost_per_call_usd": 1.615086,
+            "cpca_usd": 1.713619,
+            "monthly_total_economic_cost_usd": 193810.3
+          }
+        },
+        {
+          "model_id": "qwen3-14b-instruct",
+          "family": "qwen",
+          "publisher": "Alibaba (Qwen)",
+          "origin_country": "CN",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 14.8,
+          "active_params_b": 14.8,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0075>0.0040",
+            "quality_below_floor:0.8975<0.9300",
+            "wilson_ci_below_floor:0.8746<0.9100"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 8.325,
+            "weights_gib": 7.753,
+            "kv_per_seq_gb": 1.2412,
+            "kv_per_seq_gib": 1.156,
+            "headroom_after_weights_gb": 567.675,
+            "max_concurrent_slots": 457,
+            "prefill_tok_per_s": 195470.1,
+            "decode_tok_per_s_batch": 12588.1,
+            "ttft_ms_p50": 142.7,
+            "ttft_ms_p95": 435.1,
+            "e2e_ms_p95": 6173.9,
+            "gpu_seconds_per_call": 0.214406
+          },
+          "economics": {
+            "quality_rate": 0.8975,
+            "wilson_lower_95": 0.87455,
+            "severe_failure_rate": 0.0075,
+            "fertility_k": 1.05,
+            "compute_cost_per_call_usd": 0.002482,
+            "error_cost_per_call_usd": 2.87,
+            "total_cost_per_call_usd": 2.872482,
+            "cpca_usd": 3.200537,
+            "monthly_total_economic_cost_usd": 344697.88
+          }
+        },
+        {
+          "model_id": "deepseek-r1-distill-qwen-32b",
+          "family": "deepseek",
+          "publisher": "DeepSeek",
+          "origin_country": "CN",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 32.8,
+          "active_params_b": 32.8,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b",
+            "gemma-4-31b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 18.45,
+            "weights_gib": 17.183,
+            "kv_per_seq_gb": 2.0823,
+            "kv_per_seq_gib": 1.9393,
+            "headroom_after_weights_gb": 557.55,
+            "max_concurrent_slots": 267,
+            "prefill_tok_per_s": 88199.9,
+            "decode_tok_per_s_batch": 7219.2,
+            "ttft_ms_p50": 325.2,
+            "ttft_ms_p95": 991.9,
+            "e2e_ms_p95": 17991.0,
+            "gpu_seconds_per_call": 0.537714
+          },
+          "economics": {
+            "quality_rate": 0.945,
+            "wilson_lower_95": 0.92697,
+            "severe_failure_rate": 0.00375,
+            "fertility_k": 1.08,
+            "compute_cost_per_call_usd": 0.006124,
+            "error_cost_per_call_usd": 1.54,
+            "total_cost_per_call_usd": 1.546124,
+            "cpca_usd": 1.63611,
+            "monthly_total_economic_cost_usd": 185534.88
+          }
+        },
+        {
+          "model_id": "mistral-small-3.2-24b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 24.0,
+          "active_params_b": 24.0,
+          "eliminated_at_stage": null,
+          "elimination_reasons": [],
+          "is_pareto_optimal": false,
+          "dominated_by": [
+            "gpt-oss-120b"
+          ],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 13.5,
+            "weights_gib": 12.573,
+            "kv_per_seq_gb": 1.4317,
+            "kv_per_seq_gib": 1.3334,
+            "headroom_after_weights_gb": 562.5,
+            "max_concurrent_slots": 392,
+            "prefill_tok_per_s": 120539.9,
+            "decode_tok_per_s_batch": 10395.9,
+            "ttft_ms_p50": 222.5,
+            "ttft_ms_p95": 678.8,
+            "e2e_ms_p95": 7204.4,
+            "gpu_seconds_per_call": 0.304116
+          },
+          "economics": {
+            "quality_rate": 0.935,
+            "wilson_lower_95": 0.91575,
+            "severe_failure_rate": 0.00375,
+            "fertility_k": 1.01,
+            "compute_cost_per_call_usd": 0.003464,
+            "error_cost_per_call_usd": 1.82,
+            "total_cost_per_call_usd": 1.823464,
+            "cpca_usd": 1.950228,
+            "monthly_total_economic_cost_usd": 218815.63
+          }
+        },
+        {
+          "model_id": "pixtral-large-124b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Mistral Research License (MRL)",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 124.0,
+          "active_params_b": 124.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_commercial_licence:Mistral Research License (MRL)",
+            "non_osi_licence:Mistral Research License (MRL)",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "devstral-small-24b",
+          "family": "mistral",
+          "publisher": "Mistral AI",
+          "origin_country": "FR",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 24.0,
+          "active_params_b": 24.0,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0075>0.0040",
+            "quality_below_floor:0.8900<0.9300",
+            "wilson_ci_below_floor:0.8664<0.9100"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 13.5,
+            "weights_gib": 12.573,
+            "kv_per_seq_gb": 1.4307,
+            "kv_per_seq_gib": 1.3325,
+            "headroom_after_weights_gb": 562.5,
+            "max_concurrent_slots": 393,
+            "prefill_tok_per_s": 120539.9,
+            "decode_tok_per_s_batch": 10401.9,
+            "ttft_ms_p50": 222.5,
+            "ttft_ms_p95": 678.8,
+            "e2e_ms_p95": 7046.8,
+            "gpu_seconds_per_call": 0.302146
+          },
+          "economics": {
+            "quality_rate": 0.89,
+            "wilson_lower_95": 0.86643,
+            "severe_failure_rate": 0.0075,
+            "fertility_k": 1.01,
+            "compute_cost_per_call_usd": 0.003508,
+            "error_cost_per_call_usd": 3.08,
+            "total_cost_per_call_usd": 3.083508,
+            "cpca_usd": 3.464616,
+            "monthly_total_economic_cost_usd": 370020.99
+          }
+        },
+        {
+          "model_id": "gemma-3-27b-it",
+          "family": "gemma",
+          "publisher": "Google",
+          "origin_country": "US",
+          "licence_name": "Gemma Terms of Use (custom)",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 27.4,
+          "active_params_b": 27.4,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_osi_licence:Gemma Terms of Use (custom)",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "phi-4-14b",
+          "family": "phi",
+          "publisher": "Microsoft",
+          "origin_country": "US",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 14.7,
+          "active_params_b": 14.7,
+          "eliminated_at_stage": 2,
+          "elimination_reasons": [
+            "context_too_short:16384<32768"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        },
+        {
+          "model_id": "phi-4-multimodal-5.6b",
+          "family": "phi",
+          "publisher": "Microsoft",
+          "origin_country": "US",
+          "licence_name": "MIT",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 5.6,
+          "active_params_b": 5.6,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0200>0.0040",
+            "quality_below_floor:0.8125<0.9300",
+            "wilson_ci_below_floor:0.7840<0.9100"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 3.15,
+            "weights_gib": 2.934,
+            "kv_per_seq_gb": 0.4904,
+            "kv_per_seq_gib": 0.4567,
+            "headroom_after_weights_gb": 572.85,
+            "max_concurrent_slots": 1168,
+            "prefill_tok_per_s": 516599.5,
+            "decode_tok_per_s_batch": 32027.4,
+            "ttft_ms_p50": 53.5,
+            "ttft_ms_p95": 163.1,
+            "e2e_ms_p95": 2188.8,
+            "gpu_seconds_per_call": 0.078792
+          },
+          "economics": {
+            "quality_rate": 0.8125,
+            "wilson_lower_95": 0.78398,
+            "severe_failure_rate": 0.02,
+            "fertility_k": 1.04,
+            "compute_cost_per_call_usd": 0.000956,
+            "error_cost_per_call_usd": 5.25,
+            "total_cost_per_call_usd": 5.250956,
+            "cpca_usd": 6.462715,
+            "monthly_total_economic_cost_usd": 630114.72
+          }
+        },
+        {
+          "model_id": "granite-3.3-8b-instruct",
+          "family": "granite",
+          "publisher": "IBM",
+          "origin_country": "US",
+          "licence_name": "Apache-2.0",
+          "is_osi": true,
+          "arch": "dense",
+          "total_params_b": 8.2,
+          "active_params_b": 8.2,
+          "eliminated_at_stage": 4,
+          "elimination_reasons": [
+            "severe_failure_veto:0.0088>0.0040",
+            "quality_below_floor:0.8800<0.9300",
+            "wilson_ci_below_floor:0.8557<0.9100"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null,
+          "memory_envelope": {
+            "quant_used": "mxfp4",
+            "weights_gb": 4.612,
+            "weights_gib": 4.296,
+            "kv_per_seq_gb": 0.7219,
+            "kv_per_seq_gib": 0.6724,
+            "headroom_after_weights_gb": 571.388,
+            "max_concurrent_slots": 791,
+            "prefill_tok_per_s": 352799.7,
+            "decode_tok_per_s_batch": 21768.8,
+            "ttft_ms_p50": 76.8,
+            "ttft_ms_p95": 234.2,
+            "e2e_ms_p95": 3233.0,
+            "gpu_seconds_per_call": 0.114274
+          },
+          "economics": {
+            "quality_rate": 0.88,
+            "wilson_lower_95": 0.85565,
+            "severe_failure_rate": 0.00875,
+            "fertility_k": 1.02,
+            "compute_cost_per_call_usd": 0.001336,
+            "error_cost_per_call_usd": 3.36,
+            "total_cost_per_call_usd": 3.361336,
+            "cpca_usd": 3.8197,
+            "monthly_total_economic_cost_usd": 403360.29
+          }
+        },
+        {
+          "model_id": "command-a-111b",
+          "family": "command",
+          "publisher": "Cohere",
+          "origin_country": "CA",
+          "licence_name": "CC-BY-NC-4.0",
+          "is_osi": false,
+          "arch": "dense",
+          "total_params_b": 111.0,
+          "active_params_b": 111.0,
+          "eliminated_at_stage": 1,
+          "elimination_reasons": [
+            "non_commercial_licence:CC-BY-NC-4.0",
+            "non_osi_licence:CC-BY-NC-4.0",
+            "airgap_license_not_mirrored"
+          ],
+          "is_pareto_optimal": false,
+          "dominated_by": [],
+          "promoted_rank": null
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "knowledge_assistant_fertility_sweep": [
+      {
+        "k_multiplier": 0.8,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.104198,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.104198,
+          "gemma-4-31b": 0.142834,
+          "qwen3.6-35b-a3b": 0.153727,
+          "sarvam-105b": 0.106804
+        }
+      },
+      {
+        "k_multiplier": 0.85,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.104303,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.104303,
+          "gemma-4-31b": 0.143044,
+          "qwen3.6-35b-a3b": 0.153835,
+          "sarvam-105b": 0.106847
+        }
+      },
+      {
+        "k_multiplier": 0.9,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.104412,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.104412,
+          "gemma-4-31b": 0.143259,
+          "qwen3.6-35b-a3b": 0.153945,
+          "sarvam-105b": 0.10689
+        }
+      },
+      {
+        "k_multiplier": 0.95,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.104523,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.104523,
+          "gemma-4-31b": 0.143472,
+          "qwen3.6-35b-a3b": 0.154056,
+          "sarvam-105b": 0.106931
+        }
+      },
+      {
+        "k_multiplier": 1.0,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.104634,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.104634,
+          "gemma-4-31b": 0.14369,
+          "qwen3.6-35b-a3b": 0.154171,
+          "sarvam-105b": 0.106975
+        }
+      },
+      {
+        "k_multiplier": 1.05,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.104747,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.104747,
+          "gemma-4-31b": 0.143906,
+          "qwen3.6-35b-a3b": 0.154286,
+          "sarvam-105b": 0.107017
+        }
+      },
+      {
+        "k_multiplier": 1.1,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.104863,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.104863,
+          "gemma-4-31b": 0.144127,
+          "qwen3.6-35b-a3b": 0.154405,
+          "sarvam-105b": 0.10706
+        }
+      },
+      {
+        "k_multiplier": 1.15,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.104981,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.104981,
+          "gemma-4-31b": 0.144346,
+          "qwen3.6-35b-a3b": 0.154525,
+          "sarvam-105b": 0.107104
+        }
+      },
+      {
+        "k_multiplier": 1.2,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.105099,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.105099,
+          "gemma-4-31b": 0.14457,
+          "qwen3.6-35b-a3b": 0.154647,
+          "sarvam-105b": 0.107146
+        }
+      },
+      {
+        "k_multiplier": 1.25,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.105219,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.105219,
+          "gemma-4-31b": 0.144792,
+          "qwen3.6-35b-a3b": 0.154771,
+          "sarvam-105b": 0.107191
+        }
+      },
+      {
+        "k_multiplier": 1.3,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.105343,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.105343,
+          "gemma-4-31b": 0.145016,
+          "qwen3.6-35b-a3b": 0.154898,
+          "sarvam-105b": 0.107235
+        }
+      },
+      {
+        "k_multiplier": 1.35,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.105468,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.105468,
+          "gemma-4-31b": 0.145244,
+          "qwen3.6-35b-a3b": 0.155027,
+          "sarvam-105b": 0.107278
+        }
+      },
+      {
+        "k_multiplier": 1.4,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.105594,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.105594,
+          "gemma-4-31b": 0.145471,
+          "qwen3.6-35b-a3b": 0.155156,
+          "sarvam-105b": 0.107322
+        }
+      },
+      {
+        "k_multiplier": 1.45,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.105722,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.105722,
+          "gemma-4-31b": 0.145703,
+          "qwen3.6-35b-a3b": 0.155289,
+          "sarvam-105b": 0.107367
+        }
+      },
+      {
+        "k_multiplier": 1.5,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.105852,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.105852,
+          "gemma-4-31b": 0.145933,
+          "qwen3.6-35b-a3b": 0.155423,
+          "sarvam-105b": 0.10741
+        }
+      },
+      {
+        "k_multiplier": 1.55,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.105985,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.105985,
+          "gemma-4-31b": 0.146167,
+          "qwen3.6-35b-a3b": 0.15556,
+          "sarvam-105b": 0.107455
+        }
+      },
+      {
+        "k_multiplier": 1.6,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.106118,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.106118,
+          "gemma-4-31b": 0.1464,
+          "qwen3.6-35b-a3b": 0.155698,
+          "sarvam-105b": 0.107498
+        }
+      },
+      {
+        "k_multiplier": 1.65,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.106253,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.106253,
+          "gemma-4-31b": 0.146638,
+          "qwen3.6-35b-a3b": 0.155839,
+          "sarvam-105b": 0.107544
+        }
+      },
+      {
+        "k_multiplier": 1.7,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.106391,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.106391,
+          "gemma-4-31b": 0.146874,
+          "qwen3.6-35b-a3b": 0.155981,
+          "sarvam-105b": 0.107589
+        }
+      },
+      {
+        "k_multiplier": 1.75,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.106532,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.106532,
+          "gemma-4-31b": 0.147115,
+          "qwen3.6-35b-a3b": 0.156126,
+          "sarvam-105b": 0.107633
+        }
+      },
+      {
+        "k_multiplier": 1.8,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.106672,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.106672,
+          "gemma-4-31b": 0.147354,
+          "qwen3.6-35b-a3b": 0.156272,
+          "sarvam-105b": 0.107679
+        }
+      },
+      {
+        "k_multiplier": 1.85,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.106814,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.106814,
+          "gemma-4-31b": 0.147598,
+          "qwen3.6-35b-a3b": 0.156421,
+          "sarvam-105b": 0.107725
+        }
+      },
+      {
+        "k_multiplier": 1.9,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.10696,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.10696,
+          "gemma-4-31b": 0.14784,
+          "qwen3.6-35b-a3b": 0.156573,
+          "sarvam-105b": 0.107769
+        }
+      },
+      {
+        "k_multiplier": 1.95,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.107107,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.107107,
+          "gemma-4-31b": 0.148087,
+          "qwen3.6-35b-a3b": 0.156725,
+          "sarvam-105b": 0.107815
+        }
+      },
+      {
+        "k_multiplier": 2.0,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.107255,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.107255,
+          "gemma-4-31b": 0.148332,
+          "qwen3.6-35b-a3b": 0.15688,
+          "sarvam-105b": 0.107862
+        }
+      },
+      {
+        "k_multiplier": 2.05,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.107405,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.107405,
+          "gemma-4-31b": 0.148582,
+          "qwen3.6-35b-a3b": 0.157036,
+          "sarvam-105b": 0.107906
+        }
+      },
+      {
+        "k_multiplier": 2.1,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.107558,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.107558,
+          "gemma-4-31b": 0.14883,
+          "qwen3.6-35b-a3b": 0.157196,
+          "sarvam-105b": 0.107953
+        }
+      },
+      {
+        "k_multiplier": 2.15,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.107713,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.107713,
+          "gemma-4-31b": 0.149083,
+          "qwen3.6-35b-a3b": 0.157356,
+          "sarvam-105b": 0.108
+        }
+      },
+      {
+        "k_multiplier": 2.2,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.107868,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.107868,
+          "gemma-4-31b": 0.149334,
+          "qwen3.6-35b-a3b": 0.15752,
+          "sarvam-105b": 0.108045
+        }
+      },
+      {
+        "k_multiplier": 2.25,
+        "winner_model_id": "gpt-oss-120b",
+        "winner_cpca_usd": 0.108024,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.108024,
+          "gemma-4-31b": 0.14959,
+          "qwen3.6-35b-a3b": 0.157684,
+          "sarvam-105b": 0.108092
+        }
+      },
+      {
+        "k_multiplier": 2.3,
+        "winner_model_id": "sarvam-105b",
+        "winner_cpca_usd": 0.108137,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.108185,
+          "gemma-4-31b": 0.149844,
+          "qwen3.6-35b-a3b": 0.157851,
+          "sarvam-105b": 0.108137
+        }
+      },
+      {
+        "k_multiplier": 2.35,
+        "winner_model_id": "sarvam-105b",
+        "winner_cpca_usd": 0.108184,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.108347,
+          "gemma-4-31b": 0.150104,
+          "qwen3.6-35b-a3b": 0.15802,
+          "sarvam-105b": 0.108184
+        }
+      },
+      {
+        "k_multiplier": 2.4,
+        "winner_model_id": "sarvam-105b",
+        "winner_cpca_usd": 0.108232,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.10851,
+          "gemma-4-31b": 0.150361,
+          "qwen3.6-35b-a3b": 0.158191,
+          "sarvam-105b": 0.108232
+        }
+      },
+      {
+        "k_multiplier": 2.45,
+        "winner_model_id": "sarvam-105b",
+        "winner_cpca_usd": 0.108278,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.108674,
+          "gemma-4-31b": 0.150623,
+          "qwen3.6-35b-a3b": 0.158364,
+          "sarvam-105b": 0.108278
+        }
+      },
+      {
+        "k_multiplier": 2.5,
+        "winner_model_id": "sarvam-105b",
+        "winner_cpca_usd": 0.108326,
+        "candidate_cpca_usd": {
+          "gpt-oss-120b": 0.108842,
+          "gemma-4-31b": 0.150884,
+          "qwen3.6-35b-a3b": 0.15854,
+          "sarvam-105b": 0.108326
+        }
+      }
+    ],
+    "knowledge_assistant_fertility_crossover_gpt_vs_sarvam": 2.2793,
+    "knowledge_assistant_error_cost_crossover_gpt_vs_qwen36_usd": null,
+    "invoice_error_cost_crossover_gemma31b_vs_gemma26b_usd": 0.022485,
+    "invoice_error_cost_crossover_gemma31b_vs_qwen35vl32b_usd": null,
+    "invoice_utilisation_vs_error_cost_phase_map": {
+      "error_cost_grid": [
+        0.005,
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.04,
+        0.06,
+        0.08,
+        0.12,
+        0.2,
+        0.37,
+        0.5
+      ],
+      "utilisation_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85
+      ],
+      "winner_grid": [
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b"
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b"
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-31b"
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b"
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b"
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b"
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b"
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b"
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-26b-a4b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b"
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b"
+        ],
+        [
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b"
+        ],
+        [
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b",
+          "gemma-4-31b"
+        ]
+      ],
+      "winner_cell_counts": {
+        "gemma-4-26b-a4b": 86,
+        "gemma-4-31b": 118
+      },
+      "eligible_models": [
+        "gemma-4-31b",
+        "gemma-4-26b-a4b",
+        "qwen3.5-vl-32b",
+        "mistral-small-3.2-24b"
+      ]
+    }
+  },
+  "reevaluation_triggers": [
+    {
+      "event_id": "EV-01",
+      "should_rerun": true,
+      "scope": "full_funnel",
+      "triggered_rules": [
+        "cadence_due:92d>=90d"
+      ],
+      "rationale": "Trigger fired (full_funnel): cadence_due:92d>=90d."
+    },
+    {
+      "event_id": "EV-02",
+      "should_rerun": false,
+      "scope": "none",
+      "triggered_rules": [],
+      "rationale": "No trigger threshold crossed; record in tracker and hold until quarterly review."
+    },
+    {
+      "event_id": "EV-03",
+      "should_rerun": true,
+      "scope": "full_funnel",
+      "triggered_rules": [
+        "cpca_step_change:28.0%>=20.0%"
+      ],
+      "rationale": "Trigger fired (full_funnel): cpca_step_change:28.0%>=20.0%."
+    },
+    {
+      "event_id": "EV-04",
+      "should_rerun": true,
+      "scope": "stage1_audit",
+      "triggered_rules": [
+        "promoted_licence_mutated"
+      ],
+      "rationale": "Trigger fired (stage1_audit): promoted_licence_mutated."
+    },
+    {
+      "event_id": "EV-05",
+      "should_rerun": true,
+      "scope": "full_funnel",
+      "triggered_rules": [
+        "severe_failure_breach:0.0072>0.0050"
+      ],
+      "rationale": "Trigger fired (full_funnel): severe_failure_breach:0.0072>0.0050."
+    },
+    {
+      "event_id": "EV-06",
+      "should_rerun": true,
+      "scope": "stage3_4_rescore",
+      "triggered_rules": [
+        "hardware_economics_shift:-32.0%"
+      ],
+      "rationale": "Trigger fired (stage3_4_rescore): hardware_economics_shift:-32.0%."
+    }
+  ]
+}

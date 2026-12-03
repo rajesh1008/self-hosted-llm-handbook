@@ -1,0 +1,27 @@
+interpreter 3.13.5 at /opt/pyvenv/bin/python; in_venv True
+platform Linux-6.18.64-x86_64-with-glibc2.41
+uv: uv 0.10.0
+sw_vers: not available; brew: not available; ollama: not available
+  numpy       2.3.5    wheel cp313-cp313-manylinux_2_27_x86_64,cp313-cp313-manylinux_2_28_x86_64
+  scipy       1.17.0   wheel cp313-cp313-manylinux_2_27_x86_64,cp313-cp313-manylinux_2_28_x86_64
+  pandas      2.2.3    wheel cp313-cp313-manylinux_2_17_x86_64,cp313-cp313-manylinux2014_x86_64
+  matplotlib  3.10.8   wheel cp313-cp313-manylinux_2_17_x86_64,cp313-cp313-manylinux2014_x86_64
+  lxml        6.1.1    wheel cp313-cp313-manylinux_2_26_x86_64,cp313-cp313-manylinux_2_28_x86_64
+  jinja2      3.1.6    wheel py3-none-any
+  markdown    absent   wheel (no WHEEL file: not installed from a wheel)
+  pyyaml      6.0.3    wheel cp313-cp313-manylinux_2_17_x86_64,cp313-cp313-manylinux2014_x86_64,cp313-cp313-manylinux_2_28_x86_64
+  pytest      9.0.2    wheel py3-none-any
+lock check: 8 differences; comparable = False
+  drift Python interpreter / version: lock 3.13.18 found 3.13.5
+  drift Python packages / numpy: lock 2.5.3 found 2.3.5
+  drift Python packages / scipy: lock 1.18.1 found 1.17.0
+  drift Python packages / pandas: lock 3.0.5 found 2.2.3
+  drift Python packages / matplotlib: lock 3.11.2 found 3.10.8
+  drift Python packages / lxml: lock 6.1.3 found 6.1.1
+  missing Python packages / markdown: lock 3.11 found absent
+  drift Python packages / pytest: lock 9.1.1 found 9.0.2
+$ uv lock --offline   (exit 2)
+    error: No interpreter found for Python 3.13.18 in managed installations or search path
+$ uv sync --locked --offline   (exit 2)
+    error: No interpreter found for Python 3.13.18 in managed installations or search path
+latest uv in the changelog read on 28 Nov 2026: 0.13.9 (17 Nov 2026)

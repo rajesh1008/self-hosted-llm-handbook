@@ -1,0 +1,8 @@
+ChatML: rendered 179 characters, 69 tokens; message contents alone 44 tokens; template overhead 25 tokens
+   rendered: '<|bos|><|im_start|>system\nClassify the tax notice. Reply with one label.<|im_end|>\n<|im_start|>user\nPlease reply to the tax notice within 15 days.<|im_end|>\n<|im_start|>assistant\n'
+   specials in ids: <|bos|>=456, <|im_start|>=457, <|im_end|>=458, <|im_start|>=457, <|im_end|>=458, <|im_start|>=457
+   double-BOS bug: tokenising the rendered text with add_special_tokens on gives ids starting [456, 456, 457] (two BOS ids, 2 in total)
+harmony-like: rendered 201 characters, 70 tokens; message contents alone 44 tokens; template overhead 26 tokens
+   rendered: '<|start|>system<|message|>Classify the tax notice. Reply with one label.<|end|><|start|>user<|message|>Please reply to the tax notice within 15 days.<|end|><|start|>assistant<|channel|>final<|message|>'
+   specials in ids: <|start|>=456, <|message|>=457, <|end|>=458, <|start|>=456, <|message|>=457, <|end|>=458, <|start|>=456, <|channel|>=459, <|message|>=457
+   the user text written with a literal '<|end|>' inside: allow_special=True gives 1 special id(s); allow_special=False gives 0

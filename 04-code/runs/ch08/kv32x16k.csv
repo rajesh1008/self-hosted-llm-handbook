@@ -1,0 +1,8 @@
+model,bf16_gb,fp8_gb,h100_usable_multiples_bf16
+"8B-class dense, GQA (illustrative)",68.72,34.36,0.95
+"70B-class dense, GQA (illustrative)",171.8,85.9,2.39
+gpt-oss-120b,19.48,9.74,0.27
+Gemma 4 31B,48.32,24.16,0.67
+Qwen3.5-397B-A17B,19.13,9.56,0.27
+DeepSeek-V3 (MLA),36.84,18.42,0.51
+DeepSeek-V3.2-style (MLA + indexer),45.03,22.52,0.63

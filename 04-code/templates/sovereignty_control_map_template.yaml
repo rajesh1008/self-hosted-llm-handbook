@@ -1,0 +1,41 @@
+# Sovereignty control map (Framework 3), blank template.
+# One file per workload. Copy, fill, and run the checks in 04-code/shlh/sovereignty/control_map.py.
+# Educational template, not legal advice: counsel decides what your contracts and laws require.
+
+workload: ""                # e.g. contract_review_eu
+data_owner: ""              # the person who signs the requirement
+date: ""                    # requirements and offerings change; date every map
+
+requirement:                # written by the data owner, not inferred by engineers
+  residency_allowed: []     # locations where data may be stored or processed, e.g. [EU]
+  compulsion_allowed: []    # legal systems that may be able to compel disclosure; leave null if not required
+  contested_reach_ok: false # may a parent company's law that arguably reaches a ring-fenced subsidiary be accepted?
+  max_external_changers: null   # how many outside parties may change model, runtime or control plane (0 for an air gap)
+  max_exit_working_days: null   # time to restore service on another supplier after a forced exit
+  min_evidence: contractual     # missing < claimed < contractual < attested < verified
+  basis: ""                     # the policy, contract clause or client question this comes from
+
+deployments:
+  - key: ""
+    mode: ""                # on_device | desk_side | rented_gpu | own_cluster | managed_serverless | managed_dedicated | frontier_api
+    processing: []          # where plaintext is processed
+    storage: []             # where data rests beyond the request
+    parties:                # everyone who holds or can read the data, or can change or stop the service
+      - name: ""
+        jurisdictions: []
+        reads_plaintext: false
+        holds_data: false
+        parent: []
+        parent_reach: none  # direct | contested | none
+        can_change: []      # weights, runtime, control_plane
+        can_stop: false
+    layers:                 # control, evidence, level for each of the seven layers
+      data:          {control: "", evidence: "", level: missing}
+      weights:       {control: "", evidence: "", level: missing}
+      compute:       {control: "", evidence: "", level: missing}
+      runtime:       {control: "", evidence: "", level: missing}
+      control_plane: {control: "", evidence: "", level: missing}
+      supply_chain:  {control: "", evidence: "", level: missing}
+      jurisdiction:  {control: "", evidence: "", level: missing}
+    exit_steps:             # what you would do, in working days, if this supplier stopped tomorrow
+      - {step: "", days: 0}

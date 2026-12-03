@@ -1,0 +1,5 @@
+model,vocab,d,tied,emb_params_m,emb_gb_bf16,share_of_total_pct,unembed_gflop,unembed_vs_2x_active_pct
+gpt-oss-120b,201088,2880,False,1158.3,2.32,0.99,1.158,11.4
+Gemma 4 31B,262144,5376,True,1409.3,2.82,4.59,2.819,4.6
+Qwen3.5-397B-A17B,248320,4096,False,2034.2,4.07,0.51,2.034,6.0
+Sarvam-105B,262144,4096,False,2147.5,4.29,2.05,2.147,10.4

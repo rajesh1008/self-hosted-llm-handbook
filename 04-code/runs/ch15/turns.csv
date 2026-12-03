@@ -1,0 +1,81 @@
+case,turn,prompt_tokens,reused,uncached,prefill_s,first_visible_s
+"stable prefix, reasoning dropped",1,6069,0,6069,2.178,5.09
+"stable prefix, reasoning dropped",2,6359,6069,290,0.112,3.029
+"stable prefix, reasoning dropped",3,6649,6359,290,0.113,3.034
+"stable prefix, reasoning dropped",4,6939,6649,290,0.114,3.039
+"stable prefix, reasoning dropped",5,7229,6939,290,0.115,3.044
+"stable prefix, reasoning dropped",6,7519,7229,290,0.115,3.049
+"stable prefix, reasoning dropped",7,7809,7519,290,0.116,3.054
+"stable prefix, reasoning dropped",8,8099,7809,290,0.117,3.059
+"stable prefix, reasoning dropped",9,8389,8099,290,0.118,3.065
+"stable prefix, reasoning dropped",10,8679,8389,290,0.118,3.07
+"stable prefix, reasoning dropped",11,8969,8679,290,0.119,3.075
+"stable prefix, reasoning dropped",12,9259,8969,290,0.12,3.08
+"stable prefix, reasoning dropped",13,9549,9259,290,0.121,3.085
+"stable prefix, reasoning dropped",14,9839,9549,290,0.121,3.09
+"stable prefix, reasoning dropped",15,10129,9839,290,0.122,3.096
+"stable prefix, reasoning dropped",16,10419,10129,290,0.123,3.101
+"stable prefix, reasoning dropped",17,10709,10419,290,0.124,3.106
+"stable prefix, reasoning dropped",18,10999,10709,290,0.125,3.111
+"stable prefix, reasoning dropped",19,11289,10999,290,0.125,3.116
+"stable prefix, reasoning dropped",20,11579,11289,290,0.126,3.121
+"stable prefix, reasoning kept",1,6069,0,6069,2.178,5.09
+"stable prefix, reasoning kept",2,6509,6440,69,0.027,2.945
+"stable prefix, reasoning kept",3,6949,6880,69,0.027,2.952
+"stable prefix, reasoning kept",4,7389,7320,69,0.027,2.959
+"stable prefix, reasoning kept",5,7829,7760,69,0.028,2.966
+"stable prefix, reasoning kept",6,8269,8200,69,0.028,2.973
+"stable prefix, reasoning kept",7,8709,8640,69,0.028,2.98
+"stable prefix, reasoning kept",8,9149,9080,69,0.029,2.987
+"stable prefix, reasoning kept",9,9589,9520,69,0.029,2.994
+"stable prefix, reasoning kept",10,10029,9960,69,0.029,3.001
+"stable prefix, reasoning kept",11,10469,10400,69,0.029,3.008
+"stable prefix, reasoning kept",12,10909,10840,69,0.03,3.015
+"stable prefix, reasoning kept",13,11349,11280,69,0.03,3.022
+"stable prefix, reasoning kept",14,11789,11720,69,0.03,3.029
+"stable prefix, reasoning kept",15,12229,12160,69,0.03,3.036
+"stable prefix, reasoning kept",16,12669,12600,69,0.031,3.043
+"stable prefix, reasoning kept",17,13109,13040,69,0.031,3.05
+"stable prefix, reasoning kept",18,13549,13480,69,0.031,3.057
+"stable prefix, reasoning kept",19,13989,13920,69,0.032,3.064
+"stable prefix, reasoning kept",20,14429,14360,69,0.032,3.07
+time stamp at the top of the system prompt,1,6069,0,6069,2.178,5.09
+time stamp at the top of the system prompt,2,6359,4,6355,2.29,5.206
+time stamp at the top of the system prompt,3,6649,4,6645,2.403,5.323
+time stamp at the top of the system prompt,4,6939,4,6935,2.517,5.442
+time stamp at the top of the system prompt,5,7229,4,7225,2.631,5.561
+time stamp at the top of the system prompt,6,7519,4,7515,2.747,5.68
+time stamp at the top of the system prompt,7,7809,4,7805,2.863,5.801
+time stamp at the top of the system prompt,8,8099,4,8095,2.98,5.922
+time stamp at the top of the system prompt,9,8389,4,8385,3.097,6.044
+time stamp at the top of the system prompt,10,8679,4,8675,3.216,6.167
+time stamp at the top of the system prompt,11,8969,4,8965,3.335,6.291
+time stamp at the top of the system prompt,12,9259,4,9255,3.455,6.415
+time stamp at the top of the system prompt,13,9549,4,9545,3.576,6.54
+time stamp at the top of the system prompt,14,9839,4,9835,3.697,6.666
+time stamp at the top of the system prompt,15,10129,4,10125,3.82,6.793
+time stamp at the top of the system prompt,16,10419,4,10415,3.943,6.92
+time stamp at the top of the system prompt,17,10709,4,10705,4.066,7.048
+time stamp at the top of the system prompt,18,10999,4,10995,4.191,7.177
+time stamp at the top of the system prompt,19,11289,4,11285,4.316,7.307
+time stamp at the top of the system prompt,20,11579,4,11575,4.442,7.437
+no prefix cache,1,6069,0,6069,2.178,5.09
+no prefix cache,2,6359,0,6359,2.291,5.207
+no prefix cache,3,6649,0,6649,2.404,5.325
+no prefix cache,4,6939,0,6939,2.518,5.443
+no prefix cache,5,7229,0,7229,2.633,5.562
+no prefix cache,6,7519,0,7519,2.748,5.682
+no prefix cache,7,7809,0,7809,2.864,5.802
+no prefix cache,8,8099,0,8099,2.981,5.924
+no prefix cache,9,8389,0,8389,3.099,6.046
+no prefix cache,10,8679,0,8679,3.217,6.169
+no prefix cache,11,8969,0,8969,3.336,6.292
+no prefix cache,12,9259,0,9259,3.456,6.417
+no prefix cache,13,9549,0,9549,3.577,6.542
+no prefix cache,14,9839,0,9839,3.699,6.668
+no prefix cache,15,10129,0,10129,3.821,6.794
+no prefix cache,16,10419,0,10419,3.944,6.922
+no prefix cache,17,10709,0,10709,4.068,7.05
+no prefix cache,18,10999,0,10999,4.192,7.179
+no prefix cache,19,11289,0,11289,4.317,7.308
+no prefix cache,20,11579,0,11579,4.443,7.439

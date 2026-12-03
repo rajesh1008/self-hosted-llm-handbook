@@ -1,0 +1,14 @@
+# Brewfile for a Saffron Ledger engineering Mac (Chapter 10). Install with:
+#   HOMEBREW_NO_AUTO_UPDATE=1 brew bundle install --no-upgrade --file=env/Brewfile
+# Homebrew installs the current bottle of each formula; a Brewfile names tools, it does not pin versions.
+# Versions are therefore *recorded* (brew list --versions, written into every environment record), and
+# Python, its packages and the models are kept out of Homebrew so that their pins live in uv.lock and
+# models.lock.json instead.
+brew "git"
+brew "git-lfs"
+brew "uv"          # Python toolchain; manages the interpreter named in .python-version
+brew "llama.cpp"   # llama-server, llama-bench, GGUF tools (Chapter 12)
+brew "ollama"      # Chapter 11
+brew "jq"
+brew "graphviz"    # figure builds in the companion repository
+cask "visual-studio-code"

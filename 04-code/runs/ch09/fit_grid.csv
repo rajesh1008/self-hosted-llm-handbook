@@ -1,0 +1,73 @@
+memory_gb,chip,model,format,weights_gb,cache32k_gb,need_gb,limit_gb,verdict_32k,max_context_1seq,max_seqs_8k
+16,M5,8B-class dense,MLX 4-bit (g64),4.5,4.295,9.79,12.0,"fits GPU limit, starves macOS",0,0
+16,M5,gpt-oss-20b,MXFP4 (g32),13.75,0.808,15.56,12.0,does not fit,0,0
+16,M5,Gemma 4 26B-A4B,MLX 4-bit (g64),14.18,0.545,15.72,12.0,does not fit,0,0
+16,M5,Gemma 4 31B,MLX 4-bit (g64),17.27,2.181,20.45,12.0,does not fit,0,0
+16,M5,Qwen3.6-35B-A3B,MLX 4-bit (g64),19.69,0.703,21.39,12.0,does not fit,0,0
+16,M5,70B-class dense,MLX 4-bit (g64),39.38,10.737,51.11,12.0,does not fit,0,0
+16,M5,gpt-oss-120b,MXFP4 (g32),65.18,1.213,67.39,12.0,does not fit,0,0
+16,M5,Qwen3.5-397B-A17B,MLX 4-bit (g64),223.31,1.101,225.41,12.0,does not fit,0,0
+24,M5,8B-class dense,MLX 4-bit (g64),4.5,4.295,9.79,18.0,fits,49408,6
+24,M5,gpt-oss-20b,MXFP4 (g32),13.75,0.808,15.56,18.0,"fits GPU limit, starves macOS",0,0
+24,M5,Gemma 4 26B-A4B,MLX 4-bit (g64),14.18,0.545,15.72,18.0,"fits GPU limit, starves macOS",0,0
+24,M5,Gemma 4 31B,MLX 4-bit (g64),17.27,2.181,20.45,18.0,does not fit,0,0
+24,M5,Qwen3.6-35B-A3B,MLX 4-bit (g64),19.69,0.703,21.39,18.0,does not fit,0,0
+24,M5,70B-class dense,MLX 4-bit (g64),39.38,10.737,51.11,18.0,does not fit,0,0
+24,M5,gpt-oss-120b,MXFP4 (g32),65.18,1.213,67.39,18.0,does not fit,0,0
+24,M5,Qwen3.5-397B-A17B,MLX 4-bit (g64),223.31,1.101,225.41,18.0,does not fit,0,0
+32,M5,8B-class dense,MLX 4-bit (g64),4.5,4.295,9.79,24.0,fits,110592,13
+32,M5,gpt-oss-20b,MXFP4 (g32),13.75,0.808,15.56,24.0,fits,213248,25
+32,M5,Gemma 4 26B-A4B,MLX 4-bit (g64),14.18,0.545,15.72,24.0,fits,450560,16
+32,M5,Gemma 4 31B,MLX 4-bit (g64),17.27,2.181,20.45,24.0,"fits GPU limit, starves macOS",21760,1
+32,M5,Qwen3.6-35B-A3B,MLX 4-bit (g64),19.69,0.703,21.39,24.0,"fits GPU limit, starves macOS",0,0
+32,M5,70B-class dense,MLX 4-bit (g64),39.38,10.737,51.11,24.0,does not fit,0,0
+32,M5,gpt-oss-120b,MXFP4 (g32),65.18,1.213,67.39,24.0,does not fit,0,0
+32,M5,Qwen3.5-397B-A17B,MLX 4-bit (g64),223.31,1.101,225.41,24.0,does not fit,0,0
+36,M5 Max 32-core GPU,8B-class dense,MLX 4-bit (g64),4.5,4.295,9.79,27.0,fits,141056,17
+36,M5 Max 32-core GPU,gpt-oss-20b,MXFP4 (g32),13.75,0.808,15.56,27.0,fits,376064,45
+36,M5 Max 32-core GPU,Gemma 4 26B-A4B,MLX 4-bit (g64),14.18,0.545,15.72,27.0,fits,841216,30
+36,M5 Max 32-core GPU,Gemma 4 31B,MLX 4-bit (g64),17.27,2.181,20.45,27.0,fits,119296,4
+36,M5 Max 32-core GPU,Qwen3.6-35B-A3B,MLX 4-bit (g64),19.69,0.703,21.39,27.0,fits,160000,16
+36,M5 Max 32-core GPU,70B-class dense,MLX 4-bit (g64),39.38,10.737,51.11,27.0,does not fit,0,0
+36,M5 Max 32-core GPU,gpt-oss-120b,MXFP4 (g32),65.18,1.213,67.39,27.0,does not fit,0,0
+36,M5 Max 32-core GPU,Qwen3.5-397B-A17B,MLX 4-bit (g64),223.31,1.101,225.41,27.0,does not fit,0,0
+48,M5 Pro,8B-class dense,MLX 4-bit (g64),4.5,4.295,9.79,36.0,fits,232448,28
+48,M5 Pro,gpt-oss-20b,MXFP4 (g32),13.75,0.808,15.56,36.0,fits,864256,103
+48,M5 Pro,Gemma 4 26B-A4B,MLX 4-bit (g64),14.18,0.545,15.72,36.0,fits,2013184,70
+48,M5 Pro,Gemma 4 31B,MLX 4-bit (g64),17.27,2.181,20.45,36.0,fits,412160,15
+48,M5 Pro,Qwen3.6-35B-A3B,MLX 4-bit (g64),19.69,0.703,21.39,36.0,fits,745984,76
+48,M5 Pro,70B-class dense,MLX 4-bit (g64),39.38,10.737,51.11,36.0,does not fit,0,0
+48,M5 Pro,gpt-oss-120b,MXFP4 (g32),65.18,1.213,67.39,36.0,does not fit,0,0
+48,M5 Pro,Qwen3.5-397B-A17B,MLX 4-bit (g64),223.31,1.101,225.41,36.0,does not fit,0,0
+64,M5 Pro,8B-class dense,MLX 4-bit (g64),4.5,4.295,9.79,48.0,fits,324096,39
+64,M5 Pro,gpt-oss-20b,MXFP4 (g32),13.75,0.808,15.56,48.0,fits,1352704,162
+64,M5 Pro,Gemma 4 26B-A4B,MLX 4-bit (g64),14.18,0.545,15.72,48.0,fits,3184896,111
+64,M5 Pro,Gemma 4 31B,MLX 4-bit (g64),17.27,2.181,20.45,48.0,fits,705280,25
+64,M5 Pro,Qwen3.6-35B-A3B,MLX 4-bit (g64),19.69,0.703,21.39,48.0,fits,1331968,137
+64,M5 Pro,70B-class dense,MLX 4-bit (g64),39.38,10.737,51.11,48.0,does not fit,23040,2
+64,M5 Pro,gpt-oss-120b,MXFP4 (g32),65.18,1.213,67.39,48.0,does not fit,0,0
+64,M5 Pro,Qwen3.5-397B-A17B,MLX 4-bit (g64),223.31,1.101,225.41,48.0,does not fit,0,0
+128,M5 Max 40-core GPU,8B-class dense,MLX 4-bit (g64),4.5,4.295,9.79,96.0,fits,690432,84
+128,M5 Max 40-core GPU,gpt-oss-20b,MXFP4 (g32),13.75,0.808,15.56,96.0,fits,3305728,397
+128,M5 Max 40-core GPU,Gemma 4 26B-A4B,MLX 4-bit (g64),14.18,0.545,15.72,96.0,fits,4194048,275
+128,M5 Max 40-core GPU,Gemma 4 31B,MLX 4-bit (g64),17.27,2.181,20.45,96.0,fits,1877248,66
+128,M5 Max 40-core GPU,Qwen3.6-35B-A3B,MLX 4-bit (g64),19.69,0.703,21.39,96.0,fits,3675648,378
+128,M5 Max 40-core GPU,70B-class dense,MLX 4-bit (g64),39.38,10.737,51.11,96.0,fits,169728,20
+128,M5 Max 40-core GPU,gpt-oss-120b,MXFP4 (g32),65.18,1.213,67.39,96.0,fits,808704,97
+128,M5 Max 40-core GPU,Qwen3.5-397B-A17B,MLX 4-bit (g64),223.31,1.101,225.41,96.0,does not fit,0,0
+256,M5 Ultra,8B-class dense,MLX 4-bit (g64),4.5,4.295,9.79,192.0,fits,1422848,173
+256,M5 Ultra,gpt-oss-20b,MXFP4 (g32),13.75,0.808,15.56,192.0,fits,4194048,866
+256,M5 Ultra,Gemma 4 26B-A4B,MLX 4-bit (g64),14.18,0.545,15.72,192.0,fits,4194048,602
+256,M5 Ultra,Gemma 4 31B,MLX 4-bit (g64),17.27,2.181,20.45,192.0,fits,4194048,147
+256,M5 Ultra,Qwen3.6-35B-A3B,MLX 4-bit (g64),19.69,0.703,21.39,192.0,fits,4194048,859
+256,M5 Ultra,70B-class dense,MLX 4-bit (g64),39.38,10.737,51.11,192.0,fits,462592,56
+256,M5 Ultra,gpt-oss-120b,MXFP4 (g32),65.18,1.213,67.39,192.0,fits,3412736,410
+256,M5 Ultra,Qwen3.5-397B-A17B,MLX 4-bit (g64),223.31,1.101,225.41,192.0,does not fit,0,0
+512,M5 Ultra,8B-class dense,MLX 4-bit (g64),4.5,4.295,9.79,384.0,fits,2887680,352
+512,M5 Ultra,gpt-oss-20b,MXFP4 (g32),13.75,0.808,15.56,384.0,fits,4194048,1805
+512,M5 Ultra,Gemma 4 26B-A4B,MLX 4-bit (g64),14.18,0.545,15.72,384.0,fits,4194048,1256
+512,M5 Ultra,Gemma 4 31B,MLX 4-bit (g64),17.27,2.181,20.45,384.0,fits,4194048,311
+512,M5 Ultra,Qwen3.6-35B-A3B,MLX 4-bit (g64),19.69,0.703,21.39,384.0,fits,4194048,1823
+512,M5 Ultra,70B-class dense,MLX 4-bit (g64),39.38,10.737,51.11,384.0,fits,1048576,128
+512,M5 Ultra,gpt-oss-120b,MXFP4 (g32),65.18,1.213,67.39,384.0,fits,4194048,1036
+512,M5 Ultra,Qwen3.5-397B-A17B,MLX 4-bit (g64),223.31,1.101,225.41,384.0,fits,4194048,461

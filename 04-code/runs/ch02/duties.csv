@@ -1,0 +1,18 @@
+duty,on_device,desk_side,rented_gpu,own_cluster,managed_serverless,managed_dedicated,frontier_api
+"hardware purchase, failure and replacement",O,O,V,O,V,V,V
+"power, cooling and physical security",O,O,V,O,V,V,V
+"drivers, firmware and operating system",O,O,S,O,V,V,V
+capacity planning and scaling,-,O,O,O,V,S,V
+"engine install, upgrade and tuning",O,O,O,O,V,S,V
+model choice and version pinning,O,O,O,O,S,O,S
+evaluation when a model or engine changes,O,O,O,O,O,O,O
+"weights storage, integrity and access",O,O,O,O,V,S,-
+prompt and output logging and retention,O,O,O,O,S,S,S
+"tenant isolation (caches, adapters, logs)",-,O,O,O,V,S,V
+misuse and abuse monitoring,O,O,O,O,S,S,S
+availability and on-call,-,O,O,O,V,S,V
+security monitoring and incident response,O,O,O,O,S,S,S
+licence compliance for the weights,O,O,O,O,S,O,-
+"quotas, metering and chargeback",-,O,O,O,S,S,S
+network perimeter and egress control,O,O,O,O,S,S,S
+evidence of where data was processed,O,O,S,O,S,S,S

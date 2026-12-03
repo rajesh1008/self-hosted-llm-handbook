@@ -1,0 +1,9 @@
+use,ok,obligation,review,blocked
+saffron-internal,13,0,1,0
+saffron-pipelines,13,0,1,0
+saffron-portal-upload,13,0,1,0
+saffron-ask,11,0,3,0
+saffron-erp-api,11,0,1,2
+nilgiri-hosted-api,11,1,1,1
+nilgiri-desktop,0,13,1,0
+aldermoor-airgap,11,0,0,3

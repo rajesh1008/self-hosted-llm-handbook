@@ -1,0 +1,49 @@
+model,num_ctx,parallel,weights_gb,cache_gb,need_gb,fits_48GB,fits_128GB,fits_24GB
+gpt-oss-20b,4096,1,13.75,0.1,14.86,True,True,False
+gpt-oss-20b,4096,2,13.75,0.21,14.96,True,True,False
+gpt-oss-20b,4096,4,13.75,0.42,15.17,True,True,False
+gpt-oss-20b,8192,1,13.75,0.2,14.96,True,True,False
+gpt-oss-20b,8192,2,13.75,0.41,15.16,True,True,False
+gpt-oss-20b,8192,4,13.75,0.82,15.57,True,True,False
+gpt-oss-20b,32768,1,13.75,0.81,15.56,True,True,False
+gpt-oss-20b,32768,2,13.75,1.62,16.37,True,True,False
+gpt-oss-20b,32768,4,13.75,3.23,17.99,True,True,False
+gpt-oss-20b,262144,1,13.75,6.45,21.2,True,True,False
+gpt-oss-20b,262144,2,13.75,12.89,27.64,True,True,False
+gpt-oss-20b,262144,4,13.75,25.78,40.53,False,True,False
+Gemma 4 26B-A4B,4096,1,14.18,0.25,15.43,True,True,False
+Gemma 4 26B-A4B,4096,2,14.18,0.5,15.68,True,True,False
+Gemma 4 26B-A4B,4096,4,14.18,1.01,16.18,True,True,False
+Gemma 4 26B-A4B,8192,1,14.18,0.29,15.47,True,True,False
+Gemma 4 26B-A4B,8192,2,14.18,0.59,15.76,True,True,False
+Gemma 4 26B-A4B,8192,4,14.18,1.17,16.35,True,True,False
+Gemma 4 26B-A4B,32768,1,14.18,0.55,15.72,True,True,False
+Gemma 4 26B-A4B,32768,2,14.18,1.09,16.27,True,True,False
+Gemma 4 26B-A4B,32768,4,14.18,2.18,17.36,True,True,False
+Gemma 4 26B-A4B,262144,1,14.18,2.89,18.07,True,True,False
+Gemma 4 26B-A4B,262144,2,14.18,5.79,20.96,True,True,False
+Gemma 4 26B-A4B,262144,4,14.18,11.58,26.75,True,True,False
+Gemma 4 31B,4096,1,17.27,1.01,19.28,True,True,False
+Gemma 4 31B,4096,2,17.27,2.01,20.28,True,True,False
+Gemma 4 31B,4096,4,17.27,4.03,22.3,True,True,False
+Gemma 4 31B,8192,1,17.27,1.17,19.44,True,True,False
+Gemma 4 31B,8192,2,17.27,2.35,20.62,True,True,False
+Gemma 4 31B,8192,4,17.27,4.7,22.97,True,True,False
+Gemma 4 31B,32768,1,17.27,2.18,20.45,True,True,False
+Gemma 4 31B,32768,2,17.27,4.36,22.63,True,True,False
+Gemma 4 31B,32768,4,17.27,8.72,26.99,True,True,False
+Gemma 4 31B,262144,1,17.27,11.58,29.85,True,True,False
+Gemma 4 31B,262144,2,17.27,23.15,41.42,False,True,False
+Gemma 4 31B,262144,4,17.27,46.31,64.57,False,True,False
+Qwen3.6-35B-A3B,4096,1,19.69,0.12,20.8,True,True,False
+Qwen3.6-35B-A3B,4096,2,19.69,0.23,20.92,True,True,False
+Qwen3.6-35B-A3B,4096,4,19.69,0.46,21.15,True,True,False
+Qwen3.6-35B-A3B,8192,1,19.69,0.2,20.89,True,True,False
+Qwen3.6-35B-A3B,8192,2,19.69,0.4,21.09,True,True,False
+Qwen3.6-35B-A3B,8192,4,19.69,0.8,21.48,True,True,False
+Qwen3.6-35B-A3B,32768,1,19.69,0.7,21.39,True,True,False
+Qwen3.6-35B-A3B,32768,2,19.69,1.41,22.09,True,True,False
+Qwen3.6-35B-A3B,32768,4,19.69,2.81,23.5,True,True,False
+Qwen3.6-35B-A3B,262144,1,19.69,5.4,26.09,True,True,False
+Qwen3.6-35B-A3B,262144,2,19.69,10.8,31.49,True,True,False
+Qwen3.6-35B-A3B,262144,4,19.69,21.6,42.29,False,True,False

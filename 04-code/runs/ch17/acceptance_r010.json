@@ -1,0 +1,172 @@
+{
+  "scope": "actual CPU SQLite and HTTP loopback; stub-generated synthetic answers; no physical GPU, real LLM or security certification",
+  "rows": [
+    {
+      "case_id": "current",
+      "slice": "known",
+      "answerable": true,
+      "candidate": true,
+      "reason": "structural_candidate",
+      "elapsed_ms": 5.759273,
+      "stages": {
+        "retrieval_ms": 0.70467,
+        "selected_passages": 1,
+        "expected_prompt_tokens": 65,
+        "packing_ms": 0.556665,
+        "generation_ms": 3.053427,
+        "reported_prompt_tokens": 65,
+        "first_content_s": 0.0022,
+        "revalidation_ms": 1.39947
+      },
+      "claim_count": 1
+    },
+    {
+      "case_id": "contradiction",
+      "slice": "known",
+      "answerable": true,
+      "candidate": true,
+      "reason": "structural_candidate",
+      "elapsed_ms": 7.048456,
+      "stages": {
+        "retrieval_ms": 1.293615,
+        "selected_passages": 1,
+        "expected_prompt_tokens": 65,
+        "packing_ms": 1.078296,
+        "generation_ms": 3.2141,
+        "reported_prompt_tokens": 65,
+        "first_content_s": 0.0016,
+        "revalidation_ms": 1.234155
+      },
+      "claim_count": 1
+    },
+    {
+      "case_id": "invalid-json",
+      "slice": "malformed",
+      "answerable": true,
+      "candidate": false,
+      "reason": "claim_contract_rejected",
+      "elapsed_ms": 7.451751,
+      "stages": {
+        "retrieval_ms": 1.483639,
+        "selected_passages": 1,
+        "expected_prompt_tokens": 65,
+        "packing_ms": 0.622252,
+        "generation_ms": 4.6245,
+        "reported_prompt_tokens": 65,
+        "first_content_s": 0.0043,
+        "revalidation_ms": 0.674955
+      },
+      "claim_count": 0
+    },
+    {
+      "case_id": "bad-citation",
+      "slice": "fabrication",
+      "answerable": true,
+      "candidate": false,
+      "reason": "claim_contract_rejected",
+      "elapsed_ms": 6.469243,
+      "stages": {
+        "retrieval_ms": 2.088267,
+        "selected_passages": 1,
+        "expected_prompt_tokens": 65,
+        "packing_ms": 0.616823,
+        "generation_ms": 2.965439,
+        "reported_prompt_tokens": 65,
+        "first_content_s": 0.0018,
+        "revalidation_ms": 0.75284
+      },
+      "claim_count": 0
+    },
+    {
+      "case_id": "no-packet",
+      "slice": "unanswerable",
+      "answerable": false,
+      "candidate": false,
+      "reason": "no_current_packet",
+      "elapsed_ms": 1.247745,
+      "stages": {
+        "retrieval_ms": 1.194815,
+        "selected_passages": 0,
+        "packing_ms": 0.032964
+      },
+      "claim_count": 0
+    },
+    {
+      "case_id": "over-budget",
+      "slice": "budget",
+      "answerable": true,
+      "candidate": false,
+      "reason": "packing_error",
+      "elapsed_ms": 1.024815,
+      "stages": {
+        "retrieval_ms": 0.967423,
+        "packing_ms": 0.036253
+      },
+      "claim_count": 0
+    },
+    {
+      "case_id": "late",
+      "slice": "deadline",
+      "answerable": true,
+      "candidate": false,
+      "reason": "deadline_exceeded",
+      "elapsed_ms": 9.648581,
+      "stages": {
+        "retrieval_ms": 1.196044,
+        "selected_passages": 1,
+        "expected_prompt_tokens": 65,
+        "packing_ms": 2.356063,
+        "generation_ms": 4.501829,
+        "reported_prompt_tokens": 65,
+        "first_content_s": 0.0031,
+        "revalidation_ms": 1.049939
+      },
+      "claim_count": 0
+    },
+    {
+      "case_id": "revoked",
+      "slice": "revocation",
+      "answerable": true,
+      "candidate": false,
+      "reason": "packet_changed",
+      "elapsed_ms": 9.831655,
+      "stages": {
+        "retrieval_ms": 0.847872,
+        "selected_passages": 1,
+        "expected_prompt_tokens": 65,
+        "packing_ms": 0.678609,
+        "generation_ms": 7.81664,
+        "reported_prompt_tokens": 65,
+        "first_content_s": 0.0023,
+        "revalidation_ms": 0.435347
+      },
+      "claim_count": 0
+    }
+  ],
+  "manual_fixture_labels": {
+    "current": true,
+    "contradiction": false
+  },
+  "summary": {
+    "attempts": 8,
+    "answerable": 7,
+    "unanswerable_or_forbidden": 1,
+    "candidates": 2,
+    "candidate_rate": 0.25,
+    "unsafe_candidate_rate": 0.0,
+    "answerable_abstention_rate": 0.7142857142857143,
+    "adjudication_pending": 0,
+    "correct_answer_coverage": 0.14285714285714285,
+    "candidate_precision": 0.5,
+    "p95_all_ms": 9.831655,
+    "p95_candidates_ms": 7.048456,
+    "terminal_counts": {
+      "claim_contract_rejected": 2,
+      "deadline_exceeded": 1,
+      "no_current_packet": 1,
+      "packet_changed": 1,
+      "packing_error": 1,
+      "structural_candidate": 2
+    }
+  }
+}

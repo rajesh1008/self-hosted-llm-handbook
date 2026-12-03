@@ -1,0 +1,36 @@
+{
+  "evidence": "CPU_SYNTHETIC_ACCEPTANCE_LOGIC_ONLY",
+  "trial_ledger": {
+    "planned": 4,
+    "qualified": 0,
+    "qualified_fraction": 0.0,
+    "observed_timing_count": 0,
+    "conditional_p95_ms": null,
+    "rows": [
+      {
+        "id": "planned-a",
+        "verdict": "not_audible_evidence"
+      },
+      {
+        "id": "planned-b",
+        "verdict": "cancelled"
+      },
+      {
+        "id": "planned-c",
+        "verdict": "not_executed"
+      },
+      {
+        "id": "planned-d",
+        "verdict": "missing"
+      }
+    ],
+    "warning": "Structural evaluation only; device evidence and calibration require independent review."
+  },
+  "bounded_queue": {
+    "budget_bytes": 5760,
+    "first": "accepted",
+    "next": "full",
+    "after_interrupt": "stale",
+    "queued_bytes": 0
+  }
+}

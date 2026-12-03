@@ -1,0 +1,2048 @@
+{
+  "unit": 45,
+  "title": "Number formats from first principles",
+  "consolidated_chapter": "Chapter 12 (12.1-12.2)",
+  "lab": "Lab H (Quantisation and compression \u2014 tensor formats by hand)",
+  "tier": "Tier T0 (CPU reference & analytical simulation)",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "seed": 20261203,
+  "section_a_bit_formats": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "format_specs": [
+      {
+        "name": "FP32",
+        "total_bits": 32,
+        "sign_bits": 1,
+        "exp_bits": 8,
+        "mant_bits": 23,
+        "bias": 127,
+        "has_inf": true,
+        "has_nan": true,
+        "max_normal": 3.4028234663852886e+38,
+        "min_positive_normal": 1.1754943508222875e-38,
+        "min_positive_subnormal": 1.401298464324817e-45,
+        "machine_epsilon": 1.1920928955078125e-07,
+        "finite_encodings": 4278190080
+      },
+      {
+        "name": "BF16",
+        "total_bits": 16,
+        "sign_bits": 1,
+        "exp_bits": 8,
+        "mant_bits": 7,
+        "bias": 127,
+        "has_inf": true,
+        "has_nan": true,
+        "max_normal": 3.3895313892515355e+38,
+        "min_positive_normal": 1.1754943508222875e-38,
+        "min_positive_subnormal": 9.183549615799121e-41,
+        "machine_epsilon": 0.0078125,
+        "finite_encodings": 65280
+      },
+      {
+        "name": "FP16",
+        "total_bits": 16,
+        "sign_bits": 1,
+        "exp_bits": 5,
+        "mant_bits": 10,
+        "bias": 15,
+        "has_inf": true,
+        "has_nan": true,
+        "max_normal": 65504.0,
+        "min_positive_normal": 6.103515625e-05,
+        "min_positive_subnormal": 5.960464477539063e-08,
+        "machine_epsilon": 0.0009765625,
+        "finite_encodings": 63488
+      },
+      {
+        "name": "FP8_E4M3",
+        "total_bits": 8,
+        "sign_bits": 1,
+        "exp_bits": 4,
+        "mant_bits": 3,
+        "bias": 7,
+        "has_inf": false,
+        "has_nan": true,
+        "max_normal": 448.0,
+        "min_positive_normal": 0.015625,
+        "min_positive_subnormal": 0.001953125,
+        "machine_epsilon": 0.125,
+        "finite_encodings": 254
+      },
+      {
+        "name": "FP8_E4M3FNUZ",
+        "total_bits": 8,
+        "sign_bits": 1,
+        "exp_bits": 4,
+        "mant_bits": 3,
+        "bias": 8,
+        "has_inf": false,
+        "has_nan": true,
+        "max_normal": 240.0,
+        "min_positive_normal": 0.0078125,
+        "min_positive_subnormal": 0.0009765625,
+        "machine_epsilon": 0.125,
+        "finite_encodings": 255
+      },
+      {
+        "name": "FP8_E5M2",
+        "total_bits": 8,
+        "sign_bits": 1,
+        "exp_bits": 5,
+        "mant_bits": 2,
+        "bias": 15,
+        "has_inf": true,
+        "has_nan": true,
+        "max_normal": 57344.0,
+        "min_positive_normal": 6.103515625e-05,
+        "min_positive_subnormal": 1.52587890625e-05,
+        "machine_epsilon": 0.25,
+        "finite_encodings": 248
+      },
+      {
+        "name": "FP4_E2M1",
+        "total_bits": 4,
+        "sign_bits": 1,
+        "exp_bits": 2,
+        "mant_bits": 1,
+        "bias": 1,
+        "has_inf": false,
+        "has_nan": false,
+        "max_normal": 6.0,
+        "min_positive_normal": 1.0,
+        "min_positive_subnormal": 0.5,
+        "machine_epsilon": 0.5,
+        "finite_encodings": 16
+      },
+      {
+        "name": "E8M0",
+        "total_bits": 8,
+        "sign_bits": 0,
+        "exp_bits": 8,
+        "mant_bits": 0,
+        "bias": 127,
+        "has_inf": false,
+        "has_nan": true,
+        "max_normal": 1.7014118346046923e+38,
+        "min_positive_normal": 5.877471754111438e-39,
+        "min_positive_subnormal": 5.877471754111438e-39,
+        "machine_epsilon": 1.0,
+        "finite_encodings": 255
+      }
+    ],
+    "scalar_dissections": [
+      {
+        "input": -3.1415927,
+        "fp32_hex": "0xC0490FDB",
+        "fp32_binary": "1_10000000_10010010000111111011011",
+        "bf16_hex": "0xC049",
+        "bf16_val": -3.140625,
+        "fp16_hex": "0xC248",
+        "fp16_val": -3.140625,
+        "e4m3_hex": "0xC5",
+        "e4m3_val": -3.25,
+        "e5m2_hex": "0xC2",
+        "e5m2_val": -3.0
+      },
+      {
+        "input": 0.15625,
+        "fp32_hex": "0x3E200000",
+        "fp32_binary": "0_01111100_01000000000000000000000",
+        "bf16_hex": "0x3E20",
+        "bf16_val": 0.15625,
+        "fp16_hex": "0x3100",
+        "fp16_val": 0.15625,
+        "e4m3_hex": "0x22",
+        "e4m3_val": 0.15625,
+        "e5m2_hex": "0x31",
+        "e5m2_val": 0.15625
+      },
+      {
+        "input": 1.5,
+        "fp32_hex": "0x3FC00000",
+        "fp32_binary": "0_01111111_10000000000000000000000",
+        "bf16_hex": "0x3FC0",
+        "bf16_val": 1.5,
+        "fp16_hex": "0x3E00",
+        "fp16_val": 1.5,
+        "e4m3_hex": "0x3C",
+        "e4m3_val": 1.5,
+        "e5m2_hex": "0x3E",
+        "e5m2_val": 1.5
+      },
+      {
+        "input": 448.0,
+        "fp32_hex": "0x43E00000",
+        "fp32_binary": "0_10000111_11000000000000000000000",
+        "bf16_hex": "0x43E0",
+        "bf16_val": 448.0,
+        "fp16_hex": "0x5F00",
+        "fp16_val": 448.0,
+        "e4m3_hex": "0x7E",
+        "e4m3_val": 448.0,
+        "e5m2_hex": "0x5F",
+        "e5m2_val": 448.0
+      },
+      {
+        "input": 65504.0,
+        "fp32_hex": "0x477FE000",
+        "fp32_binary": "0_10001110_11111111110000000000000",
+        "bf16_hex": "0x4780",
+        "bf16_val": 65536.0,
+        "fp16_hex": "0x7BFF",
+        "fp16_val": 65504.0,
+        "e4m3_hex": "0x7E",
+        "e4m3_val": 448.0,
+        "e5m2_hex": "0x7B",
+        "e5m2_val": 57344.0
+      },
+      {
+        "input": 65520.0,
+        "fp32_hex": "0x477FF000",
+        "fp32_binary": "0_10001110_11111111111000000000000",
+        "bf16_hex": "0x4780",
+        "bf16_val": 65536.0,
+        "fp16_hex": "0x7C00",
+        "fp16_val": "inf",
+        "e4m3_hex": "0x7E",
+        "e4m3_val": 448.0,
+        "e5m2_hex": "0x7B",
+        "e5m2_val": 57344.0
+      }
+    ],
+    "fp4_e2m1_all_16_codes": [
+      {
+        "code_bin": "0000",
+        "value": 0.0
+      },
+      {
+        "code_bin": "0001",
+        "value": 0.5
+      },
+      {
+        "code_bin": "0010",
+        "value": 1.0
+      },
+      {
+        "code_bin": "0011",
+        "value": 1.5
+      },
+      {
+        "code_bin": "0100",
+        "value": 2.0
+      },
+      {
+        "code_bin": "0101",
+        "value": 3.0
+      },
+      {
+        "code_bin": "0110",
+        "value": 4.0
+      },
+      {
+        "code_bin": "0111",
+        "value": 6.0
+      },
+      {
+        "code_bin": "1000",
+        "value": -0.0
+      },
+      {
+        "code_bin": "1001",
+        "value": -0.5
+      },
+      {
+        "code_bin": "1010",
+        "value": -1.0
+      },
+      {
+        "code_bin": "1011",
+        "value": -1.5
+      },
+      {
+        "code_bin": "1100",
+        "value": -2.0
+      },
+      {
+        "code_bin": "1101",
+        "value": -3.0
+      },
+      {
+        "code_bin": "1110",
+        "value": -4.0
+      },
+      {
+        "code_bin": "1111",
+        "value": -6.0
+      }
+    ],
+    "fp8_code_counts": {
+      "e4m3fn_finite": 254,
+      "e4m3fn_nan": 2,
+      "e4m3fn_inf": 0,
+      "e4m3fnuz_finite": 255,
+      "e4m3fnuz_nan": 1,
+      "e5m2_finite": 248,
+      "e5m2_inf": 2,
+      "e5m2_nan": 6
+    },
+    "ocp_vs_fnuz_mismatch": {
+      "byte_0x7E_ocp_e4m3fn": 448.0,
+      "byte_0x7E_amd_fnuz": 224.0,
+      "byte_0x7F_ocp_e4m3fn": "nan",
+      "byte_0x7F_amd_fnuz": 240.0,
+      "byte_0x80_ocp_e4m3fn": -0.0,
+      "byte_0x80_amd_fnuz": "nan",
+      "scale_factor_error_on_normals": 2.0
+    }
+  },
+  "section_b_cross_format_accuracy": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "distributions": {
+      "gaussian": {
+        "n_elements": 65536,
+        "kurtosis": 3.027,
+        "crest_factor": 4.6363,
+        "max_abs": 0.093188,
+        "rms": 0.0201,
+        "formats": [
+          {
+            "format_name": "FP16",
+            "effective_bits": 16.0,
+            "mse": 0.0,
+            "rmse": 4e-06,
+            "max_abs_error": 3e-05,
+            "sqnr_db": 73.640601,
+            "cosine_similarity": 1.0,
+            "relative_l2_error": 0.000208
+          },
+          {
+            "format_name": "BF16",
+            "effective_bits": 16.0,
+            "mse": 0.0,
+            "rmse": 3.3e-05,
+            "max_abs_error": 0.000241,
+            "sqnr_db": 55.602018,
+            "cosine_similarity": 0.999999,
+            "relative_l2_error": 0.001659
+          },
+          {
+            "format_name": "FP8_E4M3 (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 0.0,
+            "rmse": 0.000528,
+            "max_abs_error": 0.003325,
+            "sqnr_db": 31.608026,
+            "cosine_similarity": 0.999655,
+            "relative_l2_error": 0.026278
+          },
+          {
+            "format_name": "FP8_E5M2 (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 1e-06,
+            "rmse": 0.001056,
+            "max_abs_error": 0.006653,
+            "sqnr_db": 25.591895,
+            "cosine_similarity": 0.99862,
+            "relative_l2_error": 0.05253
+          },
+          {
+            "format_name": "INT8 sym (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 0.0,
+            "rmse": 0.000212,
+            "max_abs_error": 0.000367,
+            "sqnr_db": 39.54524,
+            "cosine_similarity": 0.999944,
+            "relative_l2_error": 0.010538
+          },
+          {
+            "format_name": "INT8 sym (g128)",
+            "effective_bits": 8.125,
+            "mse": 0.0,
+            "rmse": 0.000131,
+            "max_abs_error": 0.000366,
+            "sqnr_db": 43.722931,
+            "cosine_similarity": 0.999979,
+            "relative_l2_error": 0.006514
+          },
+          {
+            "format_name": "INT4 sym (per-tensor)",
+            "effective_bits": 4.0,
+            "mse": 1.5e-05,
+            "rmse": 0.003839,
+            "max_abs_error": 0.006656,
+            "sqnr_db": 14.379139,
+            "cosine_similarity": 0.982246,
+            "relative_l2_error": 0.191004
+          },
+          {
+            "format_name": "INT4 sym (g128)",
+            "effective_bits": 4.125,
+            "mse": 6e-06,
+            "rmse": 0.002384,
+            "max_abs_error": 0.006613,
+            "sqnr_db": 18.518869,
+            "cosine_similarity": 0.993045,
+            "relative_l2_error": 0.118592
+          },
+          {
+            "format_name": "INT4 asym (g128)",
+            "effective_bits": 4.15625,
+            "mse": 4e-06,
+            "rmse": 0.002033,
+            "max_abs_error": 0.004936,
+            "sqnr_db": 19.901478,
+            "cosine_similarity": 0.994927,
+            "relative_l2_error": 0.101141
+          },
+          {
+            "format_name": "INT4 asym (g32)",
+            "effective_bits": 5.0,
+            "mse": 3e-06,
+            "rmse": 0.00163,
+            "max_abs_error": 0.004866,
+            "sqnr_db": 21.821345,
+            "cosine_similarity": 0.996731,
+            "relative_l2_error": 0.081084
+          },
+          {
+            "format_name": "MXFP4 (g32, E8M0 OCP)",
+            "effective_bits": 4.25,
+            "mse": 5e-06,
+            "rmse": 0.002292,
+            "max_abs_error": 0.015623,
+            "sqnr_db": 18.859877,
+            "cosine_similarity": 0.993508,
+            "relative_l2_error": 0.114027
+          },
+          {
+            "format_name": "MXFP4 (g32, E8M0 ceil)",
+            "effective_bits": 4.25,
+            "mse": 6e-06,
+            "rmse": 0.002393,
+            "max_abs_error": 0.015432,
+            "sqnr_db": 18.486024,
+            "cosine_similarity": 0.992899,
+            "relative_l2_error": 0.119042
+          },
+          {
+            "format_name": "NVFP4 (g16, E4M3+FP32)",
+            "effective_bits": 4.5,
+            "mse": 4e-06,
+            "rmse": 0.001913,
+            "max_abs_error": 0.010918,
+            "sqnr_db": 20.429044,
+            "cosine_similarity": 0.995471,
+            "relative_l2_error": 0.09518
+          }
+        ]
+      },
+      "student_t_df3": {
+        "n_elements": 65536,
+        "kurtosis": 120.5551,
+        "crest_factor": 47.4944,
+        "max_abs": 0.949889,
+        "rms": 0.02,
+        "formats": [
+          {
+            "format_name": "FP16",
+            "effective_bits": 16.0,
+            "mse": 0.0,
+            "rmse": 4e-06,
+            "max_abs_error": 0.000182,
+            "sqnr_db": 73.812423,
+            "cosine_similarity": 1.0,
+            "relative_l2_error": 0.000204
+          },
+          {
+            "format_name": "BF16",
+            "effective_bits": 16.0,
+            "mse": 0.0,
+            "rmse": 3.2e-05,
+            "max_abs_error": 0.00131,
+            "sqnr_db": 55.809508,
+            "cosine_similarity": 0.999999,
+            "relative_l2_error": 0.00162
+          },
+          {
+            "format_name": "FP8_E4M3 (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 0.0,
+            "rmse": 0.00052,
+            "max_abs_error": 0.01711,
+            "sqnr_db": 31.700584,
+            "cosine_similarity": 0.999662,
+            "relative_l2_error": 0.026
+          },
+          {
+            "format_name": "FP8_E5M2 (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 1e-06,
+            "rmse": 0.001018,
+            "max_abs_error": 0.025274,
+            "sqnr_db": 25.867186,
+            "cosine_similarity": 0.998704,
+            "relative_l2_error": 0.050891
+          },
+          {
+            "format_name": "INT8 sym (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 5e-06,
+            "rmse": 0.002154,
+            "max_abs_error": 0.00374,
+            "sqnr_db": 19.35721,
+            "cosine_similarity": 0.994248,
+            "relative_l2_error": 0.107681
+          },
+          {
+            "format_name": "INT8 sym (g128)",
+            "effective_bits": 8.125,
+            "mse": 0.0,
+            "rmse": 0.000279,
+            "max_abs_error": 0.00374,
+            "sqnr_db": 37.119932,
+            "cosine_similarity": 0.999903,
+            "relative_l2_error": 0.013932
+          },
+          {
+            "format_name": "INT4 sym (per-tensor)",
+            "effective_bits": 4.0,
+            "mse": 0.000281,
+            "rmse": 0.016768,
+            "max_abs_error": 0.067829,
+            "sqnr_db": 1.531142,
+            "cosine_similarity": 0.577469,
+            "relative_l2_error": 0.838384
+          },
+          {
+            "format_name": "INT4 sym (g128)",
+            "effective_bits": 4.125,
+            "mse": 2e-05,
+            "rmse": 0.004432,
+            "max_abs_error": 0.05894,
+            "sqnr_db": 13.088261,
+            "cosine_similarity": 0.976016,
+            "relative_l2_error": 0.221609
+          },
+          {
+            "format_name": "INT4 asym (g128)",
+            "effective_bits": 4.15625,
+            "mse": 1.1e-05,
+            "rmse": 0.003298,
+            "max_abs_error": 0.03207,
+            "sqnr_db": 15.656853,
+            "cosine_similarity": 0.986615,
+            "relative_l2_error": 0.164876
+          },
+          {
+            "format_name": "INT4 asym (g32)",
+            "effective_bits": 5.0,
+            "mse": 4e-06,
+            "rmse": 0.002042,
+            "max_abs_error": 0.031117,
+            "sqnr_db": 19.819103,
+            "cosine_similarity": 0.994814,
+            "relative_l2_error": 0.102104
+          },
+          {
+            "format_name": "MXFP4 (g32, E8M0 OCP)",
+            "effective_bits": 4.25,
+            "mse": 9e-06,
+            "rmse": 0.002954,
+            "max_abs_error": 0.199889,
+            "sqnr_db": 16.612165,
+            "cosine_similarity": 0.989296,
+            "relative_l2_error": 0.147704
+          },
+          {
+            "format_name": "MXFP4 (g32, E8M0 ceil)",
+            "effective_bits": 4.25,
+            "mse": 9e-06,
+            "rmse": 0.002994,
+            "max_abs_error": 0.061028,
+            "sqnr_db": 16.496175,
+            "cosine_similarity": 0.988891,
+            "relative_l2_error": 0.149689
+          },
+          {
+            "format_name": "NVFP4 (g16, E4M3+FP32)",
+            "effective_bits": 4.5,
+            "mse": 3e-06,
+            "rmse": 0.0018,
+            "max_abs_error": 0.039417,
+            "sqnr_db": 20.914699,
+            "cosine_similarity": 0.99595,
+            "relative_l2_error": 0.090005
+          }
+        ]
+      },
+      "outlier_channels": {
+        "n_elements": 65536,
+        "kurtosis": 97.3547,
+        "crest_factor": 14.3223,
+        "max_abs": 0.499009,
+        "rms": 0.034841,
+        "formats": [
+          {
+            "format_name": "FP16",
+            "effective_bits": 16.0,
+            "mse": 0.0,
+            "rmse": 7e-06,
+            "max_abs_error": 0.000122,
+            "sqnr_db": 74.569222,
+            "cosine_similarity": 1.0,
+            "relative_l2_error": 0.000187
+          },
+          {
+            "format_name": "BF16",
+            "effective_bits": 16.0,
+            "mse": 0.0,
+            "rmse": 5.2e-05,
+            "max_abs_error": 0.000976,
+            "sqnr_db": 56.518714,
+            "cosine_similarity": 0.999999,
+            "relative_l2_error": 0.001493
+          },
+          {
+            "format_name": "FP8_E4M3 (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 1e-06,
+            "rmse": 0.000916,
+            "max_abs_error": 0.017809,
+            "sqnr_db": 31.603325,
+            "cosine_similarity": 0.999656,
+            "relative_l2_error": 0.026293
+          },
+          {
+            "format_name": "FP8_E5M2 (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 3e-06,
+            "rmse": 0.001829,
+            "max_abs_error": 0.035537,
+            "sqnr_db": 25.599157,
+            "cosine_similarity": 0.998626,
+            "relative_l2_error": 0.052486
+          },
+          {
+            "format_name": "INT8 sym (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 1e-06,
+            "rmse": 0.001137,
+            "max_abs_error": 0.001965,
+            "sqnr_db": 29.724597,
+            "cosine_similarity": 0.999468,
+            "relative_l2_error": 0.032642
+          },
+          {
+            "format_name": "INT8 sym (g128)",
+            "effective_bits": 8.125,
+            "mse": 0.0,
+            "rmse": 0.000653,
+            "max_abs_error": 0.00196,
+            "sqnr_db": 34.54,
+            "cosine_similarity": 0.999824,
+            "relative_l2_error": 0.01875
+          },
+          {
+            "format_name": "INT4 sym (per-tensor)",
+            "effective_bits": 4.0,
+            "mse": 0.000315,
+            "rmse": 0.017754,
+            "max_abs_error": 0.035643,
+            "sqnr_db": 5.856191,
+            "cosine_similarity": 0.86947,
+            "relative_l2_error": 0.509554
+          },
+          {
+            "format_name": "INT4 sym (g128)",
+            "effective_bits": 4.125,
+            "mse": 0.00012,
+            "rmse": 0.010975,
+            "max_abs_error": 0.035424,
+            "sqnr_db": 10.033805,
+            "cosine_similarity": 0.951374,
+            "relative_l2_error": 0.314999
+          },
+          {
+            "format_name": "INT4 asym (g128)",
+            "effective_bits": 4.15625,
+            "mse": 4.9e-05,
+            "rmse": 0.006999,
+            "max_abs_error": 0.030743,
+            "sqnr_db": 13.941128,
+            "cosine_similarity": 0.980316,
+            "relative_l2_error": 0.200883
+          },
+          {
+            "format_name": "INT4 asym (g32)",
+            "effective_bits": 5.0,
+            "mse": 1.4e-05,
+            "rmse": 0.003697,
+            "max_abs_error": 0.027004,
+            "sqnr_db": 19.485529,
+            "cosine_similarity": 0.99445,
+            "relative_l2_error": 0.106102
+          },
+          {
+            "format_name": "MXFP4 (g32, E8M0 OCP)",
+            "effective_bits": 4.25,
+            "mse": 3.5e-05,
+            "rmse": 0.00595,
+            "max_abs_error": 0.124009,
+            "sqnr_db": 15.35226,
+            "cosine_similarity": 0.986158,
+            "relative_l2_error": 0.17076
+          },
+          {
+            "format_name": "MXFP4 (g32, E8M0 ceil)",
+            "effective_bits": 4.25,
+            "mse": 4.1e-05,
+            "rmse": 0.006391,
+            "max_abs_error": 0.062403,
+            "sqnr_db": 14.730016,
+            "cosine_similarity": 0.983605,
+            "relative_l2_error": 0.183442
+          },
+          {
+            "format_name": "NVFP4 (g16, E4M3+FP32)",
+            "effective_bits": 4.5,
+            "mse": 1.1e-05,
+            "rmse": 0.003323,
+            "max_abs_error": 0.072047,
+            "sqnr_db": 20.411088,
+            "cosine_similarity": 0.995495,
+            "relative_l2_error": 0.095377
+          }
+        ]
+      },
+      "asymmetric_shifted": {
+        "n_elements": 65536,
+        "kurtosis": 3.0423,
+        "crest_factor": 3.2344,
+        "max_abs": 0.116608,
+        "rms": 0.036052,
+        "formats": [
+          {
+            "format_name": "FP16",
+            "effective_bits": 16.0,
+            "mse": 0.0,
+            "rmse": 7e-06,
+            "max_abs_error": 3.1e-05,
+            "sqnr_db": 73.696248,
+            "cosine_similarity": 1.0,
+            "relative_l2_error": 0.000207
+          },
+          {
+            "format_name": "BF16",
+            "effective_bits": 16.0,
+            "mse": 0.0,
+            "rmse": 6e-05,
+            "max_abs_error": 0.000244,
+            "sqnr_db": 55.576212,
+            "cosine_similarity": 0.999999,
+            "relative_l2_error": 0.001664
+          },
+          {
+            "format_name": "FP8_E4M3 (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 1e-06,
+            "rmse": 0.000945,
+            "max_abs_error": 0.004163,
+            "sqnr_db": 31.634457,
+            "cosine_similarity": 0.999657,
+            "relative_l2_error": 0.026199
+          },
+          {
+            "format_name": "FP8_E5M2 (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 4e-06,
+            "rmse": 0.001895,
+            "max_abs_error": 0.008327,
+            "sqnr_db": 25.586393,
+            "cosine_similarity": 0.998618,
+            "relative_l2_error": 0.052563
+          },
+          {
+            "format_name": "INT8 sym (per-tensor)",
+            "effective_bits": 8.0,
+            "mse": 0.0,
+            "rmse": 0.000264,
+            "max_abs_error": 0.000459,
+            "sqnr_db": 42.693035,
+            "cosine_similarity": 0.999973,
+            "relative_l2_error": 0.007334
+          },
+          {
+            "format_name": "INT8 sym (g128)",
+            "effective_bits": 8.125,
+            "mse": 0.0,
+            "rmse": 0.000187,
+            "max_abs_error": 0.000458,
+            "sqnr_db": 45.704613,
+            "cosine_similarity": 0.999987,
+            "relative_l2_error": 0.005185
+          },
+          {
+            "format_name": "INT4 sym (per-tensor)",
+            "effective_bits": 4.0,
+            "mse": 2.3e-05,
+            "rmse": 0.004812,
+            "max_abs_error": 0.008329,
+            "sqnr_db": 17.49203,
+            "cosine_similarity": 0.991215,
+            "relative_l2_error": 0.133475
+          },
+          {
+            "format_name": "INT4 sym (g128)",
+            "effective_bits": 4.125,
+            "mse": 1.2e-05,
+            "rmse": 0.003402,
+            "max_abs_error": 0.008204,
+            "sqnr_db": 20.505195,
+            "cosine_similarity": 0.99558,
+            "relative_l2_error": 0.09435
+          },
+          {
+            "format_name": "INT4 asym (g128)",
+            "effective_bits": 4.15625,
+            "mse": 4e-06,
+            "rmse": 0.002043,
+            "max_abs_error": 0.004835,
+            "sqnr_db": 24.933194,
+            "cosine_similarity": 0.998398,
+            "relative_l2_error": 0.056668
+          },
+          {
+            "format_name": "INT4 asym (g32)",
+            "effective_bits": 5.0,
+            "mse": 3e-06,
+            "rmse": 0.001659,
+            "max_abs_error": 0.015766,
+            "sqnr_db": 26.741824,
+            "cosine_similarity": 0.998941,
+            "relative_l2_error": 0.046016
+          },
+          {
+            "format_name": "MXFP4 (g32, E8M0 OCP)",
+            "effective_bits": 4.25,
+            "mse": 1.6e-05,
+            "rmse": 0.003955,
+            "max_abs_error": 0.022858,
+            "sqnr_db": 19.196629,
+            "cosine_similarity": 0.993992,
+            "relative_l2_error": 0.10969
+          },
+          {
+            "format_name": "MXFP4 (g32, E8M0 ceil)",
+            "effective_bits": 4.25,
+            "mse": 1.5e-05,
+            "rmse": 0.003845,
+            "max_abs_error": 0.015612,
+            "sqnr_db": 19.439916,
+            "cosine_similarity": 0.994295,
+            "relative_l2_error": 0.106661
+          },
+          {
+            "format_name": "NVFP4 (g16, E4M3+FP32)",
+            "effective_bits": 4.5,
+            "mse": 1.2e-05,
+            "rmse": 0.00353,
+            "max_abs_error": 0.015905,
+            "sqnr_db": 20.183574,
+            "cosine_similarity": 0.995207,
+            "relative_l2_error": 0.097909
+          }
+        ]
+      }
+    }
+  },
+  "section_c_outlier_block_trace": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "block_32_values": [
+      0.0423,
+      -0.1463,
+      -0.0924,
+      0.077,
+      -0.1648,
+      0.1016,
+      0.3438,
+      -0.2902,
+      -0.044,
+      -0.1717,
+      -0.0364,
+      0.4469,
+      0.0938,
+      -0.1418,
+      0.042,
+      -0.1087,
+      0.0914,
+      0.0356,
+      0.0444,
+      0.086,
+      0.1162,
+      5.8,
+      0.1322,
+      -0.0592,
+      0.3126,
+      -0.0459,
+      -0.1746,
+      0.2354,
+      -0.1356,
+      0.066,
+      -0.0832,
+      -0.2279
+    ],
+    "outlier_index": 21,
+    "outlier_value": 5.8,
+    "subblock_0_max_abs": 0.4469,
+    "subblock_1_max_abs": 5.8,
+    "methods": {
+      "INT4_sym_g32": {
+        "effective_bits_per_param": 4.5,
+        "total_sqnr_db": 16.2457,
+        "total_rmse": 0.160006,
+        "subblock_0_clean_rmse": 0.176504,
+        "subblock_0_clean_sqnr_db": 0.4471,
+        "non_outlier_rmse": 0.162566,
+        "outlier_reconstructed": 5.8,
+        "outlier_abs_error": 0.0,
+        "params": {
+          "scale": 0.828571
+        }
+      },
+      "INT4_asym_g32": {
+        "effective_bits_per_param": 5.0,
+        "total_sqnr_db": 19.7211,
+        "total_rmse": 0.107242,
+        "subblock_0_clean_rmse": 0.102872,
+        "subblock_0_clean_sqnr_db": 5.1362,
+        "non_outlier_rmse": 0.106954,
+        "outlier_reconstructed": 5.684187,
+        "outlier_abs_error": 0.115813,
+        "params": {
+          "scale": 0.406013,
+          "zero_point": 1
+        }
+      },
+      "MXFP4_ocp_floor_g32": {
+        "effective_bits_per_param": 4.25,
+        "total_sqnr_db": 18.2215,
+        "total_rmse": 0.127451,
+        "subblock_0_clean_rmse": 0.117687,
+        "subblock_0_clean_sqnr_db": 3.9676,
+        "non_outlier_rmse": 0.124409,
+        "outlier_reconstructed": 6.0,
+        "outlier_abs_error": 0.2,
+        "params": {
+          "e8m0_code": 127,
+          "scale": 1.0,
+          "clipped_elements": 0
+        }
+      },
+      "MXFP4_ceil_noclip_g32": {
+        "effective_bits_per_param": 4.25,
+        "total_sqnr_db": 18.2215,
+        "total_rmse": 0.127451,
+        "subblock_0_clean_rmse": 0.117687,
+        "subblock_0_clean_sqnr_db": 3.9676,
+        "non_outlier_rmse": 0.124409,
+        "outlier_reconstructed": 6.0,
+        "outlier_abs_error": 0.2,
+        "params": {
+          "e8m0_code": 127,
+          "scale": 1.0,
+          "clipped_elements": 0
+        }
+      },
+      "NVFP4_g16": {
+        "effective_bits_per_param": 4.5,
+        "total_sqnr_db": 21.3051,
+        "total_rmse": 0.089364,
+        "subblock_0_clean_rmse": 0.014406,
+        "subblock_0_clean_sqnr_db": 22.2114,
+        "non_outlier_rmse": 0.090794,
+        "outlier_reconstructed": 5.8,
+        "outlier_abs_error": 0.0,
+        "params": {
+          "global_scale_fp32": 0.002158,
+          "e4m3_scale_codes": [
+            97,
+            126
+          ],
+          "effective_scales": [
+            0.077679,
+            0.966667
+          ],
+          "clipped_elements": 0
+        }
+      }
+    }
+  },
+  "section_d_noise_theory_and_clipping": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "uniform_delta2_over_12_verification": {
+      "INT4_uniform": {
+        "step_delta": 0.14285714,
+        "analytical_mse_delta2_over_12": 0.0017006803,
+        "empirical_mse": 0.0017043142,
+        "mse_ratio_emp_over_theory": 1.002137,
+        "analytical_sqnr_db": 22.9226,
+        "empirical_sqnr_db": 22.9168
+      },
+      "INT8_uniform": {
+        "step_delta": 0.00787402,
+        "analytical_mse_delta2_over_12": 5.1667e-06,
+        "empirical_mse": 5.1649e-06,
+        "mse_ratio_emp_over_theory": 0.999653,
+        "analytical_sqnr_db": 48.0967,
+        "empirical_sqnr_db": 48.1016
+      }
+    },
+    "clipping_sweep_int4_gaussian": {
+      "optimal_point": {
+        "clip_ratio": 0.55,
+        "clip_threshold": 0.05125352,
+        "step_delta": 0.00732193,
+        "mse_total": 5.34e-06,
+        "mse_rounding": 4.41e-06,
+        "mse_clipping": 9.3e-07,
+        "sqnr_db": 18.78780187,
+        "clipped_fraction": 0.01078796
+      },
+      "minmax_point": {
+        "clip_ratio": 1.0,
+        "clip_threshold": 0.09318821,
+        "step_delta": 0.0133126,
+        "mse_total": 1.474e-05,
+        "mse_rounding": 1.474e-05,
+        "mse_clipping": 0.0,
+        "sqnr_db": 14.37913852,
+        "clipped_fraction": 0.0
+      },
+      "sqnr_gain_db_over_minmax": 4.4087,
+      "curve": [
+        {
+          "clip_ratio": 0.05,
+          "clip_threshold": 0.00465941,
+          "step_delta": 0.00066563,
+          "mse_total": 0.00027507,
+          "mse_rounding": 1e-08,
+          "mse_clipping": 0.00027506,
+          "sqnr_db": 1.66947135,
+          "clipped_fraction": 0.81547546
+        },
+        {
+          "clip_ratio": 0.1,
+          "clip_threshold": 0.00931882,
+          "step_delta": 0.00133126,
+          "mse_total": 0.00018161,
+          "mse_rounding": 5e-08,
+          "mse_clipping": 0.00018156,
+          "sqnr_db": 3.47240664,
+          "clipped_fraction": 0.64198303
+        },
+        {
+          "clip_ratio": 0.15,
+          "clip_threshold": 0.01397823,
+          "step_delta": 0.00199689,
+          "mse_total": 0.00011618,
+          "mse_rounding": 1.7e-07,
+          "mse_clipping": 0.00011601,
+          "sqnr_db": 5.41258891,
+          "clipped_fraction": 0.48699951
+        },
+        {
+          "clip_ratio": 0.2,
+          "clip_threshold": 0.01863764,
+          "step_delta": 0.00266252,
+          "mse_total": 7.207e-05,
+          "mse_rounding": 3.8e-07,
+          "mse_clipping": 7.169e-05,
+          "sqnr_db": 7.48607406,
+          "clipped_fraction": 0.35359192
+        },
+        {
+          "clip_ratio": 0.25,
+          "clip_threshold": 0.02329705,
+          "step_delta": 0.00332815,
+          "mse_total": 4.349e-05,
+          "mse_rounding": 7e-07,
+          "mse_clipping": 4.28e-05,
+          "sqnr_db": 9.67950284,
+          "clipped_fraction": 0.24490356
+        },
+        {
+          "clip_ratio": 0.3,
+          "clip_threshold": 0.02795646,
+          "step_delta": 0.00399378,
+          "mse_total": 2.576e-05,
+          "mse_rounding": 1.12e-06,
+          "mse_clipping": 2.464e-05,
+          "sqnr_db": 11.95434442,
+          "clipped_fraction": 0.16320801
+        },
+        {
+          "clip_ratio": 0.35,
+          "clip_threshold": 0.03261587,
+          "step_delta": 0.00465941,
+          "mse_total": 1.528e-05,
+          "mse_rounding": 1.62e-06,
+          "mse_clipping": 1.366e-05,
+          "sqnr_db": 14.22248957,
+          "clipped_fraction": 0.10490417
+        },
+        {
+          "clip_ratio": 0.4,
+          "clip_threshold": 0.03727529,
+          "step_delta": 0.00532504,
+          "mse_total": 9.51e-06,
+          "mse_rounding": 2.2e-06,
+          "mse_clipping": 7.31e-06,
+          "sqnr_db": 16.28390294,
+          "clipped_fraction": 0.06341553
+        },
+        {
+          "clip_ratio": 0.45,
+          "clip_threshold": 0.0419347,
+          "step_delta": 0.00599067,
+          "mse_total": 6.67e-06,
+          "mse_rounding": 2.89e-06,
+          "mse_clipping": 3.78e-06,
+          "sqnr_db": 17.82352015,
+          "clipped_fraction": 0.03663635
+        },
+        {
+          "clip_ratio": 0.5,
+          "clip_threshold": 0.04659411,
+          "step_delta": 0.0066563,
+          "mse_total": 5.52e-06,
+          "mse_rounding": 3.63e-06,
+          "mse_clipping": 1.89e-06,
+          "sqnr_db": 18.64601413,
+          "clipped_fraction": 0.02073669
+        },
+        {
+          "clip_ratio": 0.55,
+          "clip_threshold": 0.05125352,
+          "step_delta": 0.00732193,
+          "mse_total": 5.34e-06,
+          "mse_rounding": 4.41e-06,
+          "mse_clipping": 9.3e-07,
+          "sqnr_db": 18.78780187,
+          "clipped_fraction": 0.01078796
+        },
+        {
+          "clip_ratio": 0.6,
+          "clip_threshold": 0.05591293,
+          "step_delta": 0.00798756,
+          "mse_total": 5.74e-06,
+          "mse_rounding": 5.29e-06,
+          "mse_clipping": 4.5e-07,
+          "sqnr_db": 18.47429252,
+          "clipped_fraction": 0.0055542
+        },
+        {
+          "clip_ratio": 0.65,
+          "clip_threshold": 0.06057234,
+          "step_delta": 0.00865319,
+          "mse_total": 6.47e-06,
+          "mse_rounding": 6.25e-06,
+          "mse_clipping": 2.2e-07,
+          "sqnr_db": 17.95472973,
+          "clipped_fraction": 0.00247192
+        },
+        {
+          "clip_ratio": 0.7,
+          "clip_threshold": 0.06523175,
+          "step_delta": 0.00931882,
+          "mse_total": 7.39e-06,
+          "mse_rounding": 7.29e-06,
+          "mse_clipping": 1e-07,
+          "sqnr_db": 17.37553327,
+          "clipped_fraction": 0.00135803
+        },
+        {
+          "clip_ratio": 0.75,
+          "clip_threshold": 0.06989116,
+          "step_delta": 0.00998445,
+          "mse_total": 8.39e-06,
+          "mse_rounding": 8.35e-06,
+          "mse_clipping": 5e-08,
+          "sqnr_db": 16.82403337,
+          "clipped_fraction": 0.00057983
+        },
+        {
+          "clip_ratio": 0.8,
+          "clip_threshold": 0.07455057,
+          "step_delta": 0.01065008,
+          "mse_total": 9.54e-06,
+          "mse_rounding": 9.52e-06,
+          "mse_clipping": 2e-08,
+          "sqnr_db": 16.26752615,
+          "clipped_fraction": 0.00024414
+        },
+        {
+          "clip_ratio": 0.85,
+          "clip_threshold": 0.07920998,
+          "step_delta": 0.01131571,
+          "mse_total": 1.071e-05,
+          "mse_rounding": 1.07e-05,
+          "mse_clipping": 1e-08,
+          "sqnr_db": 15.76532811,
+          "clipped_fraction": 0.00018311
+        },
+        {
+          "clip_ratio": 0.9,
+          "clip_threshold": 0.08386939,
+          "step_delta": 0.01198134,
+          "mse_total": 1.195e-05,
+          "mse_rounding": 1.195e-05,
+          "mse_clipping": 0.0,
+          "sqnr_db": 15.28950002,
+          "clipped_fraction": 9.155e-05
+        },
+        {
+          "clip_ratio": 0.95,
+          "clip_threshold": 0.0885288,
+          "step_delta": 0.01264697,
+          "mse_total": 1.331e-05,
+          "mse_rounding": 1.331e-05,
+          "mse_clipping": 0.0,
+          "sqnr_db": 14.82090804,
+          "clipped_fraction": 3.052e-05
+        },
+        {
+          "clip_ratio": 1.0,
+          "clip_threshold": 0.09318821,
+          "step_delta": 0.0133126,
+          "mse_total": 1.474e-05,
+          "mse_rounding": 1.474e-05,
+          "mse_clipping": 0.0,
+          "sqnr_db": 14.37913852,
+          "clipped_fraction": 0.0
+        }
+      ]
+    },
+    "clipping_sweep_int4_outlier": {
+      "optimal_point": {
+        "clip_ratio": 0.6,
+        "clip_threshold": 0.29940526,
+        "step_delta": 0.04277218,
+        "mse_total": 0.00021579,
+        "mse_rounding": 0.00014951,
+        "mse_clipping": 6.628e-05,
+        "sqnr_db": 7.501573,
+        "clipped_fraction": 0.00500488
+      },
+      "minmax_point": {
+        "clip_ratio": 1.0,
+        "clip_threshold": 0.49900877,
+        "step_delta": 0.07128697,
+        "mse_total": 0.00031519,
+        "mse_rounding": 0.00031519,
+        "mse_clipping": 0.0,
+        "sqnr_db": 5.85619096,
+        "clipped_fraction": 0.0
+      },
+      "sqnr_gain_db_over_minmax": 1.6454,
+      "curve": [
+        {
+          "clip_ratio": 0.05,
+          "clip_threshold": 0.02495044,
+          "step_delta": 0.00356435,
+          "mse_total": 0.00075297,
+          "mse_rounding": 8.3e-07,
+          "mse_clipping": 0.00075213,
+          "sqnr_db": 2.07414367,
+          "clipped_fraction": 0.2155304
+        },
+        {
+          "clip_ratio": 0.1,
+          "clip_threshold": 0.04990088,
+          "step_delta": 0.0071287,
+          "mse_total": 0.00063213,
+          "mse_rounding": 4.16e-06,
+          "mse_clipping": 0.00062797,
+          "sqnr_db": 2.83383082,
+          "clipped_fraction": 0.01783752
+        },
+        {
+          "clip_ratio": 0.15,
+          "clip_threshold": 0.07485132,
+          "step_delta": 0.01069305,
+          "mse_total": 0.00055222,
+          "mse_rounding": 9.49e-06,
+          "mse_clipping": 0.00054273,
+          "sqnr_db": 3.42079395,
+          "clipped_fraction": 0.00523376
+        },
+        {
+          "clip_ratio": 0.2,
+          "clip_threshold": 0.09980175,
+          "step_delta": 0.01425739,
+          "mse_total": 0.00048173,
+          "mse_rounding": 1.688e-05,
+          "mse_clipping": 0.00046485,
+          "sqnr_db": 4.01387361,
+          "clipped_fraction": 0.00500488
+        },
+        {
+          "clip_ratio": 0.25,
+          "clip_threshold": 0.12475219,
+          "step_delta": 0.01782174,
+          "mse_total": 0.00041959,
+          "mse_rounding": 2.637e-05,
+          "mse_clipping": 0.00039322,
+          "sqnr_db": 4.61362674,
+          "clipped_fraction": 0.00500488
+        },
+        {
+          "clip_ratio": 0.3,
+          "clip_threshold": 0.14970263,
+          "step_delta": 0.02138609,
+          "mse_total": 0.00036593,
+          "mse_rounding": 3.811e-05,
+          "mse_clipping": 0.00032782,
+          "sqnr_db": 5.20790114,
+          "clipped_fraction": 0.00500488
+        },
+        {
+          "clip_ratio": 0.35,
+          "clip_threshold": 0.17465307,
+          "step_delta": 0.02495044,
+          "mse_total": 0.00032062,
+          "mse_rounding": 5.197e-05,
+          "mse_clipping": 0.00026865,
+          "sqnr_db": 5.782004,
+          "clipped_fraction": 0.00500488
+        },
+        {
+          "clip_ratio": 0.4,
+          "clip_threshold": 0.19960351,
+          "step_delta": 0.02851479,
+          "mse_total": 0.00028358,
+          "mse_rounding": 6.786e-05,
+          "mse_clipping": 0.00021572,
+          "sqnr_db": 6.31515849,
+          "clipped_fraction": 0.00500488
+        },
+        {
+          "clip_ratio": 0.45,
+          "clip_threshold": 0.22455395,
+          "step_delta": 0.03207914,
+          "mse_total": 0.00025476,
+          "mse_rounding": 8.575e-05,
+          "mse_clipping": 0.00016901,
+          "sqnr_db": 6.78060451,
+          "clipped_fraction": 0.00500488
+        },
+        {
+          "clip_ratio": 0.5,
+          "clip_threshold": 0.24950438,
+          "step_delta": 0.03564348,
+          "mse_total": 0.00023412,
+          "mse_rounding": 0.00010558,
+          "mse_clipping": 0.00012854,
+          "sqnr_db": 7.14758986,
+          "clipped_fraction": 0.00500488
+        },
+        {
+          "clip_ratio": 0.55,
+          "clip_threshold": 0.27445482,
+          "step_delta": 0.03920783,
+          "mse_total": 0.00022127,
+          "mse_rounding": 0.00012697,
+          "mse_clipping": 9.429e-05,
+          "sqnr_db": 7.39269055,
+          "clipped_fraction": 0.00500488
+        },
+        {
+          "clip_ratio": 0.6,
+          "clip_threshold": 0.29940526,
+          "step_delta": 0.04277218,
+          "mse_total": 0.00021579,
+          "mse_rounding": 0.00014951,
+          "mse_clipping": 6.628e-05,
+          "sqnr_db": 7.501573,
+          "clipped_fraction": 0.00500488
+        },
+        {
+          "clip_ratio": 0.65,
+          "clip_threshold": 0.3243557,
+          "step_delta": 0.04633653,
+          "mse_total": 0.00021717,
+          "mse_rounding": 0.00017277,
+          "mse_clipping": 4.44e-05,
+          "sqnr_db": 7.47392836,
+          "clipped_fraction": 0.00447083
+        },
+        {
+          "clip_ratio": 0.7,
+          "clip_threshold": 0.34930614,
+          "step_delta": 0.04990088,
+          "mse_total": 0.00022405,
+          "mse_rounding": 0.00019602,
+          "mse_clipping": 2.802e-05,
+          "sqnr_db": 7.33849337,
+          "clipped_fraction": 0.0037384
+        },
+        {
+          "clip_ratio": 0.75,
+          "clip_threshold": 0.37425658,
+          "step_delta": 0.05346523,
+          "mse_total": 0.00023523,
+          "mse_rounding": 0.0002189,
+          "mse_clipping": 1.633e-05,
+          "sqnr_db": 7.12701858,
+          "clipped_fraction": 0.00308228
+        },
+        {
+          "clip_ratio": 0.8,
+          "clip_threshold": 0.39920701,
+          "step_delta": 0.05702957,
+          "mse_total": 0.00024961,
+          "mse_rounding": 0.00024111,
+          "mse_clipping": 8.5e-06,
+          "sqnr_db": 6.86926037,
+          "clipped_fraction": 0.00244141
+        },
+        {
+          "clip_ratio": 0.85,
+          "clip_threshold": 0.42415745,
+          "step_delta": 0.06059392,
+          "mse_total": 0.00026566,
+          "mse_rounding": 0.00026198,
+          "mse_clipping": 3.69e-06,
+          "sqnr_db": 6.59859759,
+          "clipped_fraction": 0.00178528
+        },
+        {
+          "clip_ratio": 0.9,
+          "clip_threshold": 0.44910789,
+          "step_delta": 0.06415827,
+          "mse_total": 0.0002823,
+          "mse_rounding": 0.00028118,
+          "mse_clipping": 1.12e-06,
+          "sqnr_db": 6.33472488,
+          "clipped_fraction": 0.00126648
+        },
+        {
+          "clip_ratio": 0.95,
+          "clip_threshold": 0.47405833,
+          "step_delta": 0.06772262,
+          "mse_total": 0.00029918,
+          "mse_rounding": 0.00029904,
+          "mse_clipping": 1.4e-07,
+          "sqnr_db": 6.08254466,
+          "clipped_fraction": 0.0007019
+        },
+        {
+          "clip_ratio": 1.0,
+          "clip_threshold": 0.49900877,
+          "step_delta": 0.07128697,
+          "mse_total": 0.00031519,
+          "mse_rounding": 0.00031519,
+          "mse_clipping": 0.0,
+          "sqnr_db": 5.85619096,
+          "clipped_fraction": 0.0
+        }
+      ]
+    }
+  },
+  "section_e_memory_and_hardware": {
+    "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+    "effective_bit_table": [
+      {
+        "name": "FP32",
+        "element_bits": 32.0,
+        "group_size": null,
+        "scale_bits": 0.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.0,
+        "effective_bits_per_param": 32.0,
+        "effective_bytes_per_param": 4.0,
+        "metadata_overhead_pct": 0.0
+      },
+      {
+        "name": "BF16",
+        "element_bits": 16.0,
+        "group_size": null,
+        "scale_bits": 0.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.0,
+        "effective_bits_per_param": 16.0,
+        "effective_bytes_per_param": 2.0,
+        "metadata_overhead_pct": 0.0
+      },
+      {
+        "name": "FP16",
+        "element_bits": 16.0,
+        "group_size": null,
+        "scale_bits": 0.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.0,
+        "effective_bits_per_param": 16.0,
+        "effective_bytes_per_param": 2.0,
+        "metadata_overhead_pct": 0.0
+      },
+      {
+        "name": "FP8_E4M3_per_tensor",
+        "element_bits": 8.0,
+        "group_size": null,
+        "scale_bits": 0.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.0,
+        "effective_bits_per_param": 8.0,
+        "effective_bytes_per_param": 1.0,
+        "metadata_overhead_pct": 0.0
+      },
+      {
+        "name": "FP8_E4M3_block128x128",
+        "element_bits": 8.0,
+        "group_size": 16384,
+        "scale_bits": 32.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.001953,
+        "effective_bits_per_param": 8.001953,
+        "effective_bytes_per_param": 1.000244,
+        "metadata_overhead_pct": 0.0244
+      },
+      {
+        "name": "INT8_per_channel_4096",
+        "element_bits": 8.0,
+        "group_size": 4096,
+        "scale_bits": 16.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.003906,
+        "effective_bits_per_param": 8.003906,
+        "effective_bytes_per_param": 1.000488,
+        "metadata_overhead_pct": 0.0488
+      },
+      {
+        "name": "INT4_sym_g128",
+        "element_bits": 4.0,
+        "group_size": 128,
+        "scale_bits": 16.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.125,
+        "effective_bits_per_param": 4.125,
+        "effective_bytes_per_param": 0.515625,
+        "metadata_overhead_pct": 3.125
+      },
+      {
+        "name": "INT4_asym_g128_packed_zp",
+        "element_bits": 4.0,
+        "group_size": 128,
+        "scale_bits": 16.0,
+        "zero_point_bits": 4.0,
+        "metadata_bits_per_param": 0.15625,
+        "effective_bits_per_param": 4.15625,
+        "effective_bytes_per_param": 0.519531,
+        "metadata_overhead_pct": 3.9062
+      },
+      {
+        "name": "INT4_asym_g64_mlx",
+        "element_bits": 4.0,
+        "group_size": 64,
+        "scale_bits": 16.0,
+        "zero_point_bits": 16.0,
+        "metadata_bits_per_param": 0.5,
+        "effective_bits_per_param": 4.5,
+        "effective_bytes_per_param": 0.5625,
+        "metadata_overhead_pct": 12.5
+      },
+      {
+        "name": "INT4_asym_g32_mlx",
+        "element_bits": 4.0,
+        "group_size": 32,
+        "scale_bits": 16.0,
+        "zero_point_bits": 16.0,
+        "metadata_bits_per_param": 1.0,
+        "effective_bits_per_param": 5.0,
+        "effective_bytes_per_param": 0.625,
+        "metadata_overhead_pct": 25.0
+      },
+      {
+        "name": "GGUF_Q4_0",
+        "element_bits": 4.0,
+        "group_size": 32,
+        "scale_bits": 16.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.5,
+        "effective_bits_per_param": 4.5,
+        "effective_bytes_per_param": 0.5625,
+        "metadata_overhead_pct": 12.5
+      },
+      {
+        "name": "GGUF_Q4_K",
+        "element_bits": 4.0,
+        "group_size": 32,
+        "scale_bits": 6.0,
+        "zero_point_bits": 6.0,
+        "metadata_bits_per_param": 0.5,
+        "effective_bits_per_param": 4.5,
+        "effective_bytes_per_param": 0.5625,
+        "metadata_overhead_pct": 12.5
+      },
+      {
+        "name": "OCP_MXFP4",
+        "element_bits": 4.0,
+        "group_size": 32,
+        "scale_bits": 8.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.25,
+        "effective_bits_per_param": 4.25,
+        "effective_bytes_per_param": 0.53125,
+        "metadata_overhead_pct": 6.25
+      },
+      {
+        "name": "NVIDIA_NVFP4",
+        "element_bits": 4.0,
+        "group_size": 16,
+        "scale_bits": 8.0,
+        "zero_point_bits": 0.0,
+        "metadata_bits_per_param": 0.5,
+        "effective_bits_per_param": 4.5,
+        "effective_bytes_per_param": 0.5625,
+        "metadata_overhead_pct": 12.5
+      }
+    ],
+    "saffron_vendor_70b_audit": [
+      {
+        "model_name": "Dense-70.55B (synthetic vendor claim audit)",
+        "total_params": 70550000000,
+        "unquantised_params": 2100000000,
+        "quantised_params": 68450000000,
+        "unquantised_bits": 16.0,
+        "format_name": "BF16",
+        "quant_effective_bits": 16.0,
+        "blended_bits_per_param": 16.0,
+        "naive_nominal_bytes": 141100000000.0,
+        "actual_bytes": 141100000000.0,
+        "actual_gb_decimal": 141.1,
+        "actual_gib_binary": 131.4096,
+        "excess_over_naive_gb": 0.0,
+        "excess_over_naive_pct": 0.0,
+        "fits_single_h100_80gb": false,
+        "h100_headroom_gb": -63.1,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 34.9
+      },
+      {
+        "model_name": "Dense-70.55B (synthetic vendor claim audit)",
+        "total_params": 70550000000,
+        "unquantised_params": 2100000000,
+        "quantised_params": 68450000000,
+        "unquantised_bits": 16.0,
+        "format_name": "FP8_E4M3_per_tensor",
+        "quant_effective_bits": 8.0,
+        "blended_bits_per_param": 8.2381,
+        "naive_nominal_bytes": 70550000000.0,
+        "actual_bytes": 72650000000.0,
+        "actual_gb_decimal": 72.65,
+        "actual_gib_binary": 67.6606,
+        "excess_over_naive_gb": 2.1,
+        "excess_over_naive_pct": 2.9766,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 5.35,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 103.35
+      },
+      {
+        "model_name": "Dense-70.55B (synthetic vendor claim audit)",
+        "total_params": 70550000000,
+        "unquantised_params": 2100000000,
+        "quantised_params": 68450000000,
+        "unquantised_bits": 16.0,
+        "format_name": "INT4_sym_g128",
+        "quant_effective_bits": 4.125,
+        "blended_bits_per_param": 4.4785,
+        "naive_nominal_bytes": 35275000000.0,
+        "actual_bytes": 39494531250.0,
+        "actual_gb_decimal": 39.4945,
+        "actual_gib_binary": 36.7821,
+        "excess_over_naive_gb": 4.2195,
+        "excess_over_naive_pct": 11.9618,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 38.5055,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 136.5055
+      },
+      {
+        "model_name": "Dense-70.55B (synthetic vendor claim audit)",
+        "total_params": 70550000000,
+        "unquantised_params": 2100000000,
+        "quantised_params": 68450000000,
+        "unquantised_bits": 16.0,
+        "format_name": "INT4_asym_g128_packed_zp",
+        "quant_effective_bits": 4.1562,
+        "blended_bits_per_param": 4.5088,
+        "naive_nominal_bytes": 35275000000.0,
+        "actual_bytes": 39761914062.5,
+        "actual_gb_decimal": 39.7619,
+        "actual_gib_binary": 37.0312,
+        "excess_over_naive_gb": 4.4869,
+        "excess_over_naive_pct": 12.7198,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 38.2381,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 136.2381
+      },
+      {
+        "model_name": "Dense-70.55B (synthetic vendor claim audit)",
+        "total_params": 70550000000,
+        "unquantised_params": 2100000000,
+        "quantised_params": 68450000000,
+        "unquantised_bits": 16.0,
+        "format_name": "OCP_MXFP4",
+        "quant_effective_bits": 4.25,
+        "blended_bits_per_param": 4.5998,
+        "naive_nominal_bytes": 35275000000.0,
+        "actual_bytes": 40564062500.0,
+        "actual_gb_decimal": 40.5641,
+        "actual_gib_binary": 37.7782,
+        "excess_over_naive_gb": 5.2891,
+        "excess_over_naive_pct": 14.9938,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 37.4359,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 135.4359
+      },
+      {
+        "model_name": "Dense-70.55B (synthetic vendor claim audit)",
+        "total_params": 70550000000,
+        "unquantised_params": 2100000000,
+        "quantised_params": 68450000000,
+        "unquantised_bits": 16.0,
+        "format_name": "NVIDIA_NVFP4",
+        "quant_effective_bits": 4.5,
+        "blended_bits_per_param": 4.8423,
+        "naive_nominal_bytes": 35275000000.0,
+        "actual_bytes": 42703125000.0,
+        "actual_gb_decimal": 42.7031,
+        "actual_gib_binary": 39.7704,
+        "excess_over_naive_gb": 7.4281,
+        "excess_over_naive_pct": 21.0578,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 35.2969,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 133.2969
+      },
+      {
+        "model_name": "Dense-70.55B (synthetic vendor claim audit)",
+        "total_params": 70550000000,
+        "unquantised_params": 2100000000,
+        "quantised_params": 68450000000,
+        "unquantised_bits": 16.0,
+        "format_name": "INT4_asym_g64_mlx",
+        "quant_effective_bits": 4.5,
+        "blended_bits_per_param": 4.8423,
+        "naive_nominal_bytes": 35275000000.0,
+        "actual_bytes": 42703125000.0,
+        "actual_gb_decimal": 42.7031,
+        "actual_gib_binary": 39.7704,
+        "excess_over_naive_gb": 7.4281,
+        "excess_over_naive_pct": 21.0578,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 35.2969,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 133.2969
+      },
+      {
+        "model_name": "Dense-70.55B (synthetic vendor claim audit)",
+        "total_params": 70550000000,
+        "unquantised_params": 2100000000,
+        "quantised_params": 68450000000,
+        "unquantised_bits": 16.0,
+        "format_name": "INT4_asym_g32_mlx",
+        "quant_effective_bits": 5.0,
+        "blended_bits_per_param": 5.3274,
+        "naive_nominal_bytes": 35275000000.0,
+        "actual_bytes": 46981250000.0,
+        "actual_gb_decimal": 46.9813,
+        "actual_gib_binary": 43.7547,
+        "excess_over_naive_gb": 11.7063,
+        "excess_over_naive_pct": 33.1857,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 31.0187,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 129.0188
+      },
+      {
+        "model_name": "Dense-70.55B (synthetic vendor claim audit)",
+        "total_params": 70550000000,
+        "unquantised_params": 2100000000,
+        "quantised_params": 68450000000,
+        "unquantised_bits": 16.0,
+        "format_name": "GGUF_Q4_K",
+        "quant_effective_bits": 4.5,
+        "blended_bits_per_param": 4.8423,
+        "naive_nominal_bytes": 35275000000.0,
+        "actual_bytes": 42703125000.0,
+        "actual_gb_decimal": 42.7031,
+        "actual_gib_binary": 39.7704,
+        "excess_over_naive_gb": 7.4281,
+        "excess_over_naive_pct": 21.0578,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 35.2969,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 133.2969
+      }
+    ],
+    "fleet_footprint_audits": [
+      {
+        "model_name": "Gemma 4 31B (Saffron EU fallback, FP8 on H100)",
+        "total_params": 30700000000,
+        "unquantised_params": 1540000000,
+        "quantised_params": 29160000000,
+        "unquantised_bits": 16.0,
+        "format_name": "FP8_E4M3_per_tensor",
+        "quant_effective_bits": 8.0,
+        "blended_bits_per_param": 8.4013,
+        "naive_nominal_bytes": 30700000000.0,
+        "actual_bytes": 32240000000.0,
+        "actual_gb_decimal": 32.24,
+        "actual_gib_binary": 30.0258,
+        "excess_over_naive_gb": 1.54,
+        "excess_over_naive_pct": 5.0163,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 45.76,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 143.76
+      },
+      {
+        "model_name": "Gemma 4 31B (MXFP4)",
+        "total_params": 30700000000,
+        "unquantised_params": 1540000000,
+        "quantised_params": 29160000000,
+        "unquantised_bits": 16.0,
+        "format_name": "OCP_MXFP4",
+        "quant_effective_bits": 4.25,
+        "blended_bits_per_param": 4.8394,
+        "naive_nominal_bytes": 15350000000.0,
+        "actual_bytes": 18571250000.0,
+        "actual_gb_decimal": 18.5712,
+        "actual_gib_binary": 17.2958,
+        "excess_over_naive_gb": 3.2212,
+        "excess_over_naive_pct": 20.9853,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 59.4288,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 157.4288
+      },
+      {
+        "model_name": "Gemma 4 31B (NVFP4 on Blackwell)",
+        "total_params": 30700000000,
+        "unquantised_params": 1540000000,
+        "quantised_params": 29160000000,
+        "unquantised_bits": 16.0,
+        "format_name": "NVIDIA_NVFP4",
+        "quant_effective_bits": 4.5,
+        "blended_bits_per_param": 5.0769,
+        "naive_nominal_bytes": 15350000000.0,
+        "actual_bytes": 19482500000.0,
+        "actual_gb_decimal": 19.4825,
+        "actual_gib_binary": 18.1445,
+        "excess_over_naive_gb": 4.1325,
+        "excess_over_naive_pct": 26.9218,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 58.5175,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 156.5175
+      },
+      {
+        "model_name": "gpt-oss-120b (Aldermoor/Saffron MoE, MXFP4 native)",
+        "total_params": 116800000000,
+        "unquantised_params": 4900000000,
+        "quantised_params": 111900000000,
+        "unquantised_bits": 16.0,
+        "format_name": "OCP_MXFP4",
+        "quant_effective_bits": 4.25,
+        "blended_bits_per_param": 4.7429,
+        "naive_nominal_bytes": 58400000000.0,
+        "actual_bytes": 69246875000.0,
+        "actual_gb_decimal": 69.2469,
+        "actual_gib_binary": 64.4912,
+        "excess_over_naive_gb": 10.8469,
+        "excess_over_naive_pct": 18.5734,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 8.7531,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 106.7531
+      },
+      {
+        "model_name": "gpt-oss-120b (NVFP4 on Blackwell)",
+        "total_params": 116800000000,
+        "unquantised_params": 4900000000,
+        "quantised_params": 111900000000,
+        "unquantised_bits": 16.0,
+        "format_name": "NVIDIA_NVFP4",
+        "quant_effective_bits": 4.5,
+        "blended_bits_per_param": 4.9824,
+        "naive_nominal_bytes": 58400000000.0,
+        "actual_bytes": 72743750000.0,
+        "actual_gb_decimal": 72.7438,
+        "actual_gib_binary": 67.7479,
+        "excess_over_naive_gb": 14.3438,
+        "excess_over_naive_pct": 24.5612,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 5.2562,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 103.2562
+      },
+      {
+        "model_name": "Qwen3.6-35B-A3B (MLX 4-bit g64)",
+        "total_params": 35000000000,
+        "unquantised_params": 1200000000,
+        "quantised_params": 33800000000,
+        "unquantised_bits": 16.0,
+        "format_name": "INT4_asym_g64_mlx",
+        "quant_effective_bits": 4.5,
+        "blended_bits_per_param": 4.8943,
+        "naive_nominal_bytes": 17500000000.0,
+        "actual_bytes": 21412500000.0,
+        "actual_gb_decimal": 21.4125,
+        "actual_gib_binary": 19.9419,
+        "excess_over_naive_gb": 3.9125,
+        "excess_over_naive_pct": 22.3571,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 56.5875,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 154.5875
+      },
+      {
+        "model_name": "Qwen3.6-35B-A3B (MLX 4-bit g32)",
+        "total_params": 35000000000,
+        "unquantised_params": 1200000000,
+        "quantised_params": 33800000000,
+        "unquantised_bits": 16.0,
+        "format_name": "INT4_asym_g32_mlx",
+        "quant_effective_bits": 5.0,
+        "blended_bits_per_param": 5.3771,
+        "naive_nominal_bytes": 17500000000.0,
+        "actual_bytes": 23525000000.0,
+        "actual_gb_decimal": 23.525,
+        "actual_gib_binary": 21.9094,
+        "excess_over_naive_gb": 6.025,
+        "excess_over_naive_pct": 34.4286,
+        "fits_single_h100_80gb": true,
+        "h100_headroom_gb": 54.475,
+        "fits_single_b200_180gb": true,
+        "b200_headroom_gb": 152.475
+      }
+    ],
+    "aldermoor_acceptance_standard": {
+      "policy": "Aldermoor Air-Gap Bit-Level Numerical Acceptance Standard (synthetic)",
+      "target_hardware": "8x H100 80 GB SXM (SM90, native OCP FP8 E4M3FN & BF16)",
+      "gates": {
+        "tier_1_clinical_BF16": {
+          "min_sqnr_db": 45.0,
+          "max_rel_l2": 0.006,
+          "min_cosine": 0.99998,
+          "measured_gaussian_sqnr_db": 55.602018
+        },
+        "tier_2_clinical_FP8_E4M3": {
+          "min_sqnr_db": 22.0,
+          "max_rel_l2": 0.08,
+          "min_cosine": 0.996,
+          "measured_gaussian_sqnr_db": 31.608026,
+          "measured_outlier_sqnr_db": 31.603325,
+          "requires_ocp_e4m3fn_not_fnuz": true
+        },
+        "tier_3_eval_4bit_microscaled": {
+          "min_sqnr_db_on_outlier": 12.0,
+          "measured_mxfp4_outlier_sqnr_db": 15.35226,
+          "measured_nvfp4_outlier_sqnr_db": 20.411088,
+          "measured_int4_pertensor_outlier_sqnr_db": 5.856191
+        }
+      }
+    },
+    "hardware_format_matrix": [
+      {
+        "architecture": "NVIDIA Ampere (SM80)",
+        "representative_sku": "A100 80 GB SXM",
+        "fp32_tf32": "Native (TF32 MMA)",
+        "bf16_fp16": "Native",
+        "fp8_e4m3_e5m2": "Software dequant only",
+        "int8": "Native",
+        "int4": "Native (legacy INT4 MMA)",
+        "mxfp4_nvfp4": "Software dequant only",
+        "fp4_execution_mode": "W4A16 software dequant in registers (Marlin/CUTLASS)",
+        "fp8_quirks_and_notes": "No FP8 Tensor Cores; FP8 weights must be upcast to FP16/BF16 before MMA."
+      },
+      {
+        "architecture": "NVIDIA Hopper (SM90)",
+        "representative_sku": "H100 80 GB / H200 141 GB",
+        "fp32_tf32": "Native (TF32 WGMMA)",
+        "bf16_fp16": "Native",
+        "fp8_e4m3_e5m2": "Native OCP (E4M3FN & E5M2)",
+        "int8": "Native",
+        "int4": "Software dequant only",
+        "mxfp4_nvfp4": "Software dequant only",
+        "fp4_execution_mode": "W4A16 or W4A8 weight-only dequant to BF16/FP8 (saves bandwidth, not FLOPs)",
+        "fp8_quirks_and_notes": "WGMMA FP8 uses 14-bit FP22-like internal accumulation before periodic FP32 promotion (DeepSeek-V3 finding)."
+      },
+      {
+        "architecture": "NVIDIA Blackwell (SM100 / SM120)",
+        "representative_sku": "B200 180 GB / GB200 / RTX 5090",
+        "fp32_tf32": "Native (TF32 tcgen05)",
+        "bf16_fp16": "Native",
+        "fp8_e4m3_e5m2": "Native OCP (incl. MXFP8)",
+        "int8": "Native",
+        "int4": "Legacy / superseded by FP4",
+        "mxfp4_nvfp4": "Native hardware MMA (MXFP4 & NVFP4 + FP6)",
+        "fp4_execution_mode": "W4A4 native microscaled Tensor Cores (2x FP8 dense TFLOPs)",
+        "fp8_quirks_and_notes": "Hardware block-scale multiply fused in Tensor Core pipeline for E8M0 (MXFP4/MXFP8) and E4M3 (NVFP4)."
+      },
+      {
+        "architecture": "NVIDIA Rubin (R100 / VR200, announced 2026)",
+        "representative_sku": "Vera Rubin NVL72 (vendor-announced spec)",
+        "fp32_tf32": "Native",
+        "bf16_fp16": "Native",
+        "fp8_e4m3_e5m2": "Native OCP",
+        "int8": "Native",
+        "int4": "Superseded by NVFP4",
+        "mxfp4_nvfp4": "Native NVFP4 / MXFP4 primary compute path",
+        "fp4_execution_mode": "W4A4 native NVFP4 Tensor Cores (announced architecture; not locally measured)",
+        "fp8_quirks_and_notes": "Designed around NVFP4 for both inference and low-precision training; specs quoted from vendor architecture disclosures."
+      },
+      {
+        "architecture": "AMD CDNA3",
+        "representative_sku": "Instinct MI300X 192 GB / MI325X 256 GB",
+        "fp32_tf32": "Native FP32 (no TF32)",
+        "bf16_fp16": "Native",
+        "fp8_e4m3_e5m2": "Native FNUZ (E4M3FNUZ bias 8, max 240; E5M2FNUZ)",
+        "int8": "Native",
+        "int4": "Software dequant only",
+        "mxfp4_nvfp4": "Software dequant only",
+        "fp4_execution_mode": "W4A16 software dequant in shader cores",
+        "fp8_quirks_and_notes": "CRITICAL: E4M3FNUZ is NOT bit-compatible with OCP E4M3FN (bias 8 vs 7, max 240 vs 448, 0x80 is NaN)."
+      },
+      {
+        "architecture": "AMD CDNA4",
+        "representative_sku": "Instinct MI350X / MI355X 288 GB",
+        "fp32_tf32": "Native FP32",
+        "bf16_fp16": "Native",
+        "fp8_e4m3_e5m2": "Native OCP (E4M3FN & E5M2)",
+        "int8": "Native",
+        "int4": "Software dequant / MXFP4 preferred",
+        "mxfp4_nvfp4": "Native OCP MXFP4 & MXFP6 (not NVFP4)",
+        "fp4_execution_mode": "W4A4 native OCP MXFP4 matrix instructions",
+        "fp8_quirks_and_notes": "Converged from FNUZ to OCP FP8 and adopted OCP MXFP4/MXFP6 open standard."
+      },
+      {
+        "architecture": "Apple Silicon (M4 / M5 family)",
+        "representative_sku": "M5 Pro 48 GB / M5 Max 128 GB / M5 Ultra 512 GB",
+        "fp32_tf32": "Native FP32",
+        "bf16_fp16": "Native FP16 & BF16 (Metal 3.1+ / M5 Neural Accelerators)",
+        "fp8_e4m3_e5m2": "Software / Metal shader conversion",
+        "int8": "Native SIMD / Neural Accelerator paths",
+        "int4": "Fused weight-only affine dequant (MLX / Metal)",
+        "mxfp4_nvfp4": "Software / fused Metal dequant (no native FP4 MMA)",
+        "fp4_execution_mode": "W4A16 fused group-quantised Metal kernels (g32/g64/g128)",
+        "fp8_quirks_and_notes": "Decode is unified-memory bandwidth-bound; group size directly shifts effective bytes/param (g32 = 5.0 b/p vs g64 = 4.5 b/p)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "planning_efficiency": 0.7913,
+ "m5max_achieved_tflops": 43.41,
+ "m5_over_m4_prompt_compute": 3.266,
+ "seq70b_32k_128gb": 5,
+ "max_context_70b_128gb": 169728,
+ "aldermoor_records_in_memory": 262,
+ "validation_residual_median_gb": 0.143
+}

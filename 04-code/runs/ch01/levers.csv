@@ -1,0 +1,8 @@
+lever,usd_saved_per_month,share_of_token_bill
+coding sessions capped at 12 steps,9461,0.142885
+move invoice_extraction to small tier,6009,0.090752
+halve reasoning on knowledge_assistant,4096,0.06186
+"move tax_notice_triage to small tier, no reasoning",3342,0.050474
+drop staging evaluation replay,2971,0.044865
+reasoning off for tax_notice_triage,2610,0.039418
+cache hit 50%->90% on knowledge_assistant prefix,2524,0.038123

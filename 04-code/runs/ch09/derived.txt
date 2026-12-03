@@ -1,0 +1,245 @@
+A. THE 2026 APPLE SILICON LINE-UP (Apple specification pages; bandwidth as published)
+  MacBook Air 13-inch (2026)   M5                     16 GB    153 GB/s  GPU limit 0.75 ->   12.0 GB, 2/3 ->   10.7 GB  (S-0111)
+  MacBook Air 13-inch (2026)   M5                     24 GB    153 GB/s  GPU limit 0.75 ->   18.0 GB, 2/3 ->   16.0 GB  (S-0111)
+  MacBook Air 13-inch (2026)   M5                     32 GB    153 GB/s  GPU limit 0.75 ->   24.0 GB, 2/3 ->   21.3 GB  (S-0111)
+  MacBook Pro 14-inch          M5                     16 GB    153 GB/s  GPU limit 0.75 ->   12.0 GB, 2/3 ->   10.7 GB  (S-0103)
+  MacBook Pro 14-inch          M5                     24 GB    153 GB/s  GPU limit 0.75 ->   18.0 GB, 2/3 ->   16.0 GB  (S-0103)
+  MacBook Pro 14-inch          M5                     32 GB    153 GB/s  GPU limit 0.75 ->   24.0 GB, 2/3 ->   21.3 GB  (S-0103)
+  MacBook Pro 14-inch (2026)   M5 Pro 20-core GPU     24 GB    307 GB/s  GPU limit 0.75 ->   18.0 GB, 2/3 ->   16.0 GB  (S-0112)
+  MacBook Pro 14-inch (2026)   M5 Pro 20-core GPU     48 GB    307 GB/s  GPU limit 0.75 ->   36.0 GB, 2/3 ->   32.0 GB  (S-0112)
+  MacBook Pro 14-inch (2026)   M5 Pro 20-core GPU     64 GB    307 GB/s  GPU limit 0.75 ->   48.0 GB, 2/3 ->   42.7 GB  (S-0112)
+  MacBook Pro 14-inch (2026)   M5 Max 32-core GPU     36 GB    460 GB/s  GPU limit 0.75 ->   27.0 GB, 2/3 ->   24.0 GB  (S-0112)
+  MacBook Pro 14-inch (2026)   M5 Max 40-core GPU     48 GB    614 GB/s  GPU limit 0.75 ->   36.0 GB, 2/3 ->   32.0 GB  (S-0112)
+  MacBook Pro 14-inch (2026)   M5 Max 40-core GPU     64 GB    614 GB/s  GPU limit 0.75 ->   48.0 GB, 2/3 ->   42.7 GB  (S-0112)
+  MacBook Pro 14-inch (2026)   M5 Max 40-core GPU    128 GB    614 GB/s  GPU limit 0.75 ->   96.0 GB, 2/3 ->   85.3 GB  (S-0112)
+  Mac mini (2026)              M5 Pro                 24 GB    307 GB/s  GPU limit 0.75 ->   18.0 GB, 2/3 ->   16.0 GB  (S-0113)
+  Mac mini (2026)              M5 Pro                 48 GB    307 GB/s  GPU limit 0.75 ->   36.0 GB, 2/3 ->   32.0 GB  (S-0113)
+  Mac mini (2026)              M5 Pro                 64 GB    307 GB/s  GPU limit 0.75 ->   48.0 GB, 2/3 ->   42.7 GB  (S-0113)
+  Mac Studio (2026)            M5 Max                 36 GB    460 GB/s  GPU limit 0.75 ->   27.0 GB, 2/3 ->   24.0 GB  (S-0114)
+  Mac Studio (2026)            M5 Max                 48 GB    614 GB/s  GPU limit 0.75 ->   36.0 GB, 2/3 ->   32.0 GB  (S-0114)
+  Mac Studio (2026)            M5 Max                 64 GB    614 GB/s  GPU limit 0.75 ->   48.0 GB, 2/3 ->   42.7 GB  (S-0114)
+  Mac Studio (2026)            M5 Max                128 GB    614 GB/s  GPU limit 0.75 ->   96.0 GB, 2/3 ->   85.3 GB  (S-0114)
+  Mac Studio (2026)            M5 Ultra               96 GB   1200 GB/s  GPU limit 0.75 ->   72.0 GB, 2/3 ->   64.0 GB  (S-0114)
+  Mac Studio (2026)            M5 Ultra              256 GB   1200 GB/s  GPU limit 0.75 ->  192.0 GB, 2/3 ->  170.7 GB  (S-0114)
+  Mac Studio (2026)            M5 Ultra              512 GB   1200 GB/s  GPU limit 0.75 ->  384.0 GB, 2/3 ->  341.3 GB  (S-0114)
+  bandwidth per GB of memory: M5 16 GB 9.56, 32 GB 4.78; M5 Pro 64 GB 4.80; M5 Max 128 GB 4.80; M5 Ultra 512 GB 2.34 GB/s per GB
+  a dense model filling the 0.75 GPU limit decodes at most 1 / (0.75 x 0.208 s) = 6.4 tok/s on M5 Max 128 GB; M5 Pro 64 GB 6.4; M5 32 GB 6.4; M5 Ultra 512 GB 3.1
+  time to read all of memory once: M5 32 GB 209 ms; M5 Pro 64 GB 208 ms; M5 Max 128 GB 208 ms; M5 Ultra 512 GB 427 ms
+
+B. CALCULATOR VS APPLE'S PUBLISHED PEAK MEMORY (MLX, M5 24 GB, prompt 4096 + 128 generated; S-0117)
+  Qwen3-1.7B     BF16   Apple   4.40 GB  (shape not opened; skipped)
+  Qwen3-8B       BF16   weights  16.40 + cache 0.623 =  17.02 GB; Apple  17.46 GB; residual +0.44 GB
+  Qwen3-8B       4-bit  weights   4.61 + cache 0.623 =   5.24 GB; Apple   5.61 GB; residual +0.37 GB
+  Qwen3-14B      4-bit  weights   8.32 + cache 0.692 =   9.02 GB; Apple   9.16 GB; residual +0.14 GB
+  gpt-oss-20b    MXFP4  weights  13.75 + cache 0.107 =  13.86 GB; Apple  12.08 GB; residual -1.78 GB
+  Qwen3-30B-A3B  4-bit  weights  17.16 + cache 0.415 =  17.57 GB; Apple  17.31 GB; residual -0.26 GB
+  residuals (Apple minus weights+cache): min -1.78, max +0.44, median +0.14 GB
+  Qwen3-8B cache per token: 2 x 36 x 8 x 128 x 2 B = 147,456 B; x 4224 tokens = 0.623 GB
+  Qwen3-8B BF16 weights 8.2e9 x 2 B = 16.40 GB; 4-bit (g64, 4.5 bits) 8.2e9 x 4.5 / 8 = 4.61 GB
+  gpt-oss-20b at MXFP4: MLP 19.12e9 x 4.25 / 8 = 10.16 GB + BF16 (0.64 + 1.16)e9 x 2 = 3.60 GB = 13.76 GB; checkpoint 12.8 GiB = 13.74 GB (S-0121)
+  gpt-oss-120b at MXFP4: 114.71e9 x 4.25 / 8 + 2.12e9 x 2 = 65.18 GB; checkpoint 60.8 GiB = 65.28 GB; Chapter 5's upper bound 69.6 GB holds
+  Apple's ratios: decode speed-up 1.19 to 1.27 against bandwidth ratio 153/120 = 1.275; TTFT speed-up 3.33 to 4.06
+
+C. WHAT THE LLAMA.CPP COMMUNITY TABLE IMPLIES (Llama-2-7B, tg128 and pp512; S-0118; one run per row)
+  M4          120 GB/s F16   tg    7.43 x 13.475 GB =  100.1 GB/s (83.4% of listed); pp   230.18 x 2 x 6.74e9 =   3.1 TFLOP/s achieved
+  M4          120 GB/s Q8_0  tg   13.54 x  7.162 GB =   97.0 GB/s (80.8% of listed); pp   223.64 x 2 x 6.74e9 =   3.0 TFLOP/s achieved
+  M4          120 GB/s Q4_0  tg   24.11 x  3.823 GB =   92.2 GB/s (76.8% of listed); pp   221.29 x 2 x 6.74e9 =   3.0 TFLOP/s achieved
+  M4 Pro      273 GB/s F16   tg   17.18 x 13.475 GB =  231.5 GB/s (84.8% of listed); pp   464.48 x 2 x 6.74e9 =   6.3 TFLOP/s achieved
+  M4 Pro      273 GB/s Q8_0  tg   30.69 x  7.162 GB =  219.8 GB/s (80.5% of listed); pp   449.62 x 2 x 6.74e9 =   6.1 TFLOP/s achieved
+  M4 Pro      273 GB/s Q4_0  tg   50.74 x  3.823 GB =  194.0 GB/s (71.0% of listed); pp   439.78 x 2 x 6.74e9 =   5.9 TFLOP/s achieved
+  M4 Max      546 GB/s F16   tg   31.64 x 13.475 GB =  426.4 GB/s (78.1% of listed); pp   922.83 x 2 x 6.74e9 =  12.4 TFLOP/s achieved
+  M4 Max      546 GB/s Q8_0  tg   54.05 x  7.162 GB =  387.1 GB/s (70.9% of listed); pp   891.94 x 2 x 6.74e9 =  12.0 TFLOP/s achieved
+  M4 Max      546 GB/s Q4_0  tg   83.06 x  3.823 GB =  317.5 GB/s (58.1% of listed); pp   885.68 x 2 x 6.74e9 =  11.9 TFLOP/s achieved
+  M5          154 GB/s Q8_0  tg   18.42 x  7.162 GB =  131.9 GB/s (85.7% of listed); pp   715.42 x 2 x 6.74e9 =   9.6 TFLOP/s achieved
+  M5          154 GB/s Q4_0  tg   31.88 x  3.823 GB =  121.9 GB/s (79.1% of listed); pp   722.79 x 2 x 6.74e9 =   9.7 TFLOP/s achieved
+  M5 Pro      307 GB/s F16   tg   21.55 x 13.475 GB =  290.4 GB/s (94.6% of listed); pp  1588.78 x 2 x 6.74e9 =  21.4 TFLOP/s achieved
+  M5 Pro      307 GB/s Q8_0  tg   38.92 x  7.162 GB =  278.7 GB/s (90.8% of listed); pp  1553.86 x 2 x 6.74e9 =  20.9 TFLOP/s achieved
+  M5 Pro      307 GB/s Q4_0  tg   66.33 x  3.823 GB =  253.5 GB/s (82.6% of listed); pp  1620.64 x 2 x 6.74e9 =  21.8 TFLOP/s achieved
+  M5 Max      614 GB/s F16   tg   37.11 x 13.475 GB =  500.1 GB/s (81.4% of listed); pp  3158.49 x 2 x 6.74e9 =  42.6 TFLOP/s achieved
+  M5 Max      614 GB/s Q8_0  tg   72.42 x  7.162 GB =  518.7 GB/s (84.5% of listed); pp  3143.81 x 2 x 6.74e9 =  42.4 TFLOP/s achieved
+  M5 Max      614 GB/s Q4_0  tg  119.92 x  3.823 GB =  458.4 GB/s (74.7% of listed); pp  3219.99 x 2 x 6.74e9 =  43.4 TFLOP/s achieved
+  M5 Ultra   1228 GB/s F16   tg   73.60 x 13.475 GB =  991.8 GB/s (80.8% of listed); pp  5207.14 x 2 x 6.74e9 =  70.2 TFLOP/s achieved
+  M5 Ultra   1228 GB/s Q8_0  tg  119.01 x  7.162 GB =  852.3 GB/s (69.4% of listed); pp  4910.55 x 2 x 6.74e9 =  66.2 TFLOP/s achieved
+  M5 Ultra   1228 GB/s Q4_0  tg  179.10 x  3.823 GB =  684.6 GB/s (55.8% of listed); pp  4944.66 x 2 x 6.74e9 =  66.7 TFLOP/s achieved
+  M2 Ultra    800 GB/s F16   tg   41.02 x 13.475 GB =  552.8 GB/s (69.1% of listed); pp  1401.85 x 2 x 6.74e9 =  18.9 TFLOP/s achieved
+  M2 Ultra    800 GB/s Q8_0  tg   66.64 x  7.162 GB =  477.3 GB/s (59.7% of listed); pp  1248.59 x 2 x 6.74e9 =  16.8 TFLOP/s achieved
+  M2 Ultra    800 GB/s Q4_0  tg   94.27 x  3.823 GB =  360.3 GB/s (45.0% of listed); pp  1238.48 x 2 x 6.74e9 =  16.7 TFLOP/s achieved
+  Q4_0 share on single-die M5 chips: M5 79.1%, M5 Pro 82.6%, M5 Max 74.7%; median 79.1% (planning efficiency)
+  two-die chips: M5 Ultra Q4_0 55.8%, M2 Ultra 45.0%; F16 on M5 Ultra 80.8%
+  achieved prompt compute ratio M5/M4 3.27, M5 Pro/M4 Pro 3.69, M5 Max/M4 Max 3.64
+  per GPU core: M4 Max 0.298, M5 Max 1.085, M5 Ultra 0.833 TFLOP/s per core
+  decode ratio M5 Max/M4 Max Q4_0 1.444 against listed bandwidth ratio 1.125
+  Weinbach, Qwen3 8B on M5, 19,121 tokens: prefill 158.2 -> 578.7 tok/s (3.66x) with Neural Accelerator support; decode 8.2 -> 8.65 (1.05x)
+  Weinbach, Qwen3 8B on M5, 32,008 tokens: prefill 153.5 -> 453.3 tok/s (2.95x) with Neural Accelerator support; decode 5.7 -> 5.8 (1.02x)
+
+D. WORKED EXAMPLE 2: MAC DECODE CEILING, PREDICTED VS MEASURED (community measurement, not this book's)
+  M5      ceiling 153 / 3.823 =   40.0 tok/s; measured tg128  31.88; ratio 0.796 (Apple's bandwidth; the table lists 154 GB/s for M5)
+  M5 Pro  ceiling 307 / 3.823 =   80.3 tok/s; measured tg128  66.33; ratio 0.826 (Apple's bandwidth; the table lists 307 GB/s for M5 Pro)
+  M5 Max  ceiling 614 / 3.823 =  160.6 tok/s; measured tg128 119.92; ratio 0.747 (Apple's bandwidth; the table lists 614 GB/s for M5 Max)
+  Llama-2-7B cache per token (MHA, 32 layers x 32 heads x 128 x 2 x 2 B) = 0.524 MB; over 128 tokens at most 0.067 GB, 1.8% of the weights (ignored in the ceiling)
+
+E. WHAT FITS: one sequence at 32,768 tokens, GPU limit 0.75 x memory, overhead 1 GB, macOS 6 GB + apps 6 GB reserved
+   16 GB (limit  12.0): fits at 32k: none of the eight
+   24 GB (limit  18.0): fits at 32k: 8B-class dense
+   32 GB (limit  24.0): fits at 32k: 8B-class dense, gpt-oss-20b, Gemma 4 26B-A4B
+   36 GB (limit  27.0): fits at 32k: 8B-class dense, gpt-oss-20b, Gemma 4 26B-A4B, Gemma 4 31B, Qwen3.6-35B-A3B
+   48 GB (limit  36.0): fits at 32k: 8B-class dense, gpt-oss-20b, Gemma 4 26B-A4B, Gemma 4 31B, Qwen3.6-35B-A3B
+   64 GB (limit  48.0): fits at 32k: 8B-class dense, gpt-oss-20b, Gemma 4 26B-A4B, Gemma 4 31B, Qwen3.6-35B-A3B
+  128 GB (limit  96.0): fits at 32k: 8B-class dense, gpt-oss-20b, Gemma 4 26B-A4B, Gemma 4 31B, Qwen3.6-35B-A3B, 70B-class dense, gpt-oss-120b
+  256 GB (limit 192.0): fits at 32k: 8B-class dense, gpt-oss-20b, Gemma 4 26B-A4B, Gemma 4 31B, Qwen3.6-35B-A3B, 70B-class dense, gpt-oss-120b
+  512 GB (limit 384.0): fits at 32k: 8B-class dense, gpt-oss-20b, Gemma 4 26B-A4B, Gemma 4 31B, Qwen3.6-35B-A3B, 70B-class dense, gpt-oss-120b, Qwen3.5-397B-A17B
+  per-model weights at 4 bits (GB): 8B-class dense 4.5; gpt-oss-20b 13.8; Gemma 4 26B-A4B 14.2; Gemma 4 31B 17.3; Qwen3.6-35B-A3B 19.7; 70B-class dense 39.4; gpt-oss-120b 65.2; Qwen3.5-397B-A17B 223.3
+  cache per 32k sequence (GB, BF16): 8B-class dense 4.295; gpt-oss-20b 0.808; Gemma 4 26B-A4B 0.545; Gemma 4 31B 2.181; Qwen3.6-35B-A3B 0.703; 70B-class dense 10.737; gpt-oss-120b 1.213; Qwen3.5-397B-A17B 1.101
+  Gemma 4 26B-A4B weights: 25.2e9 x 4.5 / 8 = 14.18 GB; cache at 32k: 25 x 8 x 256 x 2 x 1024 x 2 B = 0.210 GB + 5 x 2 x 512 x 32768 x 2 B = 0.336 GB
+
+F. DECODE CEILINGS AT THE SIZE'S CHIP: data-sheet bound and planning figure x 0.791 (one sequence)
+   24 GB M5                 8B-class dense     ctx      0: step >=  29.41 ms, <=   34.0 tok/s, planning   26.9
+   24 GB M5                 8B-class dense     ctx  32768: step >=  57.48 ms, <=   17.4 tok/s, planning   13.8
+   48 GB M5 Pro             8B-class dense     ctx      0: step >=  14.66 ms, <=   68.2 tok/s, planning   54.0
+   48 GB M5 Pro             8B-class dense     ctx  32768: step >=  28.65 ms, <=   34.9 tok/s, planning   27.6
+   48 GB M5 Pro             gpt-oss-20b        ctx      0: step >=  14.86 ms, <=   67.3 tok/s, planning   53.3
+   48 GB M5 Pro             gpt-oss-20b        ctx  32768: step >=  17.49 ms, <=   57.2 tok/s, planning   45.2
+   48 GB M5 Pro             Gemma 4 26B-A4B    ctx      0: step >=   6.96 ms, <=  143.6 tok/s, planning  113.7
+   48 GB M5 Pro             Gemma 4 26B-A4B    ctx  32768: step >=   8.74 ms, <=  114.4 tok/s, planning   90.6
+   48 GB M5 Pro             Gemma 4 31B        ctx      0: step >=  56.25 ms, <=   17.8 tok/s, planning   14.1
+   48 GB M5 Pro             Gemma 4 31B        ctx  32768: step >=  63.35 ms, <=   15.8 tok/s, planning   12.5
+   48 GB M5 Pro             Qwen3.6-35B-A3B    ctx      0: step >=   5.60 ms, <=  178.6 tok/s, planning  141.3
+   48 GB M5 Pro             Qwen3.6-35B-A3B    ctx  32768: step >=   7.79 ms, <=  128.4 tok/s, planning  101.6
+  128 GB M5 Max 40-core GPU 8B-class dense     ctx      0: step >=   7.33 ms, <=  136.4 tok/s, planning  108.0
+  128 GB M5 Max 40-core GPU 8B-class dense     ctx  32768: step >=  14.32 ms, <=   69.8 tok/s, planning   55.2
+  128 GB M5 Max 40-core GPU gpt-oss-20b        ctx      0: step >=   7.43 ms, <=  134.6 tok/s, planning  106.5
+  128 GB M5 Max 40-core GPU gpt-oss-20b        ctx  32768: step >=   8.75 ms, <=  114.3 tok/s, planning   90.5
+  128 GB M5 Max 40-core GPU Gemma 4 26B-A4B    ctx      0: step >=   3.48 ms, <=  287.3 tok/s, planning  227.3
+  128 GB M5 Max 40-core GPU Gemma 4 26B-A4B    ctx  32768: step >=   4.37 ms, <=  228.9 tok/s, planning  181.1
+  128 GB M5 Max 40-core GPU Gemma 4 31B        ctx      0: step >=  28.12 ms, <=   35.6 tok/s, planning   28.1
+  128 GB M5 Max 40-core GPU Gemma 4 31B        ctx  32768: step >=  31.68 ms, <=   31.6 tok/s, planning   25.0
+  128 GB M5 Max 40-core GPU Qwen3.6-35B-A3B    ctx      0: step >=   2.80 ms, <=  357.2 tok/s, planning  282.7
+  128 GB M5 Max 40-core GPU Qwen3.6-35B-A3B    ctx  32768: step >=   3.89 ms, <=  256.9 tok/s, planning  203.3
+  128 GB M5 Max 40-core GPU 70B-class dense    ctx      0: step >=  64.13 ms, <=   15.6 tok/s, planning   12.3
+  128 GB M5 Max 40-core GPU 70B-class dense    ctx  32768: step >=  81.62 ms, <=   12.3 tok/s, planning    9.7
+  128 GB M5 Max 40-core GPU gpt-oss-120b       ctx      0: step >=   9.51 ms, <=  105.2 tok/s, planning   83.2
+  128 GB M5 Max 40-core GPU gpt-oss-120b       ctx  32768: step >=  11.48 ms, <=   87.1 tok/s, planning   68.9
+  512 GB M5 Ultra           8B-class dense     ctx      0: step >=   3.75 ms, <=  266.7 tok/s, planning  211.0
+  512 GB M5 Ultra           8B-class dense     ctx  32768: step >=   7.33 ms, <=  136.4 tok/s, planning  108.0
+  512 GB M5 Ultra           gpt-oss-20b        ctx      0: step >=   3.80 ms, <=  263.1 tok/s, planning  208.2
+  512 GB M5 Ultra           gpt-oss-20b        ctx  32768: step >=   4.48 ms, <=  223.5 tok/s, planning  176.8
+  512 GB M5 Ultra           Gemma 4 26B-A4B    ctx      0: step >=   1.78 ms, <=  561.4 tok/s, planning  444.2
+  512 GB M5 Ultra           Gemma 4 26B-A4B    ctx  32768: step >=   2.24 ms, <=  447.3 tok/s, planning  354.0
+  512 GB M5 Ultra           Gemma 4 31B        ctx      0: step >=  14.39 ms, <=   69.5 tok/s, planning   55.0
+  512 GB M5 Ultra           Gemma 4 31B        ctx  32768: step >=  16.21 ms, <=   61.7 tok/s, planning   48.8
+  512 GB M5 Ultra           Qwen3.6-35B-A3B    ctx      0: step >=   1.43 ms, <=  698.1 tok/s, planning  552.4
+  512 GB M5 Ultra           Qwen3.6-35B-A3B    ctx  32768: step >=   1.99 ms, <=  502.1 tok/s, planning  397.3
+  512 GB M5 Ultra           70B-class dense    ctx      0: step >=  32.81 ms, <=   30.5 tok/s, planning   24.1
+  512 GB M5 Ultra           70B-class dense    ctx  32768: step >=  41.76 ms, <=   23.9 tok/s, planning   18.9
+  512 GB M5 Ultra           gpt-oss-120b       ctx      0: step >=   4.87 ms, <=  205.5 tok/s, planning  162.6
+  512 GB M5 Ultra           gpt-oss-120b       ctx  32768: step >=   5.88 ms, <=  170.2 tok/s, planning  134.7
+  512 GB M5 Ultra           Qwen3.5-397B-A17B  ctx      0: step >=   8.05 ms, <=  124.3 tok/s, planning   98.3
+  512 GB M5 Ultra           Qwen3.5-397B-A17B  ctx  32768: step >=   8.89 ms, <=  112.5 tok/s, planning   89.0
+
+G. THE BELIEF: 'A 128 GB MAC RUNS ANY 70B MODEL COMFORTABLY' (M5 Max 40-core, 614 GB/s)
+  weights 70e9 x 4.5 / 8 = 39.38 GB; BF16 weights 140 GB do not fit 96 GB; 8-bit 74.38 GB
+  cache per token 2 x 80 x 8 x 128 x 2 = 327,680 B; at 32,768 tokens 10.737 GB
+  sequences at 32k within 96 GB with 12 GB reserved and 1 GB overhead: 5 (GPU side (96 - 39.38 - 1) / 10.737 = 5.18; system side (128 - 12 - 39.38 - 1) / 10.737 = 7.04)
+  context       0: fits                           step >=   64.1 ms, <=  15.6 tok/s, planning  12.3 tok/s
+  context   8,192: fits                           step >=   68.5 ms, <=  14.6 tok/s, planning  11.6 tok/s
+  context  32,768: fits                           step >=   81.6 ms, <=  12.3 tok/s, planning   9.7 tok/s
+  context 131,072: fits                           step >=  134.1 ms, <=   7.5 tok/s, planning   5.9 tok/s
+  longest single context that fits: 169,728 tokens
+  1 users at 32k: step >=   81.6 ms, each <= 12.25 tok/s (planning  9.70), together <=  12.3
+  2 users at 32k: step >=   99.1 ms, each <= 10.09 tok/s (planning  7.98), together <=  20.2
+  4 users at 32k: step >=  134.1 ms, each <=  7.46 tok/s (planning  5.90), together <=  29.8
+  5 users at 32k: step >=  151.6 ms, each <=  6.60 tok/s (planning  5.22), together <=  33.0
+  prefill  1,000 tokens at 43.4 TFLOP/s achieved (pp512 of 7B Q4_0): >=    3.3 s (matrix    3.2 s + attention   0.0 s)
+  prefill  8,192 tokens at 43.4 TFLOP/s achieved (pp512 of 7B Q4_0): >=   28.4 s (matrix   26.4 s + attention   2.0 s)
+  prefill 32,768 tokens at 43.4 TFLOP/s achieved (pp512 of 7B Q4_0): >=  138.1 s (matrix  105.7 s + attention  32.4 s)
+  same machine, 8B-class dense at 32k: <= 69.8 tok/s; prefill 32,768 tokens >= 18.6 s
+
+H. TIME TO FIRST TOKEN, LOWER BOUNDS AT ACHIEVED PROMPT COMPUTE (Q4_0 7B pp512 rate per chip)
+  M4 Max   ( 11.9 TFLOP/s) 8B-class dense   32,768-token prompt: >=    67.5 s
+  M4 Max   ( 11.9 TFLOP/s) Gemma 4 26B-A4B  32,768-token prompt: >=    29.4 s
+  M4 Max   ( 11.9 TFLOP/s) gpt-oss-120b     32,768-token prompt: >=    41.5 s
+  M4 Max   ( 11.9 TFLOP/s) 70B-class dense  32,768-token prompt: >=   502.1 s
+  M5       (  9.7 TFLOP/s) 8B-class dense   32,768-token prompt: >=    82.7 s
+  M5       (  9.7 TFLOP/s) Gemma 4 26B-A4B  32,768-token prompt: >=    36.0 s
+  M5       (  9.7 TFLOP/s) gpt-oss-120b     32,768-token prompt: >=    50.9 s
+  M5       (  9.7 TFLOP/s) 70B-class dense  32,768-token prompt: >=   615.3 s
+  M5 Max   ( 43.4 TFLOP/s) 8B-class dense   32,768-token prompt: >=    18.6 s
+  M5 Max   ( 43.4 TFLOP/s) Gemma 4 26B-A4B  32,768-token prompt: >=     8.1 s
+  M5 Max   ( 43.4 TFLOP/s) gpt-oss-120b     32,768-token prompt: >=    11.4 s
+  M5 Max   ( 43.4 TFLOP/s) 70B-class dense  32,768-token prompt: >=   138.1 s
+  M5 Ultra ( 66.7 TFLOP/s) 8B-class dense   32,768-token prompt: >=    12.1 s
+  M5 Ultra ( 66.7 TFLOP/s) Gemma 4 26B-A4B  32,768-token prompt: >=     5.3 s
+  M5 Ultra ( 66.7 TFLOP/s) gpt-oss-120b     32,768-token prompt: >=     7.4 s
+  M5 Ultra ( 66.7 TFLOP/s) 70B-class dense  32,768-token prompt: >=    89.9 s
+  caveats: the rate was measured at 512 tokens with llama.cpp's Q4_0 kernels; MoE prefill is charged on active parameters only, which flatters MoE models whose expert kernels run less efficiently; linear-attention layers counted as zero
+
+I. POWER AND HEAT (Notebookcheck, 14-inch M5 Max, graphics stress test; S-0120)
+  GPU power peak 1-2 s: 72 W
+  GPU power High Power sustained: 44 W
+  GPU power Automatic sustained: 32 W
+  sustained GPU score share, High Power: 92.6%; a compute-bound prefill at that share takes 1.08 x as long
+  sustained GPU score share, Automatic: 75.0%; a compute-bound prefill at that share takes 1.33 x as long
+  energy per token if decode drew 44 W at 119.92 tok/s: 44 / 119.92 = 0.367 J; per million tokens 0.102 kWh (illustration of the formula; decode power was not measured by the source)
+  battery: 72.6 Wh / 44 W = 1.65 h of sustained GPU load at that power (MacBook Pro M5 Pro/Max, S-0112)
+
+J. SAFFRON LEDGER: LOCAL CODING ASSISTANT PILOT (case: 12,000-token start, +1,000 per step, step 18 at 30,000 tokens; Chapter 1)
+  M5 Pro 24  gpt-oss-20b      at 30k: fits GPU limit, starves macOS (need 15.5 GB of 18.0; system left -3.5 GB)
+  M5 Pro 24  Gemma 4 26B-A4B  at 30k: fits GPU limit, starves macOS (need 15.7 GB of 18.0; system left -3.7 GB)
+  M5 Pro 24  Qwen3.6-35B-A3B  at 30k: does not fit (need 21.3 GB of 18.0; system left -9.3 GB)
+  M5 Pro 24  Gemma 4 31B      at 30k: does not fit (need 20.3 GB of 18.0; system left -8.3 GB)
+  M5 Pro 48  gpt-oss-20b      need  15.5 GB of  36.0; decode planning  50.0 tok/s at 12k,  45.8 at 30k; prefill of 1,000 new tokens at 30k >=  0.60 s; whole 30k history >=   14.0 s
+  M5 Pro 48  Gemma 4 26B-A4B  need  15.7 GB of  36.0; decode planning  98.3 tok/s at 12k,  91.5 at 30k; prefill of 1,000 new tokens at 30k >=  0.59 s; whole 30k history >=   14.4 s
+  M5 Pro 48  Qwen3.6-35B-A3B  need  21.3 GB of  36.0; decode planning 123.6 tok/s at 12k, 104.1 at 30k; prefill of 1,000 new tokens at 30k >=  0.50 s; whole 30k history >=   11.6 s
+  M5 Pro 48  Gemma 4 31B      need  20.3 GB of  36.0; decode planning  13.1 tok/s at 12k,  12.6 at 30k; prefill of 1,000 new tokens at 30k >=  3.77 s; whole 30k history >=  100.1 s
+  M5 Max 128 gpt-oss-20b      need  15.5 GB of  96.0; decode planning 100.0 tok/s at 12k,  91.6 at 30k; prefill of 1,000 new tokens at 30k >=  0.30 s; whole 30k history >=    7.0 s
+  M5 Max 128 Gemma 4 26B-A4B  need  15.7 GB of  96.0; decode planning 196.7 tok/s at 12k, 183.0 at 30k; prefill of 1,000 new tokens at 30k >=  0.30 s; whole 30k history >=    7.2 s
+  M5 Max 128 Qwen3.6-35B-A3B  need  21.3 GB of  96.0; decode planning 247.3 tok/s at 12k, 208.2 at 30k; prefill of 1,000 new tokens at 30k >=  0.25 s; whole 30k history >=    5.8 s
+  M5 Max 128 Gemma 4 31B      need  20.3 GB of  96.0; decode planning  26.1 tok/s at 12k,  25.1 at 30k; prefill of 1,000 new tokens at 30k >=  1.90 s; whole 30k history >=   50.4 s
+  one agent step on M5 Pro 48 GB with Gemma 4 26B-A4B: prefill of the new 1,000 tokens + 800 output tokens at the 30k planning rate
+    0.59 s + 800 / 91.5 = 8.7 s; step >= 9.3 s
+    without prefix reuse the step re-reads 30,000 tokens: prefill >= 14.4 s
+
+K. NILGIRI LABS: A RAISED WIRED LIMIT ON A 24 GB M5 PRO (case event)
+  Gemma 4 31B 4-bit at 32k: weights 17.27 + cache 2.181 + overhead 1 = 20.45 GB
+  default limit 0.75 x 24 = 18.0 GB: does not fit
+  raised with iogpu.wired_limit_mb=22528 (22 GiB = 23.62 GB): GPU check passes; system left 24 - 20.45 - 6 - 6 = -8.45 GB -> fits GPU limit, starves macOS
+  Gemma 4 26B-A4B instead: need 15.72 GB, fits GPU limit, starves macOS; system left -3.72 GB
+  decode planning at 32k: 26B-A4B 90.6 tok/s vs 31B 12.5 tok/s (bytes per step 2.68 vs 19.45 GB)
+  8B-class dense 4-bit at 16,384 tokens: 4.50 + 2.147 + 1 = 7.65 GB; fits; system left +4.35 GB; decode planning 36.5 tok/s
+  rule for a 24 GB developer laptop: weights + cache + overhead <= 24 - 12 = 12 GB; longest 8B-class context 49,408 tokens
+  Gemma 4 26B-A4B with the developer's apps cut to 2 GB: system left +0.28 GB -> fits
+  longest Gemma 4 31B context that passes both checks on 24 GB at the default limit: 0 tokens
+
+L. ALDERMOOR: A MAC STUDIO M5 ULTRA 512 GB PROPOSED FOR AIR-GAPPED RECORDS SUMMARISATION (case event)
+  gpt-oss-120b weights 65.18 GB; one 32,768-token record 1.213 GB; records that fit in 0.75 x 512 = 384 GB: 262
+  batch   1: weights read   5.84 GB + caches    1.21 GB; step >=    5.9 ms; each <= 170.2 tok/s; together <=    170 (two-die planning share 0.558:     95)
+  batch   8: weights read  17.66 GB + caches    9.70 GB; step >=   22.8 ms; each <=  43.9 tok/s; together <=    351 (two-die planning share 0.558:    196)
+  batch  32: weights read  43.00 GB + caches   38.81 GB; step >=   68.2 ms; each <=  14.7 tok/s; together <=    469 (two-die planning share 0.558:    262)
+  batch  64: weights read  57.15 GB + caches   77.61 GB; step >=  112.3 ms; each <=   8.9 tok/s; together <=    570 (two-die planning share 0.558:    318)
+  batch 128: weights read  64.13 GB + caches  155.22 GB; step >=  182.8 ms; each <=   5.5 tok/s; together <=    700 (two-die planning share 0.558:    390)
+  H100 node, 2 replicas x 4 GPUs (13.4 TB/s each), 64 records (32 per replica): step >= 6.1 ms; together <= 10,483 tok/s
+  H100 node, 2 replicas x 4 GPUs (13.4 TB/s each), 360 records (180 per replica): step >= 21.1 ms; together <= 17,030 tok/s
+  prefill of one 32k record: Studio >= 7.4 s at 66.7 TFLOP/s achieved; node >= 0.13 s at 50% of 8 x 989 TFLOP/s
+  ratio of compute 59x; ratio of listed bandwidth 22.3x
+  maximum continuous power: Mac Studio 480 W (S-0114); records a day are not a case fact, so no energy comparison is made
+
+M. FURTHER DERIVATIONS
+  measured step minus ideal read time at the listed bandwidth (fixed cost per step, a proposal):
+    M4        F16 134.59 - 112.30 = 22.29 ms; Q8_0 73.86 - 59.68 = 14.17 ms; Q4_0 41.48 - 31.85 = 9.62 ms
+    M4 Pro    F16 58.21 - 49.36 = 8.85 ms; Q8_0 32.58 - 26.23 = 6.35 ms; Q4_0 19.71 - 14.00 = 5.71 ms
+    M4 Max    F16 31.61 - 24.68 = 6.93 ms; Q8_0 18.50 - 13.12 = 5.38 ms; Q4_0 12.04 - 7.00 = 5.04 ms
+    M5        Q8_0 54.29 - 46.51 = 7.78 ms; Q4_0 31.37 - 24.82 = 6.55 ms
+    M5 Pro    F16 46.40 - 43.89 = 2.51 ms; Q8_0 25.69 - 23.33 = 2.37 ms; Q4_0 15.08 - 12.45 = 2.62 ms
+    M5 Max    F16 26.95 - 21.95 = 5.00 ms; Q8_0 13.81 - 11.66 = 2.14 ms; Q4_0 8.34 - 6.23 = 2.11 ms
+    M5 Ultra  F16 13.59 - 10.97 = 2.61 ms; Q8_0 8.40 - 5.83 = 2.57 ms; Q4_0 5.58 - 3.11 = 2.47 ms
+    M2 Ultra  F16 24.38 - 16.84 = 7.53 ms; Q8_0 15.01 - 8.95 = 6.05 ms; Q4_0 10.61 - 4.78 = 5.83 ms
+  Gemma 4 26B-A4B on M5 Max, empty context: ideal step 3.48 ms; + 2.4 ms fixed = 5.88 ms -> 170 tok/s; share 0.791 -> 227
+  70B-class on M5 Max: ideal 64.13 ms; + 2.4 -> 15.0 tok/s; share 0.791 -> 12.3
+  gpt-oss-120b batch-1 read 5.84 GB, of which BF16 attention + embeddings 4.24 GB (73%); without the input-embedding half (1.16 GB, assumed half of 1.16e9) 4.68 GB
+  gpt-oss-20b batch-1 read 4.56 GB, of which BF16 attention + embeddings 3.60 GB (79%); without the input-embedding half (1.16 GB, assumed half of 1.16e9) 3.40 GB
+  Apple gpt-oss-20b residual test: embeddings 1.16e9 from 16 to 4.5 bits saves 1.67 GB -> 12.19 GB vs Apple 12.08; also attention 0.64e9 saves 0.92 GB -> 11.27 GB
+  agent step, Gemma 4 26B-A4B at 30k: M5 Pro 9.3 s with reuse, 23.1 s without; M5 Max 4.7 s / 11.6 s; reuse saves 13.8 s on M5 Pro; M5 Max saves 4.7 s with reuse and 11.6 s without
+  prefill per core: M5 Max 1.085, M5 Ultra 0.833 TFLOP/s (77%); Ultra / Max = 1.54
+  shares against Apple's bandwidth: M5 79.6%, M5 Ultra 57.1% (table lists 154 and 1,228 GB/s)
+  binary memory: 128 GiB = 137.4 GB; 0.75 -> 103.1 GB; longest 70B context (one seq, GPU side) (103.1 - 40.38) / 327,680 B = 191,343; at 2/3 of 128 GiB 156,390
+  dense model filling 0.75 of smaller configurations: M5 16 GB 12.75 tok/s; M5 Pro 48 GB 8.53; M5 Max 36 GB 17.04

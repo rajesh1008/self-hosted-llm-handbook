@@ -1,0 +1,73 @@
+CONTROL MATRIX: layers held by the organisation (O), shared (S), vendor (V), dispersed (D), unavailable (X)
+  1 On-device                            O 2  S 0  V 0  D 5  X 0
+  2 Desk-side                            O 7  S 0  V 0  D 0  X 0
+  3 Rented GPU, self-operated            O 2  S 4  V 1  D 0  X 0
+  4 Self-operated cluster                O 7  S 0  V 0  D 0  X 0
+  5a Managed open-weight, serverless     O 0  S 3  V 4  D 0  X 0
+  5b Managed open-weight, dedicated      O 0  S 7  V 0  D 0  X 0
+  6 Commercial frontier API              O 0  S 3  V 2  D 0  X 2
+
+RESPONSIBILITY INVENTORY: 17 operating duties; how many the organisation carries alone (O) or shares (S)
+  1 On-device                            alone 13  shared  0  vendor  0  n/a  4
+  2 Desk-side                            alone 17  shared  0  vendor  0  n/a  0
+  3 Rented GPU, self-operated            alone 13  shared  2  vendor  2  n/a  0
+  4 Self-operated cluster                alone 17  shared  0  vendor  0  n/a  0
+  5a Managed open-weight, serverless     alone  1  shared  8  vendor  8  n/a  0
+  5b Managed open-weight, dedicated      alone  3  shared 11  vendor  3  n/a  0
+  6 Commercial frontier API              alone  1  shared  7  vendor  7  n/a  2
+
+PLAINTEXT EXPOSURE (outside readers, outside storers)
+  on-device engine on a managed laptop             0  0   none
+  desk-side engine, own logs                       0  0   none
+  rented GPU, firm's own telemetry                 1  0   GPU provider
+  rented GPU, hosted tracing captures prompts      2  1   GPU provider; observability vendor
+  managed endpoint, zero retention                 1  0   endpoint provider
+  managed endpoint, stored responses (30 days)     1  1   endpoint provider
+  frontier API with 30-day abuse retention         1  1   frontier vendor
+  frontier API and hosted tracing                  2  2   frontier vendor; observability vendor
+
+SERVERLESS VERSUS DEDICATED (open-weight serverless at USD 0.15/0.6 per Mtok, no cache discount applied)
+  one dedicated GPU-month = 730 h x rate: illustrative docs rate 3.00 -> USD 2,190, raw cluster on demand 3.99 -> USD 2,913, dedicated endpoint 5.49 -> USD 4,008
+  knowledge_assistant  in   1922.6 Mtok out  255.2 Mtok  API USD    27,739  serverless USD     442  blended 0.2027/Mtok  dedicated(5.49) needs x  9.1 volume =  27.1 Mtok/h (7,522 tok/s, 24x7)  business-hour mean 2,591 tok/s
+  coding_assistant     in   4625.0 Mtok out  166.5 Mtok  API USD    22,776  serverless USD     794  blended 0.1656/Mtok  dedicated(5.49) needs x  5.0 volume =  33.1 Mtok/h (9,207 tok/s, 24x7)  business-hour mean 5,700 tok/s
+  invoice_extraction   in   2269.1 Mtok out  281.0 Mtok  API USD     6,328  serverless USD     509  blended 0.1996/Mtok  dedicated(5.49) needs x  7.9 volume =  27.5 Mtok/h (7,641 tok/s, 24x7)  business-hour mean 3,034 tok/s
+  contract_review      in    235.8 Mtok out   40.5 Mtok  API USD     4,350  serverless USD      60  blended 0.2160/Mtok  dedicated(5.49) needs x 67.2 volume =  25.4 Mtok/h (7,061 tok/s, 24x7)  business-hour mean 329 tok/s
+  tax_notice_triage    in    436.1 Mtok out  273.1 Mtok  API USD     3,381  serverless USD     229  blended 0.3233/Mtok  dedicated(5.49) needs x 17.5 volume =  17.0 Mtok/h (4,717 tok/s, 24x7)  business-hour mean 844 tok/s
+  meeting_summaries    in    336.1 Mtok out   16.7 Mtok  API USD       839  serverless USD      60  blended 0.1713/Mtok  dedicated(5.49) needs x 66.3 volume =  32.1 Mtok/h (8,904 tok/s, 24x7)  business-hour mean 420 tok/s
+  email_drafting       in    312.7 Mtok out   36.4 Mtok  API USD       803  serverless USD      69  blended 0.1969/Mtok  dedicated(5.49) needs x 58.3 volume =  27.9 Mtok/h (7,744 tok/s, 24x7)  business-hour mean 415 tok/s
+  ALL SEVEN WORKLOADS on the serverless open-weight price: USD 2,162 a month, against token API spend USD 66,217
+  ratio of one dedicated H100 endpoint month (USD 4,008) to the whole estate on serverless: 1.85
+  invoice_extraction hand check: 2269.1 x 0.15 + 281.0 x 0.60 = USD 509.0; 4,007.7 / that = x7.9
+  invoice business-hour mean 3,034 tok/s against the 8B-class ceilings of Chapter 1 (prefill 30,906, decode 13,402 at batch 32)
+  invoice mix is 89.0% input; mixed ceiling = 1 / (0.890/30906 + 0.110/13402) = 27,018 tok/s
+  utilisation of one such GPU over the month at today's volume: 3.6%; at the break-even rate 7,640 tok/s: 28.3%
+  u* check: fully used cost 0.0564/Mtok / serverless 0.1996 = 0.283
+  business-hour load at break-even volume: 3,034 x 7.9 = 23,969 tok/s = 89% of the 27,018 ceiling
+  coding_assistant: mix 96.5% input, ceiling 29,564 tok/s; business-hour load at break-even 5,700 x 5.0 = 28,500 tok/s = 96%
+  whole-estate sensitivity: dedicated rate matching USD 2,162.26 = 2.96/h; multiples 5.49/h -> 1.85, 3.99/h -> 1.35, 3.00/h -> 1.01, 0.72/h -> 0.24
+  cache sensitivity (assumed 50% cached-input discount): knowledge_assistant cacheable 747.7 Mtok (3,500 of 9,000), saving USD 56; bill 442 -> 385; break-even multiple 9.1 -> 10.4
+  serverless price covers raw GPU cost (3.99/h) at pool utilisation 20.6%; at 5.49/h 28.3%
+  cost per Mtok on one dedicated GPU at illustrative docs rate 3.00: at 100% 0.031, at 30% 0.103, at 10% 0.308
+  cost per Mtok on one dedicated GPU at raw cluster on demand 3.99: at 100% 0.041, at 30% 0.137, at 10% 0.410
+  cost per Mtok on one dedicated GPU at dedicated endpoint 5.49: at 100% 0.056, at 30% 0.188, at 10% 0.564
+  generic break-even (provider docs illustration): USD 3.00/h / USD 1.00 per Mtok = 3 Mtok/h = 72 Mtok/day
+  managed premium on the same GPU class: 5.49 / 3.99 = 1.376
+  IndiaAI subsidised rate (reported June 2026) Rs 65/GPU-hour = USD 0.72 at the case rate of 90; a month = Rs 47,450 = USD 527
+
+AVAILABILITY OF WHAT YOU OPERATE
+  Llama 3 pre-training report: 419 unexpected interruptions, 54 days, about 16,384 H100s -> one per 2,112 GPU-days
+    one 8-GPU server: one per 264 days; one GPU: one per 5.8 GPU-years (training load, hardware and software causes)
+  one replica, 1 failure(s)/month, 8 h to restore: unavailability 1.0959%, availability 98.904%, 480 min/month down
+  one replica, 0.25 failure(s)/month, 8 h to restore: unavailability 0.2740%, availability 99.726%, 120 min/month down
+  one replica, 1 failure(s)/month, 1 h to restore: unavailability 0.1370%, availability 99.863%, 60 min/month down
+  99.9% allows 43.8 min/month; with 8 h to restore that is 0.091 failures/month (one per 11.0 months)
+  two replicas, 1 failure/month each, 8 h restore, common-cause share 0%: unavailability 0.01201% (5.3 min/month)
+  two replicas, 1 failure/month each, 8 h restore, common-cause share 5%: unavailability 0.06563% (28.7 min/month)
+  two replicas, 1 failure/month each, 8 h restore, common-cause share 20%: unavailability 0.22686% (99.4 min/month)
+  people for a one-tier rota with nobody on call more than one week in four: 4; primary and secondary, nobody in either role more than one week in four: 8
+  pessimistic assumption: 1.0000 failures/month, 8 h restore -> 1.096% unavailable, 480.0 min/month
+  8-GPU server at the Llama 3 rate: 0.1152 failures/month, 8 h restore -> 0.126% unavailable, 55.3 min/month
+  1-GPU server at the Llama 3 rate: 0.0144 failures/month, 8 h restore -> 0.016% unavailable, 6.9 min/month
+  longest repair meeting 99.9% at the 8-GPU rate: 43.8 / 0.115 = 6.33 h
+
+MODE TABLE: 27 workload-mode pairs; modes current or under examination: desk_side, frontier_api, managed_dedicated, managed_serverless, on_device, rented_gpu (6 of 7)
