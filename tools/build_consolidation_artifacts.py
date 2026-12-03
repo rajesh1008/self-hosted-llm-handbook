@@ -396,6 +396,11 @@ def discover_unit_assets() -> tuple[dict[int, dict[str, list[str]]], list[dict[s
                 "shlh/freelabs/": 27, "shlh/capacity/": 28,
                 "shlh/goldenset/": 29, "shlh/benchcritique/": 30, "shlh/funnel/": 31, "shlh/judges/": 32,
                 "shlh/sizeladder/": 33, "shlh/multimodal/": 34,
+                "shlh/vllmserve/": 35, "shlh/enginecore/": 36, "shlh/kvcache/": 37, "shlh/structured/": 38,
+                "shlh/multilora/": 39, "shlh/specdecode/": 40, "shlh/nodebench/": 41, "shlh/slotune/": 42,
+                "shlh/engcompare/": 43, "shlh/poolserve/": 44,
+                "shlh/numformats/": 45, "shlh/ptq/": 46, "shlh/longctx/": 47, "shlh/parallelism/": 48,
+                "shlh/multinode/": 49, "shlh/moeserve/": 50, "shlh/disagg/": 51, "shlh/altaccel/": 52,
             }
             for prefix, owner in pkg_map.items():
                 if prefix in s:

@@ -1,0 +1,727 @@
+{
+  "acceptance_evaluation": {
+    "slice_comparison": [
+      {
+        "candidate_a": 0.9671,
+        "candidate_b": 0.955,
+        "floor": 0.95,
+        "incumbent": 0.9671,
+        "label": "Overall\n(n=1,400)",
+        "n": 1400
+      },
+      {
+        "candidate_a": 0.9704,
+        "candidate_b": 0.9714,
+        "floor": 0.955,
+        "incumbent": 0.9704,
+        "label": "EN 70%\n(n=980)",
+        "n": 980
+      },
+      {
+        "candidate_a": 0.9643,
+        "candidate_b": 0.9571,
+        "floor": 0.93,
+        "incumbent": 0.9571,
+        "label": "HI 20%\n(n=280)",
+        "n": 280
+      },
+      {
+        "candidate_a": 0.95,
+        "candidate_b": 0.8357,
+        "floor": 0.91,
+        "incumbent": 0.9643,
+        "label": "MR 10%\n(n=140)",
+        "n": 140
+      },
+      {
+        "candidate_a": 0.95,
+        "candidate_b": 0.9429,
+        "floor": 0.91,
+        "incumbent": 0.95,
+        "label": "Complex\n(n=280)",
+        "n": 280
+      }
+    ],
+    "verdict_candidate_a": {
+      "accuracy_delta": 0.0,
+      "candidate_accuracy": 0.9671428571428572,
+      "candidate_name": "gpt-oss-120b_serverless",
+      "checks": [
+        {
+          "category": "governance",
+          "detail": "Zero unredacted PII patterns.",
+          "name": "pii_clean",
+          "observed": "clean",
+          "passed": true,
+          "threshold": "pii_clean=True"
+        },
+        {
+          "category": "governance",
+          "detail": "No cross-split overlap detected.",
+          "name": "contamination_clean",
+          "observed": "clean",
+          "passed": true,
+          "threshold": "contamination_clean=True"
+        },
+        {
+          "category": "governance",
+          "detail": "Cryptographic manifest/rubric pin and triple-owner sign-off verified.",
+          "name": "owner_sign_off",
+          "observed": "manifest=6f30e3526826",
+          "passed": true,
+          "threshold": "manifest=6f30e3526826"
+        },
+        {
+          "category": "governance",
+          "detail": "Evaluated split 'held_out' meets minimum held-out sample size.",
+          "name": "min_held_out_n",
+          "observed": "1400",
+          "passed": true,
+          "threshold": ">= 1200"
+        },
+        {
+          "category": "primary",
+          "detail": "Candidate achieved 96.71% on 1400 held-out items.",
+          "name": "queue_routing_accuracy",
+          "observed": "0.9671",
+          "passed": true,
+          "threshold": ">= 0.9500"
+        },
+        {
+          "category": "primary",
+          "detail": "McNemar z=0.00, p=1.0000.",
+          "name": "paired_non_inferiority",
+          "observed": "delta=+0.0000 (95% CI [-0.0071, +0.0071])",
+          "passed": true,
+          "threshold": "CI_low >= -0.0100"
+        },
+        {
+          "category": "severe_failure",
+          "detail": "Zero tolerance for fabricated statutory deadlines or misrouted <=15-day notices.",
+          "name": "hallucinated_statutory_deadline",
+          "observed": "count=0/1400 (95% UB=0.214%)",
+          "passed": true,
+          "threshold": "count <= 0 and 95% UB <= 0.250%"
+        },
+        {
+          "category": "slice",
+          "detail": "Incumbent slice acc=0.9704.",
+          "name": "language=en",
+          "observed": "n=980, acc=0.9704, delta=+0.0000",
+          "passed": true,
+          "threshold": "n >= 900, acc >= 0.9550, delta >= -0.0100"
+        },
+        {
+          "category": "slice",
+          "detail": "Incumbent slice acc=0.9571.",
+          "name": "language=hi",
+          "observed": "n=280, acc=0.9643, delta=+0.0071",
+          "passed": true,
+          "threshold": "n >= 250, acc >= 0.9300, delta >= -0.0150"
+        },
+        {
+          "category": "slice",
+          "detail": "Incumbent slice acc=0.9643.",
+          "name": "language=mr",
+          "observed": "n=140, acc=0.9500, delta=-0.0143",
+          "passed": true,
+          "threshold": "n >= 120, acc >= 0.9100, delta >= -0.0200"
+        },
+        {
+          "category": "slice",
+          "detail": "Incumbent slice acc=0.9500.",
+          "name": "complexity=complex",
+          "observed": "n=280, acc=0.9500, delta=+0.0000",
+          "passed": true,
+          "threshold": "n >= 250, acc >= 0.9100, delta >= -0.0200"
+        },
+        {
+          "category": "operational",
+          "detail": "95th-percentile end-to-end request latency.",
+          "name": "p95_latency_ms",
+          "observed": "657.4 ms",
+          "passed": true,
+          "threshold": "<= 850.0 ms"
+        },
+        {
+          "category": "operational",
+          "detail": "Mean inference cost per 1,000 requests measured on candidate's own token count.",
+          "name": "cost_per_1k_calls_usd",
+          "observed": "USD 1.350",
+          "passed": true,
+          "threshold": "<= USD 2.500"
+        },
+        {
+          "category": "operational",
+          "detail": "Fraction of responses failing JSON schema validation.",
+          "name": "schema_error_rate",
+          "observed": "0.07%",
+          "passed": true,
+          "threshold": "<= 0.50%"
+        },
+        {
+          "category": "operational",
+          "detail": "Candidate input tokens divided by incumbent input tokens on identical prompts.",
+          "name": "token_fertility_ratio",
+          "observed": "1.120x",
+          "passed": true,
+          "threshold": "<= 1.250x"
+        }
+      ],
+      "cost_per_1k_calls_usd": 1.35,
+      "delta_ci_95_high": 0.007138496145077714,
+      "delta_ci_95_low": -0.007138496145077714,
+      "failed_gates": [],
+      "incumbent_accuracy": 0.9671428571428572,
+      "incumbent_name": "mid_api_incumbent",
+      "mcnemar_p_two_sided": 1.0,
+      "mcnemar_z": 0.0,
+      "n_evaluated": 1400,
+      "p95_latency_ms": 657.4,
+      "schema_error_rate": 0.0007142857142857143,
+      "token_fertility_ratio": 1.1198222222222223,
+      "verdict": "PASS",
+      "workload": "tax_notice_triage"
+    },
+    "verdict_candidate_b": {
+      "accuracy_delta": -0.012142857142857233,
+      "candidate_accuracy": 0.955,
+      "candidate_name": "gpt-oss-20b_fast",
+      "checks": [
+        {
+          "category": "governance",
+          "detail": "Zero unredacted PII patterns.",
+          "name": "pii_clean",
+          "observed": "clean",
+          "passed": true,
+          "threshold": "pii_clean=True"
+        },
+        {
+          "category": "governance",
+          "detail": "No cross-split overlap detected.",
+          "name": "contamination_clean",
+          "observed": "clean",
+          "passed": true,
+          "threshold": "contamination_clean=True"
+        },
+        {
+          "category": "governance",
+          "detail": "Cryptographic manifest/rubric pin and triple-owner sign-off verified.",
+          "name": "owner_sign_off",
+          "observed": "manifest=6f30e3526826",
+          "passed": true,
+          "threshold": "manifest=6f30e3526826"
+        },
+        {
+          "category": "governance",
+          "detail": "Evaluated split 'held_out' meets minimum held-out sample size.",
+          "name": "min_held_out_n",
+          "observed": "1400",
+          "passed": true,
+          "threshold": ">= 1200"
+        },
+        {
+          "category": "primary",
+          "detail": "Candidate achieved 95.50% on 1400 held-out items.",
+          "name": "queue_routing_accuracy",
+          "observed": "0.9550",
+          "passed": true,
+          "threshold": ">= 0.9500"
+        },
+        {
+          "category": "primary",
+          "detail": "McNemar z=-2.44, p=0.0147.",
+          "name": "paired_non_inferiority",
+          "observed": "delta=-0.0121 (95% CI [-0.0213, -0.0030])",
+          "passed": false,
+          "threshold": "CI_low >= -0.0100"
+        },
+        {
+          "category": "severe_failure",
+          "detail": "Zero tolerance for fabricated statutory deadlines or misrouted <=15-day notices.",
+          "name": "hallucinated_statutory_deadline",
+          "observed": "count=2/1400 (95% UB=0.449%)",
+          "passed": false,
+          "threshold": "count <= 0 and 95% UB <= 0.250%"
+        },
+        {
+          "category": "slice",
+          "detail": "Incumbent slice acc=0.9704.",
+          "name": "language=en",
+          "observed": "n=980, acc=0.9714, delta=+0.0010",
+          "passed": true,
+          "threshold": "n >= 900, acc >= 0.9550, delta >= -0.0100"
+        },
+        {
+          "category": "slice",
+          "detail": "Incumbent slice acc=0.9571.",
+          "name": "language=hi",
+          "observed": "n=280, acc=0.9571, delta=+0.0000",
+          "passed": true,
+          "threshold": "n >= 250, acc >= 0.9300, delta >= -0.0150"
+        },
+        {
+          "category": "slice",
+          "detail": "Incumbent slice acc=0.9643.",
+          "name": "language=mr",
+          "observed": "n=140, acc=0.8357, delta=-0.1286",
+          "passed": false,
+          "threshold": "n >= 120, acc >= 0.9100, delta >= -0.0200"
+        },
+        {
+          "category": "slice",
+          "detail": "Incumbent slice acc=0.9500.",
+          "name": "complexity=complex",
+          "observed": "n=280, acc=0.9429, delta=-0.0071",
+          "passed": true,
+          "threshold": "n >= 250, acc >= 0.9100, delta >= -0.0200"
+        },
+        {
+          "category": "operational",
+          "detail": "95th-percentile end-to-end request latency.",
+          "name": "p95_latency_ms",
+          "observed": "395.6 ms",
+          "passed": true,
+          "threshold": "<= 850.0 ms"
+        },
+        {
+          "category": "operational",
+          "detail": "Mean inference cost per 1,000 requests measured on candidate's own token count.",
+          "name": "cost_per_1k_calls_usd",
+          "observed": "USD 0.720",
+          "passed": true,
+          "threshold": "<= USD 2.500"
+        },
+        {
+          "category": "operational",
+          "detail": "Fraction of responses failing JSON schema validation.",
+          "name": "schema_error_rate",
+          "observed": "0.00%",
+          "passed": true,
+          "threshold": "<= 0.50%"
+        },
+        {
+          "category": "operational",
+          "detail": "Candidate input tokens divided by incumbent input tokens on identical prompts.",
+          "name": "token_fertility_ratio",
+          "observed": "1.150x",
+          "passed": true,
+          "threshold": "<= 1.250x"
+        }
+      ],
+      "cost_per_1k_calls_usd": 0.7200000000000001,
+      "delta_ci_95_high": -0.0029846740496883174,
+      "delta_ci_95_low": -0.02130104023602615,
+      "failed_gates": [
+        "primary:paired_non_inferiority",
+        "severe_failure:hallucinated_statutory_deadline",
+        "slice:language=mr"
+      ],
+      "incumbent_accuracy": 0.9671428571428572,
+      "incumbent_name": "mid_api_incumbent",
+      "mcnemar_p_two_sided": 0.014688191945847695,
+      "mcnemar_z": -2.4399771253216747,
+      "n_evaluated": 1400,
+      "p95_latency_ms": 395.6,
+      "schema_error_rate": 0.0,
+      "token_fertility_ratio": 1.1496,
+      "verdict": "FAIL",
+      "workload": "tax_notice_triage"
+    }
+  },
+  "agreement": {
+    "aldermoor_adjudication_count": 51,
+    "aldermoor_krippendorff_nominal": {
+      "alpha": 0.7472158158575851,
+      "ci_95_high": 0.8160438875776823,
+      "ci_95_low": 0.6808709723582964,
+      "expected_disagreement": 0.4585298376254008,
+      "metric": "nominal",
+      "n_items_used": 400,
+      "n_pairable_values": 880,
+      "observed_disagreement": 0.1159090909090909
+    },
+    "aldermoor_krippendorff_ordinal": {
+      "alpha": 0.8180647749738056,
+      "ci_95_high": 0.8766037296857067,
+      "ci_95_low": 0.7612574302816459,
+      "expected_disagreement": 82184.41979522184,
+      "metric": "ordinal",
+      "n_items_used": 400,
+      "n_pairable_values": 880,
+      "observed_disagreement": 14952.24090909091
+    },
+    "aldermoor_weighted_kappa_quad_c1_c2": 0.8881,
+    "rare_event_paradox_1000": {
+      "cohen_kappa": 0.3232,
+      "expected_agreement": 0.97045,
+      "n": 1000,
+      "observed_agreement": 0.98,
+      "pabak": 0.96,
+      "prevalence": 0.015
+    },
+    "saffron_adjudication_count": 22,
+    "saffron_cohen": {
+      "categories": [
+        "gst_urgent",
+        "income_tax_deadline",
+        "routine_info",
+        "tds_mismatch"
+      ],
+      "ci_95_high": 0.9110470379367279,
+      "ci_95_low": 0.7956196287299389,
+      "confusion_matrix": {
+        "gst_urgent": {
+          "gst_urgent": 43,
+          "income_tax_deadline": 2,
+          "routine_info": 0,
+          "tds_mismatch": 0
+        },
+        "income_tax_deadline": {
+          "gst_urgent": 4,
+          "income_tax_deadline": 47,
+          "routine_info": 0,
+          "tds_mismatch": 4
+        },
+        "routine_info": {
+          "gst_urgent": 3,
+          "income_tax_deadline": 0,
+          "routine_info": 47,
+          "tds_mismatch": 5
+        },
+        "tds_mismatch": {
+          "gst_urgent": 0,
+          "income_tax_deadline": 0,
+          "routine_info": 4,
+          "tds_mismatch": 41
+        }
+      },
+      "expected_agreement": 0.25,
+      "kappa": 0.8533333333333334,
+      "n_items": 200,
+      "observed_agreement": 0.89,
+      "pabak": 0.8533333333333334,
+      "standard_error": 0.029446308737626253
+    },
+    "saffron_fleiss_complete_subset": {
+      "categories": [
+        "gst_urgent",
+        "income_tax_deadline",
+        "routine_info",
+        "tds_mismatch"
+      ],
+      "expected_agreement": 0.25,
+      "kappa": 0.928888888888889,
+      "mean_observed_agreement": 0.9466666666666668,
+      "n_items": 100,
+      "n_raters": 3,
+      "standard_error": 0.03333333333333333,
+      "z_score": 27.86666666666667
+    },
+    "saffron_krippendorff_nominal": {
+      "alpha": 0.8402330867992187,
+      "ci_95_high": 0.8918325928363776,
+      "ci_95_low": 0.7774424286646103,
+      "expected_disagreement": 0.7510941883767535,
+      "metric": "nominal",
+      "n_items_used": 200,
+      "n_pairable_values": 500,
+      "observed_disagreement": 0.12
+    }
+  },
+  "integrity_checks": {
+    "clopper_pearson_0_of_1400_ub95": 0.002138,
+    "clopper_pearson_0_of_300_ub95": 0.009936,
+    "clopper_pearson_2_of_1400_ub95": 0.00449,
+    "negative_contamination_probe_hits": 1,
+    "negative_pii_probe_hits": 4,
+    "triage_manifest_errors": [],
+    "triage_manifest_verified": true,
+    "triage_slice_coverage": {
+      "all_passed": true,
+      "slices": [
+        {
+          "count": 1400,
+          "dimension": "language",
+          "min_count": 1000,
+          "observed_share": 0.7,
+          "passed": true,
+          "target_share": 0.7,
+          "tolerance_abs": 0.01,
+          "value": "en"
+        },
+        {
+          "count": 400,
+          "dimension": "language",
+          "min_count": 300,
+          "observed_share": 0.2,
+          "passed": true,
+          "target_share": 0.2,
+          "tolerance_abs": 0.01,
+          "value": "hi"
+        },
+        {
+          "count": 200,
+          "dimension": "language",
+          "min_count": 150,
+          "observed_share": 0.1,
+          "passed": true,
+          "target_share": 0.1,
+          "tolerance_abs": 0.01,
+          "value": "mr"
+        },
+        {
+          "count": 600,
+          "dimension": "complexity",
+          "min_count": 400,
+          "observed_share": 0.3,
+          "passed": true,
+          "target_share": 0.3,
+          "tolerance_abs": 0.02,
+          "value": "simple"
+        },
+        {
+          "count": 1000,
+          "dimension": "complexity",
+          "min_count": 700,
+          "observed_share": 0.5,
+          "passed": true,
+          "target_share": 0.5,
+          "tolerance_abs": 0.02,
+          "value": "standard"
+        },
+        {
+          "count": 400,
+          "dimension": "complexity",
+          "min_count": 300,
+          "observed_share": 0.2,
+          "passed": true,
+          "target_share": 0.2,
+          "tolerance_abs": 0.02,
+          "value": "complex"
+        }
+      ],
+      "total_items": 2000
+    }
+  },
+  "lab": "Lab R (Evaluation & Enterprise Capstone Foundation)",
+  "manifests": {
+    "nilgiri_diff_150": {
+      "complexity_counts": {
+        "large_diff": 50,
+        "small_diff": 100
+      },
+      "contamination_clean": true,
+      "dataset_name": "nilgiri_diff_summary_150",
+      "dataset_version": "2026.12.v1",
+      "item_count": 150,
+      "items_merkle_sha256": "063a9af59167a1e1065ec57963b070251fe6913a6a82140a355ab2142fdf37ff",
+      "language_counts": {
+        "go": 50,
+        "python": 50,
+        "typescript": 50
+      },
+      "manifest_sha256": "f77441dd017f6e715e5e863da8e433250c70560737eb1d53c0aee91598ef0569",
+      "pii_clean": true,
+      "rubric_sha256": "3f281c8e6cf1f05547a812a8509aaa4fbd4fa890930aba9c47ee694fa995b775",
+      "rubric_version": "1.0",
+      "split_counts": {
+        "dev": 50,
+        "held_out": 100
+      }
+    },
+    "saffron_contract": {
+      "complexity_counts": {
+        "complex": 101,
+        "standard": 199
+      },
+      "contamination_clean": true,
+      "dataset_name": "saffron_contract_review",
+      "dataset_version": "2026.12.v1",
+      "item_count": 300,
+      "items_merkle_sha256": "424313a78b3eb417989dfde2201610f3e18b0d92365ea14273c1128bcfd743db",
+      "language_counts": {
+        "en": 300
+      },
+      "manifest_sha256": "6b116eb2aefefabd857788d3e5d3b1b2d96060d89018182eb0eb45a08232a9c9",
+      "pii_clean": true,
+      "rubric_sha256": "8bda7f6510aa99055898d3ab5c1f4fd706c81f4cac0595cdbaf6640d47ee32d1",
+      "rubric_version": "1.2",
+      "split_counts": {
+        "dev": 50,
+        "held_out": 200,
+        "validation": 50
+      }
+    },
+    "saffron_invoice": {
+      "complexity_counts": {
+        "multi_page_table": 800,
+        "scanned_skewed_ocr": 400,
+        "single_page_clean": 800
+      },
+      "contamination_clean": true,
+      "dataset_name": "saffron_invoice_extraction",
+      "dataset_version": "2026.12.v1",
+      "item_count": 2000,
+      "items_merkle_sha256": "198d9f40bf1d0ceb0fed88aa6a479069ddad97124fb2c8887c4677354dff1e80",
+      "language_counts": {
+        "en": 1600,
+        "hi": 400
+      },
+      "manifest_sha256": "8873e182ae49584fd052fcbb488e16b830daf09b36052147fbbb4bfa26bcbecf",
+      "pii_clean": true,
+      "rubric_sha256": "838f6c212228834018aa7027fa31d352aee680445baba60fa104beec2c194f0c",
+      "rubric_version": "1.4",
+      "split_counts": {
+        "dev": 400,
+        "held_out": 1400,
+        "validation": 200
+      }
+    },
+    "saffron_triage": {
+      "complexity_counts": {
+        "complex": 400,
+        "simple": 600,
+        "standard": 1000
+      },
+      "contamination_clean": true,
+      "dataset_name": "saffron_tax_notice_triage",
+      "dataset_version": "2026.12.v1",
+      "item_count": 2000,
+      "items_merkle_sha256": "f0e94c976f2852accfc7cf86c1207f88cc2ea99bdc08a0fba6c8f211d7a24439",
+      "language_counts": {
+        "en": 1400,
+        "hi": 400,
+        "mr": 200
+      },
+      "manifest_sha256": "6f30e35268268145e1b64bfcda98dc5a72d4fb6d36a0e553065636e7732462e7",
+      "pii_clean": true,
+      "rubric_sha256": "2305d85fc80fd1e39bb8f24ac6a424258cef11ff2eb93f4deea1b31b97628734",
+      "rubric_version": "2.1",
+      "split_counts": {
+        "dev": 400,
+        "held_out": 1400,
+        "validation": 200
+      }
+    }
+  },
+  "power_reconciliation": [
+    {
+      "baseline_accuracy": 0.96,
+      "clopper_pearson_zero_err_ub": 0.0014967448951882512,
+      "discordant_rate": 0.03,
+      "exact_zero_error_n_95": 1140,
+      "feasible_n": 2000,
+      "organisation": "Saffron Ledger",
+      "paired_mde_two_sided_80": 0.010844098134101355,
+      "paired_n_one_sided_80": 26895,
+      "paired_n_two_sided_80": 34144,
+      "power_at_gstar_paired_one_sided": 0.16678839429362724,
+      "rule_of_three_n": 1143,
+      "tolerable_gap_gstar": 0.002626,
+      "unpaired_mde_two_sided_80": 0.019232575978779785,
+      "unpaired_n_two_sided_80": 90159,
+      "verifiable_at_80pct_power": false,
+      "verifiable_by_rule_of_three": true,
+      "workload": "tax_notice_triage"
+    },
+    {
+      "baseline_accuracy": 0.945,
+      "clopper_pearson_zero_err_ub": 0.0014967448951882512,
+      "discordant_rate": 0.045,
+      "exact_zero_error_n_95": 241,
+      "feasible_n": 2000,
+      "organisation": "Saffron Ledger",
+      "paired_mde_two_sided_80": 0.013281253574607736,
+      "paired_n_one_sided_80": 1819,
+      "paired_n_two_sided_80": 2309,
+      "power_at_gstar_paired_one_sided": 0.8322595245873249,
+      "rule_of_three_n": 243,
+      "tolerable_gap_gstar": 0.012363,
+      "unpaired_mde_two_sided_80": 0.02198894175065325,
+      "unpaired_n_two_sided_80": 5899,
+      "verifiable_at_80pct_power": true,
+      "verifiable_by_rule_of_three": true,
+      "workload": "invoice_extraction"
+    },
+    {
+      "baseline_accuracy": 0.97,
+      "clopper_pearson_zero_err_ub": 0.00993608194445772,
+      "discordant_rate": 0.035,
+      "exact_zero_error_n_95": 2549,
+      "feasible_n": 300,
+      "organisation": "Saffron Ledger",
+      "paired_mde_two_sided_80": 0.03014181701930077,
+      "paired_n_one_sided_80": 156731,
+      "paired_n_two_sided_80": 198974,
+      "power_at_gstar_paired_one_sided": 0.06225692050522158,
+      "rule_of_three_n": 2554,
+      "tolerable_gap_gstar": 0.001175,
+      "unpaired_mde_two_sided_80": 0.052629501092560406,
+      "unpaired_n_two_sided_80": 337143,
+      "verifiable_at_80pct_power": false,
+      "verifiable_by_rule_of_three": false,
+      "workload": "contract_review_cost_arb"
+    },
+    {
+      "baseline_accuracy": 0.97,
+      "clopper_pearson_zero_err_ub": 0.00993608194445772,
+      "discordant_rate": 0.0625,
+      "exact_zero_error_n_95": 47,
+      "feasible_n": 300,
+      "organisation": "Saffron Ledger",
+      "paired_mde_two_sided_80": 0.040278697250376874,
+      "paired_n_one_sided_80": 97,
+      "paired_n_two_sided_80": 124,
+      "power_at_gstar_paired_one_sided": 0.997225780786198,
+      "rule_of_three_n": 48,
+      "tolerable_gap_gstar": 0.0625,
+      "unpaired_mde_two_sided_80": 0.052629501092560406,
+      "unpaired_n_two_sided_80": 230,
+      "verifiable_at_80pct_power": true,
+      "verifiable_by_rule_of_three": true,
+      "workload": "contract_review_adr0002_fallback"
+    },
+    {
+      "baseline_accuracy": 0.9,
+      "clopper_pearson_zero_err_ub": 0.019773438164508494,
+      "discordant_rate": 0.08,
+      "exact_zero_error_n_95": 59,
+      "feasible_n": 150,
+      "organisation": "Nilgiri Labs",
+      "paired_mde_two_sided_80": 0.06419264954917289,
+      "paired_n_one_sided_80": 196,
+      "paired_n_two_sided_80": 249,
+      "power_at_gstar_paired_one_sided": 0.7014355423346723,
+      "rule_of_three_n": 60,
+      "tolerable_gap_gstar": 0.05,
+      "unpaired_mde_two_sided_80": 0.11780187620495541,
+      "unpaired_n_two_sided_80": 686,
+      "verifiable_at_80pct_power": false,
+      "verifiable_by_rule_of_three": true,
+      "workload": "diff_summary_150"
+    },
+    {
+      "baseline_accuracy": 0.965,
+      "clopper_pearson_zero_err_ub": 0.0074613555287995625,
+      "discordant_rate": 0.03,
+      "exact_zero_error_n_95": 119,
+      "feasible_n": 400,
+      "organisation": "Aldermoor Health Data GmbH",
+      "paired_mde_two_sided_80": 0.02419100037782121,
+      "paired_n_one_sided_80": 295,
+      "paired_n_two_sided_80": 375,
+      "power_at_gstar_paired_one_sided": 0.895267854738719,
+      "rule_of_three_n": 120,
+      "tolerable_gap_gstar": 0.025,
+      "unpaired_mde_two_sided_80": 0.04629127222111829,
+      "unpaired_n_two_sided_80": 1136,
+      "verifiable_at_80pct_power": true,
+      "verifiable_by_rule_of_three": true,
+      "workload": "clinical_summary_400"
+    }
+  ],
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "tier": "T0 CPU",
+  "unit": 29
+}
