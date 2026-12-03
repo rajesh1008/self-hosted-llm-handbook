@@ -384,27 +384,18 @@ def discover_unit_assets() -> tuple[dict[int, dict[str, list[str]]], list[dict[s
             kind = "run_evidence"
         elif "/shlh/" in s:
             kind = "source_module"
-            # Map all 19 shlh subpackages to owning units
+            # Map all shlh subpackages to owning units
             pkg_map = {
-                "shlh/calculators/": 1,
-                "shlh/synth/": 1,
-                "shlh/deploy/": 2,
-                "shlh/decide/": 3,
-                "shlh/sovereignty/": 4,
-                "shlh/field/": 5,
-                "shlh/licence/": 6,
-                "shlh/token/": 7,
-                "shlh/attn/": 8,
-                "shlh/mac/": 9,
-                "shlh/env/": 10,
-                "shlh/ollama/": 11,
-                "shlh/gguf/": 12,
-                "shlh/mlxq/": 13,
-                "shlh/gen/": 14,
-                "shlh/app/": 15,
-                "shlh/audio/": 16,
-                "shlh/rag/": 17,
-                "shlh/agent/": 18,
+                "shlh/calculators/": 1, "shlh/synth/": 1, "shlh/deploy/": 2, "shlh/decide/": 3,
+                "shlh/sovereignty/": 4, "shlh/field/": 5, "shlh/licence/": 6, "shlh/token/": 7,
+                "shlh/attn/": 8, "shlh/mac/": 9, "shlh/env/": 10, "shlh/ollama/": 11,
+                "shlh/gguf/": 12, "shlh/mlxq/": 13, "shlh/gen/": 14, "shlh/app/": 15,
+                "shlh/audio/": 16, "shlh/rag/": 17, "shlh/agent/": 18,
+                "shlh/localbench/": 19, "shlh/deskside/": 20, "shlh/gpuarch/": 21, "shlh/membudget/": 22,
+                "shlh/roofline/": 23, "shlh/workload/": 24, "shlh/tokencost/": 25, "shlh/sourcing/": 26,
+                "shlh/freelabs/": 27, "shlh/capacity/": 28,
+                "shlh/goldenset/": 29, "shlh/benchcritique/": 30, "shlh/funnel/": 31, "shlh/judges/": 32,
+                "shlh/sizeladder/": 33, "shlh/multimodal/": 34,
             }
             for prefix, owner in pkg_map.items():
                 if prefix in s:
@@ -418,10 +409,11 @@ def discover_unit_assets() -> tuple[dict[int, dict[str, list[str]]], list[dict[s
 
 
 def main() -> None:
-    # Prefer MASTERY_COVERAGE_R015.csv if already generated, else R014
-    r15_matrix = PLAN_DIR / "MASTERY_COVERAGE_R015.csv"
-    r14_matrix = PLAN_DIR / "MASTERY_COVERAGE_R014.csv"
-    src_matrix = r15_matrix if r15_matrix.exists() else r14_matrix
+    # Automatically pick the newest MASTERY_COVERAGE_R###.csv
+    candidates = sorted(PLAN_DIR.glob("MASTERY_COVERAGE_R*.csv"))
+    assert candidates, "No MASTERY_COVERAGE_R*.csv found"
+    src_matrix = candidates[-1]
+    checkpoint_id = src_matrix.stem.split("_")[-1]
 
     with src_matrix.open(newline="", encoding="utf-8") as f:
         matrix_rows = list(csv.DictReader(f))
@@ -678,7 +670,7 @@ def main() -> None:
     total_qa_words = sum(v["all_body_words"] for v in live_qa_words.values())
 
     progress = {
-        "checkpoint": "R015",
+        "checkpoint": checkpoint_id,
         "publication_status": "PRIVATE — NONFINAL — PUBLICATION HOLD",
         "original_work_units": {
             "total": 112,
@@ -719,7 +711,7 @@ def main() -> None:
     audit_lines = [
         "# Consolidation Audit — 112 Original Work Units to 25 Published Chapters",
         "",
-        "**Checkpoint:** R015  ",
+        f"**Checkpoint:** {checkpoint_id}  ",
         "**Authoritative Override Verified:** Maximum 25 numbered published chapters; zero technical content removed or abridged.",
         "",
         "## Traceability Verification Summary",
