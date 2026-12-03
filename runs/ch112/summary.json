@@ -1,0 +1,2885 @@
+{
+  "consolidated_section": "25.9",
+  "execution_tier": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "frameworks_registry": [
+    {
+      "invariant_law": "Bill = Sum_w N_w * (T_in,uncached*p_in + T_cached*p_cache + (T_out + T_reason)*p_out)",
+      "name": "Token bill decomposition",
+      "number": 1,
+      "owning_discipline": "D1",
+      "quarterly_check": "Re-decompose actual invoice by workload, retries, guardrails, and reasoning ratio.",
+      "refresh_triggers": [
+        "T1_API_PRICE_DROP",
+        "T4_UTILISATION_SHIFT"
+      ],
+      "section_ref": "\u00a71.1\u20131.2 (Unit 1)"
+    },
+    {
+      "invariant_law": "Gate order: Legal/Sovereignty -> Capacity/Ops -> Quality Verifiability -> TCO",
+      "name": "Self-host decision ledger",
+      "number": 2,
+      "owning_discipline": "D5",
+      "quarterly_check": "Re-score every workload across the 7 deployment modes and verify GO/NO-GO gates.",
+      "refresh_triggers": [
+        "T1_API_PRICE_DROP",
+        "T4_UTILISATION_SHIFT",
+        "T5_REGULATORY_AMENDMENT"
+      ],
+      "section_ref": "\u00a71.4\u20131.5 (Unit 3)"
+    },
+    {
+      "invariant_law": "Compulsion set intersection with policy == empty; exit_time <= contract_SLA",
+      "name": "Sovereignty control map",
+      "number": 3,
+      "owning_discipline": "D5",
+      "quarterly_check": "Re-verify compulsion jurisdictions, egress proofs, and standby exit drill duration.",
+      "refresh_triggers": [
+        "T5_REGULATORY_AMENDMENT"
+      ],
+      "section_ref": "\u00a71.6 (Unit 4)"
+    },
+    {
+      "invariant_law": "W_total + B * M_KV_or_SSM(C) + M_overhead <= M_usable (strict GiB vs GB)",
+      "name": "Memory budget equation",
+      "number": 4,
+      "owning_discipline": "D2",
+      "quarterly_check": "Re-compute weight + KV/SSM footprint for new MoE, hybrid-SSM, and FP4/MXFP4 weights.",
+      "refresh_triggers": [
+        "T3_HW_PERF_PER_DOLLAR",
+        "T2_MODEL_GOLDEN_JUMP"
+      ],
+      "section_ref": "\u00a74.4\u20134.5 (Unit 22)"
+    },
+    {
+      "invariant_law": "Roofline goodput + M/G/1 queueing W_q <= SLO at diurnal peak and month-end burst",
+      "name": "Capacity envelope",
+      "number": 5,
+      "owning_discipline": "D2",
+      "quarterly_check": "Re-measure p50/p95/p99 TTFT and TPOT at peak concurrency; update headroom margin.",
+      "refresh_triggers": [
+        "T3_HW_PERF_PER_DOLLAR",
+        "T4_UTILISATION_SHIFT"
+      ],
+      "section_ref": "\u00a74.6\u20134.7 (Unit 23)"
+    },
+    {
+      "invariant_law": "n_req >= ceil(6.1826 * p_d / Delta^2) paired items; Delta <= min(g*, Delta_cap)",
+      "name": "Golden set and acceptance contract",
+      "number": 6,
+      "owning_discipline": "D3",
+      "quarterly_check": "Run paired McNemar non-inferiority test on refreshed golden set; check drift.",
+      "refresh_triggers": [
+        "T2_MODEL_GOLDEN_JUMP"
+      ],
+      "section_ref": "\u00a722.1 (Unit 29)"
+    },
+    {
+      "invariant_law": "Deploy smallest active-parameter model passing golden-set contract at lowest cost",
+      "name": "Model size ladder",
+      "number": 7,
+      "owning_discipline": "D4",
+      "quarterly_check": "Test whether next-gen 7B\u201335B or ultra-sparse MoE can demote a frontier or 70B+ slot.",
+      "refresh_triggers": [
+        "T2_MODEL_GOLDEN_JUMP"
+      ],
+      "section_ref": "\u00a72.6 & \u00a718.1\u201318.2 (Units 33, 61)"
+    },
+    {
+      "invariant_law": "Prompting -> RAG -> LoRA/SFT -> Distillation -> RLVR (escalate only on evidence)",
+      "name": "Specialisation ladder",
+      "number": 8,
+      "owning_discipline": "D4",
+      "quarterly_check": "Check if a newer base model retires a maintained fine-tune or enables cheaper distillation.",
+      "refresh_triggers": [
+        "T2_MODEL_GOLDEN_JUMP"
+      ],
+      "section_ref": "\u00a716.1 (Unit 53)"
+    },
+    {
+      "invariant_law": "Measure task delta, KLD, and numeric/citation integrity per format (FP8/MXFP4/Q4)",
+      "name": "Quantisation risk card",
+      "number": 9,
+      "owning_discipline": "D3",
+      "quarterly_check": "Verify FP4/MXFP4 hardware kernels against BF16/FP8 reference on task golden sets.",
+      "refresh_triggers": [
+        "T2_MODEL_GOLDEN_JUMP",
+        "T3_HW_PERF_PER_DOLLAR"
+      ],
+      "section_ref": "\u00a712.3\u201312.5 (Unit 46)"
+    },
+    {
+      "invariant_law": "Cascade small->large by calibrated confidence; enforce zero unauthorised egress",
+      "name": "Routing and egress policy",
+      "number": 10,
+      "owning_discipline": "D4",
+      "quarterly_check": "Re-tune cascade escalation thresholds and verify gateway egress policy logs.",
+      "refresh_triggers": [
+        "T1_API_PRICE_DROP",
+        "T4_UTILISATION_SHIFT",
+        "T5_REGULATORY_AMENDMENT"
+      ],
+      "section_ref": "\u00a718.5\u201318.6 (Units 66, 67)"
+    },
+    {
+      "invariant_law": "TCO = (GPU + Energy + FTE + Governance + Risk) / Effective_Goodput_Tokens",
+      "name": "Honest cost per million tokens",
+      "number": 11,
+      "owning_discipline": "D5",
+      "quarterly_check": "Re-run CFO break-even dossier, FTE floor check, and reservation lock-in option value.",
+      "refresh_triggers": [
+        "T1_API_PRICE_DROP",
+        "T3_HW_PERF_PER_DOLLAR",
+        "T4_UTILISATION_SHIFT"
+      ],
+      "section_ref": "\u00a724.2 (Unit 25)"
+    },
+    {
+      "invariant_law": "Pinned hashes + shadow/canary telemetry + automatic rollback on SLO or drift breach",
+      "name": "Promotion and rollback gate",
+      "number": 12,
+      "owning_discipline": "D1",
+      "quarterly_check": "Re-verify lockfiles (weights, tokeniser, templates, engine) and rehearse rollback.",
+      "refresh_triggers": [
+        "T2_MODEL_GOLDEN_JUMP",
+        "T5_REGULATORY_AMENDMENT"
+      ],
+      "section_ref": "\u00a723.5 (Unit 97)"
+    }
+  ],
+  "frameworks_unified_count": 12,
+  "lab_id": "Lab R",
+  "section_a_physics": {
+    "format_comparison_120b": {
+      "BF16": {
+        "bytes": 240000000000.0,
+        "effective_bits": 16.0,
+        "format": "BF16",
+        "gb_decimal": 240.0,
+        "gib_binary": 223.51741790771484,
+        "params_billions": 120.0
+      },
+      "FP8": {
+        "bytes": 120000000000.0,
+        "effective_bits": 8.0,
+        "format": "FP8",
+        "gb_decimal": 120.0,
+        "gib_binary": 111.75870895385742,
+        "params_billions": 120.0
+      },
+      "MXFP4": {
+        "bytes": 63750000000.0,
+        "effective_bits": 4.25,
+        "format": "MXFP4",
+        "gb_decimal": 63.75,
+        "gib_binary": 59.371814131736755,
+        "params_billions": 120.0
+      },
+      "NVFP4": {
+        "bytes": 67500000000.0,
+        "effective_bits": 4.5,
+        "format": "NVFP4",
+        "gb_decimal": 67.5,
+        "gib_binary": 62.8642737865448,
+        "params_billions": 120.0
+      },
+      "Q4_K_M": {
+        "bytes": 72750000000.0,
+        "effective_bits": 4.85,
+        "format": "Q4_K_M",
+        "gb_decimal": 72.75,
+        "gib_binary": 67.75371730327606,
+        "params_billions": 120.0
+      }
+    },
+    "hardware_envelopes": {
+      "dense_70b_fp8_b200_c32k_b16": {
+        "active_weights_gib": 65.1925802230835,
+        "aggregate_tok_s": 381.14350122697505,
+        "bytes_read_per_step_gb": 241.79869184,
+        "fits": 0.0,
+        "headroom_gib": -51.692580223083496,
+        "kv_compression_ratio": 1.0,
+        "max_concurrency": 10.0,
+        "per_seq_state_gib": 10.0,
+        "per_stream_tok_s": 23.82146882668594,
+        "required_gib": 227.6925802230835,
+        "total_state_gib": 160.0,
+        "total_weights_gib": 65.1925802230835
+      },
+      "dense_70b_fp8_h100_c32k_b4": {
+        "active_weights_gib": 65.1925802230835,
+        "aggregate_tok_s": 85.41857401762236,
+        "bytes_read_per_step_gb": 112.94967296,
+        "fits": 0.0,
+        "headroom_gib": -33.692580223083496,
+        "kv_compression_ratio": 1.0,
+        "max_concurrency": 0.0,
+        "per_seq_state_gib": 10.0,
+        "per_stream_tok_s": 21.35464350440559,
+        "required_gib": 107.6925802230835,
+        "total_state_gib": 40.0,
+        "total_weights_gib": 65.1925802230835
+      },
+      "hybrid_ssm_moe_240b_mxfp4_b200_c128k_b16": {
+        "active_weights_gib": 5.9371814131736755,
+        "aggregate_tok_s": 1540.4599766955682,
+        "bytes_read_per_step_gb": 59.82628656,
+        "fits": 1.0,
+        "headroom_gib": 21.00637173652649,
+        "kv_compression_ratio": 7.5851851851851855,
+        "max_concurrency": 25.0,
+        "per_seq_state_gib": 2.109375,
+        "per_stream_tok_s": 96.27874854347301,
+        "required_gib": 154.9936282634735,
+        "total_state_gib": 33.75,
+        "total_weights_gib": 118.74362826347351
+      },
+      "hybrid_ssm_moe_240b_mxfp4_b200_c32k_b16": {
+        "active_weights_gib": 5.9371814131736755,
+        "aggregate_tok_s": 2706.0927161655545,
+        "bytes_read_per_step_gb": 34.056482784,
+        "fits": 1.0,
+        "headroom_gib": 45.00637173652649,
+        "kv_compression_ratio": 6.564102564102564,
+        "max_concurrency": 89.0,
+        "per_seq_state_gib": 0.609375,
+        "per_stream_tok_s": 169.13079476034716,
+        "required_gib": 130.9936282634735,
+        "total_state_gib": 9.75,
+        "total_weights_gib": 118.74362826347351
+      },
+      "moe_240b_mxfp4_b200_c32k_b16": {
+        "active_weights_gib": 5.9371814131736755,
+        "aggregate_tok_s": 998.4077396834223,
+        "bytes_read_per_step_gb": 92.306976736,
+        "fits": 0.0,
+        "headroom_gib": -9.24362826347351,
+        "kv_compression_ratio": 1.0,
+        "max_concurrency": 13.0,
+        "per_seq_state_gib": 4.0,
+        "per_stream_tok_s": 62.40048373021389,
+        "required_gib": 185.2436282634735,
+        "total_state_gib": 64.0,
+        "total_weights_gib": 118.74362826347351
+      }
+    },
+    "kv_sweep": {
+      "Dense-70B-FP8 (Pure Attention)": [
+        {
+          "context_tokens": 4096.0,
+          "full_attention_layers": 80.0,
+          "full_attn_bytes": 1342177280.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 1.25,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 1342177280.0,
+          "total_gb": 1.34217728,
+          "total_gib": 1.25
+        },
+        {
+          "context_tokens": 16384.0,
+          "full_attention_layers": 80.0,
+          "full_attn_bytes": 5368709120.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 5.0,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 5368709120.0,
+          "total_gb": 5.36870912,
+          "total_gib": 5.0
+        },
+        {
+          "context_tokens": 32768.0,
+          "full_attention_layers": 80.0,
+          "full_attn_bytes": 10737418240.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 10.0,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 10737418240.0,
+          "total_gb": 10.73741824,
+          "total_gib": 10.0
+        },
+        {
+          "context_tokens": 65536.0,
+          "full_attention_layers": 80.0,
+          "full_attn_bytes": 21474836480.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 20.0,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 21474836480.0,
+          "total_gb": 21.47483648,
+          "total_gib": 20.0
+        },
+        {
+          "context_tokens": 131072.0,
+          "full_attention_layers": 80.0,
+          "full_attn_bytes": 42949672960.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 40.0,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 42949672960.0,
+          "total_gb": 42.94967296,
+          "total_gib": 40.0
+        }
+      ],
+      "Hybrid-SSM-MoE-240B-A12B-MXFP4 (1:7 Full:SSM)": [
+        {
+          "context_tokens": 4096.0,
+          "full_attention_layers": 8.0,
+          "full_attn_bytes": 67108864.0,
+          "kv_compression_ratio": 2.909090909090909,
+          "pure_transformer_gib": 0.5,
+          "ssm_layers": 56.0,
+          "ssm_state_bytes": 117440512.0,
+          "total_bytes": 184549376.0,
+          "total_gb": 0.184549376,
+          "total_gib": 0.171875
+        },
+        {
+          "context_tokens": 16384.0,
+          "full_attention_layers": 8.0,
+          "full_attn_bytes": 268435456.0,
+          "kv_compression_ratio": 5.565217391304348,
+          "pure_transformer_gib": 2.0,
+          "ssm_layers": 56.0,
+          "ssm_state_bytes": 117440512.0,
+          "total_bytes": 385875968.0,
+          "total_gb": 0.385875968,
+          "total_gib": 0.359375
+        },
+        {
+          "context_tokens": 32768.0,
+          "full_attention_layers": 8.0,
+          "full_attn_bytes": 536870912.0,
+          "kv_compression_ratio": 6.564102564102564,
+          "pure_transformer_gib": 4.0,
+          "ssm_layers": 56.0,
+          "ssm_state_bytes": 117440512.0,
+          "total_bytes": 654311424.0,
+          "total_gb": 0.654311424,
+          "total_gib": 0.609375
+        },
+        {
+          "context_tokens": 65536.0,
+          "full_attention_layers": 8.0,
+          "full_attn_bytes": 1073741824.0,
+          "kv_compression_ratio": 7.211267605633803,
+          "pure_transformer_gib": 8.0,
+          "ssm_layers": 56.0,
+          "ssm_state_bytes": 117440512.0,
+          "total_bytes": 1191182336.0,
+          "total_gb": 1.191182336,
+          "total_gib": 1.109375
+        },
+        {
+          "context_tokens": 131072.0,
+          "full_attention_layers": 8.0,
+          "full_attn_bytes": 2147483648.0,
+          "kv_compression_ratio": 7.5851851851851855,
+          "pure_transformer_gib": 16.0,
+          "ssm_layers": 56.0,
+          "ssm_state_bytes": 117440512.0,
+          "total_bytes": 2264924160.0,
+          "total_gb": 2.26492416,
+          "total_gib": 2.109375
+        }
+      ],
+      "UltraSparse-MoE-240B-A12B-MXFP4 (Pure Attention)": [
+        {
+          "context_tokens": 4096.0,
+          "full_attention_layers": 64.0,
+          "full_attn_bytes": 536870912.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 0.5,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 536870912.0,
+          "total_gb": 0.536870912,
+          "total_gib": 0.5
+        },
+        {
+          "context_tokens": 16384.0,
+          "full_attention_layers": 64.0,
+          "full_attn_bytes": 2147483648.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 2.0,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 2147483648.0,
+          "total_gb": 2.147483648,
+          "total_gib": 2.0
+        },
+        {
+          "context_tokens": 32768.0,
+          "full_attention_layers": 64.0,
+          "full_attn_bytes": 4294967296.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 4.0,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 4294967296.0,
+          "total_gb": 4.294967296,
+          "total_gib": 4.0
+        },
+        {
+          "context_tokens": 65536.0,
+          "full_attention_layers": 64.0,
+          "full_attn_bytes": 8589934592.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 8.0,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 8589934592.0,
+          "total_gb": 8.589934592,
+          "total_gib": 8.0
+        },
+        {
+          "context_tokens": 131072.0,
+          "full_attention_layers": 64.0,
+          "full_attn_bytes": 17179869184.0,
+          "kv_compression_ratio": 1.0,
+          "pure_transformer_gib": 16.0,
+          "ssm_layers": 0.0,
+          "ssm_state_bytes": 0.0,
+          "total_bytes": 17179869184.0,
+          "total_gb": 17.179869184,
+          "total_gib": 16.0
+        }
+      ]
+    },
+    "reasoning_analysis": {
+      "contract_optimum_unconstrained": {
+        "accuracy_pct": 97.46692843853236,
+        "error_rate": 0.02533071561467637,
+        "expected_error_cost_usd": 10.132286245870548,
+        "marginal_pp_per_100_tok": 0.0023622543905455055,
+        "reasoning_to_visible_ratio": 3.2768,
+        "reasoning_tokens": 8192.0,
+        "token_cost_usd": 0.5346,
+        "total_expected_cost_usd": 10.666886245870547,
+        "total_generated_tokens": 10692.0,
+        "total_latency_s": 127.58823529411764,
+        "ttfvt_s": 98.17647058823529
+      },
+      "contract_sweep": [
+        {
+          "accuracy_pct": 86.0,
+          "error_rate": 0.14,
+          "expected_error_cost_usd": 56.00000000000001,
+          "marginal_pp_per_100_tok": 0.8214285714285714,
+          "reasoning_to_visible_ratio": 0.0,
+          "reasoning_tokens": 0.0,
+          "token_cost_usd": 0.125,
+          "total_expected_cost_usd": 56.12500000000001,
+          "total_generated_tokens": 2500.0,
+          "total_latency_s": 31.211764705882352,
+          "ttfvt_s": 1.8
+        },
+        {
+          "accuracy_pct": 87.0047952335414,
+          "error_rate": 0.129952047664586,
+          "expected_error_cost_usd": 51.9808190658344,
+          "marginal_pp_per_100_tok": 0.7496574833184716,
+          "reasoning_to_visible_ratio": 0.0512,
+          "reasoning_tokens": 128.0,
+          "token_cost_usd": 0.13140000000000002,
+          "total_expected_cost_usd": 52.1122190658344,
+          "total_generated_tokens": 2628.0,
+          "total_latency_s": 32.71764705882353,
+          "ttfvt_s": 3.3058823529411763
+        },
+        {
+          "accuracy_pct": 87.92179799218302,
+          "error_rate": 0.12078202007816985,
+          "expected_error_cost_usd": 48.31280803126794,
+          "marginal_pp_per_100_tok": 0.684157286272642,
+          "reasoning_to_visible_ratio": 0.1024,
+          "reasoning_tokens": 256.0,
+          "token_cost_usd": 0.1378,
+          "total_expected_cost_usd": 48.45060803126794,
+          "total_generated_tokens": 2756.0,
+          "total_latency_s": 34.2235294117647,
+          "ttfvt_s": 4.811764705882353
+        },
+        {
+          "accuracy_pct": 89.52243880847396,
+          "error_rate": 0.1047756119152603,
+          "expected_error_cost_usd": 41.91024476610412,
+          "marginal_pp_per_100_tok": 0.5698257993947169,
+          "reasoning_to_visible_ratio": 0.2048,
+          "reasoning_tokens": 512.0,
+          "token_cost_usd": 0.15059999999999998,
+          "total_expected_cost_usd": 42.06084476610412,
+          "total_generated_tokens": 3012.0,
+          "total_latency_s": 37.23529411764706,
+          "ttfvt_s": 7.823529411764706
+        },
+        {
+          "accuracy_pct": 90.27128476591581,
+          "error_rate": 0.09728715234084195,
+          "expected_error_cost_usd": 38.91486093633678,
+          "marginal_pp_per_100_tok": 0.516336802434585,
+          "reasoning_to_visible_ratio": 0.26,
+          "reasoning_tokens": 650.0,
+          "token_cost_usd": 0.1575,
+          "total_expected_cost_usd": 39.07236093633678,
+          "total_generated_tokens": 3150.0,
+          "total_latency_s": 38.858823529411765,
+          "ttfvt_s": 9.447058823529412
+        },
+        {
+          "accuracy_pct": 91.96595803786589,
+          "error_rate": 0.08034041962134109,
+          "expected_error_cost_usd": 32.13616784853643,
+          "marginal_pp_per_100_tok": 0.39528871158100815,
+          "reasoning_to_visible_ratio": 0.4096,
+          "reasoning_tokens": 1024.0,
+          "token_cost_usd": 0.1762,
+          "total_expected_cost_usd": 32.31236784853643,
+          "total_generated_tokens": 3524.0,
+          "total_latency_s": 43.258823529411764,
+          "ttfvt_s": 13.847058823529412
+        },
+        {
+          "accuracy_pct": 94.8369025705512,
+          "error_rate": 0.05163097429448793,
+          "expected_error_cost_usd": 20.652389717795174,
+          "marginal_pp_per_100_tok": 0.19022124496062856,
+          "reasoning_to_visible_ratio": 0.8192,
+          "reasoning_tokens": 2048.0,
+          "token_cost_usd": 0.2274,
+          "total_expected_cost_usd": 20.879789717795173,
+          "total_generated_tokens": 4548.0,
+          "total_latency_s": 55.305882352941175,
+          "ttfvt_s": 25.894117647058824
+        },
+        {
+          "accuracy_pct": 96.88329670271854,
+          "error_rate": 0.031167032972814646,
+          "expected_error_cost_usd": 12.466813189125858,
+          "marginal_pp_per_100_tok": 0.044050235520104376,
+          "reasoning_to_visible_ratio": 1.6384,
+          "reasoning_tokens": 4096.0,
+          "token_cost_usd": 0.32980000000000004,
+          "total_expected_cost_usd": 12.796613189125859,
+          "total_generated_tokens": 6596.0,
+          "total_latency_s": 79.39999999999999,
+          "ttfvt_s": 49.98823529411764
+        }
+      ],
+      "triage_optimum_slo_5s": {
+        "accuracy_pct": 96.18767263303474,
+        "error_rate": 0.038123273669652624,
+        "expected_error_cost_usd": 0.11436982100895787,
+        "marginal_pp_per_100_tok": 0.41010230217664373,
+        "reasoning_to_visible_ratio": 17.066666666666666,
+        "reasoning_tokens": 512.0,
+        "token_cost_usd": 0.0054199999999999995,
+        "total_expected_cost_usd": 0.11978982100895787,
+        "total_generated_tokens": 542.0,
+        "total_latency_s": 4.89304347826087,
+        "ttfvt_s": 4.632173913043478
+      },
+      "triage_optimum_unconstrained": {
+        "accuracy_pct": 97.40252875066689,
+        "error_rate": 0.025974712493331165,
+        "expected_error_cost_usd": 0.0779241374799935,
+        "marginal_pp_per_100_tok": 0.030459765416595338,
+        "reasoning_to_visible_ratio": 44.8,
+        "reasoning_tokens": 1344.0,
+        "token_cost_usd": 0.01374,
+        "total_expected_cost_usd": 0.0916641374799935,
+        "total_generated_tokens": 1374.0,
+        "total_latency_s": 12.12782608695652,
+        "ttfvt_s": 11.86695652173913
+      },
+      "triage_sweep": [
+        {
+          "accuracy_pct": 91.0,
+          "error_rate": 0.08999999999999997,
+          "expected_error_cost_usd": 0.2699999999999999,
+          "marginal_pp_per_100_tok": 2.03125,
+          "reasoning_to_visible_ratio": 0.0,
+          "reasoning_tokens": 0.0,
+          "token_cost_usd": 0.00030000000000000003,
+          "total_expected_cost_usd": 0.27029999999999993,
+          "total_generated_tokens": 30.0,
+          "total_latency_s": 0.4408695652173913,
+          "ttfvt_s": 0.18
+        },
+        {
+          "accuracy_pct": 93.14291970076835,
+          "error_rate": 0.06857080299231655,
+          "expected_error_cost_usd": 0.20571240897694965,
+          "marginal_pp_per_100_tok": 1.3615875935098924,
+          "reasoning_to_visible_ratio": 4.266666666666667,
+          "reasoning_tokens": 128.0,
+          "token_cost_usd": 0.0015799999999999998,
+          "total_expected_cost_usd": 0.20729240897694964,
+          "total_generated_tokens": 158.0,
+          "total_latency_s": 1.5539130434782609,
+          "ttfvt_s": 1.2930434782608695
+        },
+        {
+          "accuracy_pct": 94.57936173323806,
+          "error_rate": 0.05420638266761946,
+          "expected_error_cost_usd": 0.16261914800285837,
+          "marginal_pp_per_100_tok": 0.9126994583631063,
+          "reasoning_to_visible_ratio": 8.533333333333333,
+          "reasoning_tokens": 256.0,
+          "token_cost_usd": 0.00286,
+          "total_expected_cost_usd": 0.16547914800285837,
+          "total_generated_tokens": 286.0,
+          "total_latency_s": 2.6669565217391304,
+          "ttfvt_s": 2.4060869565217393
+        },
+        {
+          "accuracy_pct": 96.18767263303474,
+          "error_rate": 0.038123273669652624,
+          "expected_error_cost_usd": 0.11436982100895787,
+          "marginal_pp_per_100_tok": 0.41010230217664373,
+          "reasoning_to_visible_ratio": 17.066666666666666,
+          "reasoning_tokens": 512.0,
+          "token_cost_usd": 0.0054199999999999995,
+          "total_expected_cost_usd": 0.11978982100895787,
+          "total_generated_tokens": 542.0,
+          "total_latency_s": 4.89304347826087,
+          "ttfvt_s": 4.632173913043478
+        },
+        {
+          "accuracy_pct": 96.64738554698374,
+          "error_rate": 0.03352614453016256,
+          "expected_error_cost_usd": 0.10057843359048768,
+          "marginal_pp_per_100_tok": 0.26644201656758215,
+          "reasoning_to_visible_ratio": 21.666666666666668,
+          "reasoning_tokens": 650.0,
+          "token_cost_usd": 0.0068000000000000005,
+          "total_expected_cost_usd": 0.10737843359048768,
+          "total_generated_tokens": 680.0,
+          "total_latency_s": 6.093043478260869,
+          "ttfvt_s": 5.832173913043478
+        },
+        {
+          "accuracy_pct": 97.23504567414062,
+          "error_rate": 0.02764954325859381,
+          "expected_error_cost_usd": 0.08294862977578144,
+          "marginal_pp_per_100_tok": 0.08279822683105637,
+          "reasoning_to_visible_ratio": 34.13333333333333,
+          "reasoning_tokens": 1024.0,
+          "token_cost_usd": 0.01054,
+          "total_expected_cost_usd": 0.09348862977578143,
+          "total_generated_tokens": 1054.0,
+          "total_latency_s": 9.345217391304347,
+          "ttfvt_s": 9.084347826086956
+        },
+        {
+          "accuracy_pct": 97.48919987772437,
+          "error_rate": 0.02510800122275625,
+          "expected_error_cost_usd": 0.07532400366826875,
+          "marginal_pp_per_100_tok": 0.0033750382111345538,
+          "reasoning_to_visible_ratio": 68.26666666666667,
+          "reasoning_tokens": 2048.0,
+          "token_cost_usd": 0.02078,
+          "total_expected_cost_usd": 0.09610400366826874,
+          "total_generated_tokens": 2078.0,
+          "total_latency_s": 18.249565217391304,
+          "ttfvt_s": 17.988695652173913
+        },
+        {
+          "accuracy_pct": 97.49998205497828,
+          "error_rate": 0.025000179450217264,
+          "expected_error_cost_usd": 0.07500053835065179,
+          "marginal_pp_per_100_tok": 5.6078192869505605e-06,
+          "reasoning_to_visible_ratio": 136.53333333333333,
+          "reasoning_tokens": 4096.0,
+          "token_cost_usd": 0.041260000000000005,
+          "total_expected_cost_usd": 0.1162605383506518,
+          "total_generated_tokens": 4126.0,
+          "total_latency_s": 36.05826086956522,
+          "ttfvt_s": 35.797391304347826
+        }
+      ]
+    }
+  },
+  "section_b_triggers": {
+    "aldermoor_q2_2027": {
+      "affected_frameworks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "estate_name": "Aldermoor Health Data GmbH",
+      "events": [
+        {
+          "affected_frameworks": [
+            1,
+            2,
+            10,
+            11
+          ],
+          "name": "Commercial API blended price drop",
+          "observed_value": 38.0,
+          "rationale": "API blended price fell 38.0% (threshold > 30.0%): re-run break-even TCO and hybrid routing split.",
+          "threshold_value": 30.0,
+          "trigger_id": "T1_API_PRICE_DROP",
+          "triggered": true,
+          "unit": "% drop"
+        },
+        {
+          "affected_frameworks": [
+            6,
+            7,
+            8,
+            9,
+            12
+          ],
+          "name": "New open-weight generation golden-set jump",
+          "observed_value": 5.8,
+          "rationale": "Candidate open-weight model gained +5.8 pp (threshold >= +5.0 pp): run paired parity and size-ladder demotion check.",
+          "threshold_value": 5.0,
+          "trigger_id": "T2_MODEL_GOLDEN_JUMP",
+          "triggered": true,
+          "unit": "pp"
+        },
+        {
+          "affected_frameworks": [
+            4,
+            5,
+            9,
+            11
+          ],
+          "name": "Hardware sustained goodput per dollar jump",
+          "observed_value": 1.65,
+          "rationale": "New silicon/format yields 1.65x goodput/$ (threshold >= 1.50x): re-size fleet and test lease/purchase refresh.",
+          "threshold_value": 1.5,
+          "trigger_id": "T3_HW_PERF_PER_DOLLAR",
+          "triggered": true,
+          "unit": "x baseline"
+        },
+        {
+          "affected_frameworks": [
+            1,
+            2,
+            5,
+            10,
+            11
+          ],
+          "name": "Observed cluster utilisation shift",
+          "observed_value": 19.0,
+          "rationale": "Mean utilisation shifted +19.0 pp (46.0% -> 65.0%, |delta| > 15.0 pp): audit queueing saturation and scale-out.",
+          "threshold_value": 15.0,
+          "trigger_id": "T4_UTILISATION_SHIFT",
+          "triggered": true,
+          "unit": "pp shift"
+        },
+        {
+          "affected_frameworks": [
+            2,
+            3,
+            10,
+            12
+          ],
+          "name": "Regulatory or compliance amendment",
+          "observed_value": 1.0,
+          "rationale": "1 binding regulatory amendment(s) (EU AI Act GPAI Annex IV logging guidance update): re-audit sovereignty control map, compulsion sets, and egress proofs.",
+          "threshold_value": 1.0,
+          "trigger_id": "T5_REGULATORY_AMENDMENT",
+          "triggered": true,
+          "unit": "amendments"
+        }
+      ],
+      "quarter_label": "2027-Q2",
+      "recommended_action": "Convene immediate compliance-and-architecture sprint (do not wait for quarter-end); re-verify sovereignty gates before executing economic rebalancing.",
+      "triggered_count": 5,
+      "urgency": "IMMEDIATE_EMERGENCY"
+    },
+    "nilgiri_q2_2027": {
+      "affected_frameworks": [
+        1,
+        2,
+        10,
+        11
+      ],
+      "estate_name": "Nilgiri Labs",
+      "events": [
+        {
+          "affected_frameworks": [
+            1,
+            2,
+            10,
+            11
+          ],
+          "name": "Commercial API blended price drop",
+          "observed_value": 38.0,
+          "rationale": "API blended price fell 38.0% (threshold > 30.0%): re-run break-even TCO and hybrid routing split.",
+          "threshold_value": 30.0,
+          "trigger_id": "T1_API_PRICE_DROP",
+          "triggered": true,
+          "unit": "% drop"
+        },
+        {
+          "affected_frameworks": [
+            6,
+            7,
+            8,
+            9,
+            12
+          ],
+          "name": "New open-weight generation golden-set jump",
+          "observed_value": 3.4,
+          "rationale": "Best candidate gain (+3.4 pp) below promotion trigger.",
+          "threshold_value": 5.0,
+          "trigger_id": "T2_MODEL_GOLDEN_JUMP",
+          "triggered": false,
+          "unit": "pp"
+        },
+        {
+          "affected_frameworks": [
+            4,
+            5,
+            9,
+            11
+          ],
+          "name": "Hardware sustained goodput per dollar jump",
+          "observed_value": 1.25,
+          "rationale": "Hardware perf/$ ratio (1.25x) below refresh threshold.",
+          "threshold_value": 1.5,
+          "trigger_id": "T3_HW_PERF_PER_DOLLAR",
+          "triggered": false,
+          "unit": "x baseline"
+        },
+        {
+          "affected_frameworks": [
+            1,
+            2,
+            5,
+            10,
+            11
+          ],
+          "name": "Observed cluster utilisation shift",
+          "observed_value": 6.0,
+          "rationale": "Utilisation shift (+6.0 pp) within steady-state band.",
+          "threshold_value": 15.0,
+          "trigger_id": "T4_UTILISATION_SHIFT",
+          "triggered": false,
+          "unit": "pp shift"
+        },
+        {
+          "affected_frameworks": [
+            2,
+            3,
+            10,
+            12
+          ],
+          "name": "Regulatory or compliance amendment",
+          "observed_value": 0.0,
+          "rationale": "No material regulatory amendments this quarter.",
+          "threshold_value": 1.0,
+          "trigger_id": "T5_REGULATORY_AMENDMENT",
+          "triggered": false,
+          "unit": "amendments"
+        }
+      ],
+      "quarter_label": "2027-Q2",
+      "recommended_action": "Run targeted 2-day framework audit on F1, F2, F10, F11 for T1_API_PRICE_DROP; full migration only if gate criteria flip.",
+      "triggered_count": 1,
+      "urgency": "TARGETED_AUDIT"
+    },
+    "saffron_q2_2027": {
+      "affected_frameworks": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "estate_name": "Saffron Ledger Services",
+      "events": [
+        {
+          "affected_frameworks": [
+            1,
+            2,
+            10,
+            11
+          ],
+          "name": "Commercial API blended price drop",
+          "observed_value": 38.0,
+          "rationale": "API blended price fell 38.0% (threshold > 30.0%): re-run break-even TCO and hybrid routing split.",
+          "threshold_value": 30.0,
+          "trigger_id": "T1_API_PRICE_DROP",
+          "triggered": true,
+          "unit": "% drop"
+        },
+        {
+          "affected_frameworks": [
+            6,
+            7,
+            8,
+            9,
+            12
+          ],
+          "name": "New open-weight generation golden-set jump",
+          "observed_value": 6.2,
+          "rationale": "Candidate open-weight model gained +6.2 pp (threshold >= +5.0 pp): run paired parity and size-ladder demotion check.",
+          "threshold_value": 5.0,
+          "trigger_id": "T2_MODEL_GOLDEN_JUMP",
+          "triggered": true,
+          "unit": "pp"
+        },
+        {
+          "affected_frameworks": [
+            4,
+            5,
+            9,
+            11
+          ],
+          "name": "Hardware sustained goodput per dollar jump",
+          "observed_value": 1.65,
+          "rationale": "New silicon/format yields 1.65x goodput/$ (threshold >= 1.50x): re-size fleet and test lease/purchase refresh.",
+          "threshold_value": 1.5,
+          "trigger_id": "T3_HW_PERF_PER_DOLLAR",
+          "triggered": true,
+          "unit": "x baseline"
+        },
+        {
+          "affected_frameworks": [
+            1,
+            2,
+            5,
+            10,
+            11
+          ],
+          "name": "Observed cluster utilisation shift",
+          "observed_value": 9.0,
+          "rationale": "Utilisation shift (+9.0 pp) within steady-state band.",
+          "threshold_value": 15.0,
+          "trigger_id": "T4_UTILISATION_SHIFT",
+          "triggered": false,
+          "unit": "pp shift"
+        },
+        {
+          "affected_frameworks": [
+            2,
+            3,
+            10,
+            12
+          ],
+          "name": "Regulatory or compliance amendment",
+          "observed_value": 0.0,
+          "rationale": "No material regulatory amendments this quarter.",
+          "threshold_value": 1.0,
+          "trigger_id": "T5_REGULATORY_AMENDMENT",
+          "triggered": false,
+          "unit": "amendments"
+        }
+      ],
+      "quarter_label": "2027-Q2",
+      "recommended_action": "Execute full 5-day Quarterly Refresh Sprint across affected frameworks (F1, F2, F4, F5, F6, F7, F8, F9, F10, F11, F12) and publish updated ADR.",
+      "triggered_count": 3,
+      "urgency": "FULL_5DAY_SPRINT"
+    },
+    "saffron_q3_quiet": {
+      "affected_frameworks": [],
+      "estate_name": "Saffron Ledger Services",
+      "events": [
+        {
+          "affected_frameworks": [
+            1,
+            2,
+            10,
+            11
+          ],
+          "name": "Commercial API blended price drop",
+          "observed_value": 12.0,
+          "rationale": "API price change (-12.0%) within tolerance.",
+          "threshold_value": 30.0,
+          "trigger_id": "T1_API_PRICE_DROP",
+          "triggered": false,
+          "unit": "% drop"
+        },
+        {
+          "affected_frameworks": [
+            6,
+            7,
+            8,
+            9,
+            12
+          ],
+          "name": "New open-weight generation golden-set jump",
+          "observed_value": 1.8,
+          "rationale": "Best candidate gain (+1.8 pp) below promotion trigger.",
+          "threshold_value": 5.0,
+          "trigger_id": "T2_MODEL_GOLDEN_JUMP",
+          "triggered": false,
+          "unit": "pp"
+        },
+        {
+          "affected_frameworks": [
+            4,
+            5,
+            9,
+            11
+          ],
+          "name": "Hardware sustained goodput per dollar jump",
+          "observed_value": 1.1,
+          "rationale": "Hardware perf/$ ratio (1.10x) below refresh threshold.",
+          "threshold_value": 1.5,
+          "trigger_id": "T3_HW_PERF_PER_DOLLAR",
+          "triggered": false,
+          "unit": "x baseline"
+        },
+        {
+          "affected_frameworks": [
+            1,
+            2,
+            5,
+            10,
+            11
+          ],
+          "name": "Observed cluster utilisation shift",
+          "observed_value": 4.0,
+          "rationale": "Utilisation shift (+4.0 pp) within steady-state band.",
+          "threshold_value": 15.0,
+          "trigger_id": "T4_UTILISATION_SHIFT",
+          "triggered": false,
+          "unit": "pp shift"
+        },
+        {
+          "affected_frameworks": [
+            2,
+            3,
+            10,
+            12
+          ],
+          "name": "Regulatory or compliance amendment",
+          "observed_value": 0.0,
+          "rationale": "No material regulatory amendments this quarter.",
+          "threshold_value": 1.0,
+          "trigger_id": "T5_REGULATORY_AMENDMENT",
+          "triggered": false,
+          "unit": "amendments"
+        }
+      ],
+      "quarter_label": "2027-Q3-Quiet",
+      "recommended_action": "Record telemetry snapshot, confirm golden-set drift and egress proofs remain green, and defer re-architecture to next quarterly checkpoint.",
+      "triggered_count": 0,
+      "urgency": "NO_ACTION"
+    }
+  },
+  "section_c_sensitivity": {
+    "lockin_deflation_sweep": {
+      "deflation_15pct": {
+        "adaptive_switch_month": 0.0,
+        "annual_api_deflation_rate": 0.15,
+        "annual_hw_perf_gain_rate": 0.35,
+        "horizon_months": 36.0,
+        "npc_1yr_rolling_usd": 324844.03,
+        "npc_3yr_lock_usd": 318359.42,
+        "npc_adaptive_hybrid_usd": 324844.03,
+        "npc_api_only_usd": 860160.13,
+        "option_value_of_flexibility_usd": -6484.61,
+        "rolling_vs_3yr_gain_usd": -6484.61
+      },
+      "deflation_30pct": {
+        "adaptive_switch_month": 0.0,
+        "annual_api_deflation_rate": 0.3,
+        "annual_hw_perf_gain_rate": 0.35,
+        "horizon_months": 36.0,
+        "npc_1yr_rolling_usd": 324844.03,
+        "npc_3yr_lock_usd": 318359.42,
+        "npc_adaptive_hybrid_usd": 324844.03,
+        "npc_api_only_usd": 681705.31,
+        "option_value_of_flexibility_usd": -6484.61,
+        "rolling_vs_3yr_gain_usd": -6484.61
+      },
+      "deflation_45pct": {
+        "adaptive_switch_month": 28.0,
+        "annual_api_deflation_rate": 0.45,
+        "annual_hw_perf_gain_rate": 0.35,
+        "horizon_months": 36.0,
+        "npc_1yr_rolling_usd": 324844.03,
+        "npc_3yr_lock_usd": 318359.42,
+        "npc_adaptive_hybrid_usd": 313466.15,
+        "npc_api_only_usd": 529241.38,
+        "option_value_of_flexibility_usd": 4893.26,
+        "rolling_vs_3yr_gain_usd": -6484.61
+      },
+      "deflation_60pct": {
+        "adaptive_switch_month": 17.0,
+        "annual_api_deflation_rate": 0.6,
+        "annual_hw_perf_gain_rate": 0.35,
+        "horizon_months": 36.0,
+        "npc_1yr_rolling_usd": 324844.03,
+        "npc_3yr_lock_usd": 318359.42,
+        "npc_adaptive_hybrid_usd": 259433.15,
+        "npc_api_only_usd": 399719.14,
+        "option_value_of_flexibility_usd": 58926.27,
+        "rolling_vs_3yr_gain_usd": -6484.61
+      }
+    },
+    "saffron_core_2d_surface": [
+      {
+        "api_monthly_usd": 33947.47,
+        "api_price_factor": 1.0,
+        "fte_share_of_tco_pct": 36.38,
+        "hw_perf_per_dollar": 1.0,
+        "monthly_savings_usd": 22283.97,
+        "self_hosted_monthly_usd": 11663.5
+      },
+      {
+        "api_monthly_usd": 33947.47,
+        "api_price_factor": 1.0,
+        "fte_share_of_tco_pct": 44.0,
+        "hw_perf_per_dollar": 1.5,
+        "monthly_savings_usd": 24303.97,
+        "self_hosted_monthly_usd": 9643.5
+      },
+      {
+        "api_monthly_usd": 33947.47,
+        "api_price_factor": 1.0,
+        "fte_share_of_tco_pct": 49.15,
+        "hw_perf_per_dollar": 2.0,
+        "monthly_savings_usd": 25313.97,
+        "self_hosted_monthly_usd": 8633.5
+      },
+      {
+        "api_monthly_usd": 33947.47,
+        "api_price_factor": 1.0,
+        "fte_share_of_tco_pct": 55.66,
+        "hw_perf_per_dollar": 3.0,
+        "monthly_savings_usd": 26323.97,
+        "self_hosted_monthly_usd": 7623.5
+      },
+      {
+        "api_monthly_usd": 23763.23,
+        "api_price_factor": 0.7,
+        "fte_share_of_tco_pct": 36.38,
+        "hw_perf_per_dollar": 1.0,
+        "monthly_savings_usd": 12099.73,
+        "self_hosted_monthly_usd": 11663.5
+      },
+      {
+        "api_monthly_usd": 23763.23,
+        "api_price_factor": 0.7,
+        "fte_share_of_tco_pct": 44.0,
+        "hw_perf_per_dollar": 1.5,
+        "monthly_savings_usd": 14119.73,
+        "self_hosted_monthly_usd": 9643.5
+      },
+      {
+        "api_monthly_usd": 23763.23,
+        "api_price_factor": 0.7,
+        "fte_share_of_tco_pct": 49.15,
+        "hw_perf_per_dollar": 2.0,
+        "monthly_savings_usd": 15129.73,
+        "self_hosted_monthly_usd": 8633.5
+      },
+      {
+        "api_monthly_usd": 23763.23,
+        "api_price_factor": 0.7,
+        "fte_share_of_tco_pct": 55.66,
+        "hw_perf_per_dollar": 3.0,
+        "monthly_savings_usd": 16139.73,
+        "self_hosted_monthly_usd": 7623.5
+      },
+      {
+        "api_monthly_usd": 16973.74,
+        "api_price_factor": 0.5,
+        "fte_share_of_tco_pct": 36.38,
+        "hw_perf_per_dollar": 1.0,
+        "monthly_savings_usd": 5310.24,
+        "self_hosted_monthly_usd": 11663.5
+      },
+      {
+        "api_monthly_usd": 16973.74,
+        "api_price_factor": 0.5,
+        "fte_share_of_tco_pct": 44.0,
+        "hw_perf_per_dollar": 1.5,
+        "monthly_savings_usd": 7330.24,
+        "self_hosted_monthly_usd": 9643.5
+      },
+      {
+        "api_monthly_usd": 16973.74,
+        "api_price_factor": 0.5,
+        "fte_share_of_tco_pct": 49.15,
+        "hw_perf_per_dollar": 2.0,
+        "monthly_savings_usd": 8340.24,
+        "self_hosted_monthly_usd": 8633.5
+      },
+      {
+        "api_monthly_usd": 16973.74,
+        "api_price_factor": 0.5,
+        "fte_share_of_tco_pct": 55.66,
+        "hw_perf_per_dollar": 3.0,
+        "monthly_savings_usd": 9350.24,
+        "self_hosted_monthly_usd": 7623.5
+      },
+      {
+        "api_monthly_usd": 11881.61,
+        "api_price_factor": 0.35,
+        "fte_share_of_tco_pct": 36.38,
+        "hw_perf_per_dollar": 1.0,
+        "monthly_savings_usd": 218.11,
+        "self_hosted_monthly_usd": 11663.5
+      },
+      {
+        "api_monthly_usd": 11881.61,
+        "api_price_factor": 0.35,
+        "fte_share_of_tco_pct": 44.0,
+        "hw_perf_per_dollar": 1.5,
+        "monthly_savings_usd": 2238.11,
+        "self_hosted_monthly_usd": 9643.5
+      },
+      {
+        "api_monthly_usd": 11881.61,
+        "api_price_factor": 0.35,
+        "fte_share_of_tco_pct": 49.15,
+        "hw_perf_per_dollar": 2.0,
+        "monthly_savings_usd": 3248.11,
+        "self_hosted_monthly_usd": 8633.5
+      },
+      {
+        "api_monthly_usd": 11881.61,
+        "api_price_factor": 0.35,
+        "fte_share_of_tco_pct": 55.66,
+        "hw_perf_per_dollar": 3.0,
+        "monthly_savings_usd": 4258.11,
+        "self_hosted_monthly_usd": 7623.5
+      },
+      {
+        "api_monthly_usd": 8486.87,
+        "api_price_factor": 0.25,
+        "fte_share_of_tco_pct": 36.38,
+        "hw_perf_per_dollar": 1.0,
+        "monthly_savings_usd": -3176.63,
+        "self_hosted_monthly_usd": 11663.5
+      },
+      {
+        "api_monthly_usd": 8486.87,
+        "api_price_factor": 0.25,
+        "fte_share_of_tco_pct": 44.0,
+        "hw_perf_per_dollar": 1.5,
+        "monthly_savings_usd": -1156.63,
+        "self_hosted_monthly_usd": 9643.5
+      },
+      {
+        "api_monthly_usd": 8486.87,
+        "api_price_factor": 0.25,
+        "fte_share_of_tco_pct": 49.15,
+        "hw_perf_per_dollar": 2.0,
+        "monthly_savings_usd": -146.63,
+        "self_hosted_monthly_usd": 8633.5
+      },
+      {
+        "api_monthly_usd": 8486.87,
+        "api_price_factor": 0.25,
+        "fte_share_of_tco_pct": 55.66,
+        "hw_perf_per_dollar": 3.0,
+        "monthly_savings_usd": 863.37,
+        "self_hosted_monthly_usd": 7623.5
+      },
+      {
+        "api_monthly_usd": 5092.12,
+        "api_price_factor": 0.15,
+        "fte_share_of_tco_pct": 36.38,
+        "hw_perf_per_dollar": 1.0,
+        "monthly_savings_usd": -6571.38,
+        "self_hosted_monthly_usd": 11663.5
+      },
+      {
+        "api_monthly_usd": 5092.12,
+        "api_price_factor": 0.15,
+        "fte_share_of_tco_pct": 44.0,
+        "hw_perf_per_dollar": 1.5,
+        "monthly_savings_usd": -4551.38,
+        "self_hosted_monthly_usd": 9643.5
+      },
+      {
+        "api_monthly_usd": 5092.12,
+        "api_price_factor": 0.15,
+        "fte_share_of_tco_pct": 49.15,
+        "hw_perf_per_dollar": 2.0,
+        "monthly_savings_usd": -3541.38,
+        "self_hosted_monthly_usd": 8633.5
+      },
+      {
+        "api_monthly_usd": 5092.12,
+        "api_price_factor": 0.15,
+        "fte_share_of_tco_pct": 55.66,
+        "hw_perf_per_dollar": 3.0,
+        "monthly_savings_usd": -2531.38,
+        "self_hosted_monthly_usd": 7623.5
+      }
+    ],
+    "scenario_matrix": {
+      "aldermoor_health": [
+        {
+          "api_monthly_usd": 18500.0,
+          "api_price_factor": 1.0,
+          "approx_p95_wait_s": 5.06,
+          "breakeven_api_drop_pct": -49.93,
+          "breakeven_api_factor": 1.4993,
+          "energy_monthly_usd": 2650.0,
+          "estate_name": "Aldermoor Health Data GmbH",
+          "fte_floor_api_factor": 0.5885,
+          "fte_monthly_usd": 8487.0,
+          "fte_share_of_tco_pct": 30.6,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 14200.0,
+          "mean_queue_wait_s": 1.687,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -8.31,
+          "monthly_savings_usd": -9237.0,
+          "overhead_monthly_usd": 2400.0,
+          "portfolio_label": "Leipzig Air-Gapped 8x H100 Clinical Node (Strict EU Sovereignty & OSI-Only)",
+          "savings_pct": -49.93,
+          "self_hosted_monthly_usd": 27737.0,
+          "shock_label": "Baseline (Oct 2026)",
+          "slo_pass": true,
+          "utilisation": 0.46,
+          "verdict": "SELF_HOST_MANDATED_SOVEREIGNTY"
+        },
+        {
+          "api_monthly_usd": 12025.0,
+          "api_price_factor": 0.65,
+          "approx_p95_wait_s": 5.06,
+          "breakeven_api_drop_pct": -49.93,
+          "breakeven_api_factor": 1.4993,
+          "energy_monthly_usd": 2650.0,
+          "estate_name": "Aldermoor Health Data GmbH",
+          "fte_floor_api_factor": 0.5885,
+          "fte_monthly_usd": 8487.0,
+          "fte_share_of_tco_pct": 30.6,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 14200.0,
+          "mean_queue_wait_s": 1.687,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -14.14,
+          "monthly_savings_usd": -15712.0,
+          "overhead_monthly_usd": 2400.0,
+          "portfolio_label": "Leipzig Air-Gapped 8x H100 Clinical Node (Strict EU Sovereignty & OSI-Only)",
+          "savings_pct": -130.66,
+          "self_hosted_monthly_usd": 27737.0,
+          "shock_label": "API -35% Drop Only",
+          "slo_pass": true,
+          "utilisation": 0.46,
+          "verdict": "SELF_HOST_MANDATED_SOVEREIGNTY"
+        },
+        {
+          "api_monthly_usd": 9250.0,
+          "api_price_factor": 0.5,
+          "approx_p95_wait_s": 5.06,
+          "breakeven_api_drop_pct": -49.93,
+          "breakeven_api_factor": 1.4993,
+          "energy_monthly_usd": 2650.0,
+          "estate_name": "Aldermoor Health Data GmbH",
+          "fte_floor_api_factor": 0.5885,
+          "fte_monthly_usd": 8487.0,
+          "fte_share_of_tco_pct": 30.6,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 14200.0,
+          "mean_queue_wait_s": 1.687,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -16.64,
+          "monthly_savings_usd": -18487.0,
+          "overhead_monthly_usd": 2400.0,
+          "portfolio_label": "Leipzig Air-Gapped 8x H100 Clinical Node (Strict EU Sovereignty & OSI-Only)",
+          "savings_pct": -199.86,
+          "self_hosted_monthly_usd": 27737.0,
+          "shock_label": "API -50% Collapse Only",
+          "slo_pass": true,
+          "utilisation": 0.46,
+          "verdict": "SELF_HOST_MANDATED_SOVEREIGNTY"
+        },
+        {
+          "api_monthly_usd": 4625.0,
+          "api_price_factor": 0.25,
+          "approx_p95_wait_s": 5.06,
+          "breakeven_api_drop_pct": -49.93,
+          "breakeven_api_factor": 1.4993,
+          "energy_monthly_usd": 2650.0,
+          "estate_name": "Aldermoor Health Data GmbH",
+          "fte_floor_api_factor": 0.5885,
+          "fte_monthly_usd": 8487.0,
+          "fte_share_of_tco_pct": 30.6,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 14200.0,
+          "mean_queue_wait_s": 1.687,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -20.8,
+          "monthly_savings_usd": -23112.0,
+          "overhead_monthly_usd": 2400.0,
+          "portfolio_label": "Leipzig Air-Gapped 8x H100 Clinical Node (Strict EU Sovereignty & OSI-Only)",
+          "savings_pct": -499.72,
+          "self_hosted_monthly_usd": 27737.0,
+          "shock_label": "API -75% Collapse Only",
+          "slo_pass": true,
+          "utilisation": 0.46,
+          "verdict": "SELF_HOST_MANDATED_SOVEREIGNTY"
+        },
+        {
+          "api_monthly_usd": 4625.0,
+          "api_price_factor": 0.25,
+          "approx_p95_wait_s": 2.921,
+          "breakeven_api_drop_pct": 11.23,
+          "breakeven_api_factor": 0.8877,
+          "energy_monthly_usd": 803.03,
+          "estate_name": "Aldermoor Health Data GmbH",
+          "fte_floor_api_factor": 0.5885,
+          "fte_monthly_usd": 8487.0,
+          "fte_share_of_tco_pct": 51.68,
+          "hw_perf_per_dollar": 2.0,
+          "hw_perf_per_watt": 2.2,
+          "infra_monthly_usd": 4733.33,
+          "mean_queue_wait_s": 0.974,
+          "model_efficiency_gain": 1.5,
+          "monthly_savings_inr_lakh": -10.62,
+          "monthly_savings_usd": -11798.36,
+          "overhead_monthly_usd": 2400.0,
+          "portfolio_label": "Leipzig Air-Gapped 8x H100 Clinical Node (Strict EU Sovereignty & OSI-Only)",
+          "savings_pct": -255.1,
+          "self_hosted_monthly_usd": 16423.36,
+          "shock_label": "API -75% + HW 2.0x + Model 1.5x",
+          "slo_pass": true,
+          "utilisation": 0.46,
+          "verdict": "SELF_HOST_MANDATED_SOVEREIGNTY"
+        },
+        {
+          "api_monthly_usd": 12950.0,
+          "api_price_factor": 0.7,
+          "approx_p95_wait_s": 1.98,
+          "breakeven_api_drop_pct": -126.44,
+          "breakeven_api_factor": 2.2644,
+          "energy_monthly_usd": 4876.0,
+          "estate_name": "Aldermoor Health Data GmbH",
+          "fte_floor_api_factor": 0.5885,
+          "fte_monthly_usd": 8487.0,
+          "fte_share_of_tco_pct": 20.26,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 26128.0,
+          "mean_queue_wait_s": 0.66,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -26.05,
+          "monthly_savings_usd": -28941.0,
+          "overhead_monthly_usd": 2400.0,
+          "portfolio_label": "Leipzig Air-Gapped 8x H100 Clinical Node (Strict EU Sovereignty & OSI-Only)",
+          "savings_pct": -223.48,
+          "self_hosted_monthly_usd": 41891.0,
+          "shock_label": "Utilisation Collapse (25%)",
+          "slo_pass": true,
+          "utilisation": 0.25,
+          "verdict": "SELF_HOST_MANDATED_SOVEREIGNTY"
+        },
+        {
+          "api_monthly_usd": 18500.0,
+          "api_price_factor": 1.0,
+          "approx_p95_wait_s": 43.56,
+          "breakeven_api_drop_pct": -6.46,
+          "breakeven_api_factor": 1.0646,
+          "energy_monthly_usd": 1385.23,
+          "estate_name": "Aldermoor Health Data GmbH",
+          "fte_floor_api_factor": 0.5885,
+          "fte_monthly_usd": 8487.0,
+          "fte_share_of_tco_pct": 43.09,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 7422.73,
+          "mean_queue_wait_s": 14.52,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -1.08,
+          "monthly_savings_usd": -1194.95,
+          "overhead_monthly_usd": 2400.0,
+          "portfolio_label": "Leipzig Air-Gapped 8x H100 Clinical Node (Strict EU Sovereignty & OSI-Only)",
+          "savings_pct": -6.46,
+          "self_hosted_monthly_usd": 19694.95,
+          "shock_label": "Utilisation Surge (88% Queue Knee)",
+          "slo_pass": false,
+          "utilisation": 0.88,
+          "verdict": "SELF_HOST_MANDATED_SOVEREIGNTY"
+        }
+      ],
+      "nilgiri_labs": [
+        {
+          "api_monthly_usd": 1900.0,
+          "api_price_factor": 1.0,
+          "approx_p95_wait_s": 0.965,
+          "breakeven_api_drop_pct": -143.37,
+          "breakeven_api_factor": 2.4337,
+          "energy_monthly_usd": 95.0,
+          "estate_name": "Nilgiri Labs",
+          "fte_floor_api_factor": 1.6205,
+          "fte_monthly_usd": 2829.0,
+          "fte_share_of_tco_pct": 61.18,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 1450.0,
+          "mean_queue_wait_s": 0.322,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -2.45,
+          "monthly_savings_usd": -2724.0,
+          "overhead_monthly_usd": 250.0,
+          "portfolio_label": "Coimbatore 6-Person Startup (Desk-Side 128 GB + Serverless vs Self-Hosted Cloud)",
+          "savings_pct": -143.37,
+          "self_hosted_monthly_usd": 4624.0,
+          "shock_label": "Baseline (Oct 2026)",
+          "slo_pass": true,
+          "utilisation": 0.22,
+          "verdict": "REVERT_OR_HYBRID_API"
+        },
+        {
+          "api_monthly_usd": 1235.0,
+          "api_price_factor": 0.65,
+          "approx_p95_wait_s": 0.965,
+          "breakeven_api_drop_pct": -143.37,
+          "breakeven_api_factor": 2.4337,
+          "energy_monthly_usd": 95.0,
+          "estate_name": "Nilgiri Labs",
+          "fte_floor_api_factor": 1.6205,
+          "fte_monthly_usd": 2829.0,
+          "fte_share_of_tco_pct": 61.18,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 1450.0,
+          "mean_queue_wait_s": 0.322,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -3.05,
+          "monthly_savings_usd": -3389.0,
+          "overhead_monthly_usd": 250.0,
+          "portfolio_label": "Coimbatore 6-Person Startup (Desk-Side 128 GB + Serverless vs Self-Hosted Cloud)",
+          "savings_pct": -274.41,
+          "self_hosted_monthly_usd": 4624.0,
+          "shock_label": "API -35% Drop Only",
+          "slo_pass": true,
+          "utilisation": 0.22,
+          "verdict": "REVERT_OR_HYBRID_API"
+        },
+        {
+          "api_monthly_usd": 950.0,
+          "api_price_factor": 0.5,
+          "approx_p95_wait_s": 0.965,
+          "breakeven_api_drop_pct": -143.37,
+          "breakeven_api_factor": 2.4337,
+          "energy_monthly_usd": 95.0,
+          "estate_name": "Nilgiri Labs",
+          "fte_floor_api_factor": 1.6205,
+          "fte_monthly_usd": 2829.0,
+          "fte_share_of_tco_pct": 61.18,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 1450.0,
+          "mean_queue_wait_s": 0.322,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -3.31,
+          "monthly_savings_usd": -3674.0,
+          "overhead_monthly_usd": 250.0,
+          "portfolio_label": "Coimbatore 6-Person Startup (Desk-Side 128 GB + Serverless vs Self-Hosted Cloud)",
+          "savings_pct": -386.74,
+          "self_hosted_monthly_usd": 4624.0,
+          "shock_label": "API -50% Collapse Only",
+          "slo_pass": true,
+          "utilisation": 0.22,
+          "verdict": "REVERT_OR_HYBRID_API"
+        },
+        {
+          "api_monthly_usd": 475.0,
+          "api_price_factor": 0.25,
+          "approx_p95_wait_s": 0.965,
+          "breakeven_api_drop_pct": -143.37,
+          "breakeven_api_factor": 2.4337,
+          "energy_monthly_usd": 95.0,
+          "estate_name": "Nilgiri Labs",
+          "fte_floor_api_factor": 1.6205,
+          "fte_monthly_usd": 2829.0,
+          "fte_share_of_tco_pct": 61.18,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 1450.0,
+          "mean_queue_wait_s": 0.322,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -3.73,
+          "monthly_savings_usd": -4149.0,
+          "overhead_monthly_usd": 250.0,
+          "portfolio_label": "Coimbatore 6-Person Startup (Desk-Side 128 GB + Serverless vs Self-Hosted Cloud)",
+          "savings_pct": -873.47,
+          "self_hosted_monthly_usd": 4624.0,
+          "shock_label": "API -75% Collapse Only",
+          "slo_pass": true,
+          "utilisation": 0.22,
+          "verdict": "REVERT_OR_HYBRID_API"
+        },
+        {
+          "api_monthly_usd": 475.0,
+          "api_price_factor": 0.25,
+          "approx_p95_wait_s": 0.557,
+          "breakeven_api_drop_pct": -89.01,
+          "breakeven_api_factor": 1.8901,
+          "energy_monthly_usd": 28.79,
+          "estate_name": "Nilgiri Labs",
+          "fte_floor_api_factor": 1.6205,
+          "fte_monthly_usd": 2829.0,
+          "fte_share_of_tco_pct": 78.78,
+          "hw_perf_per_dollar": 2.0,
+          "hw_perf_per_watt": 2.2,
+          "infra_monthly_usd": 483.33,
+          "mean_queue_wait_s": 0.186,
+          "model_efficiency_gain": 1.5,
+          "monthly_savings_inr_lakh": -2.8,
+          "monthly_savings_usd": -3116.12,
+          "overhead_monthly_usd": 250.0,
+          "portfolio_label": "Coimbatore 6-Person Startup (Desk-Side 128 GB + Serverless vs Self-Hosted Cloud)",
+          "savings_pct": -656.03,
+          "self_hosted_monthly_usd": 3591.12,
+          "shock_label": "API -75% + HW 2.0x + Model 1.5x",
+          "slo_pass": true,
+          "utilisation": 0.22,
+          "verdict": "REVERT_OR_HYBRID_API"
+        },
+        {
+          "api_monthly_usd": 1330.0,
+          "api_price_factor": 0.7,
+          "approx_p95_wait_s": 1.14,
+          "breakeven_api_drop_pct": -133.61,
+          "breakeven_api_factor": 2.3361,
+          "energy_monthly_usd": 83.6,
+          "estate_name": "Nilgiri Labs",
+          "fte_floor_api_factor": 1.6205,
+          "fte_monthly_usd": 2829.0,
+          "fte_share_of_tco_pct": 63.74,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 1276.0,
+          "mean_queue_wait_s": 0.38,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -2.8,
+          "monthly_savings_usd": -3108.6,
+          "overhead_monthly_usd": 250.0,
+          "portfolio_label": "Coimbatore 6-Person Startup (Desk-Side 128 GB + Serverless vs Self-Hosted Cloud)",
+          "savings_pct": -233.73,
+          "self_hosted_monthly_usd": 4438.6,
+          "shock_label": "Utilisation Collapse (25%)",
+          "slo_pass": true,
+          "utilisation": 0.25,
+          "verdict": "REVERT_OR_HYBRID_API"
+        },
+        {
+          "api_monthly_usd": 1900.0,
+          "api_price_factor": 1.0,
+          "approx_p95_wait_s": 25.08,
+          "breakeven_api_drop_pct": -82.38,
+          "breakeven_api_factor": 1.8238,
+          "energy_monthly_usd": 23.75,
+          "estate_name": "Nilgiri Labs",
+          "fte_floor_api_factor": 1.6205,
+          "fte_monthly_usd": 2829.0,
+          "fte_share_of_tco_pct": 81.64,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 362.5,
+          "mean_queue_wait_s": 8.36,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -1.41,
+          "monthly_savings_usd": -1565.25,
+          "overhead_monthly_usd": 250.0,
+          "portfolio_label": "Coimbatore 6-Person Startup (Desk-Side 128 GB + Serverless vs Self-Hosted Cloud)",
+          "savings_pct": -82.38,
+          "self_hosted_monthly_usd": 3465.25,
+          "shock_label": "Utilisation Surge (88% Queue Knee)",
+          "slo_pass": false,
+          "utilisation": 0.88,
+          "verdict": "SCALE_OUT_REQUIRED_SLO_BREACH"
+        }
+      ],
+      "saffron_core_cloud": [
+        {
+          "api_monthly_usd": 33947.47,
+          "api_price_factor": 1.0,
+          "approx_p95_wait_s": 4.777,
+          "breakeven_api_drop_pct": 65.64,
+          "breakeven_api_factor": 0.3436,
+          "energy_monthly_usd": 420.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.1651,
+          "fte_monthly_usd": 4243.5,
+          "fte_share_of_tco_pct": 36.38,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 5640.0,
+          "mean_queue_wait_s": 1.593,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 20.06,
+          "monthly_savings_usd": 22283.97,
+          "overhead_monthly_usd": 1360.0,
+          "portfolio_label": "RA7+RA8 Core Cloud Self-Hosted (invoice_extraction + knowledge_assistant)",
+          "savings_pct": 65.64,
+          "self_hosted_monthly_usd": 11663.5,
+          "shock_label": "Baseline (Oct 2026)",
+          "slo_pass": true,
+          "utilisation": 0.52,
+          "verdict": "SELF_HOST_ECONOMICAL"
+        },
+        {
+          "api_monthly_usd": 22065.86,
+          "api_price_factor": 0.65,
+          "approx_p95_wait_s": 4.777,
+          "breakeven_api_drop_pct": 65.64,
+          "breakeven_api_factor": 0.3436,
+          "energy_monthly_usd": 420.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.1651,
+          "fte_monthly_usd": 4243.5,
+          "fte_share_of_tco_pct": 36.38,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 5640.0,
+          "mean_queue_wait_s": 1.593,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 9.36,
+          "monthly_savings_usd": 10402.36,
+          "overhead_monthly_usd": 1360.0,
+          "portfolio_label": "RA7+RA8 Core Cloud Self-Hosted (invoice_extraction + knowledge_assistant)",
+          "savings_pct": 47.14,
+          "self_hosted_monthly_usd": 11663.5,
+          "shock_label": "API -35% Drop Only",
+          "slo_pass": true,
+          "utilisation": 0.52,
+          "verdict": "SELF_HOST_ECONOMICAL"
+        },
+        {
+          "api_monthly_usd": 16973.74,
+          "api_price_factor": 0.5,
+          "approx_p95_wait_s": 4.777,
+          "breakeven_api_drop_pct": 65.64,
+          "breakeven_api_factor": 0.3436,
+          "energy_monthly_usd": 420.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.1651,
+          "fte_monthly_usd": 4243.5,
+          "fte_share_of_tco_pct": 36.38,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 5640.0,
+          "mean_queue_wait_s": 1.593,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 4.78,
+          "monthly_savings_usd": 5310.24,
+          "overhead_monthly_usd": 1360.0,
+          "portfolio_label": "RA7+RA8 Core Cloud Self-Hosted (invoice_extraction + knowledge_assistant)",
+          "savings_pct": 31.29,
+          "self_hosted_monthly_usd": 11663.5,
+          "shock_label": "API -50% Collapse Only",
+          "slo_pass": true,
+          "utilisation": 0.52,
+          "verdict": "SELF_HOST_ECONOMICAL"
+        },
+        {
+          "api_monthly_usd": 8486.87,
+          "api_price_factor": 0.25,
+          "approx_p95_wait_s": 4.777,
+          "breakeven_api_drop_pct": 65.64,
+          "breakeven_api_factor": 0.3436,
+          "energy_monthly_usd": 420.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.1651,
+          "fte_monthly_usd": 4243.5,
+          "fte_share_of_tco_pct": 36.38,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 5640.0,
+          "mean_queue_wait_s": 1.593,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -2.86,
+          "monthly_savings_usd": -3176.63,
+          "overhead_monthly_usd": 1360.0,
+          "portfolio_label": "RA7+RA8 Core Cloud Self-Hosted (invoice_extraction + knowledge_assistant)",
+          "savings_pct": -37.43,
+          "self_hosted_monthly_usd": 11663.5,
+          "shock_label": "API -75% Collapse Only",
+          "slo_pass": true,
+          "utilisation": 0.52,
+          "verdict": "REVERT_OR_HYBRID_API"
+        },
+        {
+          "api_monthly_usd": 8486.87,
+          "api_price_factor": 0.25,
+          "approx_p95_wait_s": 2.758,
+          "breakeven_api_drop_pct": 77.58,
+          "breakeven_api_factor": 0.2242,
+          "energy_monthly_usd": 127.27,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.1651,
+          "fte_monthly_usd": 4243.5,
+          "fte_share_of_tco_pct": 55.76,
+          "hw_perf_per_dollar": 2.0,
+          "hw_perf_per_watt": 2.2,
+          "infra_monthly_usd": 1880.0,
+          "mean_queue_wait_s": 0.919,
+          "model_efficiency_gain": 1.5,
+          "monthly_savings_inr_lakh": 0.79,
+          "monthly_savings_usd": 876.09,
+          "overhead_monthly_usd": 1360.0,
+          "portfolio_label": "RA7+RA8 Core Cloud Self-Hosted (invoice_extraction + knowledge_assistant)",
+          "savings_pct": 10.32,
+          "self_hosted_monthly_usd": 7610.77,
+          "shock_label": "API -75% + HW 2.0x + Model 1.5x",
+          "slo_pass": true,
+          "utilisation": 0.52,
+          "verdict": "SELF_HOST_ECONOMICAL"
+        },
+        {
+          "api_monthly_usd": 23763.23,
+          "api_price_factor": 0.7,
+          "approx_p95_wait_s": 1.47,
+          "breakeven_api_drop_pct": 46.36,
+          "breakeven_api_factor": 0.5364,
+          "energy_monthly_usd": 873.6,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.1651,
+          "fte_monthly_usd": 4243.5,
+          "fte_share_of_tco_pct": 23.31,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 11731.2,
+          "mean_queue_wait_s": 0.49,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 5.0,
+          "monthly_savings_usd": 5554.93,
+          "overhead_monthly_usd": 1360.0,
+          "portfolio_label": "RA7+RA8 Core Cloud Self-Hosted (invoice_extraction + knowledge_assistant)",
+          "savings_pct": 23.38,
+          "self_hosted_monthly_usd": 18208.3,
+          "shock_label": "Utilisation Collapse (25%)",
+          "slo_pass": true,
+          "utilisation": 0.25,
+          "verdict": "SELF_HOST_ECONOMICAL"
+        },
+        {
+          "api_monthly_usd": 33947.47,
+          "api_price_factor": 1.0,
+          "approx_p95_wait_s": 32.34,
+          "breakeven_api_drop_pct": 72.95,
+          "breakeven_api_factor": 0.2705,
+          "energy_monthly_usd": 248.18,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.1651,
+          "fte_monthly_usd": 4243.5,
+          "fte_share_of_tco_pct": 46.2,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 3332.73,
+          "mean_queue_wait_s": 10.78,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 22.29,
+          "monthly_savings_usd": 24763.06,
+          "overhead_monthly_usd": 1360.0,
+          "portfolio_label": "RA7+RA8 Core Cloud Self-Hosted (invoice_extraction + knowledge_assistant)",
+          "savings_pct": 72.95,
+          "self_hosted_monthly_usd": 9184.41,
+          "shock_label": "Utilisation Surge (88% Queue Knee)",
+          "slo_pass": false,
+          "utilisation": 0.88,
+          "verdict": "SCALE_OUT_REQUIRED_SLO_BREACH"
+        }
+      ],
+      "saffron_full_portfolio": [
+        {
+          "api_monthly_usd": 68376.0,
+          "api_price_factor": 1.0,
+          "approx_p95_wait_s": 6.05,
+          "breakeven_api_drop_pct": 60.81,
+          "breakeven_api_factor": 0.3919,
+          "energy_monthly_usd": 880.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.2123,
+          "fte_monthly_usd": 11316.0,
+          "fte_share_of_tco_pct": 42.23,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 11400.0,
+          "mean_queue_wait_s": 2.017,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 37.42,
+          "monthly_savings_usd": 41580.0,
+          "overhead_monthly_usd": 3200.0,
+          "portfolio_label": "Full 7-Workload Hybrid Estate (Oct 2026 API Baseline)",
+          "savings_pct": 60.81,
+          "self_hosted_monthly_usd": 26796.0,
+          "shock_label": "Baseline (Oct 2026)",
+          "slo_pass": true,
+          "utilisation": 0.55,
+          "verdict": "SELF_HOST_ECONOMICAL"
+        },
+        {
+          "api_monthly_usd": 44444.4,
+          "api_price_factor": 0.65,
+          "approx_p95_wait_s": 6.05,
+          "breakeven_api_drop_pct": 60.81,
+          "breakeven_api_factor": 0.3919,
+          "energy_monthly_usd": 880.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.2123,
+          "fte_monthly_usd": 11316.0,
+          "fte_share_of_tco_pct": 42.23,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 11400.0,
+          "mean_queue_wait_s": 2.017,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 15.88,
+          "monthly_savings_usd": 17648.4,
+          "overhead_monthly_usd": 3200.0,
+          "portfolio_label": "Full 7-Workload Hybrid Estate (Oct 2026 API Baseline)",
+          "savings_pct": 39.71,
+          "self_hosted_monthly_usd": 26796.0,
+          "shock_label": "API -35% Drop Only",
+          "slo_pass": true,
+          "utilisation": 0.55,
+          "verdict": "SELF_HOST_ECONOMICAL"
+        },
+        {
+          "api_monthly_usd": 34188.0,
+          "api_price_factor": 0.5,
+          "approx_p95_wait_s": 6.05,
+          "breakeven_api_drop_pct": 60.81,
+          "breakeven_api_factor": 0.3919,
+          "energy_monthly_usd": 880.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.2123,
+          "fte_monthly_usd": 11316.0,
+          "fte_share_of_tco_pct": 42.23,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 11400.0,
+          "mean_queue_wait_s": 2.017,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 6.65,
+          "monthly_savings_usd": 7392.0,
+          "overhead_monthly_usd": 3200.0,
+          "portfolio_label": "Full 7-Workload Hybrid Estate (Oct 2026 API Baseline)",
+          "savings_pct": 21.62,
+          "self_hosted_monthly_usd": 26796.0,
+          "shock_label": "API -50% Collapse Only",
+          "slo_pass": true,
+          "utilisation": 0.55,
+          "verdict": "SELF_HOST_ECONOMICAL"
+        },
+        {
+          "api_monthly_usd": 17094.0,
+          "api_price_factor": 0.25,
+          "approx_p95_wait_s": 6.05,
+          "breakeven_api_drop_pct": 60.81,
+          "breakeven_api_factor": 0.3919,
+          "energy_monthly_usd": 880.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.2123,
+          "fte_monthly_usd": 11316.0,
+          "fte_share_of_tco_pct": 42.23,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 11400.0,
+          "mean_queue_wait_s": 2.017,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": -8.73,
+          "monthly_savings_usd": -9702.0,
+          "overhead_monthly_usd": 3200.0,
+          "portfolio_label": "Full 7-Workload Hybrid Estate (Oct 2026 API Baseline)",
+          "savings_pct": -56.76,
+          "self_hosted_monthly_usd": 26796.0,
+          "shock_label": "API -75% Collapse Only",
+          "slo_pass": true,
+          "utilisation": 0.55,
+          "verdict": "REVERT_OR_HYBRID_API"
+        },
+        {
+          "api_monthly_usd": 17094.0,
+          "api_price_factor": 0.25,
+          "approx_p95_wait_s": 3.493,
+          "breakeven_api_drop_pct": 72.82,
+          "breakeven_api_factor": 0.2718,
+          "energy_monthly_usd": 266.67,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.2123,
+          "fte_monthly_usd": 11316.0,
+          "fte_share_of_tco_pct": 60.9,
+          "hw_perf_per_dollar": 2.0,
+          "hw_perf_per_watt": 2.2,
+          "infra_monthly_usd": 3800.0,
+          "mean_queue_wait_s": 1.164,
+          "model_efficiency_gain": 1.5,
+          "monthly_savings_inr_lakh": -1.34,
+          "monthly_savings_usd": -1488.67,
+          "overhead_monthly_usd": 3200.0,
+          "portfolio_label": "Full 7-Workload Hybrid Estate (Oct 2026 API Baseline)",
+          "savings_pct": -8.71,
+          "self_hosted_monthly_usd": 18582.67,
+          "shock_label": "API -75% + HW 2.0x + Model 1.5x",
+          "slo_pass": true,
+          "utilisation": 0.55,
+          "verdict": "REVERT_OR_HYBRID_API"
+        },
+        {
+          "api_monthly_usd": 47863.2,
+          "api_price_factor": 0.7,
+          "approx_p95_wait_s": 1.65,
+          "breakeven_api_drop_pct": 39.26,
+          "breakeven_api_factor": 0.6074,
+          "energy_monthly_usd": 1936.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.2123,
+          "fte_monthly_usd": 11316.0,
+          "fte_share_of_tco_pct": 27.25,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 25080.0,
+          "mean_queue_wait_s": 0.55,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 5.7,
+          "monthly_savings_usd": 6331.2,
+          "overhead_monthly_usd": 3200.0,
+          "portfolio_label": "Full 7-Workload Hybrid Estate (Oct 2026 API Baseline)",
+          "savings_pct": 13.23,
+          "self_hosted_monthly_usd": 41532.0,
+          "shock_label": "Utilisation Collapse (25%)",
+          "slo_pass": true,
+          "utilisation": 0.25,
+          "verdict": "SELF_HOST_ECONOMICAL"
+        },
+        {
+          "api_monthly_usd": 68376.0,
+          "api_price_factor": 1.0,
+          "approx_p95_wait_s": 36.3,
+          "breakeven_api_drop_pct": 67.55,
+          "breakeven_api_factor": 0.3245,
+          "energy_monthly_usd": 550.0,
+          "estate_name": "Saffron Ledger Services",
+          "fte_floor_api_factor": 0.2123,
+          "fte_monthly_usd": 11316.0,
+          "fte_share_of_tco_pct": 50.99,
+          "hw_perf_per_dollar": 1.0,
+          "hw_perf_per_watt": 1.0,
+          "infra_monthly_usd": 7125.0,
+          "mean_queue_wait_s": 12.1,
+          "model_efficiency_gain": 1.0,
+          "monthly_savings_inr_lakh": 41.57,
+          "monthly_savings_usd": 46185.0,
+          "overhead_monthly_usd": 3200.0,
+          "portfolio_label": "Full 7-Workload Hybrid Estate (Oct 2026 API Baseline)",
+          "savings_pct": 67.55,
+          "self_hosted_monthly_usd": 22191.0,
+          "shock_label": "Utilisation Surge (88% Queue Knee)",
+          "slo_pass": false,
+          "utilisation": 0.88,
+          "verdict": "SCALE_OUT_REQUIRED_SLO_BREACH"
+        }
+      ]
+    }
+  },
+  "section_d_disciplines_and_sprints": {
+    "maturity_reports": {
+      "aldermoor_q2_2027": {
+        "composite_score": 85.0,
+        "disciplines": {
+          "D1": {
+            "criteria_scores": [
+              4,
+              4,
+              3
+            ],
+            "max_sum": 12,
+            "name": "Measurement over folklore",
+            "pct": 91.67,
+            "raw_sum": 11
+          },
+          "D2": {
+            "criteria_scores": [
+              4,
+              4,
+              3
+            ],
+            "max_sum": 12,
+            "name": "First-principles memory, bandwidth & queueing arithmetic",
+            "pct": 91.67,
+            "raw_sum": 11
+          },
+          "D3": {
+            "criteria_scores": [
+              4,
+              3,
+              4
+            ],
+            "max_sum": 12,
+            "name": "Task-specific evaluation before deployment",
+            "pct": 91.67,
+            "raw_sum": 11
+          },
+          "D4": {
+            "criteria_scores": [
+              2,
+              2,
+              2
+            ],
+            "max_sum": 12,
+            "name": "Specialisation and hybrid routing over monolithic model worship",
+            "pct": 50.0,
+            "raw_sum": 6
+          },
+          "D5": {
+            "criteria_scores": [
+              4,
+              4,
+              4
+            ],
+            "max_sum": 12,
+            "name": "Security, sovereignty & economics anchored in verifiable evidence",
+            "pct": 100.0,
+            "raw_sum": 12
+          }
+        },
+        "estate_name": "Aldermoor Health Data GmbH",
+        "maturity_band": "RESILIENT",
+        "quarter_label": "2027-Q2",
+        "weakest_discipline_id": "D4",
+        "weakest_discipline_name": "Specialisation and hybrid routing over monolithic model worship",
+        "weakest_discipline_pct": 50.0,
+        "weakest_link_capped": false
+      },
+      "nilgiri_q2_2027": {
+        "composite_score": 73.33,
+        "disciplines": {
+          "D1": {
+            "criteria_scores": [
+              3,
+              3,
+              3
+            ],
+            "max_sum": 12,
+            "name": "Measurement over folklore",
+            "pct": 75.0,
+            "raw_sum": 9
+          },
+          "D2": {
+            "criteria_scores": [
+              3,
+              3,
+              2
+            ],
+            "max_sum": 12,
+            "name": "First-principles memory, bandwidth & queueing arithmetic",
+            "pct": 66.67,
+            "raw_sum": 8
+          },
+          "D3": {
+            "criteria_scores": [
+              3,
+              3,
+              2
+            ],
+            "max_sum": 12,
+            "name": "Task-specific evaluation before deployment",
+            "pct": 66.67,
+            "raw_sum": 8
+          },
+          "D4": {
+            "criteria_scores": [
+              4,
+              3,
+              4
+            ],
+            "max_sum": 12,
+            "name": "Specialisation and hybrid routing over monolithic model worship",
+            "pct": 91.67,
+            "raw_sum": 11
+          },
+          "D5": {
+            "criteria_scores": [
+              3,
+              2,
+              3
+            ],
+            "max_sum": 12,
+            "name": "Security, sovereignty & economics anchored in verifiable evidence",
+            "pct": 66.67,
+            "raw_sum": 8
+          }
+        },
+        "estate_name": "Nilgiri Labs",
+        "maturity_band": "DISCIPLINED",
+        "quarter_label": "2027-Q2",
+        "weakest_discipline_id": "D2",
+        "weakest_discipline_name": "First-principles memory, bandwidth & queueing arithmetic",
+        "weakest_discipline_pct": 66.67,
+        "weakest_link_capped": false
+      },
+      "saffron_nov_2026_start": {
+        "composite_score": 28.33,
+        "disciplines": {
+          "D1": {
+            "criteria_scores": [
+              1,
+              1,
+              2
+            ],
+            "max_sum": 12,
+            "name": "Measurement over folklore",
+            "pct": 33.33,
+            "raw_sum": 4
+          },
+          "D2": {
+            "criteria_scores": [
+              1,
+              1,
+              1
+            ],
+            "max_sum": 12,
+            "name": "First-principles memory, bandwidth & queueing arithmetic",
+            "pct": 25.0,
+            "raw_sum": 3
+          },
+          "D3": {
+            "criteria_scores": [
+              1,
+              0,
+              1
+            ],
+            "max_sum": 12,
+            "name": "Task-specific evaluation before deployment",
+            "pct": 16.67,
+            "raw_sum": 2
+          },
+          "D4": {
+            "criteria_scores": [
+              1,
+              1,
+              2
+            ],
+            "max_sum": 12,
+            "name": "Specialisation and hybrid routing over monolithic model worship",
+            "pct": 33.33,
+            "raw_sum": 4
+          },
+          "D5": {
+            "criteria_scores": [
+              2,
+              1,
+              1
+            ],
+            "max_sum": 12,
+            "name": "Security, sovereignty & economics anchored in verifiable evidence",
+            "pct": 33.33,
+            "raw_sum": 4
+          }
+        },
+        "estate_name": "Saffron Ledger Services",
+        "maturity_band": "FRAGILE",
+        "quarter_label": "2026-Q4 (Start)",
+        "weakest_discipline_id": "D3",
+        "weakest_discipline_name": "Task-specific evaluation before deployment",
+        "weakest_discipline_pct": 16.67,
+        "weakest_link_capped": false
+      },
+      "saffron_q2_2027_mature": {
+        "composite_score": 85.0,
+        "disciplines": {
+          "D1": {
+            "criteria_scores": [
+              4,
+              3,
+              4
+            ],
+            "max_sum": 12,
+            "name": "Measurement over folklore",
+            "pct": 91.67,
+            "raw_sum": 11
+          },
+          "D2": {
+            "criteria_scores": [
+              4,
+              3,
+              3
+            ],
+            "max_sum": 12,
+            "name": "First-principles memory, bandwidth & queueing arithmetic",
+            "pct": 83.33,
+            "raw_sum": 10
+          },
+          "D3": {
+            "criteria_scores": [
+              3,
+              3,
+              3
+            ],
+            "max_sum": 12,
+            "name": "Task-specific evaluation before deployment",
+            "pct": 75.0,
+            "raw_sum": 9
+          },
+          "D4": {
+            "criteria_scores": [
+              3,
+              4,
+              3
+            ],
+            "max_sum": 12,
+            "name": "Specialisation and hybrid routing over monolithic model worship",
+            "pct": 83.33,
+            "raw_sum": 10
+          },
+          "D5": {
+            "criteria_scores": [
+              4,
+              4,
+              3
+            ],
+            "max_sum": 12,
+            "name": "Security, sovereignty & economics anchored in verifiable evidence",
+            "pct": 91.67,
+            "raw_sum": 11
+          }
+        },
+        "estate_name": "Saffron Ledger Services",
+        "maturity_band": "RESILIENT",
+        "quarter_label": "2027-Q2 (Post-Capstones)",
+        "weakest_discipline_id": "D3",
+        "weakest_discipline_name": "Task-specific evaluation before deployment",
+        "weakest_discipline_pct": 75.0,
+        "weakest_link_capped": false
+      }
+    },
+    "sprint_plans": {
+      "aldermoor_q2_2027_airgap": {
+        "active_execution_days": 5,
+        "affected_frameworks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "days": [
+          {
+            "day": 1,
+            "deliverables": [
+              "Updated model, hardware & commercial API price tracker snapshot",
+              "Quarter-over-quarter token bill decomposition & utilisation histogram",
+              "Signed ShockEvaluationReport locking sprint scope"
+            ],
+            "engineer_hours": 10.8,
+            "exit_gate": "All 5 triggers computed from verified logs; zero unpinned claims admitted.",
+            "frameworks_in_scope": [
+              1,
+              12
+            ],
+            "owner_roles": [
+              "Platform Engineer",
+              "FinOps Analyst"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Intake, Telemetry Ingestion & Shock Detection"
+          },
+          {
+            "day": 2,
+            "deliverables": [
+              "Memory & KV/SSM concurrency envelopes (GB vs GiB) for shortlisted candidates",
+              "Multi-shock break-even grid (API collapse vs HW perf/$ vs model efficiency)",
+              "Commitment lock-in option value check (3-yr vs 1-yr vs hybrid)"
+            ],
+            "engineer_hours": 10.8,
+            "exit_gate": "Candidates failing VRAM, M/G/1 SLO, or FTE-floor TCO eliminated before GPU spend.",
+            "frameworks_in_scope": [
+              4,
+              5,
+              11
+            ],
+            "owner_roles": [
+              "Inference Engineer",
+              "FinOps Analyst"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "First-Principles Arithmetic, Roofline & Multi-Shock TCO"
+          },
+          {
+            "day": 3,
+            "deliverables": [
+              "Paired McNemar non-inferiority results with tokeniser k-factor normalisation",
+              "Quantisation risk card (BF16/FP8 vs MXFP4/Q4 KLD and exact-decision replay)",
+              "Size-ladder demotion and reasoning-budget Pareto sweep"
+            ],
+            "engineer_hours": 13.5,
+            "exit_gate": "Every candidate passes paired non-inferiority margin Delta <= min(g*, Delta_cap).",
+            "frameworks_in_scope": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "owner_roles": [
+              "Evaluation Lead",
+              "Inference Engineer"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Paired Golden-Set Parity, Size Ladder & Quantisation Risk"
+          },
+          {
+            "day": 4,
+            "deliverables": [
+              "Refreshed OSI/custom licence register and SHA-256 weight/tokeniser manifests",
+              "Compulsion-set map, egress proof log, and standby exit-time drill record",
+              "Re-tuned cascade confidence thresholds and gateway egress policy diff"
+            ],
+            "engineer_hours": 10.8,
+            "exit_gate": "Zero unauthorised egress; compulsion set clean; exit time <= contractual SLA.",
+            "frameworks_in_scope": [
+              2,
+              3,
+              10
+            ],
+            "owner_roles": [
+              "CISO / Security",
+              "DPO / Legal",
+              "Platform Engineer"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Sovereignty, Licence, Egress & Hybrid Routing Audit"
+          },
+          {
+            "day": 5,
+            "deliverables": [
+              "Dated Quarterly Refresh ADR with GO / HOLD / REBALANCE / MIGRATE verdict",
+              "Canary/shadow rollout manifest with automated rollback triggers",
+              "Updated 5-Discipline Maturity Scorecard & next-quarter remediation backlog"
+            ],
+            "engineer_hours": 8.1,
+            "exit_gate": "Executive sign-off recorded; lockfiles tagged; rollback drill verified.",
+            "frameworks_in_scope": [
+              2,
+              11,
+              12
+            ],
+            "owner_roles": [
+              "Head of Engineering",
+              "CFO",
+              "Platform Engineer"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Executive ADR, Rollout Plan & Maturity Scorecard Close"
+          }
+        ],
+        "estate_mode": "airgapped",
+        "estate_name": "Aldermoor Health Data GmbH",
+        "estimated_sprint_cost_usd": 954.79,
+        "maturity_band": "RESILIENT",
+        "quarter_label": "2027-Q2",
+        "total_engineer_hours": 54.0,
+        "triggered_count": 5,
+        "urgency": "IMMEDIATE_EMERGENCY",
+        "weakest_discipline_focus": "D4"
+      },
+      "nilgiri_q2_2027_lite": {
+        "active_execution_days": 4,
+        "affected_frameworks": [
+          1,
+          2,
+          10,
+          11
+        ],
+        "days": [
+          {
+            "day": 1,
+            "deliverables": [
+              "Updated model, hardware & commercial API price tracker snapshot",
+              "Quarter-over-quarter token bill decomposition & utilisation histogram",
+              "Signed ShockEvaluationReport locking sprint scope"
+            ],
+            "engineer_hours": 2.0,
+            "exit_gate": "All 5 triggers computed from verified logs; zero unpinned claims admitted.",
+            "frameworks_in_scope": [
+              1,
+              12
+            ],
+            "owner_roles": [
+              "Platform Engineer",
+              "FinOps Analyst"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Intake, Telemetry Ingestion & Shock Detection"
+          },
+          {
+            "day": 2,
+            "deliverables": [
+              "Memory & KV/SSM concurrency envelopes (GB vs GiB) for shortlisted candidates",
+              "Multi-shock break-even grid (API collapse vs HW perf/$ vs model efficiency)",
+              "Commitment lock-in option value check (3-yr vs 1-yr vs hybrid)"
+            ],
+            "engineer_hours": 2.0,
+            "exit_gate": "Candidates failing VRAM, M/G/1 SLO, or FTE-floor TCO eliminated before GPU spend.",
+            "frameworks_in_scope": [
+              11
+            ],
+            "owner_roles": [
+              "Inference Engineer",
+              "FinOps Analyst"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "First-Principles Arithmetic, Roofline & Multi-Shock TCO"
+          },
+          {
+            "day": 3,
+            "deliverables": [
+              "Paired McNemar non-inferiority results with tokeniser k-factor normalisation",
+              "Quantisation risk card (BF16/FP8 vs MXFP4/Q4 KLD and exact-decision replay)",
+              "Size-ladder demotion and reasoning-budget Pareto sweep"
+            ],
+            "engineer_hours": 0.6,
+            "exit_gate": "Every candidate passes paired non-inferiority margin Delta <= min(g*, Delta_cap).",
+            "frameworks_in_scope": [],
+            "owner_roles": [
+              "Evaluation Lead",
+              "Inference Engineer"
+            ],
+            "status": "SKIPPED_NOT_IN_SHOCK_SCOPE",
+            "title": "Paired Golden-Set Parity, Size Ladder & Quantisation Risk"
+          },
+          {
+            "day": 4,
+            "deliverables": [
+              "Refreshed OSI/custom licence register and SHA-256 weight/tokeniser manifests",
+              "Compulsion-set map, egress proof log, and standby exit-time drill record",
+              "Re-tuned cascade confidence thresholds and gateway egress policy diff"
+            ],
+            "engineer_hours": 2.0,
+            "exit_gate": "Zero unauthorised egress; compulsion set clean; exit time <= contractual SLA.",
+            "frameworks_in_scope": [
+              2,
+              10
+            ],
+            "owner_roles": [
+              "CISO / Security",
+              "DPO / Legal",
+              "Platform Engineer"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Sovereignty, Licence, Egress & Hybrid Routing Audit"
+          },
+          {
+            "day": 5,
+            "deliverables": [
+              "Dated Quarterly Refresh ADR with GO / HOLD / REBALANCE / MIGRATE verdict",
+              "Canary/shadow rollout manifest with automated rollback triggers",
+              "Updated 5-Discipline Maturity Scorecard & next-quarter remediation backlog"
+            ],
+            "engineer_hours": 1.5,
+            "exit_gate": "Executive sign-off recorded; lockfiles tagged; rollback drill verified.",
+            "frameworks_in_scope": [
+              2,
+              11,
+              12
+            ],
+            "owner_roles": [
+              "Head of Engineering",
+              "CFO",
+              "Platform Engineer"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Executive ADR, Rollout Plan & Maturity Scorecard Close"
+          }
+        ],
+        "estate_mode": "startup_lite",
+        "estate_name": "Nilgiri Labs",
+        "estimated_sprint_cost_usd": 143.22,
+        "maturity_band": "DISCIPLINED",
+        "quarter_label": "2027-Q2",
+        "total_engineer_hours": 8.1,
+        "triggered_count": 1,
+        "urgency": "TARGETED_AUDIT",
+        "weakest_discipline_focus": "D2"
+      },
+      "saffron_q2_2027_full": {
+        "active_execution_days": 5,
+        "affected_frameworks": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "days": [
+          {
+            "day": 1,
+            "deliverables": [
+              "Updated model, hardware & commercial API price tracker snapshot",
+              "Quarter-over-quarter token bill decomposition & utilisation histogram",
+              "Signed ShockEvaluationReport locking sprint scope"
+            ],
+            "engineer_hours": 8.0,
+            "exit_gate": "All 5 triggers computed from verified logs; zero unpinned claims admitted.",
+            "frameworks_in_scope": [
+              1,
+              12
+            ],
+            "owner_roles": [
+              "Platform Engineer",
+              "FinOps Analyst"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Intake, Telemetry Ingestion & Shock Detection"
+          },
+          {
+            "day": 2,
+            "deliverables": [
+              "Memory & KV/SSM concurrency envelopes (GB vs GiB) for shortlisted candidates",
+              "Multi-shock break-even grid (API collapse vs HW perf/$ vs model efficiency)",
+              "Commitment lock-in option value check (3-yr vs 1-yr vs hybrid)"
+            ],
+            "engineer_hours": 8.0,
+            "exit_gate": "Candidates failing VRAM, M/G/1 SLO, or FTE-floor TCO eliminated before GPU spend.",
+            "frameworks_in_scope": [
+              4,
+              5,
+              11
+            ],
+            "owner_roles": [
+              "Inference Engineer",
+              "FinOps Analyst"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "First-Principles Arithmetic, Roofline & Multi-Shock TCO"
+          },
+          {
+            "day": 3,
+            "deliverables": [
+              "Paired McNemar non-inferiority results with tokeniser k-factor normalisation",
+              "Quantisation risk card (BF16/FP8 vs MXFP4/Q4 KLD and exact-decision replay)",
+              "Size-ladder demotion and reasoning-budget Pareto sweep"
+            ],
+            "engineer_hours": 10.0,
+            "exit_gate": "Every candidate passes paired non-inferiority margin Delta <= min(g*, Delta_cap).",
+            "frameworks_in_scope": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "owner_roles": [
+              "Evaluation Lead",
+              "Inference Engineer"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Paired Golden-Set Parity, Size Ladder & Quantisation Risk"
+          },
+          {
+            "day": 4,
+            "deliverables": [
+              "Refreshed OSI/custom licence register and SHA-256 weight/tokeniser manifests",
+              "Compulsion-set map, egress proof log, and standby exit-time drill record",
+              "Re-tuned cascade confidence thresholds and gateway egress policy diff"
+            ],
+            "engineer_hours": 8.0,
+            "exit_gate": "Zero unauthorised egress; compulsion set clean; exit time <= contractual SLA.",
+            "frameworks_in_scope": [
+              2,
+              10
+            ],
+            "owner_roles": [
+              "CISO / Security",
+              "DPO / Legal",
+              "Platform Engineer"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Sovereignty, Licence, Egress & Hybrid Routing Audit"
+          },
+          {
+            "day": 5,
+            "deliverables": [
+              "Dated Quarterly Refresh ADR with GO / HOLD / REBALANCE / MIGRATE verdict",
+              "Canary/shadow rollout manifest with automated rollback triggers",
+              "Updated 5-Discipline Maturity Scorecard & next-quarter remediation backlog"
+            ],
+            "engineer_hours": 6.0,
+            "exit_gate": "Executive sign-off recorded; lockfiles tagged; rollback drill verified.",
+            "frameworks_in_scope": [
+              2,
+              11,
+              12
+            ],
+            "owner_roles": [
+              "Head of Engineering",
+              "CFO",
+              "Platform Engineer"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Executive ADR, Rollout Plan & Maturity Scorecard Close"
+          }
+        ],
+        "estate_mode": "enterprise",
+        "estate_name": "Saffron Ledger Services",
+        "estimated_sprint_cost_usd": 707.25,
+        "maturity_band": "RESILIENT",
+        "quarter_label": "2027-Q2",
+        "total_engineer_hours": 40.0,
+        "triggered_count": 3,
+        "urgency": "FULL_5DAY_SPRINT",
+        "weakest_discipline_focus": "D3"
+      },
+      "saffron_q3_quiet_checkpoint": {
+        "active_execution_days": 2,
+        "affected_frameworks": [],
+        "days": [
+          {
+            "day": 1,
+            "deliverables": [
+              "Updated model, hardware & commercial API price tracker snapshot",
+              "Quarter-over-quarter token bill decomposition & utilisation histogram",
+              "Signed ShockEvaluationReport locking sprint scope"
+            ],
+            "engineer_hours": 8.0,
+            "exit_gate": "All 5 triggers computed from verified logs; zero unpinned claims admitted.",
+            "frameworks_in_scope": [
+              1,
+              12
+            ],
+            "owner_roles": [
+              "Platform Engineer",
+              "FinOps Analyst"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Intake, Telemetry Ingestion & Shock Detection"
+          },
+          {
+            "day": 2,
+            "deliverables": [
+              "Memory & KV/SSM concurrency envelopes (GB vs GiB) for shortlisted candidates",
+              "Multi-shock break-even grid (API collapse vs HW perf/$ vs model efficiency)",
+              "Commitment lock-in option value check (3-yr vs 1-yr vs hybrid)"
+            ],
+            "engineer_hours": 2.0,
+            "exit_gate": "Candidates failing VRAM, M/G/1 SLO, or FTE-floor TCO eliminated before GPU spend.",
+            "frameworks_in_scope": [
+              4,
+              5,
+              11
+            ],
+            "owner_roles": [
+              "Inference Engineer",
+              "FinOps Analyst"
+            ],
+            "status": "LIGHTWEIGHT_CHECKPOINT",
+            "title": "First-Principles Arithmetic, Roofline & Multi-Shock TCO"
+          },
+          {
+            "day": 3,
+            "deliverables": [
+              "Paired McNemar non-inferiority results with tokeniser k-factor normalisation",
+              "Quantisation risk card (BF16/FP8 vs MXFP4/Q4 KLD and exact-decision replay)",
+              "Size-ladder demotion and reasoning-budget Pareto sweep"
+            ],
+            "engineer_hours": 2.5,
+            "exit_gate": "Every candidate passes paired non-inferiority margin Delta <= min(g*, Delta_cap).",
+            "frameworks_in_scope": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "owner_roles": [
+              "Evaluation Lead",
+              "Inference Engineer"
+            ],
+            "status": "LIGHTWEIGHT_CHECKPOINT",
+            "title": "Paired Golden-Set Parity, Size Ladder & Quantisation Risk"
+          },
+          {
+            "day": 4,
+            "deliverables": [
+              "Refreshed OSI/custom licence register and SHA-256 weight/tokeniser manifests",
+              "Compulsion-set map, egress proof log, and standby exit-time drill record",
+              "Re-tuned cascade confidence thresholds and gateway egress policy diff"
+            ],
+            "engineer_hours": 2.0,
+            "exit_gate": "Zero unauthorised egress; compulsion set clean; exit time <= contractual SLA.",
+            "frameworks_in_scope": [
+              2,
+              3,
+              10
+            ],
+            "owner_roles": [
+              "CISO / Security",
+              "DPO / Legal",
+              "Platform Engineer"
+            ],
+            "status": "LIGHTWEIGHT_CHECKPOINT",
+            "title": "Sovereignty, Licence, Egress & Hybrid Routing Audit"
+          },
+          {
+            "day": 5,
+            "deliverables": [
+              "Dated Quarterly Refresh ADR with GO / HOLD / REBALANCE / MIGRATE verdict",
+              "Canary/shadow rollout manifest with automated rollback triggers",
+              "Updated 5-Discipline Maturity Scorecard & next-quarter remediation backlog"
+            ],
+            "engineer_hours": 6.0,
+            "exit_gate": "Executive sign-off recorded; lockfiles tagged; rollback drill verified.",
+            "frameworks_in_scope": [
+              2,
+              11,
+              12
+            ],
+            "owner_roles": [
+              "Head of Engineering",
+              "CFO",
+              "Platform Engineer"
+            ],
+            "status": "FULL_EXECUTION",
+            "title": "Executive ADR, Rollout Plan & Maturity Scorecard Close"
+          }
+        ],
+        "estate_mode": "enterprise",
+        "estate_name": "Saffron Ledger Services",
+        "estimated_sprint_cost_usd": 362.47,
+        "maturity_band": "RESILIENT",
+        "quarter_label": "2027-Q3-Quiet",
+        "total_engineer_hours": 20.5,
+        "triggered_count": 0,
+        "urgency": "NO_ACTION",
+        "weakest_discipline_focus": "D3"
+      }
+    }
+  },
+  "simulation_disclaimer": "All enterprise metrics, costs, and hardware roofline curves are synthetic/fictional (SIMULATED Tier T0).",
+  "unit": 112
+}

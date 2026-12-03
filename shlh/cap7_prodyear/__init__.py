@@ -1,0 +1,112 @@
+"""Capstone 7 (Unit 110 / Consolidated Chapter 25.7): A Year in Production.
+
+Companion Python package implementing Day-2 Operational Mastery across three
+defining Year-1 events for Saffron Ledger Services (uniting Frameworks 6 & 12):
+  - outage_sim: 8:00 AM SEV-1 Xid 79 outage, prefix-cache thrash, autoscaler lag,
+    MTTR/RTO simulator, error-budget accounting & chaos game-day verification.
+  - upgrade_pipeline: Gen N -> Gen N+1 base-model upgrade Framework 12 pipeline
+    (paired golden-set non-inferiority, LoRA re-training, shadow diff, mSPRT
+    sequential canary, blue/green cutover, RFC 9745/8594 sunset headers).
+  - audit_pack: Unannounced 4-hour cryptographic audit-pack assembler (SHA-256
+    hash-chained ledger, Merkle proofs, AI-BOM, Model Cards, red-team & DR receipts).
+"""
+
+from .audit_pack import (
+    AIBOMComponent,
+    AssemblyStageTiming,
+    AuditLedgerEntry,
+    DEFAULT_AUDIT_TIMINGS,
+    DRDrillReceipt,
+    GENESIS_HASH,
+    HashChainedAuditLedger,
+    RedTeamReceipt,
+    assemble_and_verify_audit_pack,
+    build_saffron_year1_audit_ledger,
+    sha256_hex,
+    verify_merkle_proof,
+)
+from .outage_sim import (
+    BYTES_PER_GB,
+    BYTES_PER_GIB,
+    ChaosGameDayCheck,
+    ClusterHardwareSpec,
+    ErrorBudgetReport,
+    MinuteSample,
+    OutageScenarioConfig,
+    OutageSimulationResult,
+    compute_burn_rate,
+    gb_to_gib,
+    gib_to_gb,
+    morning_ramp_rps,
+    mwmbr_threshold,
+    outage_result_to_dict,
+    run_chaos_gameday_verification,
+    simulate_8am_outage,
+)
+from .upgrade_pipeline import (
+    CanaryCheckpoint,
+    CanaryRolloutResult,
+    GoldenSetPairedInput,
+    GoldenSetParityResult,
+    LoRARetrainSpec,
+    ShadowDiffResult,
+    TokeniserFertilityShift,
+    benchmark_peeking_false_positive_rate,
+    build_rfc_sunset_headers,
+    compute_blue_green_cutover_cost,
+    evaluate_paired_golden_set,
+    evaluate_shadow_diff,
+    msprt_half_width,
+    msprt_lambda,
+    simulate_msprt_canary,
+    upgrade_result_to_dict,
+    verify_adapter_compatibility,
+)
+
+__all__ = [
+    "BYTES_PER_GB",
+    "BYTES_PER_GIB",
+    "AIBOMComponent",
+    "AssemblyStageTiming",
+    "AuditLedgerEntry",
+    "CanaryCheckpoint",
+    "CanaryRolloutResult",
+    "ChaosGameDayCheck",
+    "ClusterHardwareSpec",
+    "DEFAULT_AUDIT_TIMINGS",
+    "DRDrillReceipt",
+    "ErrorBudgetReport",
+    "GENESIS_HASH",
+    "GoldenSetPairedInput",
+    "GoldenSetParityResult",
+    "HashChainedAuditLedger",
+    "LoRARetrainSpec",
+    "MinuteSample",
+    "OutageScenarioConfig",
+    "OutageSimulationResult",
+    "RedTeamReceipt",
+    "ShadowDiffResult",
+    "TokeniserFertilityShift",
+    "assemble_and_verify_audit_pack",
+    "benchmark_peeking_false_positive_rate",
+    "build_rfc_sunset_headers",
+    "build_saffron_year1_audit_ledger",
+    "compute_blue_green_cutover_cost",
+    "compute_burn_rate",
+    "evaluate_paired_golden_set",
+    "evaluate_shadow_diff",
+    "gb_to_gib",
+    "gib_to_gb",
+    "morning_ramp_rps",
+    "msprt_half_width",
+    "msprt_lambda",
+    "mwmbr_threshold",
+    "outage_result_to_dict",
+    "run_chaos_gameday_verification",
+    "sha256_hex",
+    "simulate_8am_outage",
+    "simulate_msprt_canary",
+    "upgrade_result_to_dict",
+    "verify_adapter_compatibility",
+    "verify_merkle_proof",
+]

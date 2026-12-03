@@ -1,0 +1,2755 @@
+{
+  "unit": 111,
+  "consolidated_chapter": "25.8",
+  "lab_id": "Lab R",
+  "execution_status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "case_disclaimer": "All figures for Saffron Ledger Services, Nilgiri Labs, and Aldermoor Health Data GmbH are synthetic/fictional, reconciled against 04-code/runs/ch01/summary.json.",
+  "pnl_reconciliation": {
+    "fx_inr_per_usd": 90.0,
+    "oct_2026_baseline_7_workloads_usd": 68376.5,
+    "oct_2026_baseline_7_workloads_inr_lakh": 61.54,
+    "flat_steady_state": {
+      "counterfactual_8_workloads_usd": 72000.0,
+      "counterfactual_8_workloads_inr_lakh": 64.8,
+      "gpu_compute_usd": 6205.0,
+      "networking_gateway_usd": 1830.0,
+      "storage_audit_usd": 620.0,
+      "local_m5_amort_usd": 900.0,
+      "total_infra_usd": 9555.0,
+      "platform_fte_count": 4.5,
+      "platform_fte_usd": 14400.0,
+      "retained_commercial_api_usd": 16015.19,
+      "serverless_burst_usd": 210.0,
+      "standby_insurance_usd": 260.0,
+      "total_commercial_and_burst_usd": 16485.19,
+      "cash_run_rate_monthly_usd": 40440.19,
+      "cash_run_rate_monthly_inr_lakh": 36.4,
+      "monthly_amortisation_36m_usd": 3105.56,
+      "accrual_run_rate_monthly_usd": 43545.75,
+      "net_monthly_savings_cash_usd": 31559.81,
+      "net_monthly_savings_cash_inr_lakh": 28.4,
+      "net_monthly_savings_accrual_usd": 28454.25,
+      "true_net_reduction_cash_pct": 43.83,
+      "true_net_reduction_accrual_pct": 39.52
+    },
+    "non_recurring_year1": {
+      "migration_setup_usd": 80200.0,
+      "failed_experiments_usd": 31600.0,
+      "total_non_recurring_usd": 111800.0,
+      "total_non_recurring_inr_lakh": 100.62,
+      "monthly_amortisation_36m_usd": 3105.56,
+      "events": [
+        {
+          "event_id": "MIG-01",
+          "month": 1,
+          "category": "migration_setup",
+          "workload": "platform_wide",
+          "title": "Legal licence review (Ch 6: 27 h @ USD 300/h) & EU DPA sovereignty audit prep",
+          "amount_usd": 14500.0,
+          "root_cause_or_purpose": "Clear OSI vs custom model licences and negotiate EU 30-working-day continuity addendum with Tom\u00e1s Ferreira.",
+          "framework_lesson": "Framework 3 & Ch 6 legal review prevents downstream model-pull liability."
+        },
+        {
+          "event_id": "MIG-02",
+          "month": 2,
+          "category": "migration_setup",
+          "workload": "platform_wide",
+          "title": "Domain-expert golden-set annotation (2,000 invoices, 2,000 tax notices, 1,200 RAG, 300 contracts)",
+          "amount_usd": 24000.0,
+          "root_cause_or_purpose": "Chartered accountants, tax specialists, and external counsel labelled paired non-inferiority benchmarks.",
+          "framework_lesson": "Framework 6: golden sets are capital assets reused across every model and quantisation upgrade."
+        },
+        {
+          "event_id": "MIG-03",
+          "month": 3,
+          "category": "migration_setup",
+          "workload": "platform_wide",
+          "title": "Pune/Mumbai K8s IaC, AI Gateway, DLP egress proof & CISO penetration test",
+          "amount_usd": 22500.0,
+          "root_cause_or_purpose": "Zero-egress firewall verification, signed weight manifests, mTLS gateway, and red-team sign-off for Daniel Okafor.",
+          "framework_lesson": "Framework 3 & 10: security and egress proof must precede production traffic."
+        },
+        {
+          "event_id": "MIG-04",
+          "month": 4,
+          "category": "migration_setup",
+          "workload": "platform_wide",
+          "title": "Parallel shadow-run double billing across M2-M6 cutovers",
+          "amount_usd": 19200.0,
+          "root_cause_or_purpose": "Ran commercial APIs and self-hosted clusters simultaneously during 30-day shadow parity proofs before cutover.",
+          "framework_lesson": "Framework 12: safe promotion gates require paying for dual-run proof."
+        },
+        {
+          "event_id": "FAIL-01",
+          "month": 2,
+          "category": "failed_experiment",
+          "workload": "contract_review",
+          "title": "Abandoned EU 4x H100 self-host pilot for legal contract review",
+          "amount_usd": 11400.0,
+          "root_cause_or_purpose": "Failed 300-contract golden set by 2.4 pp on indemnity carve-out clauses; mathematically unverifiable under g* = 0.118 pp.",
+          "framework_lesson": "Framework 2 & 6: do not rent GPUs before proving statistical verifiability and error-cost break-even."
+        },
+        {
+          "event_id": "FAIL-02",
+          "month": 3,
+          "category": "failed_experiment",
+          "workload": "invoice_extraction",
+          "title": "Rolled-back AWQ W4A16 4-bit quantisation on vision invoice extractor",
+          "amount_usd": 6800.0,
+          "root_cause_or_purpose": "Unprotected vision-projector quantisation caused 1.9% GSTIN & decimal tax-rate digit drift; reverted to FP8.",
+          "framework_lesson": "Framework 9: perplexity hides numeric precision collapse on structured financial extraction."
+        },
+        {
+          "event_id": "FAIL-03",
+          "month": 5,
+          "category": "failed_experiment",
+          "workload": "knowledge_assistant",
+          "title": "Scrapped speculative-decoding draft-model serving path for 9k-token RAG",
+          "amount_usd": 8300.0,
+          "root_cause_or_purpose": "Under 8-16 concurrent RAG streams, mixed-domain tax terminology dropped draft acceptance and reduced throughput 11% vs FP8 continuous batching.",
+          "framework_lesson": "Framework 5: speculative decoding helps low-batch latency, not memory-saturated high-concurrency RAG."
+        },
+        {
+          "event_id": "FAIL-04",
+          "month": 7,
+          "category": "failed_experiment",
+          "workload": "executive_research",
+          "title": "Rejected fine-tuned 8B open model for partner regulatory deep research",
+          "amount_usd": 5100.0,
+          "root_cause_or_purpose": "Scored 4.8 pp worse than commercial frontier reasoning in blind partner review on cross-border DTAA treaties.",
+          "framework_lesson": "Framework 7 & 8: narrow SFT cannot bridge open-ended frontier synthesis gaps."
+        }
+      ]
+    },
+    "year1_totals": {
+      "counterfactual_api_usd": 935826.24,
+      "counterfactual_api_inr_crore": 8.422,
+      "recurring_spend_usd": 612088.86,
+      "non_recurring_spend_usd": 111800.0,
+      "total_all_in_cash_spend_usd": 723888.86,
+      "total_all_in_cash_spend_inr_crore": 6.515,
+      "net_cash_savings_usd": 211937.38,
+      "net_cash_savings_inr_lakh": 190.74,
+      "net_operating_savings_ex_capex_usd": 323737.38,
+      "total_accrual_spend_usd": 649355.53,
+      "net_accrual_savings_usd": 286470.71,
+      "year1_cash_reduction_pct": 22.65,
+      "month12_exit_recurring_usd": 43085.16,
+      "month12_exit_counterfactual_usd": 83737.18,
+      "month12_exit_savings_usd": 40652.01
+    },
+    "year2_projected_monthly": {
+      "volume_multiplier_vs_oct2026": 1.1539,
+      "counterfactual_api_usd": 83080.41,
+      "cash_run_rate_usd": 42937.16,
+      "cash_run_rate_inr_lakh": 38.64,
+      "net_monthly_savings_usd": 40143.25,
+      "net_annual_savings_usd": 481719.04,
+      "net_annual_savings_inr_crore": 4.335,
+      "net_reduction_pct": 48.32
+    },
+    "year1_monthly": [
+      {
+        "month": 1,
+        "label": "M01 (Nov 26)",
+        "volume_multiplier": 1.0,
+        "fte_count": 1.5,
+        "counterfactual_api_usd": 68376.5,
+        "gpu_usd": 0,
+        "networking_gateway_usd": 0,
+        "storage_audit_usd": 0,
+        "local_m5_amort_usd": 0,
+        "platform_fte_usd": 4800.0,
+        "retained_api_usd": 68376.5,
+        "serverless_burst_usd": 0.0,
+        "standby_insurance_usd": 0.0,
+        "migration_setup_usd": 14500.0,
+        "failed_experiments_usd": 0,
+        "recurring_spend_usd": 73176.5,
+        "total_cash_spend_usd": 87676.5,
+        "net_cash_savings_usd": -19300.0,
+        "cumulative_net_cash_usd": -19300.0
+      },
+      {
+        "month": 2,
+        "label": "M02 (Dec 26)",
+        "volume_multiplier": 1.012,
+        "fte_count": 2.5,
+        "counterfactual_api_usd": 69197.02,
+        "gpu_usd": 0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 8000.0,
+        "retained_api_usd": 60243.55,
+        "serverless_burst_usd": 212.52,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 24000.0,
+        "failed_experiments_usd": 11400.0,
+        "recurring_spend_usd": 72066.07,
+        "total_cash_spend_usd": 107466.07,
+        "net_cash_savings_usd": -38269.05,
+        "cumulative_net_cash_usd": -57569.05
+      },
+      {
+        "month": 3,
+        "label": "M03 (Jan 27)",
+        "volume_multiplier": 1.0446,
+        "fte_count": 3.5,
+        "counterfactual_api_usd": 71427.93,
+        "gpu_usd": 4818.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 11200.0,
+        "retained_api_usd": 49864.9,
+        "serverless_burst_usd": 219.37,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 22500.0,
+        "failed_experiments_usd": 6800.0,
+        "recurring_spend_usd": 69712.27,
+        "total_cash_spend_usd": 99012.27,
+        "net_cash_savings_usd": -27584.34,
+        "cumulative_net_cash_usd": -85153.39
+      },
+      {
+        "month": 4,
+        "label": "M04 (Feb 27)",
+        "volume_multiplier": 1.0364,
+        "fte_count": 4.0,
+        "counterfactual_api_usd": 74623.23,
+        "gpu_usd": 4818.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 12800.0,
+        "retained_api_usd": 34051.53,
+        "serverless_burst_usd": 217.65,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 19200.0,
+        "failed_experiments_usd": 0,
+        "recurring_spend_usd": 55497.18,
+        "total_cash_spend_usd": 74697.18,
+        "net_cash_savings_usd": -73.96,
+        "cumulative_net_cash_usd": -85227.35
+      },
+      {
+        "month": 5,
+        "label": "M05 (Mar 27)",
+        "volume_multiplier": 1.1747,
+        "fte_count": 4.5,
+        "counterfactual_api_usd": 84580.95,
+        "gpu_usd": 6205.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 14400.0,
+        "retained_api_usd": 19756.92,
+        "serverless_burst_usd": 246.69,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 0,
+        "failed_experiments_usd": 8300.0,
+        "recurring_spend_usd": 44218.62,
+        "total_cash_spend_usd": 52518.62,
+        "net_cash_savings_usd": 32062.33,
+        "cumulative_net_cash_usd": -53165.01
+      },
+      {
+        "month": 6,
+        "label": "M06 (Apr 27)",
+        "volume_multiplier": 1.0402,
+        "fte_count": 4.5,
+        "counterfactual_api_usd": 74896.43,
+        "gpu_usd": 6205.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 14400.0,
+        "retained_api_usd": 16659.45,
+        "serverless_burst_usd": 218.45,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 0,
+        "failed_experiments_usd": 0,
+        "recurring_spend_usd": 41092.9,
+        "total_cash_spend_usd": 41092.9,
+        "net_cash_savings_usd": 33803.53,
+        "cumulative_net_cash_usd": -19361.48
+      },
+      {
+        "month": 7,
+        "label": "M07 (May 27)",
+        "volume_multiplier": 1.0742,
+        "fte_count": 4.5,
+        "counterfactual_api_usd": 77342.03,
+        "gpu_usd": 6205.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 14400.0,
+        "retained_api_usd": 17203.43,
+        "serverless_burst_usd": 225.58,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 0,
+        "failed_experiments_usd": 5100.0,
+        "recurring_spend_usd": 41644.02,
+        "total_cash_spend_usd": 46744.02,
+        "net_cash_savings_usd": 30598.01,
+        "cumulative_net_cash_usd": 11236.53
+      },
+      {
+        "month": 8,
+        "label": "M08 (Jun 27)",
+        "volume_multiplier": 1.0871,
+        "fte_count": 4.5,
+        "counterfactual_api_usd": 78270.14,
+        "gpu_usd": 6205.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 14400.0,
+        "retained_api_usd": 17409.88,
+        "serverless_burst_usd": 228.29,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 0,
+        "failed_experiments_usd": 0,
+        "recurring_spend_usd": 41853.16,
+        "total_cash_spend_usd": 41853.16,
+        "net_cash_savings_usd": 36416.97,
+        "cumulative_net_cash_usd": 47653.5
+      },
+      {
+        "month": 9,
+        "label": "M09 (Jul 27)",
+        "volume_multiplier": 1.1441,
+        "fte_count": 4.5,
+        "counterfactual_api_usd": 82377.75,
+        "gpu_usd": 6205.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 14400.0,
+        "retained_api_usd": 18323.55,
+        "serverless_burst_usd": 240.27,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 0,
+        "failed_experiments_usd": 0,
+        "recurring_spend_usd": 42778.81,
+        "total_cash_spend_usd": 42778.81,
+        "net_cash_savings_usd": 39598.94,
+        "cumulative_net_cash_usd": 87252.44
+      },
+      {
+        "month": 10,
+        "label": "M10 (Aug 27)",
+        "volume_multiplier": 1.1356,
+        "fte_count": 4.5,
+        "counterfactual_api_usd": 81763.09,
+        "gpu_usd": 6205.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 14400.0,
+        "retained_api_usd": 18186.82,
+        "serverless_burst_usd": 238.48,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 0,
+        "failed_experiments_usd": 0,
+        "recurring_spend_usd": 42640.3,
+        "total_cash_spend_usd": 42640.3,
+        "net_cash_savings_usd": 39122.79,
+        "cumulative_net_cash_usd": 126375.23
+      },
+      {
+        "month": 11,
+        "label": "M11 (Sep 27)",
+        "volume_multiplier": 1.2394,
+        "fte_count": 4.5,
+        "counterfactual_api_usd": 89233.99,
+        "gpu_usd": 6205.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 14400.0,
+        "retained_api_usd": 19848.6,
+        "serverless_burst_usd": 260.27,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 0,
+        "failed_experiments_usd": 0,
+        "recurring_spend_usd": 44323.87,
+        "total_cash_spend_usd": 44323.87,
+        "net_cash_savings_usd": 44910.12,
+        "cumulative_net_cash_usd": 171285.35
+      },
+      {
+        "month": 12,
+        "label": "M12 (Oct 27)",
+        "volume_multiplier": 1.163,
+        "fte_count": 4.5,
+        "counterfactual_api_usd": 83737.18,
+        "gpu_usd": 6205.0,
+        "networking_gateway_usd": 1830.0,
+        "storage_audit_usd": 620.0,
+        "local_m5_amort_usd": 900.0,
+        "platform_fte_usd": 14400.0,
+        "retained_api_usd": 18625.93,
+        "serverless_burst_usd": 244.23,
+        "standby_insurance_usd": 260.0,
+        "migration_setup_usd": 0,
+        "failed_experiments_usd": 0,
+        "recurring_spend_usd": 43085.16,
+        "total_cash_spend_usd": 43085.16,
+        "net_cash_savings_usd": 40652.01,
+        "cumulative_net_cash_usd": 211937.36
+      }
+    ],
+    "workload_reconciliation": [
+      {
+        "name": "knowledge_assistant",
+        "display_name": "Enterprise Knowledge Assistant (Citation RAG)",
+        "disposition": "SELF_HOSTED_DEDICATED",
+        "oct_2026_api_usd": 27739.0,
+        "steady_counterfactual_api_usd": 27739.0,
+        "steady_gpu_usd": 3431.0,
+        "steady_infra_usd": 1325.0,
+        "steady_retained_api_usd": 1664.34,
+        "steady_burst_and_standby_usd": 0.0,
+        "steady_fte_alloc_usd": 4320.0,
+        "steady_amort_alloc_usd": 931.67,
+        "steady_direct_cost_usd": 6420.34,
+        "steady_fully_loaded_usd": 10740.34,
+        "steady_with_amort_usd": 11672.01,
+        "steady_net_savings_direct_usd": 21318.66,
+        "steady_net_savings_fully_loaded_usd": 16998.66,
+        "steady_savings_pct": 61.28,
+        "api_usd_per_mtok": 13.42,
+        "fully_loaded_usd_per_mtok": 5.2,
+        "year1_counterfactual_usd": 364807.12,
+        "year1_api_and_burst_paid_usd": 115101.26,
+        "peak_to_mean_ratio": 2.6,
+        "daily_cv": 0.049,
+        "serving_tier_summary": "2x H100 80 GB FP8 (Pune/Mumbai K8s) + Hybrid RAG + 6% frontier cascade",
+        "economic_rationale": "High steady weekday volume (40.6% of Oct 2026 bill) with 800 hidden reasoning tokens billed at USD 50/Mtok; dedicated FP8 pool + semantic cache cuts direct variable spend by 76.9% while escalating only the hardest 6% of multi-jurisdiction queries."
+      },
+      {
+        "name": "coding_assistant",
+        "display_name": "Engineering Coding Assistant (45 Engineers)",
+        "disposition": "HYBRID_LOCAL_M5_PLUS_API",
+        "oct_2026_api_usd": 22776.25,
+        "steady_counterfactual_api_usd": 22776.25,
+        "steady_gpu_usd": 0.0,
+        "steady_infra_usd": 900.0,
+        "steady_retained_api_usd": 6377.35,
+        "steady_burst_and_standby_usd": 0.0,
+        "steady_fte_alloc_usd": 2304.0,
+        "steady_amort_alloc_usd": 496.89,
+        "steady_direct_cost_usd": 7277.35,
+        "steady_fully_loaded_usd": 9581.35,
+        "steady_with_amort_usd": 10078.24,
+        "steady_net_savings_direct_usd": 15498.9,
+        "steady_net_savings_fully_loaded_usd": 13194.9,
+        "steady_savings_pct": 57.93,
+        "api_usd_per_mtok": 4.94,
+        "fully_loaded_usd_per_mtok": 2.08,
+        "year1_counterfactual_usd": 299539.93,
+        "year1_api_and_burst_paid_usd": 117044.11,
+        "peak_to_mean_ratio": 2.4,
+        "daily_cv": 0.192,
+        "serving_tier_summary": "40x MacBook Pro M5 Pro 48 GB + 5x M5 Max 128 GB (72% local) + 28% frontier API",
+        "economic_rationale": "Exploits unified-memory laptops already in the hardware refresh cycle to absorb 72% of routine autocomplete, test generation, and diff-review tokens at near-zero marginal cost, while honestly keeping complex multi-file refactors on frontier APIs."
+      },
+      {
+        "name": "invoice_extraction",
+        "display_name": "Multimodal GST & Supplier Invoice Extraction",
+        "disposition": "SELF_HOSTED_DEDICATED",
+        "oct_2026_api_usd": 6328.25,
+        "steady_counterfactual_api_usd": 6328.25,
+        "steady_gpu_usd": 1387.0,
+        "steady_infra_usd": 445.0,
+        "steady_retained_api_usd": 0.0,
+        "steady_burst_and_standby_usd": 0.0,
+        "steady_fte_alloc_usd": 2880.0,
+        "steady_amort_alloc_usd": 621.11,
+        "steady_direct_cost_usd": 1832.0,
+        "steady_fully_loaded_usd": 4712.0,
+        "steady_with_amort_usd": 5333.11,
+        "steady_net_savings_direct_usd": 4496.25,
+        "steady_net_savings_fully_loaded_usd": 1616.25,
+        "steady_savings_pct": 25.54,
+        "api_usd_per_mtok": 2.46,
+        "fully_loaded_usd_per_mtok": 1.83,
+        "year1_counterfactual_usd": 83225.45,
+        "year1_api_and_burst_paid_usd": 12732.44,
+        "peak_to_mean_ratio": 2.1,
+        "daily_cv": 0.05,
+        "serving_tier_summary": "2x L40S 48 GB FP8 Vision (Gemma 4 31B/26B-A4B) + vLLM guided JSON",
+        "economic_rationale": "1.2M structured vision calls/month with low weekday CV (0.050); guided JSON decoding eliminates the 6% schema-retry waste and passes 2,000-invoice golden set."
+      },
+      {
+        "name": "contract_review",
+        "display_name": "Legal Contract Review (40% EU Regulated)",
+        "disposition": "RETAINED_COMMERCIAL_API",
+        "oct_2026_api_usd": 4350.0,
+        "steady_counterfactual_api_usd": 4350.0,
+        "steady_gpu_usd": 0.0,
+        "steady_infra_usd": 120.0,
+        "steady_retained_api_usd": 4350.0,
+        "steady_burst_and_standby_usd": 260.0,
+        "steady_fte_alloc_usd": 720.0,
+        "steady_amort_alloc_usd": 155.28,
+        "steady_direct_cost_usd": 4730.0,
+        "steady_fully_loaded_usd": 5450.0,
+        "steady_with_amort_usd": 5605.28,
+        "steady_net_savings_direct_usd": -380.0,
+        "steady_net_savings_fully_loaded_usd": -1100.0,
+        "steady_savings_pct": -25.29,
+        "api_usd_per_mtok": 15.66,
+        "fully_loaded_usd_per_mtok": 19.63,
+        "year1_counterfactual_usd": 57208.66,
+        "year1_api_and_burst_paid_usd": 60068.66,
+        "peak_to_mean_ratio": 2.3,
+        "daily_cv": 0.06,
+        "serving_tier_summary": "100% Commercial Frontier API (EU region) + ADR-0002 4-day EU standby",
+        "economic_rationale": "HONESTLY RETAINED ON COMMERCIAL API: break-even quality gap g* = 0.118 pp needs ~2,553 lawyer-graded contracts (vs 300 budget), error cost is USD 400/clause, and 6,000 calls/month leaves dedicated long-context H100s below 9% utilisation."
+      },
+      {
+        "name": "tax_notice_triage",
+        "display_name": "Tax Notice Triage & Routing (EN/HI/MR)",
+        "disposition": "SELF_HOSTED_SHARED_MULTILORA",
+        "oct_2026_api_usd": 3381.0,
+        "steady_counterfactual_api_usd": 3381.0,
+        "steady_gpu_usd": 555.0,
+        "steady_infra_usd": 165.0,
+        "steady_retained_api_usd": 0.0,
+        "steady_burst_and_standby_usd": 210.0,
+        "steady_fte_alloc_usd": 1728.0,
+        "steady_amort_alloc_usd": 372.67,
+        "steady_direct_cost_usd": 930.0,
+        "steady_fully_loaded_usd": 2658.0,
+        "steady_with_amort_usd": 3030.67,
+        "steady_net_savings_direct_usd": 2451.0,
+        "steady_net_savings_fully_loaded_usd": 723.0,
+        "steady_savings_pct": 21.38,
+        "api_usd_per_mtok": 4.75,
+        "fully_loaded_usd_per_mtok": 3.73,
+        "year1_counterfactual_usd": 44464.94,
+        "year1_api_and_burst_paid_usd": 5932.8,
+        "peak_to_mean_ratio": 3.8,
+        "daily_cv": 0.431,
+        "serving_tier_summary": "Shared 2x L40S Multi-LoRA (gpt-oss-20b, budget 512) + Serverless Burst (Days 25-31)",
+        "economic_rationale": "Turning off accidental 650-token default reasoning and capping budget at 512 paired with shared multi-LoRA hosting + serverless month-end overflow avoids paying 24/7 GPU rent for a 6-day filing surge."
+      },
+      {
+        "name": "meeting_summaries",
+        "display_name": "Client & Audit Meeting ASR + Summaries",
+        "disposition": "SELF_HOSTED_BATCH",
+        "oct_2026_api_usd": 2999.0,
+        "steady_counterfactual_api_usd": 2999.0,
+        "steady_gpu_usd": 624.0,
+        "steady_infra_usd": 185.0,
+        "steady_retained_api_usd": 0.0,
+        "steady_burst_and_standby_usd": 0.0,
+        "steady_fte_alloc_usd": 1152.0,
+        "steady_amort_alloc_usd": 248.44,
+        "steady_direct_cost_usd": 809.0,
+        "steady_fully_loaded_usd": 1961.0,
+        "steady_with_amort_usd": 2209.44,
+        "steady_net_savings_direct_usd": 2190.0,
+        "steady_net_savings_fully_loaded_usd": 1038.0,
+        "steady_savings_pct": 34.61,
+        "api_usd_per_mtok": 8.5,
+        "fully_loaded_usd_per_mtok": 5.56,
+        "year1_counterfactual_usd": 39441.1,
+        "year1_api_and_burst_paid_usd": 12275.09,
+        "peak_to_mean_ratio": 1.8,
+        "daily_cv": 0.048,
+        "serving_tier_summary": "Batch Whisper-large-v3-turbo + Shared L40S Summary LoRA (15-min async SLA)",
+        "economic_rationale": "6,000 audio hours/month billed USD 2,160/month in commercial ASR alone; running async batch transcription + summarisation on off-peak L40S capacity captures 73% direct infrastructure savings without dedicated GPUs."
+      },
+      {
+        "name": "email_drafting",
+        "display_name": "Internal & Client Routine Email Drafting",
+        "disposition": "SELF_HOSTED_SHARED_MULTILORA",
+        "oct_2026_api_usd": 803.0,
+        "steady_counterfactual_api_usd": 803.0,
+        "steady_gpu_usd": 208.0,
+        "steady_infra_usd": 85.0,
+        "steady_retained_api_usd": 0.0,
+        "steady_burst_and_standby_usd": 0.0,
+        "steady_fte_alloc_usd": 720.0,
+        "steady_amort_alloc_usd": 155.28,
+        "steady_direct_cost_usd": 293.0,
+        "steady_fully_loaded_usd": 1013.0,
+        "steady_with_amort_usd": 1168.28,
+        "steady_net_savings_direct_usd": 510.0,
+        "steady_net_savings_fully_loaded_usd": -210.0,
+        "steady_savings_pct": -26.15,
+        "api_usd_per_mtok": 2.3,
+        "fully_loaded_usd_per_mtok": 2.9,
+        "year1_counterfactual_usd": 10560.59,
+        "year1_api_and_burst_paid_usd": 4230.04,
+        "peak_to_mean_ratio": 2.2,
+        "daily_cv": 0.054,
+        "serving_tier_summary": "Co-resident Multi-LoRA (saffron/drafter:v2) on shared L40S pool (0 dedicated GPUs)",
+        "economic_rationale": "Standalone self-hosting would lose money violently on an USD 803/month bill; viable solely as a zero-marginal-GPU co-resident LoRA tenant riding on capacity already justified by invoice extraction and tax triage."
+      },
+      {
+        "name": "executive_research",
+        "display_name": "Executive & Partner Regulatory Deep Research",
+        "disposition": "RETAINED_COMMERCIAL_API",
+        "oct_2026_api_usd": 0.0,
+        "steady_counterfactual_api_usd": 3623.5,
+        "steady_gpu_usd": 0.0,
+        "steady_infra_usd": 125.0,
+        "steady_retained_api_usd": 3623.5,
+        "steady_burst_and_standby_usd": 0.0,
+        "steady_fte_alloc_usd": 576.0,
+        "steady_amort_alloc_usd": 124.22,
+        "steady_direct_cost_usd": 3748.5,
+        "steady_fully_loaded_usd": 4324.5,
+        "steady_with_amort_usd": 4448.72,
+        "steady_net_savings_direct_usd": -125.0,
+        "steady_net_savings_fully_loaded_usd": -701.0,
+        "steady_savings_pct": -19.35,
+        "api_usd_per_mtok": 30.86,
+        "fully_loaded_usd_per_mtok": 36.84,
+        "year1_counterfactual_usd": 36578.47,
+        "year1_api_and_burst_paid_usd": 36578.47,
+        "peak_to_mean_ratio": 6.5,
+        "daily_cv": 0.88,
+        "serving_tier_summary": "100% Commercial Frontier API behind Saffron AI Gateway + DLP Egress Gate",
+        "economic_rationale": "HONESTLY RETAINED ON COMMERCIAL API: extreme burstiness (PMR 6.5x, CV 0.88) before Union Budget and partner pitches means dedicated frontier-class GPUs sit 85%+ idle (>USD 14,000/month vs USD 3,623.50 API); open 8B/32B models also failed blind partner review by 4.8 pp on cross-border DTAA treaty questions."
+      }
+    ],
+    "fleet_bom": [
+      {
+        "component_id": "gpu-pool-a-h100",
+        "category": "gpu_compute",
+        "description": "Pool A: 2x H100 80 GB SXM/PCIe active-active across Mumbai/Pune AZs (1-yr reserved)",
+        "quantity": 2,
+        "unit_vram_gb": 80.0,
+        "unit_vram_gib": 74.51,
+        "hourly_rate_usd": 2.35,
+        "monthly_steady_usd": 3431.0,
+        "active_from_month": 3,
+        "mean_utilisation_pct": 54.0,
+        "peak_utilisation_pct": 83.0
+      },
+      {
+        "component_id": "gpu-pool-b-l40s-vision",
+        "category": "gpu_compute",
+        "description": "Pool B1: 2x L40S 48 GB active-active vision extraction (1-yr reserved)",
+        "quantity": 2,
+        "unit_vram_gb": 48.0,
+        "unit_vram_gib": 44.7,
+        "hourly_rate_usd": 0.95,
+        "monthly_steady_usd": 1387.0,
+        "active_from_month": 3,
+        "mean_utilisation_pct": 58.0,
+        "peak_utilisation_pct": 86.0
+      },
+      {
+        "component_id": "gpu-pool-b-l40s-shared",
+        "category": "gpu_compute",
+        "description": "Pool B2: 2x L40S 48 GB shared multi-LoRA (triage, email) + off-peak batch Whisper/summaries",
+        "quantity": 2,
+        "unit_vram_gb": 48.0,
+        "unit_vram_gib": 44.7,
+        "hourly_rate_usd": 0.95,
+        "monthly_steady_usd": 1387.0,
+        "active_from_month": 5,
+        "mean_utilisation_pct": 62.0,
+        "peak_utilisation_pct": 88.0
+      },
+      {
+        "component_id": "k8s-gateway-rag-net",
+        "category": "networking_gateway",
+        "description": "HA K8s control plane, AI Gateway (Envoy/LiteLLM), DLP egress gate, Qdrant/pgvector, Redis semantic cache, Prometheus/OTel, PrivateLink",
+        "quantity": 1,
+        "unit_vram_gb": 0.0,
+        "unit_vram_gib": 0.0,
+        "hourly_rate_usd": 0.0,
+        "monthly_steady_usd": 1830.0,
+        "active_from_month": 2,
+        "mean_utilisation_pct": 48.0,
+        "peak_utilisation_pct": 74.0
+      },
+      {
+        "component_id": "storage-registry-audit",
+        "category": "storage_audit",
+        "description": "NVMe local weight caches, signed OCI/S3 model registry + KMS, RAG index snapshots, immutable audit & golden-set archive",
+        "quantity": 1,
+        "unit_vram_gb": 0.0,
+        "unit_vram_gib": 0.0,
+        "hourly_rate_usd": 0.0,
+        "monthly_steady_usd": 620.0,
+        "active_from_month": 2,
+        "mean_utilisation_pct": 65.0,
+        "peak_utilisation_pct": 78.0
+      },
+      {
+        "component_id": "local-m5-dev-fleet",
+        "category": "local_m5_fleet",
+        "description": "Incremental 36-mo amortisation: 5x M5 Max 128 GB pilots + 40x M5 Pro 48 GB RAM delta + MDM model-lock tooling",
+        "quantity": 45,
+        "unit_vram_gb": 48.0,
+        "unit_vram_gib": 44.7,
+        "hourly_rate_usd": 0.0,
+        "monthly_steady_usd": 900.0,
+        "active_from_month": 2,
+        "mean_utilisation_pct": 38.0,
+        "peak_utilisation_pct": 72.0
+      }
+    ],
+    "framework_audit": [
+      {
+        "framework_number": 1,
+        "name": "Token bill decomposition",
+        "primary_chapter": "Ch 1 (\u00a71.1-1.2)",
+        "saffron_year1_decision": "Uncovered USD 19,941/mo hidden spend (reasoning tokens left on in triage, 6% invoice retries, 12% eval replay, 80% resent coding history).",
+        "quantified_impact_usd_annual": 156000.0,
+        "audit_status": "PASS \u2014 verified monthly via AI Gateway telemetry"
+      },
+      {
+        "framework_number": 2,
+        "name": "Self-host decision ledger",
+        "primary_chapter": "Ch 3 (\u00a71.4-1.5)",
+        "saffron_year1_decision": "Blocked premature dedicated GPU rental for contract_review and email_drafting; gated every migration on people + error-cost arithmetic.",
+        "quantified_impact_usd_annual": 94200.0,
+        "audit_status": "PASS \u2014 prevented >USD 94k/yr negative-ROI GPU lock-in"
+      },
+      {
+        "framework_number": 3,
+        "name": "Sovereignty control map",
+        "primary_chapter": "Ch 4 (\u00a71.6)",
+        "saffron_year1_decision": "Preserved EU client renewal (Tom\u00e1s Ferreira) via ADR-0002 4-day EU standby (USD 260/mo) rather than premature USD 1,081+/mo full EU relocation.",
+        "quantified_impact_usd_annual": 48000.0,
+        "audit_status": "PASS \u2014 quarterly 8-GPU-hr EU drill executed; exit 4d <= 30d SLA"
+      },
+      {
+        "framework_number": 4,
+        "name": "Memory budget equation",
+        "primary_chapter": "Ch 22 (\u00a74.4-4.5)",
+        "saffron_year1_decision": "Sized exact FP8 weight + KV-cache concurrency in binary GiB (74.51 GiB per H100, 44.70 GiB per L40S), cutting vendor's 16-GPU pitch to 6 GPUs.",
+        "quantified_impact_usd_annual": 210000.0,
+        "audit_status": "PASS \u2014 zero production OOM incidents across M3-M12"
+      },
+      {
+        "framework_number": 5,
+        "name": "Capacity envelope",
+        "primary_chapter": "Ch 23 (\u00a74.6-4.7)",
+        "saffron_year1_decision": "Sized Pune/Mumbai pools for diurnal IST/EU peaks and routed tax_notice_triage Days 25-31 2.2x surge to serverless burst instead of idle GPUs.",
+        "quantified_impact_usd_annual": 33288.0,
+        "audit_status": "PASS \u2014 p95 TTFT & TPOT within SLO; scrapped RAG spec-decode cleanly"
+      },
+      {
+        "framework_number": 6,
+        "name": "Golden set and acceptance contract",
+        "primary_chapter": "Ch 29 (\u00a722.1)",
+        "saffron_year1_decision": "Enforced McNemar paired non-inferiority across 5,500 domain-labelled examples; stopped contract_review and executive_research regressions before launch.",
+        "quantified_impact_usd_annual": 120000.0,
+        "audit_status": "PASS \u2014 zero client-facing quality incidents post-cutover"
+      },
+      {
+        "framework_number": 7,
+        "name": "Model size ladder",
+        "primary_chapter": "Ch 33 & 61 (\u00a72.6, \u00a718.1)",
+        "saffron_year1_decision": "Matched task complexity to tier: 20B LoRA for triage/email, 26B-31B FP8 for vision/RAG, 35B MoE locally on M5 laptops, frontier API for law/research.",
+        "quantified_impact_usd_annual": 142000.0,
+        "audit_status": "PASS \u2014 optimal capability-per-watt across 8 workloads"
+      },
+      {
+        "framework_number": 8,
+        "name": "Specialisation ladder",
+        "primary_chapter": "Ch 53 (\u00a716.1)",
+        "saffron_year1_decision": "Used guided JSON + prompt engineering + hybrid RAG + multi-LoRA adapters instead of expensive full pre-training or unnecessary SFT.",
+        "quantified_impact_usd_annual": 68000.0,
+        "audit_status": "PASS \u2014 3 LoRA adapters co-resident on 2x L40S with zero extra GPUs"
+      },
+      {
+        "framework_number": 9,
+        "name": "Quantisation risk card",
+        "primary_chapter": "Ch 46 (\u00a712.3-12.5)",
+        "saffron_year1_decision": "Caught 1.9% GSTIN digit drift in AWQ W4A16 on invoice_extraction and mandated FP8 for financial extraction and pinned g64 MLX/Q4_K_M locally.",
+        "quantified_impact_usd_annual": 44000.0,
+        "audit_status": "PASS \u2014 model lock enforces sha256 + tensor-table + recipe digests"
+      },
+      {
+        "framework_number": 10,
+        "name": "Routing and egress policy",
+        "primary_chapter": "Ch 66-67 (\u00a718.5-18.6)",
+        "saffron_year1_decision": "Single AI Gateway enforces 72/28 local/API coding split, 6% RAG frontier cascade, EU region pinning, DLP redaction, and OLLAMA_NO_CLOUD=1.",
+        "quantified_impact_usd_annual": 118500.0,
+        "audit_status": "PASS \u2014 0 egress policy violations across 12-month audit"
+      },
+      {
+        "framework_number": 11,
+        "name": "Honest cost per million tokens",
+        "primary_chapter": "Ch 25 (\u00a724.2)",
+        "saffron_year1_decision": "Includes all 4.5 FTEs (USD 14,400/mo), networking, storage, laptop amortisation, migration & USD 31.6k failed experiments in every CFO report.",
+        "quantified_impact_usd_annual": 0.0,
+        "audit_status": "PASS \u2014 governance truth-serum (eliminated 36-pp phantom savings illusion)"
+      },
+      {
+        "framework_number": 12,
+        "name": "Promotion and rollback gate",
+        "primary_chapter": "Ch 97 (\u00a723.5)",
+        "saffron_year1_decision": "30-day shadow parity runs and instant gateway route-back allowed FAIL-02 and FAIL-03 rollbacks in under 4 minutes with zero client SLA breach.",
+        "quantified_impact_usd_annual": 29500.0,
+        "audit_status": "PASS \u2014 mean rollback time 3.4 min; 99.94% gateway availability"
+      }
+    ]
+  },
+  "valuation_and_stress": {
+    "wacc_annual_pct": 12.0,
+    "key_scenarios": {
+      "base_case": {
+        "scenario": {
+          "name": "Base Case (0% API cut, +15% Y2-Y3 growth)",
+          "api_price_cut_pct": 0.0,
+          "api_cut_start_month": 13,
+          "annual_volume_growth_pct": 0.15,
+          "fte_annual_inflation_pct": 0.08,
+          "gpu_renewal_delta_pct": -0.05,
+          "annual_wacc": 0.12,
+          "include_audio_in_cut": false
+        },
+        "year1_net_cash_usd": 211937.36,
+        "year2_net_cash_usd": 542436.4,
+        "year2_avg_monthly_savings_usd": 45203.03,
+        "year3_net_cash_usd": 634330.5,
+        "total_3yr_undiscounted_savings_usd": 1388704.27,
+        "peak_cash_trough_usd": -85227.35,
+        "npv_3yr_usd": 1119404.3,
+        "npv_3yr_inr_crore": 10.075,
+        "irr_annual_pct": 1616.98,
+        "mirr_annual_pct": 172.46,
+        "simple_payback_months": 6.63,
+        "discounted_payback_months": 6.73,
+        "monthly_series": [
+          {
+            "month": 1,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 87676.5,
+            "net_cashflow_usd": -19300.0,
+            "cumulative_cashflow_usd": -19300.0
+          },
+          {
+            "month": 2,
+            "counterfactual_api_usd": 69197.02,
+            "actual_hybrid_usd": 107466.07,
+            "net_cashflow_usd": -38269.05,
+            "cumulative_cashflow_usd": -57569.05
+          },
+          {
+            "month": 3,
+            "counterfactual_api_usd": 71427.93,
+            "actual_hybrid_usd": 99012.27,
+            "net_cashflow_usd": -27584.34,
+            "cumulative_cashflow_usd": -85153.39
+          },
+          {
+            "month": 4,
+            "counterfactual_api_usd": 74623.23,
+            "actual_hybrid_usd": 74697.18,
+            "net_cashflow_usd": -73.96,
+            "cumulative_cashflow_usd": -85227.35
+          },
+          {
+            "month": 5,
+            "counterfactual_api_usd": 84580.95,
+            "actual_hybrid_usd": 52518.62,
+            "net_cashflow_usd": 32062.33,
+            "cumulative_cashflow_usd": -53165.01
+          },
+          {
+            "month": 6,
+            "counterfactual_api_usd": 74896.43,
+            "actual_hybrid_usd": 41092.9,
+            "net_cashflow_usd": 33803.53,
+            "cumulative_cashflow_usd": -19361.48
+          },
+          {
+            "month": 7,
+            "counterfactual_api_usd": 77342.03,
+            "actual_hybrid_usd": 46744.02,
+            "net_cashflow_usd": 30598.01,
+            "cumulative_cashflow_usd": 11236.53
+          },
+          {
+            "month": 8,
+            "counterfactual_api_usd": 78270.14,
+            "actual_hybrid_usd": 41853.16,
+            "net_cashflow_usd": 36416.97,
+            "cumulative_cashflow_usd": 47653.5
+          },
+          {
+            "month": 9,
+            "counterfactual_api_usd": 82377.75,
+            "actual_hybrid_usd": 42778.81,
+            "net_cashflow_usd": 39598.94,
+            "cumulative_cashflow_usd": 87252.44
+          },
+          {
+            "month": 10,
+            "counterfactual_api_usd": 81763.09,
+            "actual_hybrid_usd": 42640.3,
+            "net_cashflow_usd": 39122.79,
+            "cumulative_cashflow_usd": 126375.23
+          },
+          {
+            "month": 11,
+            "counterfactual_api_usd": 89233.99,
+            "actual_hybrid_usd": 44323.87,
+            "net_cashflow_usd": 44910.12,
+            "cumulative_cashflow_usd": 171285.35
+          },
+          {
+            "month": 12,
+            "counterfactual_api_usd": 83737.18,
+            "actual_hybrid_usd": 43085.16,
+            "net_cashflow_usd": 40652.01,
+            "cumulative_cashflow_usd": 211937.36
+          },
+          {
+            "month": 13,
+            "counterfactual_api_usd": 83057.01,
+            "actual_hybrid_usd": 43914.74,
+            "net_cashflow_usd": 39142.27,
+            "cumulative_cashflow_usd": 251079.64
+          },
+          {
+            "month": 14,
+            "counterfactual_api_usd": 84030.01,
+            "actual_hybrid_usd": 44134.0,
+            "net_cashflow_usd": 39896.01,
+            "cumulative_cashflow_usd": 290975.65
+          },
+          {
+            "month": 15,
+            "counterfactual_api_usd": 86714.71,
+            "actual_hybrid_usd": 44739.0,
+            "net_cashflow_usd": 41975.71,
+            "cumulative_cashflow_usd": 332951.36
+          },
+          {
+            "month": 16,
+            "counterfactual_api_usd": 86010.36,
+            "actual_hybrid_usd": 44580.27,
+            "net_cashflow_usd": 41430.08,
+            "cumulative_cashflow_usd": 374381.45
+          },
+          {
+            "month": 17,
+            "counterfactual_api_usd": 97460.12,
+            "actual_hybrid_usd": 47160.47,
+            "net_cashflow_usd": 50299.64,
+            "cumulative_cashflow_usd": 424681.09
+          },
+          {
+            "month": 18,
+            "counterfactual_api_usd": 86276.62,
+            "actual_hybrid_usd": 44640.27,
+            "net_cashflow_usd": 41636.35,
+            "cumulative_cashflow_usd": 466317.43
+          },
+          {
+            "month": 19,
+            "counterfactual_api_usd": 89068.72,
+            "actual_hybrid_usd": 45269.47,
+            "net_cashflow_usd": 43799.25,
+            "cumulative_cashflow_usd": 510116.68
+          },
+          {
+            "month": 20,
+            "counterfactual_api_usd": 90112.15,
+            "actual_hybrid_usd": 45504.61,
+            "net_cashflow_usd": 44607.54,
+            "cumulative_cashflow_usd": 554724.22
+          },
+          {
+            "month": 21,
+            "counterfactual_api_usd": 94814.52,
+            "actual_hybrid_usd": 46564.29,
+            "net_cashflow_usd": 48250.23,
+            "cumulative_cashflow_usd": 602974.45
+          },
+          {
+            "month": 22,
+            "counterfactual_api_usd": 94080.55,
+            "actual_hybrid_usd": 46398.89,
+            "net_cashflow_usd": 47681.66,
+            "cumulative_cashflow_usd": 650656.11
+          },
+          {
+            "month": 23,
+            "counterfactual_api_usd": 102648.0,
+            "actual_hybrid_usd": 48329.56,
+            "net_cashflow_usd": 54318.44,
+            "cumulative_cashflow_usd": 704974.55
+          },
+          {
+            "month": 24,
+            "counterfactual_api_usd": 96297.75,
+            "actual_hybrid_usd": 46898.53,
+            "net_cashflow_usd": 49399.22,
+            "cumulative_cashflow_usd": 754373.77
+          },
+          {
+            "month": 25,
+            "counterfactual_api_usd": 95515.56,
+            "actual_hybrid_usd": 47812.79,
+            "net_cashflow_usd": 47702.77,
+            "cumulative_cashflow_usd": 802076.54
+          },
+          {
+            "month": 26,
+            "counterfactual_api_usd": 96634.52,
+            "actual_hybrid_usd": 48064.95,
+            "net_cashflow_usd": 48569.57,
+            "cumulative_cashflow_usd": 850646.11
+          },
+          {
+            "month": 27,
+            "counterfactual_api_usd": 99721.91,
+            "actual_hybrid_usd": 50934.81,
+            "net_cashflow_usd": 48787.1,
+            "cumulative_cashflow_usd": 899433.21
+          },
+          {
+            "month": 28,
+            "counterfactual_api_usd": 98911.91,
+            "actual_hybrid_usd": 50752.28,
+            "net_cashflow_usd": 48159.63,
+            "cumulative_cashflow_usd": 947592.84
+          },
+          {
+            "month": 29,
+            "counterfactual_api_usd": 112079.13,
+            "actual_hybrid_usd": 53719.51,
+            "net_cashflow_usd": 58359.62,
+            "cumulative_cashflow_usd": 1005952.46
+          },
+          {
+            "month": 30,
+            "counterfactual_api_usd": 99218.11,
+            "actual_hybrid_usd": 50821.28,
+            "net_cashflow_usd": 48396.83,
+            "cumulative_cashflow_usd": 1054349.29
+          },
+          {
+            "month": 31,
+            "counterfactual_api_usd": 102429.03,
+            "actual_hybrid_usd": 51544.86,
+            "net_cashflow_usd": 50884.17,
+            "cumulative_cashflow_usd": 1105233.45
+          },
+          {
+            "month": 32,
+            "counterfactual_api_usd": 103628.97,
+            "actual_hybrid_usd": 51815.27,
+            "net_cashflow_usd": 51813.7,
+            "cumulative_cashflow_usd": 1157047.16
+          },
+          {
+            "month": 33,
+            "counterfactual_api_usd": 109036.7,
+            "actual_hybrid_usd": 53033.9,
+            "net_cashflow_usd": 56002.8,
+            "cumulative_cashflow_usd": 1213049.96
+          },
+          {
+            "month": 34,
+            "counterfactual_api_usd": 108192.63,
+            "actual_hybrid_usd": 52843.69,
+            "net_cashflow_usd": 55348.94,
+            "cumulative_cashflow_usd": 1268398.9
+          },
+          {
+            "month": 35,
+            "counterfactual_api_usd": 118045.2,
+            "actual_hybrid_usd": 55063.97,
+            "net_cashflow_usd": 62981.24,
+            "cumulative_cashflow_usd": 1331380.14
+          },
+          {
+            "month": 36,
+            "counterfactual_api_usd": 110742.41,
+            "actual_hybrid_usd": 53418.28,
+            "net_cashflow_usd": 57324.13,
+            "cumulative_cashflow_usd": 1388704.27
+          }
+        ]
+      },
+      "cfo_40pct_cut": {
+        "scenario": {
+          "name": "CFO Stress Test (40% API cut at M13, +15% Y2-Y3 growth)",
+          "api_price_cut_pct": 0.4,
+          "api_cut_start_month": 13,
+          "annual_volume_growth_pct": 0.15,
+          "fte_annual_inflation_pct": 0.08,
+          "gpu_renewal_delta_pct": -0.05,
+          "annual_wacc": 0.12,
+          "include_audio_in_cut": false
+        },
+        "year1_net_cash_usd": 211937.36,
+        "year2_net_cash_usd": 216962.84,
+        "year2_avg_monthly_savings_usd": 18080.24,
+        "year3_net_cash_usd": 260035.9,
+        "total_3yr_undiscounted_savings_usd": 688936.11,
+        "peak_cash_trough_usd": -85227.35,
+        "npv_3yr_usd": 566125.64,
+        "npv_3yr_inr_crore": 5.095,
+        "irr_annual_pct": 1284.86,
+        "mirr_annual_pct": 121.88,
+        "simple_payback_months": 6.63,
+        "discounted_payback_months": 6.73,
+        "monthly_series": [
+          {
+            "month": 1,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 87676.5,
+            "net_cashflow_usd": -19300.0,
+            "cumulative_cashflow_usd": -19300.0
+          },
+          {
+            "month": 2,
+            "counterfactual_api_usd": 69197.02,
+            "actual_hybrid_usd": 107466.07,
+            "net_cashflow_usd": -38269.05,
+            "cumulative_cashflow_usd": -57569.05
+          },
+          {
+            "month": 3,
+            "counterfactual_api_usd": 71427.93,
+            "actual_hybrid_usd": 99012.27,
+            "net_cashflow_usd": -27584.34,
+            "cumulative_cashflow_usd": -85153.39
+          },
+          {
+            "month": 4,
+            "counterfactual_api_usd": 74623.23,
+            "actual_hybrid_usd": 74697.18,
+            "net_cashflow_usd": -73.96,
+            "cumulative_cashflow_usd": -85227.35
+          },
+          {
+            "month": 5,
+            "counterfactual_api_usd": 84580.95,
+            "actual_hybrid_usd": 52518.62,
+            "net_cashflow_usd": 32062.33,
+            "cumulative_cashflow_usd": -53165.01
+          },
+          {
+            "month": 6,
+            "counterfactual_api_usd": 74896.43,
+            "actual_hybrid_usd": 41092.9,
+            "net_cashflow_usd": 33803.53,
+            "cumulative_cashflow_usd": -19361.48
+          },
+          {
+            "month": 7,
+            "counterfactual_api_usd": 77342.03,
+            "actual_hybrid_usd": 46744.02,
+            "net_cashflow_usd": 30598.01,
+            "cumulative_cashflow_usd": 11236.53
+          },
+          {
+            "month": 8,
+            "counterfactual_api_usd": 78270.14,
+            "actual_hybrid_usd": 41853.16,
+            "net_cashflow_usd": 36416.97,
+            "cumulative_cashflow_usd": 47653.5
+          },
+          {
+            "month": 9,
+            "counterfactual_api_usd": 82377.75,
+            "actual_hybrid_usd": 42778.81,
+            "net_cashflow_usd": 39598.94,
+            "cumulative_cashflow_usd": 87252.44
+          },
+          {
+            "month": 10,
+            "counterfactual_api_usd": 81763.09,
+            "actual_hybrid_usd": 42640.3,
+            "net_cashflow_usd": 39122.79,
+            "cumulative_cashflow_usd": 126375.23
+          },
+          {
+            "month": 11,
+            "counterfactual_api_usd": 89233.99,
+            "actual_hybrid_usd": 44323.87,
+            "net_cashflow_usd": 44910.12,
+            "cumulative_cashflow_usd": 171285.35
+          },
+          {
+            "month": 12,
+            "counterfactual_api_usd": 83737.18,
+            "actual_hybrid_usd": 43085.16,
+            "net_cashflow_usd": 40652.01,
+            "cumulative_cashflow_usd": 211937.36
+          },
+          {
+            "month": 13,
+            "counterfactual_api_usd": 50830.89,
+            "actual_hybrid_usd": 36476.43,
+            "net_cashflow_usd": 14354.46,
+            "cumulative_cashflow_usd": 226291.82
+          },
+          {
+            "month": 14,
+            "counterfactual_api_usd": 51426.37,
+            "actual_hybrid_usd": 36608.56,
+            "net_cashflow_usd": 14817.81,
+            "cumulative_cashflow_usd": 241109.63
+          },
+          {
+            "month": 15,
+            "counterfactual_api_usd": 53069.4,
+            "actual_hybrid_usd": 36973.12,
+            "net_cashflow_usd": 16096.28,
+            "cumulative_cashflow_usd": 257205.91
+          },
+          {
+            "month": 16,
+            "counterfactual_api_usd": 52638.34,
+            "actual_hybrid_usd": 36877.48,
+            "net_cashflow_usd": 15760.86,
+            "cumulative_cashflow_usd": 272966.77
+          },
+          {
+            "month": 17,
+            "counterfactual_api_usd": 59645.59,
+            "actual_hybrid_usd": 38432.28,
+            "net_cashflow_usd": 21213.32,
+            "cumulative_cashflow_usd": 294180.09
+          },
+          {
+            "month": 18,
+            "counterfactual_api_usd": 52801.29,
+            "actual_hybrid_usd": 36913.63,
+            "net_cashflow_usd": 15887.66,
+            "cumulative_cashflow_usd": 310067.75
+          },
+          {
+            "month": 19,
+            "counterfactual_api_usd": 54510.06,
+            "actual_hybrid_usd": 37292.78,
+            "net_cashflow_usd": 17217.28,
+            "cumulative_cashflow_usd": 327285.02
+          },
+          {
+            "month": 20,
+            "counterfactual_api_usd": 55148.64,
+            "actual_hybrid_usd": 37434.47,
+            "net_cashflow_usd": 17714.16,
+            "cumulative_cashflow_usd": 344999.19
+          },
+          {
+            "month": 21,
+            "counterfactual_api_usd": 58026.49,
+            "actual_hybrid_usd": 38073.02,
+            "net_cashflow_usd": 19953.46,
+            "cumulative_cashflow_usd": 364952.65
+          },
+          {
+            "month": 22,
+            "counterfactual_api_usd": 57577.3,
+            "actual_hybrid_usd": 37973.35,
+            "net_cashflow_usd": 19603.94,
+            "cumulative_cashflow_usd": 384556.6
+          },
+          {
+            "month": 23,
+            "counterfactual_api_usd": 62820.58,
+            "actual_hybrid_usd": 39136.76,
+            "net_cashflow_usd": 23683.82,
+            "cumulative_cashflow_usd": 408240.42
+          },
+          {
+            "month": 24,
+            "counterfactual_api_usd": 58934.22,
+            "actual_hybrid_usd": 38274.43,
+            "net_cashflow_usd": 20659.79,
+            "cumulative_cashflow_usd": 428900.21
+          },
+          {
+            "month": 25,
+            "counterfactual_api_usd": 58455.52,
+            "actual_hybrid_usd": 39258.74,
+            "net_cashflow_usd": 19196.78,
+            "cumulative_cashflow_usd": 448096.99
+          },
+          {
+            "month": 26,
+            "counterfactual_api_usd": 59140.32,
+            "actual_hybrid_usd": 39410.69,
+            "net_cashflow_usd": 19729.64,
+            "cumulative_cashflow_usd": 467826.63
+          },
+          {
+            "month": 27,
+            "counterfactual_api_usd": 61029.81,
+            "actual_hybrid_usd": 42004.06,
+            "net_cashflow_usd": 19025.75,
+            "cumulative_cashflow_usd": 486852.38
+          },
+          {
+            "month": 28,
+            "counterfactual_api_usd": 60534.09,
+            "actual_hybrid_usd": 41894.06,
+            "net_cashflow_usd": 18640.02,
+            "cumulative_cashflow_usd": 505492.4
+          },
+          {
+            "month": 29,
+            "counterfactual_api_usd": 68592.43,
+            "actual_hybrid_usd": 43682.08,
+            "net_cashflow_usd": 24910.34,
+            "cumulative_cashflow_usd": 530402.75
+          },
+          {
+            "month": 30,
+            "counterfactual_api_usd": 60721.49,
+            "actual_hybrid_usd": 41935.65,
+            "net_cashflow_usd": 18785.84,
+            "cumulative_cashflow_usd": 549188.59
+          },
+          {
+            "month": 31,
+            "counterfactual_api_usd": 62686.56,
+            "actual_hybrid_usd": 42371.67,
+            "net_cashflow_usd": 20314.9,
+            "cumulative_cashflow_usd": 569503.49
+          },
+          {
+            "month": 32,
+            "counterfactual_api_usd": 63420.93,
+            "actual_hybrid_usd": 42534.61,
+            "net_cashflow_usd": 20886.32,
+            "cumulative_cashflow_usd": 590389.81
+          },
+          {
+            "month": 33,
+            "counterfactual_api_usd": 66730.46,
+            "actual_hybrid_usd": 43268.94,
+            "net_cashflow_usd": 23461.52,
+            "cumulative_cashflow_usd": 613851.33
+          },
+          {
+            "month": 34,
+            "counterfactual_api_usd": 66213.89,
+            "actual_hybrid_usd": 43154.32,
+            "net_cashflow_usd": 23059.57,
+            "cumulative_cashflow_usd": 636910.89
+          },
+          {
+            "month": 35,
+            "counterfactual_api_usd": 72243.66,
+            "actual_hybrid_usd": 44492.24,
+            "net_cashflow_usd": 27751.43,
+            "cumulative_cashflow_usd": 664662.32
+          },
+          {
+            "month": 36,
+            "counterfactual_api_usd": 67774.36,
+            "actual_hybrid_usd": 43500.57,
+            "net_cashflow_usd": 24273.79,
+            "cumulative_cashflow_usd": 688936.11
+          }
+        ]
+      },
+      "flat_0pct": {
+        "scenario": {
+          "name": "Flat Volume (0% API cut, 0% growth)",
+          "api_price_cut_pct": 0.0,
+          "api_cut_start_month": 13,
+          "annual_volume_growth_pct": 0.0,
+          "fte_annual_inflation_pct": 0.0,
+          "gpu_renewal_delta_pct": 0.0,
+          "annual_wacc": 0.12,
+          "include_audio_in_cut": false
+        },
+        "year1_net_cash_usd": 150614.11,
+        "year2_net_cash_usd": 377024.52,
+        "year2_avg_monthly_savings_usd": 31418.71,
+        "year3_net_cash_usd": 375331.32,
+        "total_3yr_undiscounted_savings_usd": 902969.95,
+        "peak_cash_trough_usd": -87661.37,
+        "npv_3yr_usd": 731990.7,
+        "npv_3yr_inr_crore": 6.588,
+        "irr_annual_pct": 1045.42,
+        "mirr_annual_pct": 137.38,
+        "simple_payback_months": 7.23,
+        "discounted_payback_months": 7.34,
+        "monthly_series": [
+          {
+            "month": 1,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 87676.5,
+            "net_cashflow_usd": -19300.0,
+            "cumulative_cashflow_usd": -19300.0
+          },
+          {
+            "month": 2,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 106749.2,
+            "net_cashflow_usd": -38372.7,
+            "cumulative_cashflow_usd": -57672.7
+          },
+          {
+            "month": 3,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 96872.65,
+            "net_cashflow_usd": -28496.15,
+            "cumulative_cashflow_usd": -86168.85
+          },
+          {
+            "month": 4,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 73492.52,
+            "net_cashflow_usd": -1492.52,
+            "cumulative_cashflow_usd": -87661.37
+          },
+          {
+            "month": 5,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 49543.19,
+            "net_cashflow_usd": 22456.81,
+            "cumulative_cashflow_usd": -65204.56
+          },
+          {
+            "month": 6,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": -33644.75
+          },
+          {
+            "month": 7,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 45540.19,
+            "net_cashflow_usd": 26459.81,
+            "cumulative_cashflow_usd": -7184.94
+          },
+          {
+            "month": 8,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 24374.87
+          },
+          {
+            "month": 9,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 55934.68
+          },
+          {
+            "month": 10,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 87494.49
+          },
+          {
+            "month": 11,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 119054.3
+          },
+          {
+            "month": 12,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 150614.11
+          },
+          {
+            "month": 13,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 182032.82
+          },
+          {
+            "month": 14,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 213451.53
+          },
+          {
+            "month": 15,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 244870.24
+          },
+          {
+            "month": 16,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 276288.95
+          },
+          {
+            "month": 17,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 307707.66
+          },
+          {
+            "month": 18,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 339126.37
+          },
+          {
+            "month": 19,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 370545.08
+          },
+          {
+            "month": 20,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 401963.79
+          },
+          {
+            "month": 21,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 433382.5
+          },
+          {
+            "month": 22,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 464801.21
+          },
+          {
+            "month": 23,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 496219.92
+          },
+          {
+            "month": 24,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40581.29,
+            "net_cashflow_usd": 31418.71,
+            "cumulative_cashflow_usd": 527638.63
+          },
+          {
+            "month": 25,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 558916.24
+          },
+          {
+            "month": 26,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 590193.85
+          },
+          {
+            "month": 27,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 621471.46
+          },
+          {
+            "month": 28,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 652749.07
+          },
+          {
+            "month": 29,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 684026.68
+          },
+          {
+            "month": 30,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 715304.29
+          },
+          {
+            "month": 31,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 746581.9
+          },
+          {
+            "month": 32,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 777859.51
+          },
+          {
+            "month": 33,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 809137.12
+          },
+          {
+            "month": 34,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 840414.73
+          },
+          {
+            "month": 35,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 871692.34
+          },
+          {
+            "month": 36,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40722.39,
+            "net_cashflow_usd": 31277.61,
+            "cumulative_cashflow_usd": 902969.95
+          }
+        ]
+      },
+      "flat_40pct": {
+        "scenario": {
+          "name": "Severe Flat Stress (40% API cut at M13, 0% growth)",
+          "api_price_cut_pct": 0.4,
+          "api_cut_start_month": 13,
+          "annual_volume_growth_pct": 0.0,
+          "fte_annual_inflation_pct": 0.0,
+          "gpu_renewal_delta_pct": 0.0,
+          "annual_wacc": 0.12,
+          "include_audio_in_cut": false
+        },
+        "year1_net_cash_usd": 150614.11,
+        "year2_net_cash_usd": 119169.43,
+        "year2_avg_monthly_savings_usd": 9930.79,
+        "year3_net_cash_usd": 117476.23,
+        "total_3yr_undiscounted_savings_usd": 387259.77,
+        "peak_cash_trough_usd": -87661.37,
+        "npv_3yr_usd": 321931.53,
+        "npv_3yr_inr_crore": 2.897,
+        "irr_annual_pct": 761.62,
+        "mirr_annual_pct": 88.23,
+        "simple_payback_months": 7.23,
+        "discounted_payback_months": 7.34,
+        "monthly_series": [
+          {
+            "month": 1,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 87676.5,
+            "net_cashflow_usd": -19300.0,
+            "cumulative_cashflow_usd": -19300.0
+          },
+          {
+            "month": 2,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 106749.2,
+            "net_cashflow_usd": -38372.7,
+            "cumulative_cashflow_usd": -57672.7
+          },
+          {
+            "month": 3,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 96872.65,
+            "net_cashflow_usd": -28496.15,
+            "cumulative_cashflow_usd": -86168.85
+          },
+          {
+            "month": 4,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 73492.52,
+            "net_cashflow_usd": -1492.52,
+            "cumulative_cashflow_usd": -87661.37
+          },
+          {
+            "month": 5,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 49543.19,
+            "net_cashflow_usd": 22456.81,
+            "cumulative_cashflow_usd": -65204.56
+          },
+          {
+            "month": 6,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": -33644.75
+          },
+          {
+            "month": 7,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 45540.19,
+            "net_cashflow_usd": 26459.81,
+            "cumulative_cashflow_usd": -7184.94
+          },
+          {
+            "month": 8,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 24374.87
+          },
+          {
+            "month": 9,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 55934.68
+          },
+          {
+            "month": 10,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 87494.49
+          },
+          {
+            "month": 11,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 119054.3
+          },
+          {
+            "month": 12,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 150614.11
+          },
+          {
+            "month": 13,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 160544.9
+          },
+          {
+            "month": 14,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 170475.68
+          },
+          {
+            "month": 15,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 180406.47
+          },
+          {
+            "month": 16,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 190337.25
+          },
+          {
+            "month": 17,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 200268.04
+          },
+          {
+            "month": 18,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 210198.83
+          },
+          {
+            "month": 19,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 220129.61
+          },
+          {
+            "month": 20,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 230060.4
+          },
+          {
+            "month": 21,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 239991.18
+          },
+          {
+            "month": 22,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 249921.97
+          },
+          {
+            "month": 23,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 259852.76
+          },
+          {
+            "month": 24,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34133.21,
+            "net_cashflow_usd": 9930.79,
+            "cumulative_cashflow_usd": 269783.54
+          },
+          {
+            "month": 25,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 279573.23
+          },
+          {
+            "month": 26,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 289362.91
+          },
+          {
+            "month": 27,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 299152.6
+          },
+          {
+            "month": 28,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 308942.29
+          },
+          {
+            "month": 29,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 318731.97
+          },
+          {
+            "month": 30,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 328521.66
+          },
+          {
+            "month": 31,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 338311.34
+          },
+          {
+            "month": 32,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 348101.03
+          },
+          {
+            "month": 33,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 357890.72
+          },
+          {
+            "month": 34,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 367680.4
+          },
+          {
+            "month": 35,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 377470.09
+          },
+          {
+            "month": 36,
+            "counterfactual_api_usd": 44064.0,
+            "actual_hybrid_usd": 34274.31,
+            "net_cashflow_usd": 9789.69,
+            "cumulative_cashflow_usd": 387259.77
+          }
+        ]
+      },
+      "severe_60pct": {
+        "scenario": {
+          "name": "Extreme Commoditisation (60% API cut at M13, 0% growth)",
+          "api_price_cut_pct": 0.6,
+          "api_cut_start_month": 13,
+          "annual_volume_growth_pct": 0.0,
+          "fte_annual_inflation_pct": 0.0,
+          "gpu_renewal_delta_pct": 0.0,
+          "annual_wacc": 0.12,
+          "include_audio_in_cut": false
+        },
+        "year1_net_cash_usd": 150614.11,
+        "year2_net_cash_usd": -9758.11,
+        "year2_avg_monthly_savings_usd": -813.18,
+        "year3_net_cash_usd": -11451.31,
+        "total_3yr_undiscounted_savings_usd": 129404.69,
+        "peak_cash_trough_usd": -87661.37,
+        "npv_3yr_usd": 116901.95,
+        "npv_3yr_inr_crore": 1.052,
+        "irr_annual_pct": null,
+        "mirr_annual_pct": 44.29,
+        "simple_payback_months": 7.23,
+        "discounted_payback_months": 7.34,
+        "monthly_series": [
+          {
+            "month": 1,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 87676.5,
+            "net_cashflow_usd": -19300.0,
+            "cumulative_cashflow_usd": -19300.0
+          },
+          {
+            "month": 2,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 106749.2,
+            "net_cashflow_usd": -38372.7,
+            "cumulative_cashflow_usd": -57672.7
+          },
+          {
+            "month": 3,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 96872.65,
+            "net_cashflow_usd": -28496.15,
+            "cumulative_cashflow_usd": -86168.85
+          },
+          {
+            "month": 4,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 73492.52,
+            "net_cashflow_usd": -1492.52,
+            "cumulative_cashflow_usd": -87661.37
+          },
+          {
+            "month": 5,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 49543.19,
+            "net_cashflow_usd": 22456.81,
+            "cumulative_cashflow_usd": -65204.56
+          },
+          {
+            "month": 6,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": -33644.75
+          },
+          {
+            "month": 7,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 45540.19,
+            "net_cashflow_usd": 26459.81,
+            "cumulative_cashflow_usd": -7184.94
+          },
+          {
+            "month": 8,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 24374.87
+          },
+          {
+            "month": 9,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 55934.68
+          },
+          {
+            "month": 10,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 87494.49
+          },
+          {
+            "month": 11,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 119054.3
+          },
+          {
+            "month": 12,
+            "counterfactual_api_usd": 72000.0,
+            "actual_hybrid_usd": 40440.19,
+            "net_cashflow_usd": 31559.81,
+            "cumulative_cashflow_usd": 150614.11
+          },
+          {
+            "month": 13,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 149800.93
+          },
+          {
+            "month": 14,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 148987.76
+          },
+          {
+            "month": 15,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 148174.58
+          },
+          {
+            "month": 16,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 147361.41
+          },
+          {
+            "month": 17,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 146548.23
+          },
+          {
+            "month": 18,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 145735.05
+          },
+          {
+            "month": 19,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 144921.88
+          },
+          {
+            "month": 20,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 144108.7
+          },
+          {
+            "month": 21,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 143295.53
+          },
+          {
+            "month": 22,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 142482.35
+          },
+          {
+            "month": 23,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 141669.17
+          },
+          {
+            "month": 24,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 30909.18,
+            "net_cashflow_usd": -813.18,
+            "cumulative_cashflow_usd": 140856.0
+          },
+          {
+            "month": 25,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 139901.72
+          },
+          {
+            "month": 26,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 138947.45
+          },
+          {
+            "month": 27,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 137993.17
+          },
+          {
+            "month": 28,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 137038.89
+          },
+          {
+            "month": 29,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 136084.62
+          },
+          {
+            "month": 30,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 135130.34
+          },
+          {
+            "month": 31,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 134176.07
+          },
+          {
+            "month": 32,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 133221.79
+          },
+          {
+            "month": 33,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 132267.51
+          },
+          {
+            "month": 34,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 131313.24
+          },
+          {
+            "month": 35,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 130358.96
+          },
+          {
+            "month": 36,
+            "counterfactual_api_usd": 30096.0,
+            "actual_hybrid_usd": 31050.28,
+            "net_cashflow_usd": -954.28,
+            "cumulative_cashflow_usd": 129404.69
+          }
+        ]
+      },
+      "wage_shock": {
+        "scenario": {
+          "name": "Talent Inflation Shock (20% API cut + 18%/yr FTE wage inflation)",
+          "api_price_cut_pct": 0.2,
+          "api_cut_start_month": 13,
+          "annual_volume_growth_pct": 0.15,
+          "fte_annual_inflation_pct": 0.18,
+          "gpu_renewal_delta_pct": -0.05,
+          "annual_wacc": 0.12,
+          "include_audio_in_cut": false
+        },
+        "year1_net_cash_usd": 211937.36,
+        "year2_net_cash_usd": 362419.62,
+        "year2_avg_monthly_savings_usd": 30201.64,
+        "year3_net_cash_usd": 408130.4,
+        "total_3yr_undiscounted_savings_usd": 982487.39,
+        "peak_cash_trough_usd": -85227.35,
+        "npv_3yr_usd": 798952.74,
+        "npv_3yr_inr_crore": 7.191,
+        "irr_annual_pct": 1437.88,
+        "mirr_annual_pct": 145.73,
+        "simple_payback_months": 6.63,
+        "discounted_payback_months": 6.73,
+        "monthly_series": [
+          {
+            "month": 1,
+            "counterfactual_api_usd": 68376.5,
+            "actual_hybrid_usd": 87676.5,
+            "net_cashflow_usd": -19300.0,
+            "cumulative_cashflow_usd": -19300.0
+          },
+          {
+            "month": 2,
+            "counterfactual_api_usd": 69197.02,
+            "actual_hybrid_usd": 107466.07,
+            "net_cashflow_usd": -38269.05,
+            "cumulative_cashflow_usd": -57569.05
+          },
+          {
+            "month": 3,
+            "counterfactual_api_usd": 71427.93,
+            "actual_hybrid_usd": 99012.27,
+            "net_cashflow_usd": -27584.34,
+            "cumulative_cashflow_usd": -85153.39
+          },
+          {
+            "month": 4,
+            "counterfactual_api_usd": 74623.23,
+            "actual_hybrid_usd": 74697.18,
+            "net_cashflow_usd": -73.96,
+            "cumulative_cashflow_usd": -85227.35
+          },
+          {
+            "month": 5,
+            "counterfactual_api_usd": 84580.95,
+            "actual_hybrid_usd": 52518.62,
+            "net_cashflow_usd": 32062.33,
+            "cumulative_cashflow_usd": -53165.01
+          },
+          {
+            "month": 6,
+            "counterfactual_api_usd": 74896.43,
+            "actual_hybrid_usd": 41092.9,
+            "net_cashflow_usd": 33803.53,
+            "cumulative_cashflow_usd": -19361.48
+          },
+          {
+            "month": 7,
+            "counterfactual_api_usd": 77342.03,
+            "actual_hybrid_usd": 46744.02,
+            "net_cashflow_usd": 30598.01,
+            "cumulative_cashflow_usd": 11236.53
+          },
+          {
+            "month": 8,
+            "counterfactual_api_usd": 78270.14,
+            "actual_hybrid_usd": 41853.16,
+            "net_cashflow_usd": 36416.97,
+            "cumulative_cashflow_usd": 47653.5
+          },
+          {
+            "month": 9,
+            "counterfactual_api_usd": 82377.75,
+            "actual_hybrid_usd": 42778.81,
+            "net_cashflow_usd": 39598.94,
+            "cumulative_cashflow_usd": 87252.44
+          },
+          {
+            "month": 10,
+            "counterfactual_api_usd": 81763.09,
+            "actual_hybrid_usd": 42640.3,
+            "net_cashflow_usd": 39122.79,
+            "cumulative_cashflow_usd": 126375.23
+          },
+          {
+            "month": 11,
+            "counterfactual_api_usd": 89233.99,
+            "actual_hybrid_usd": 44323.87,
+            "net_cashflow_usd": 44910.12,
+            "cumulative_cashflow_usd": 171285.35
+          },
+          {
+            "month": 12,
+            "counterfactual_api_usd": 83737.18,
+            "actual_hybrid_usd": 43085.16,
+            "net_cashflow_usd": 40652.01,
+            "cumulative_cashflow_usd": 211937.36
+          },
+          {
+            "month": 13,
+            "counterfactual_api_usd": 66943.95,
+            "actual_hybrid_usd": 41635.58,
+            "net_cashflow_usd": 25308.37,
+            "cumulative_cashflow_usd": 237245.73
+          },
+          {
+            "month": 14,
+            "counterfactual_api_usd": 67728.19,
+            "actual_hybrid_usd": 41811.28,
+            "net_cashflow_usd": 25916.91,
+            "cumulative_cashflow_usd": 263162.64
+          },
+          {
+            "month": 15,
+            "counterfactual_api_usd": 69892.05,
+            "actual_hybrid_usd": 42296.06,
+            "net_cashflow_usd": 27595.99,
+            "cumulative_cashflow_usd": 290758.64
+          },
+          {
+            "month": 16,
+            "counterfactual_api_usd": 69324.35,
+            "actual_hybrid_usd": 42168.87,
+            "net_cashflow_usd": 27155.47,
+            "cumulative_cashflow_usd": 317914.11
+          },
+          {
+            "month": 17,
+            "counterfactual_api_usd": 78552.85,
+            "actual_hybrid_usd": 44236.37,
+            "net_cashflow_usd": 34316.48,
+            "cumulative_cashflow_usd": 352230.59
+          },
+          {
+            "month": 18,
+            "counterfactual_api_usd": 69538.96,
+            "actual_hybrid_usd": 42216.95,
+            "net_cashflow_usd": 27322.0,
+            "cumulative_cashflow_usd": 379552.59
+          },
+          {
+            "month": 19,
+            "counterfactual_api_usd": 71789.39,
+            "actual_hybrid_usd": 42721.13,
+            "net_cashflow_usd": 29068.26,
+            "cumulative_cashflow_usd": 408620.85
+          },
+          {
+            "month": 20,
+            "counterfactual_api_usd": 72630.39,
+            "actual_hybrid_usd": 42909.54,
+            "net_cashflow_usd": 29720.85,
+            "cumulative_cashflow_usd": 438341.7
+          },
+          {
+            "month": 21,
+            "counterfactual_api_usd": 76420.5,
+            "actual_hybrid_usd": 43758.66,
+            "net_cashflow_usd": 32661.85,
+            "cumulative_cashflow_usd": 471003.55
+          },
+          {
+            "month": 22,
+            "counterfactual_api_usd": 75828.92,
+            "actual_hybrid_usd": 43626.12,
+            "net_cashflow_usd": 32202.8,
+            "cumulative_cashflow_usd": 503206.35
+          },
+          {
+            "month": 23,
+            "counterfactual_api_usd": 82734.29,
+            "actual_hybrid_usd": 45173.16,
+            "net_cashflow_usd": 37561.13,
+            "cumulative_cashflow_usd": 540767.49
+          },
+          {
+            "month": 24,
+            "counterfactual_api_usd": 77615.99,
+            "actual_hybrid_usd": 44026.48,
+            "net_cashflow_usd": 33589.5,
+            "cumulative_cashflow_usd": 574356.99
+          },
+          {
+            "month": 25,
+            "counterfactual_api_usd": 76985.54,
+            "actual_hybrid_usd": 46790.17,
+            "net_cashflow_usd": 30195.38,
+            "cumulative_cashflow_usd": 604552.36
+          },
+          {
+            "month": 26,
+            "counterfactual_api_usd": 77887.42,
+            "actual_hybrid_usd": 46992.22,
+            "net_cashflow_usd": 30895.2,
+            "cumulative_cashflow_usd": 635447.57
+          },
+          {
+            "month": 27,
+            "counterfactual_api_usd": 80375.86,
+            "actual_hybrid_usd": 49723.84,
+            "net_cashflow_usd": 30652.03,
+            "cumulative_cashflow_usd": 666099.59
+          },
+          {
+            "month": 28,
+            "counterfactual_api_usd": 79723.0,
+            "actual_hybrid_usd": 49577.57,
+            "net_cashflow_usd": 30145.43,
+            "cumulative_cashflow_usd": 696245.02
+          },
+          {
+            "month": 29,
+            "counterfactual_api_usd": 90335.78,
+            "actual_hybrid_usd": 51955.2,
+            "net_cashflow_usd": 38380.58,
+            "cumulative_cashflow_usd": 734625.6
+          },
+          {
+            "month": 30,
+            "counterfactual_api_usd": 79969.8,
+            "actual_hybrid_usd": 49632.86,
+            "net_cashflow_usd": 30336.94,
+            "cumulative_cashflow_usd": 764962.54
+          },
+          {
+            "month": 31,
+            "counterfactual_api_usd": 82557.8,
+            "actual_hybrid_usd": 50212.66,
+            "net_cashflow_usd": 32345.13,
+            "cumulative_cashflow_usd": 797307.67
+          },
+          {
+            "month": 32,
+            "counterfactual_api_usd": 83524.95,
+            "actual_hybrid_usd": 50429.34,
+            "net_cashflow_usd": 33095.61,
+            "cumulative_cashflow_usd": 830403.29
+          },
+          {
+            "month": 33,
+            "counterfactual_api_usd": 87883.58,
+            "actual_hybrid_usd": 51405.82,
+            "net_cashflow_usd": 36477.76,
+            "cumulative_cashflow_usd": 866881.04
+          },
+          {
+            "month": 34,
+            "counterfactual_api_usd": 87203.26,
+            "actual_hybrid_usd": 51253.41,
+            "net_cashflow_usd": 35949.85,
+            "cumulative_cashflow_usd": 902830.9
+          },
+          {
+            "month": 35,
+            "counterfactual_api_usd": 95144.43,
+            "actual_hybrid_usd": 53032.5,
+            "net_cashflow_usd": 42111.93,
+            "cumulative_cashflow_usd": 944942.83
+          },
+          {
+            "month": 36,
+            "counterfactual_api_usd": 89258.39,
+            "actual_hybrid_usd": 51713.82,
+            "net_cashflow_usd": 37544.56,
+            "cumulative_cashflow_usd": 982487.39
+          }
+        ]
+      }
+    },
+    "breakeven_api_price_cuts": {
+      "flat_volume_year2_monthly_zero_pct": 58.49,
+      "flat_volume_3yr_npv_zero_pct": 71.4,
+      "base_growth_year2_monthly_zero_pct": 66.66,
+      "base_growth_3yr_npv_zero_pct": 80.93
+    },
+    "sensitivity_matrix": [
+      {
+        "api_price_cut_pct": 0,
+        "annual_volume_growth_pct": 0,
+        "year2_avg_monthly_savings_usd": 31418.71,
+        "npv_3yr_usd": 731990.7,
+        "irr_annual_pct": 1045.42,
+        "simple_payback_months": 7.23
+      },
+      {
+        "api_price_cut_pct": 20,
+        "annual_volume_growth_pct": 0,
+        "year2_avg_monthly_savings_usd": 20674.75,
+        "npv_3yr_usd": 526961.12,
+        "irr_annual_pct": 911.04,
+        "simple_payback_months": 7.23
+      },
+      {
+        "api_price_cut_pct": 40,
+        "annual_volume_growth_pct": 0,
+        "year2_avg_monthly_savings_usd": 9930.79,
+        "npv_3yr_usd": 321931.53,
+        "irr_annual_pct": 761.62,
+        "simple_payback_months": 7.23
+      },
+      {
+        "api_price_cut_pct": 50,
+        "annual_volume_growth_pct": 0,
+        "year2_avg_monthly_savings_usd": 4558.81,
+        "npv_3yr_usd": 219416.74,
+        "irr_annual_pct": 677.81,
+        "simple_payback_months": 7.23
+      },
+      {
+        "api_price_cut_pct": 60,
+        "annual_volume_growth_pct": 0,
+        "year2_avg_monthly_savings_usd": -813.18,
+        "npv_3yr_usd": 116901.95,
+        "irr_annual_pct": null,
+        "simple_payback_months": 7.23
+      },
+      {
+        "api_price_cut_pct": 70,
+        "annual_volume_growth_pct": 0,
+        "year2_avg_monthly_savings_usd": -6185.16,
+        "npv_3yr_usd": 14387.16,
+        "irr_annual_pct": null,
+        "simple_payback_months": 7.23
+      },
+      {
+        "api_price_cut_pct": 0,
+        "annual_volume_growth_pct": 15,
+        "year2_avg_monthly_savings_usd": 45203.03,
+        "npv_3yr_usd": 1119404.3,
+        "irr_annual_pct": 1616.98,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 20,
+        "annual_volume_growth_pct": 15,
+        "year2_avg_monthly_savings_usd": 31641.64,
+        "npv_3yr_usd": 842764.97,
+        "irr_annual_pct": 1457.4,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 40,
+        "annual_volume_growth_pct": 15,
+        "year2_avg_monthly_savings_usd": 18080.24,
+        "npv_3yr_usd": 566125.64,
+        "irr_annual_pct": 1284.86,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 50,
+        "annual_volume_growth_pct": 15,
+        "year2_avg_monthly_savings_usd": 11299.54,
+        "npv_3yr_usd": 427805.97,
+        "irr_annual_pct": 1191.75,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 60,
+        "annual_volume_growth_pct": 15,
+        "year2_avg_monthly_savings_usd": 4518.84,
+        "npv_3yr_usd": 289486.31,
+        "irr_annual_pct": 1092.25,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 70,
+        "annual_volume_growth_pct": 15,
+        "year2_avg_monthly_savings_usd": -2261.86,
+        "npv_3yr_usd": 151166.64,
+        "irr_annual_pct": null,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 0,
+        "annual_volume_growth_pct": 30,
+        "year2_avg_monthly_savings_usd": 49267.71,
+        "npv_3yr_usd": 1308836.06,
+        "irr_annual_pct": 1654.15,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 20,
+        "annual_volume_growth_pct": 30,
+        "year2_avg_monthly_savings_usd": 34739.64,
+        "npv_3yr_usd": 993257.07,
+        "irr_annual_pct": 1489.55,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 40,
+        "annual_volume_growth_pct": 30,
+        "year2_avg_monthly_savings_usd": 20211.58,
+        "npv_3yr_usd": 677678.08,
+        "irr_annual_pct": 1311.37,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 50,
+        "annual_volume_growth_pct": 30,
+        "year2_avg_monthly_savings_usd": 12947.54,
+        "npv_3yr_usd": 519888.58,
+        "irr_annual_pct": 1215.1,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 60,
+        "annual_volume_growth_pct": 30,
+        "year2_avg_monthly_savings_usd": 5683.51,
+        "npv_3yr_usd": 362099.09,
+        "irr_annual_pct": 1112.08,
+        "simple_payback_months": 6.63
+      },
+      {
+        "api_price_cut_pct": 70,
+        "annual_volume_growth_pct": 30,
+        "year2_avg_monthly_savings_usd": -1580.53,
+        "npv_3yr_usd": 204309.59,
+        "irr_annual_pct": 999.6,
+        "simple_payback_months": 6.63
+      }
+    ],
+    "hybrid_vs_dogmatic_100pct": {
+      "flat_counterfactual_api_usd": 72000.0,
+      "hybrid_ref_arch_20_monthly_usd": 40440.19,
+      "dogmatic_100pct_ex_quality_risk_usd": 58906.69,
+      "dogmatic_100pct_with_quality_risk_usd": 82906.69,
+      "hybrid_advantage_monthly_ex_risk_usd": 18466.5,
+      "hybrid_advantage_annual_ex_risk_usd": 221598.0,
+      "at_40pct_api_price_cut": {
+        "counterfactual_api_usd": 44064.0,
+        "hybrid_monthly_usd": 34034.11,
+        "hybrid_net_savings_usd": 10029.89,
+        "dogmatic_monthly_ex_risk_usd": 55690.01,
+        "dogmatic_net_savings_usd": -11626.01
+      },
+      "hybrid_hedge_explanation": "Retaining low-utilisation and bursty frontier workloads on commercial APIs creates a natural financial hedge: when API vendors slash token prices by 40%, Saffron's retained API spend automatically falls by USD 6,406.08/month, keeping Ref Arch 20 comfortably cash-positive (+USD 10,029.89/mo) while a dogmatic 100% self-hosted estate sinks USD 11,626.01/mo underwater."
+    }
+  },
+  "cfo_board_memo": {
+    "governance": {
+      "verdict": "APPROVE_YEAR2_RENEWAL_AND_CONDITIONAL_EXPANSION",
+      "gates_passed": 7,
+      "gates_total": 7,
+      "gates": [
+        {
+          "gate_id": "G1-PAYBACK",
+          "title": "Year-1 Cash Payback Achieved",
+          "threshold": "<= 14.0 months (simple cash payback)",
+          "observed": "6.63 months",
+          "passed": true,
+          "note": "Recovers all USD 111,800 one-time migration & failed-experiment cash within Year 1."
+        },
+        {
+          "gate_id": "G2-NPV-STRESS",
+          "title": "3-Year NPV Positive Under 40% Commercial API Price Cut",
+          "threshold": "NPV > USD 0 at 12% WACC in both Base & 40% API Price-Cut scenarios",
+          "observed": "Base NPV USD 1,119,404; 40% Cut (+15% growth) NPV USD 566,126; 40% Cut (flat) NPV USD 321,932",
+          "passed": true,
+          "note": "Programme remains value-accretive even if commercial token cards drop 40% on Day 1 of Year 2."
+        },
+        {
+          "gate_id": "G3-HONEST-TCO",
+          "title": "Full-Cost Accounting Verified (FTEs + Migration + Failed Experiments)",
+          "threshold": "4.5 FTEs >= USD 14,400/mo AND failed experiments > USD 0 explicitly booked",
+          "observed": "4.5 FTEs = USD 14,400/mo; Non-recurring = USD 111,800 (incl. USD 31,600 failed experiments)",
+          "passed": true,
+          "note": "Eliminates phantom GPU-only savings narratives; CFO-auditable ledger."
+        },
+        {
+          "gate_id": "G4-HYBRID-DISCIPLINE",
+          "title": "Commercial-Retained Boundary Defended",
+          "threshold": "Low-volume / bursty frontier workloads retained on API; hybrid beats 100% self-host",
+          "observed": "2 workloads retained on API (contract_review, executive_research); hybrid beats dogmatic 100% self-host by USD 18,466/mo",
+          "passed": true,
+          "note": "Refuses negative-ROI GPU lock-in on sub-10% utilisation and unverifiable g* workloads."
+        },
+        {
+          "gate_id": "G5-SOVEREIGNTY-EGRESS",
+          "title": "EU Continuity & Egress Governance Verified",
+          "threshold": "EU exit drill <= 30 working days AND 0 egress leaks",
+          "observed": "ADR-0002 EU standby exit = 4.0 working days; egress leaks = 0",
+          "passed": true,
+          "note": "Preserves Tom\u00e1s Ferreira EU client contract renewal and Daniel Okafor zero-egress policy."
+        },
+        {
+          "gate_id": "G6-QUALITY-PARITY",
+          "title": "Golden-Set Non-Inferiority Maintained Post-Cutover",
+          "threshold": "0 unmitigated golden-set regressions across migrated workloads",
+          "observed": "0 unmitigated regressions across 5,500-item golden suite",
+          "passed": true,
+          "note": "AWQ invoice drift (FAIL-02) caught in shadow gate before client impact."
+        },
+        {
+          "gate_id": "G7-DOWNSIDE-CUSHION",
+          "title": "Commoditisation Margin of Safety",
+          "threshold": "Flat-volume Year-2 break-even API price cut >= 50%",
+          "observed": "58.49% flat-volume break-even API price cut (66.66% with +15% growth)",
+          "passed": true,
+          "note": "Provides a >10-percentage-point buffer beyond the CFO's 40% price-cut stress scenario."
+        }
+      ]
+    },
+    "year2_budget_envelope": {
+      "recurring_annual_usd": 515245.92,
+      "recurring_annual_inr_crore": 4.637,
+      "conditional_expansion_reserve_usd": 35000.0,
+      "total_envelope_usd": 550245.92,
+      "total_envelope_inr_crore": 4.952
+    },
+    "decisions": {
+      "do_approve": [
+        "Renew 1-year reserved Pune/Mumbai K8s fleet (2x H100 + 4x L40S, USD 6,205/mo) and keep 4.5 FTE platform team stable (no headcount expansion in H1 Year 2).",
+        "Maintain the hybrid MacBook Pro M5 developer workflow (72% local / 28% frontier API) and refresh internal MLX/GGUF model locks quarterly.",
+        "Continue ADR-0002 EU standby insurance (USD 260/mo) with quarterly 8-GPU-hr drills to uphold the 30-working-day continuity covenant.",
+        "Expand Saffron Ask client-portal tier strictly on OSI-licensed self-hosted RAG pool (Leena Kapoor rule) with 6% frontier escalation capped by gateway token budgets."
+      ],
+      "do_not_approve": [
+        "DO NOT self-host contract_review in Year 2: USD 400/clause error cost and g* = 0.118 pp remain statistically unverifiable on a 300-contract golden set.",
+        "DO NOT provision dedicated GPUs for executive_research: PMR 6.5x burstiness makes dedicated frontier hardware ~4x costlier than paying commercial tokens.",
+        "DO NOT commit to 3-year locked GPU contracts: 1-year reservations preserve strategic exit optionality if commercial APIs drop >55%."
+      ],
+      "conditional_triggers": [
+        "GPU Capacity Trigger: unlock 1x H100 + 1x L40S (+USD 2,409/mo) ONLY when rolling 14-day peak utilisation exceeds 88% OR p95 TTFT breaches SLO for 3 consecutive business days.",
+        "Commercial API Re-Opener Trigger: if frontier API list prices fall >= 50% below Oct 2026 levels, automatically re-run Framework 11 before renewing Year-3 GPU reservations.",
+        "M5 Max Expansion Trigger: expand M5 Max 128 GB laptops beyond the 5-engineer pilot ONLY if local coding absorption rises from 72% to >= 82% on Kavya Menon's telemetry."
+      ]
+    },
+    "memo_markdown": "# BOARD & CFO INVESTMENT MEMORANDUM \u2014 YEAR-2 AI INFRASTRUCTURE RENEWAL\n**Entity:** Saffron Ledger Services (Synthetic Case) | **Date:** November 2027 (FY27 Year-End Review)\n**Prepared by:** Meera Iyer (Platform Technical Owner) & Arjun Rao (Head of Engineering)\n**Submitted to:** Farah Siddiqui (CFO), Daniel Okafor (CISO), Leena Kapoor (DPO), Board Audit Committee\n**Decision Verdict:** `APPROVE_YEAR2_RENEWAL_AND_CONDITIONAL_EXPANSION` (7/7 gates passed)\n\n## 1. Executive Summary (Honest Full-Cost Reconciliation)\n- **October 2026 Baseline (7 workloads):** USD 68,376.50/mo (INR 61.54 lakh/mo).\n- **Year-1 Full 8-Workload Counterfactual Commercial API Spend:** USD 935,826.24 (INR 8.422 crore).\n- **Year-1 Actual All-In Cash Spend (incl. 4.5 FTE ramp, USD 80,200 migration, & USD 31,600 failed experiments):** USD 723,888.86 (INR 6.515 crore).\n- **Year-1 Net Cash Savings (after all sunk write-offs):** USD 211,937.38 (INR 190.74 lakh; 22.6% net cash reduction).\n- **Flat-Volume Steady-State Run Rate:** USD 40,440.19/mo vs USD 72,000.00/mo counterfactual \u2014 **USD 31,559.81/mo (43.8% true net reduction)**.\n- **Year-2 Projected Steady-State Run Rate (+15.4% exit volume):** USD 42,937.16/mo vs USD 83,080.41/mo \u2014 **USD 40,143.25/mo (USD 481,719/yr; INR 4.335 crore/yr)**.\n\n## 2. Capital Efficiency & 40% API Price-Cut Stress Test (12% WACC)\n- **Base Case (+15% Y2-Y3 volume growth, 0% API cut):** Payback **6.63 months** (discounted 6.73 mo), Peak Cash Trough **USD -85,227**, 3-Year NPV **USD 1,119,404** (INR 10.075 crore), Annualised MIRR **172.5%** (raw IRR 1617.0%).\n- **CFO Mandatory 40% API Price-Cut Stress Test (at M13, +15% growth):** Year-2 monthly net savings **USD 18,080/mo**, 3-Year NPV **USD 566,126** (INR 5.095 crore), MIRR **121.9%** (raw IRR 1284.9%).\n- **Flat-Volume Break-Even API Price Cut:** **58.49%** (rises to **66.66%** with +15% growth).\n\n## 3. Year-2 Budget Request & Capital Guardrails\n- **Requested Year-2 Operating Envelope:** USD 515,245.92 (INR 4.637 crore) recurring + USD 35,000.00 trigger-gated expansion reserve = **USD 550,245.92** (INR 495.22 lakh).\n- **FX Basis:** INR 90/USD planning rate (all figures synthetic/fictional)."
+  },
+  "cross_case_reconciliation": {
+    "nilgiri_labs": {
+      "org_profile": "6-person startup, Coimbatore; 4x M5 Pro 24 GB + 1x 128 GB desk-side box; no platform team",
+      "oct_2026_api_usd": 1900.0,
+      "year1_steady_monthly_usd": 913.11,
+      "monthly_savings_usd": 986.89,
+      "savings_pct": 51.94,
+      "deskside_capex_usd": 4900.0,
+      "simple_payback_months": 4.97,
+      "counterfactual_dedicated_k8s_monthly_usd": 13122.0,
+      "verdict": "Hybrid desk-side + serverless wins cleanly (5.0-mo payback); dedicated K8s + on-call rota would multiply costs 6.9x."
+    },
+    "aldermoor_health": {
+      "org_profile": "EU health-records processor, Leipzig; air-gapped 8x H100 node; OSI-only rule",
+      "monthly_all_in_usd": 27187.5,
+      "records_per_month": 420000,
+      "cost_per_clinical_record_usd": 0.0647,
+      "commercial_api_allowed": false,
+      "verdict": "Commercial API is legally inadmissible inside the air gap; economics is measured as sovereign cost per record (USD 0.0647) vs manual coding (USD 4.80/record)."
+    }
+  }
+}

@@ -1,0 +1,1099 @@
+{
+  "unit": 109,
+  "consolidated_section": "25.6",
+  "lab_name": "Lab R (Unit 109) \u2014 Aldermoor Sovereign & Air-Gapped Capstone",
+  "execution_tier": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "roofline_and_tee_label": "SIMULATED (Tier T0)",
+  "case_disclaimer": "All figures for Aldermoor Health Data GmbH, Saffron Ledger Services, Nilgiri Labs, and Ref Arch 10-13 are synthetic/fictional handbook baselines.",
+  "run_date": "2026-12-03",
+  "section_a_b_estate_and_ref_arch": {
+    "node_spec": {
+      "location": "Leipzig, Germany (EU)",
+      "gpu_sku": "8x H100-80GB SXM5 (NVLink 4.0)",
+      "vram_per_gpu_decimal_gb": 80.0,
+      "vram_per_gpu_binary_gib": 74.5058,
+      "total_vram_decimal_gb": 640.0,
+      "total_vram_binary_gib": 596.046,
+      "node_tpp": 126650,
+      "tpp_threshold_nov2026": 11948113,
+      "tpp_pct_of_threshold": 1.06
+    },
+    "chapter8_tp_comparison": {
+      "tp1_8_replicas_initial_plan": {
+        "model_id": "gpt-oss-120b-mxfp4",
+        "tp_degree": 1,
+        "replicas_on_node": 8,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 67.055,
+        "weights_per_replica_gib": 64.82,
+        "activation_workspace_per_replica_gib": 0.0,
+        "kv_pool_per_replica_gib": 2.235,
+        "kv_per_record_gib": 1.1297,
+        "max_concurrent_per_replica": 1,
+        "max_concurrent_node": 8,
+        "prefill_latency_s": 0.926,
+        "decode_ceiling_tok_s_at_64": 821.3,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      },
+      "tp4_2_replicas_change_board": {
+        "model_id": "gpt-oss-120b-mxfp4",
+        "tp_degree": 4,
+        "replicas_on_node": 2,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 268.221,
+        "weights_per_replica_gib": 64.82,
+        "activation_workspace_per_replica_gib": 0.0,
+        "kv_pool_per_replica_gib": 203.401,
+        "kv_per_record_gib": 1.1297,
+        "max_concurrent_per_replica": 180,
+        "max_concurrent_node": 360,
+        "prefill_latency_s": 0.266,
+        "decode_ceiling_tok_s_at_64": 10879.9,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      },
+      "tp4_2_replicas_conservative_extra_workspace": {
+        "model_id": "gpt-oss-120b-mxfp4",
+        "tp_degree": 4,
+        "replicas_on_node": 2,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 268.221,
+        "weights_per_replica_gib": 64.82,
+        "activation_workspace_per_replica_gib": 12.0,
+        "kv_pool_per_replica_gib": 191.401,
+        "kv_per_record_gib": 1.1297,
+        "max_concurrent_per_replica": 169,
+        "max_concurrent_node": 338,
+        "prefill_latency_s": 0.266,
+        "decode_ceiling_tok_s_at_64": 10879.9,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      },
+      "concurrency_multiplier": 45.0
+    },
+    "candidate_sizing": [
+      {
+        "model_id": "gpt-oss-120b-mxfp4",
+        "tp_degree": 4,
+        "replicas_on_node": 2,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 268.221,
+        "weights_per_replica_gib": 64.82,
+        "activation_workspace_per_replica_gib": 0.0,
+        "kv_pool_per_replica_gib": 203.401,
+        "kv_per_record_gib": 1.1297,
+        "max_concurrent_per_replica": 180,
+        "max_concurrent_node": 360,
+        "prefill_latency_s": 0.266,
+        "decode_ceiling_tok_s_at_64": 10879.9,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      },
+      {
+        "model_id": "qwen3-32b-clinical-fp8",
+        "tp_degree": 2,
+        "replicas_on_node": 4,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 134.11,
+        "weights_per_replica_gib": 30.547,
+        "activation_workspace_per_replica_gib": 0.0,
+        "kv_pool_per_replica_gib": 103.563,
+        "kv_per_record_gib": 2.0,
+        "max_concurrent_per_replica": 51,
+        "max_concurrent_node": 204,
+        "prefill_latency_s": 1.129,
+        "decode_ceiling_tok_s_at_64": 4971.3,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      },
+      {
+        "model_id": "gemma4-31b-clinical-fp8",
+        "tp_degree": 2,
+        "replicas_on_node": 4,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 134.11,
+        "weights_per_replica_gib": 28.592,
+        "activation_workspace_per_replica_gib": 0.0,
+        "kv_pool_per_replica_gib": 105.519,
+        "kv_per_record_gib": 1.0162,
+        "max_concurrent_per_replica": 103,
+        "max_concurrent_node": 412,
+        "prefill_latency_s": 1.058,
+        "decode_ceiling_tok_s_at_64": 6518.6,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      },
+      {
+        "model_id": "deepseek-v4-flash-mxfp4",
+        "tp_degree": 2,
+        "replicas_on_node": 4,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 134.11,
+        "weights_per_replica_gib": 45.076,
+        "activation_workspace_per_replica_gib": 0.0,
+        "kv_pool_per_replica_gib": 89.034,
+        "kv_per_record_gib": 0.5625,
+        "max_concurrent_per_replica": 158,
+        "max_concurrent_node": 632,
+        "prefill_latency_s": 0.323,
+        "decode_ceiling_tok_s_at_64": 13552.7,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      },
+      {
+        "model_id": "mistral-large-4-mxfp4",
+        "tp_degree": 4,
+        "replicas_on_node": 2,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 268.221,
+        "weights_per_replica_gib": 67.055,
+        "activation_workspace_per_replica_gib": 0.0,
+        "kv_pool_per_replica_gib": 201.166,
+        "kv_per_record_gib": 1.375,
+        "max_concurrent_per_replica": 146,
+        "max_concurrent_node": 292,
+        "prefill_latency_s": 0.449,
+        "decode_ceiling_tok_s_at_64": 8389.5,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      },
+      {
+        "model_id": "llama-3.3-70b-fp8",
+        "tp_degree": 4,
+        "replicas_on_node": 2,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 268.221,
+        "weights_per_replica_gib": 65.751,
+        "activation_workspace_per_replica_gib": 0.0,
+        "kv_pool_per_replica_gib": 202.47,
+        "kv_per_record_gib": 5.0,
+        "max_concurrent_per_replica": 40,
+        "max_concurrent_node": 80,
+        "prefill_latency_s": 1.302,
+        "decode_ceiling_tok_s_at_64": 2783.6,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      },
+      {
+        "model_id": "legacy-clin-70b-pickle-bin",
+        "tp_degree": 4,
+        "replicas_on_node": 2,
+        "gpus_used": 8,
+        "gpu_memory_utilization": 0.9,
+        "allocatable_vram_per_replica_gib": 268.221,
+        "weights_per_replica_gib": 65.193,
+        "activation_workspace_per_replica_gib": 0.0,
+        "kv_pool_per_replica_gib": 203.028,
+        "kv_per_record_gib": 5.0,
+        "max_concurrent_per_replica": 40,
+        "max_concurrent_node": 80,
+        "prefill_latency_s": 1.291,
+        "decode_ceiling_tok_s_at_64": 2792.7,
+        "nightly_replay_node_time_pct": 3.2,
+        "fits_memory": true,
+        "status": "PASS"
+      }
+    ],
+    "osi_admission_gate": [
+      {
+        "model_id": "gpt-oss-120b-mxfp4",
+        "spdx_licence": "Apache-2.0",
+        "osi_pass": true,
+        "license_pinned_pass": true,
+        "tokenizer_pinned_pass": true,
+        "safetensors_pass": true,
+        "memory_concurrency_pass": true,
+        "admitted": true,
+        "verdict": "ADMITTED_AIRGAP",
+        "rejection_reasons": []
+      },
+      {
+        "model_id": "qwen3-32b-clinical-fp8",
+        "spdx_licence": "Apache-2.0",
+        "osi_pass": true,
+        "license_pinned_pass": true,
+        "tokenizer_pinned_pass": true,
+        "safetensors_pass": true,
+        "memory_concurrency_pass": true,
+        "admitted": true,
+        "verdict": "ADMITTED_AIRGAP",
+        "rejection_reasons": []
+      },
+      {
+        "model_id": "gemma4-31b-clinical-fp8",
+        "spdx_licence": "Apache-2.0",
+        "osi_pass": true,
+        "license_pinned_pass": true,
+        "tokenizer_pinned_pass": true,
+        "safetensors_pass": true,
+        "memory_concurrency_pass": true,
+        "admitted": true,
+        "verdict": "ADMITTED_AIRGAP",
+        "rejection_reasons": []
+      },
+      {
+        "model_id": "deepseek-v4-flash-mxfp4",
+        "spdx_licence": "MIT",
+        "osi_pass": true,
+        "license_pinned_pass": false,
+        "tokenizer_pinned_pass": true,
+        "safetensors_pass": true,
+        "memory_concurrency_pass": true,
+        "admitted": false,
+        "verdict": "PENDING_MANIFEST_OR_SIZING",
+        "rejection_reasons": [
+          "LICENSE file not mirrored and SHA-256 pinned in transfer manifest (Ch 6 rule)"
+        ]
+      },
+      {
+        "model_id": "mistral-large-4-mxfp4",
+        "spdx_licence": "Mistral-Research-License-1.0",
+        "osi_pass": false,
+        "license_pinned_pass": true,
+        "tokenizer_pinned_pass": true,
+        "safetensors_pass": true,
+        "memory_concurrency_pass": true,
+        "admitted": false,
+        "verdict": "REJECTED_HARD_POLICY",
+        "rejection_reasons": [
+          "Non-OSI licence 'Mistral-Research-License-1.0' rejected by Change Board strict OSI-only rule"
+        ]
+      },
+      {
+        "model_id": "llama-3.3-70b-fp8",
+        "spdx_licence": "Llama-3.3-Community-License",
+        "osi_pass": false,
+        "license_pinned_pass": true,
+        "tokenizer_pinned_pass": true,
+        "safetensors_pass": true,
+        "memory_concurrency_pass": true,
+        "admitted": false,
+        "verdict": "REJECTED_HARD_POLICY",
+        "rejection_reasons": [
+          "Non-OSI licence 'Llama-3.3-Community-License' rejected by Change Board strict OSI-only rule"
+        ]
+      },
+      {
+        "model_id": "legacy-clin-70b-pickle-bin",
+        "spdx_licence": "Apache-2.0",
+        "osi_pass": true,
+        "license_pinned_pass": true,
+        "tokenizer_pinned_pass": true,
+        "safetensors_pass": false,
+        "memory_concurrency_pass": true,
+        "admitted": false,
+        "verdict": "REJECTED_HARD_POLICY",
+        "rejection_reasons": [
+          "Non-safetensors weight format (.bin/.pt pickle risk) blocked by quarantine"
+        ]
+      }
+    ],
+    "admitted_models": [
+      "gpt-oss-120b-mxfp4",
+      "qwen3-32b-clinical-fp8",
+      "gemma4-31b-clinical-fp8"
+    ],
+    "rejected_or_pending_models": [
+      "deepseek-v4-flash-mxfp4",
+      "mistral-large-4-mxfp4",
+      "llama-3.3-70b-fp8",
+      "legacy-clin-70b-pickle-bin"
+    ],
+    "confidential_computing_postures": [
+      {
+        "posture_id": "airgap_physical_no_tee",
+        "display_name": "Physical Air-Gap (Leipzig Cage) \u00b7 Native NVLink, CC-Off",
+        "cpu_tee": "None (TPM 2.0 + Measured Boot + Dual-Key Cage)",
+        "gpu_tee_mode": "CC-Off (Native H100 SXM5)",
+        "interconnect_mode": "NVLink 4.0 (900 GB/s bidirectional per GPU)",
+        "effective_allreduce_gb_s": 450.0,
+        "dma_bounce_overhead_pct": 0.0,
+        "prefill_latency_32k_s": 0.13,
+        "decode_tps_64_records": 10483.0,
+        "throughput_retention_pct": 100.0,
+        "protects_against_cloud_host_admin": false,
+        "protects_against_physical_datacentre_tamper": true,
+        "recommended_for_ref_archs": [
+          "RefArch-12 (Air-Gap Core)",
+          "RefArch-13 (Sovereign Air-Gap)"
+        ],
+        "verdict": "RECOMMENDED_LEIPZIG_AIRGAP",
+        "rationale": "Aldermoor owns the Leipzig cage, hypervisor, and BMC inside the physical air gap; native NVLink preserves full TP=4 all-reduce bandwidth and 100% throughput."
+      },
+      {
+        "posture_id": "h100_cc_on_single_gpu_cloud",
+        "display_name": "Sovereign Cloud Partition \u00b7 H100 CC-On (TP=1, AMD SEV-SNP / Intel TDX)",
+        "cpu_tee": "AMD SEV-SNP / Intel TDX Confidential VM",
+        "gpu_tee_mode": "NVIDIA H100 CC-On (SPDM Attested, TP=1)",
+        "interconnect_mode": "PCIe Gen5 x16 Encrypted Bounce Buffer (Single GPU, No TP)",
+        "effective_allreduce_gb_s": 0.0,
+        "dma_bounce_overhead_pct": 8.4,
+        "prefill_latency_32k_s": 0.144,
+        "decode_tps_64_records": 9602.4,
+        "throughput_retention_pct": 91.6,
+        "protects_against_cloud_host_admin": true,
+        "protects_against_physical_datacentre_tamper": true,
+        "recommended_for_ref_archs": [
+          "RefArch-10 (Regulated Banking Burst)",
+          "RefArch-12 (Cloud Clinical Coding)"
+        ],
+        "verdict": "RECOMMENDED_SOVEREIGN_CLOUD_TP1",
+        "rationale": "High value for Aldermoor's pseudonymised clinical-coding hints on an external sovereign cloud partition: cryptographic hardware attestation eliminates cloud-operator memory inspection at a modest 8.4% throughput tax when models fit TP=1."
+      },
+      {
+        "posture_id": "h100_cc_on_tp4_bounce",
+        "display_name": "H100 CC-On with TP=4 (PCIe Bounce-Buffer All-Reduce)",
+        "cpu_tee": "AMD SEV-SNP / Intel TDX Confidential VM",
+        "gpu_tee_mode": "NVIDIA H100 CC-On (TP=4 without NVLink-TEE)",
+        "interconnect_mode": "PCIe Gen5 Encrypted Host Bounce (~28 GB/s effective collective)",
+        "effective_allreduce_gb_s": 28.0,
+        "dma_bounce_overhead_pct": 34.5,
+        "prefill_latency_32k_s": 0.192,
+        "decode_tps_64_records": 6866.4,
+        "throughput_retention_pct": 65.5,
+        "protects_against_cloud_host_admin": true,
+        "protects_against_physical_datacentre_tamper": true,
+        "recommended_for_ref_archs": [
+          "None (Avoid for TP>=4 on Hopper)"
+        ],
+        "verdict": "NOT_RECOMMENDED_HOPPER_TP4",
+        "rationale": "Forcing TP=4 collectives through host-encrypted PCIe bounce buffers slashes effective all-reduce bandwidth by 16x (450 -> 28 GB/s), imposing a 34.5% decode throughput loss and 48% prefill penalty for zero incremental threat reduction inside an owned air gap."
+      },
+      {
+        "posture_id": "blackwell_b200_nvlink_tee",
+        "display_name": "Next-Gen Sovereign Enclave \u00b7 Blackwell B200 TEE-I/O + Encrypted NVLink 5",
+        "cpu_tee": "Intel TDX / AMD SEV-SNP with TDISP TEE-I/O",
+        "gpu_tee_mode": "NVIDIA Blackwell Confidential Computing (Encrypted NVLink 5.0)",
+        "interconnect_mode": "Hardware-Encrypted NVLink 5.0 (1,800 GB/s line-rate AES-GCM)",
+        "effective_allreduce_gb_s": 820.0,
+        "dma_bounce_overhead_pct": 3.8,
+        "prefill_latency_32k_s": 0.073,
+        "decode_tps_64_records": 18030.8,
+        "throughput_retention_pct": 96.2,
+        "protects_against_cloud_host_admin": true,
+        "protects_against_physical_datacentre_tamper": true,
+        "recommended_for_ref_archs": [
+          "RefArch-10",
+          "RefArch-11",
+          "RefArch-12",
+          "RefArch-13 (2027+ Refresh)"
+        ],
+        "verdict": "TARGET_2027_HARDWARE_REFRESH",
+        "rationale": "Line-rate NVLink hardware encryption eliminates the Hopper PCIe bounce-buffer tax, retaining 96.2% of unencrypted TP=4 performance while providing cryptographic attestation suitable for multi-tenant sovereign clouds and defence enclaves."
+      }
+    ],
+    "ref_arch_10_to_13": [
+      {
+        "ref_arch_id": "RefArch-10",
+        "name": "Regulated Banking & Credit/Fraud Advisory AI",
+        "sector": "Banking / Capital Markets (EU DORA + EBA)",
+        "anchor_case": "EU Tier-1 Commercial Bank (Synthetic Ref Arch 10)",
+        "isolation_tier": "Dedicated Sovereign VPC + Private HSM + Dual-Region DR",
+        "compute_topology": "2x (4x H100-80GB) active-active across Frankfurt & Zurich zones",
+        "tee_posture": "Optional H100 CC-On (TP=1) for cloud burst; HSM-backed KMS",
+        "licence_rule": "OSI preferred; counsel-approved enterprise open weights permitted",
+        "compulsion_set": [
+          "EU",
+          "CH"
+        ],
+        "exit_limit_working_days": 30,
+        "verified_exit_working_days": 14,
+        "breach_notification_hours": 4,
+        "audit_retention_years": 7,
+        "monthly_records": 420000,
+        "audit_record_kb": 14.0,
+        "audit_storage_7yr_or_policy_gib": 1057.997,
+        "annual_sovereign_tco_eur": 398400.0,
+        "annual_shadow_api_eur": 612000.0,
+        "regulatory_frameworks": [
+          "EU AI Act (Reg 2024/1689 + 2026/1744) Annex III (Creditworthiness)",
+          "EU DORA (Reg 2022/2554)",
+          "GDPR (Reg 2016/679)",
+          "EBA Guidelines on ICT & Model Risk (SR 11-7 analogue)",
+          "ISO/IEC 42001:2023"
+        ],
+        "mandatory_controls_count": 16,
+        "human_oversight_mode": "Human-in-the-loop credit committee sign-off on adverse decisions",
+        "change_cadence_days": 14
+      },
+      {
+        "ref_arch_id": "RefArch-11",
+        "name": "Insurance Claims Processing & Multimodal Adjudication AI",
+        "sector": "Insurance (Solvency II + EU AI Act Annex III Health/Life)",
+        "anchor_case": "DACH Multi-Line Insurer (Synthetic Ref Arch 11)",
+        "isolation_tier": "Isolated Private Cloud + Zero-Retention Document Vault",
+        "compute_topology": "4x L40S-48GB (vision claims intake) + 4x H100-80GB (policy reasoning)",
+        "tee_posture": "TLS 1.3 mTLS + Field-level envelope encryption; optional TEE",
+        "licence_rule": "OSI-only for claimant-facing portals; reviewed custom for internal batch",
+        "compulsion_set": [
+          "EU"
+        ],
+        "exit_limit_working_days": 60,
+        "verified_exit_working_days": 22,
+        "breach_notification_hours": 24,
+        "audit_retention_years": 6,
+        "monthly_records": 280000,
+        "audit_record_kb": 18.0,
+        "audit_storage_7yr_or_policy_gib": 777.304,
+        "annual_sovereign_tco_eur": 318600.0,
+        "annual_shadow_api_eur": 489000.0,
+        "regulatory_frameworks": [
+          "EU AI Act (Reg 2024/1689 + 2026/1744) Annex III Pt 5(c) (Health/Life Insurance)",
+          "EU DORA (Reg 2022/2554) & Solvency II",
+          "GDPR Art. 9 & Art. 22 (Right to human intervention)",
+          "ISO/IEC 42001:2023"
+        ],
+        "mandatory_controls_count": 17,
+        "human_oversight_mode": "Mandatory adjuster review + deterministic replay on contested claims",
+        "change_cadence_days": 21
+      },
+      {
+        "ref_arch_id": "RefArch-12",
+        "name": "Healthcare Privacy-Preserving Clinical & Health-Records AI",
+        "sector": "Healthcare / Clinical Records (GDPR Art. 9 + EHDS + MDR Boundary)",
+        "anchor_case": "Aldermoor Health Data GmbH \u2014 Pseudonymised Coding & Hospital Partition",
+        "isolation_tier": "Dual-Zone: Sovereign Cloud (Pseudonymised Coding) + On-Prem Clinical Segment",
+        "compute_topology": "2x H100-80GB CC-On (coding hints) + Shared 8x H100 Leipzig node",
+        "tee_posture": "H100 CC-On + SEV-SNP mandatory in cloud partition; CC-Off in owned air gap",
+        "licence_rule": "Strict OSI-only in air gap; OSI + TIA documented in sovereign cloud",
+        "compulsion_set": [
+          "EU"
+        ],
+        "exit_limit_working_days": 60,
+        "verified_exit_working_days": 18,
+        "breach_notification_hours": 72,
+        "audit_retention_years": 10,
+        "monthly_records": 165000,
+        "audit_record_kb": 22.0,
+        "audit_storage_7yr_or_policy_gib": 933.073,
+        "annual_sovereign_tco_eur": 274800.0,
+        "annual_shadow_api_eur": 418500.0,
+        "regulatory_frameworks": [
+          "GDPR Art. 9 (Special-Category Health Data) & Art. 35 DPIA",
+          "EU AI Act (Reg 2024/1689 + 2026/1744) Art. 50 + MDR/Annex I Boundary",
+          "BSI C5:2020 & German \u00a7 203 StGB / \u00a7 630f BGB",
+          "ISO/IEC 42001:2023 & ISO 27001"
+        ],
+        "mandatory_controls_count": 18,
+        "human_oversight_mode": "Qualified clinician verification; summary explicitly non-diagnostic",
+        "change_cadence_days": 30
+      },
+      {
+        "ref_arch_id": "RefArch-13",
+        "name": "Sovereign National / Regulated Physically Air-Gapped AI",
+        "sector": "Sovereign Critical Infrastructure / Air-Gapped Health Vault",
+        "anchor_case": "Aldermoor Health Data GmbH \u2014 Leipzig Air-Gapped 8x H100 Enclave",
+        "isolation_tier": "Physical Air-Gap (No Routable Internet Gateway, One-Way WORM Media Shuttle)",
+        "compute_topology": "1x 8x H100-80GB SXM5 (2x TP=4 gpt-oss-120b MXFP4, 360 conc. 32k records)",
+        "tee_posture": "Physical Dual-Key Cage + TPM 2.0 Measured Boot (Blackwell NVLink-TEE 2027+)",
+        "licence_rule": "Strict OSI-only (Apache-2.0 / MIT / BSD); LICENSE SHA-256 pinned in manifest",
+        "compulsion_set": [
+          "DE",
+          "EU"
+        ],
+        "exit_limit_working_days": 60,
+        "verified_exit_working_days": 12,
+        "breach_notification_hours": 24,
+        "audit_retention_years": 10,
+        "monthly_records": 120000,
+        "audit_record_kb": 26.0,
+        "audit_storage_7yr_or_policy_gib": 1202.971,
+        "annual_sovereign_tco_eur": 246200.0,
+        "annual_shadow_api_eur": 379800.0,
+        "regulatory_frameworks": [
+          "EU AI Act (Reg 2024/1689 + 2026/1744) Full High-Risk Readiness & Art. 12/15/50",
+          "GDPR (Reg 2016/679) Art. 9, 28, 32, 33, 35, 44-49 (Zero Third-Country Transfer)",
+          "EU NIS2 Directive & BSI IT-Grundschutz / C5",
+          "ISO/IEC 42001:2023 (Full AIMS Certification Pack)"
+        ],
+        "mandatory_controls_count": 18,
+        "human_oversight_mode": "Dual-custodian change board + clinician verification + nightly 2% replay",
+        "change_cadence_days": 30
+      }
+    ]
+  },
+  "section_c_mirror_and_quarantine": {
+    "mirror_topology_sizing": {
+      "planes": [
+        {
+          "plane_id": "oci_registry",
+          "display_name": "Internal OCI Container Registry (Harbor / Zot, digest-pinned)",
+          "internal_endpoint": "oci.airgap.aldermoor.internal:5000",
+          "initial_seed_decimal_gb": 48.5,
+          "initial_seed_binary_gib": 45.17,
+          "retained_decimal_gb": 75.7,
+          "retained_binary_gib": 70.5,
+          "monthly_delta_decimal_gb": 6.8,
+          "refresh_cadence_days": 30,
+          "verification_mechanism": "Cosign offline bundle + internal root CA + image SHA-256 digest lock"
+        },
+        {
+          "plane_id": "hf_safetensors",
+          "display_name": "HF Safetensors, Tokenisers & In-House GGUF/MLX Mirror",
+          "internal_endpoint": "models.airgap.aldermoor.internal:8443",
+          "initial_seed_decimal_gb": 312.0,
+          "initial_seed_binary_gib": 290.57,
+          "retained_decimal_gb": 380.0,
+          "retained_binary_gib": 353.9,
+          "monthly_delta_decimal_gb": 34.0,
+          "refresh_cadence_days": 30,
+          "verification_mechanism": "Safetensors header check + pickle block + SHA-256 manifest + OSI LICENSE pin"
+        },
+        {
+          "plane_id": "pypi_wheelhouse",
+          "display_name": "Offline PyPI Wheelhouse (uv sync --locked --offline)",
+          "internal_endpoint": "pypi.airgap.aldermoor.internal:8443/simple",
+          "initial_seed_decimal_gb": 8.4,
+          "initial_seed_binary_gib": 7.82,
+          "retained_decimal_gb": 14.8,
+          "retained_binary_gib": 13.78,
+          "monthly_delta_decimal_gb": 1.6,
+          "refresh_cadence_days": 30,
+          "verification_mechanism": "uv.lock SHA-256 wheel hashes + outside/inside env-record diff check"
+        },
+        {
+          "plane_id": "os_driver_repo",
+          "display_name": "Pinned OS LTS, Kernel, NVIDIA Datacentre Driver & CUDA Repo",
+          "internal_endpoint": "apt.airgap.aldermoor.internal:8443",
+          "initial_seed_decimal_gb": 64.0,
+          "initial_seed_binary_gib": 59.6,
+          "retained_decimal_gb": 74.8,
+          "retained_binary_gib": 69.66,
+          "monthly_delta_decimal_gb": 5.4,
+          "refresh_cadence_days": 30,
+          "verification_mechanism": "Offline GPG Release.gpg verification + signed NVIDIA kernel module hashes"
+        },
+        {
+          "plane_id": "offline_cve_db",
+          "display_name": "Offline CVE, OSV, SBOM & Internal PKI CRL Intelligence Mirror",
+          "internal_endpoint": "sec.airgap.aldermoor.internal:8443",
+          "initial_seed_decimal_gb": 4.1,
+          "initial_seed_binary_gib": 3.82,
+          "retained_decimal_gb": 11.3,
+          "retained_binary_gib": 10.52,
+          "monthly_delta_decimal_gb": 1.2,
+          "refresh_cadence_days": 14,
+          "verification_mechanism": "Signed Trivy/Grype DB tarball + dual-custodian timestamp freshness check"
+        }
+      ],
+      "total_seed_decimal_gb": 437.0,
+      "total_seed_binary_gib": 406.99,
+      "total_with_retention_decimal_gb": 556.6,
+      "total_with_retention_binary_gib": 518.37,
+      "recommended_array_usable_gib": 699.81,
+      "monthly_delta_decimal_gb": 49.0,
+      "monthly_delta_binary_gib": 45.63,
+      "shuttle_link_gbps": 10.0,
+      "effective_transfer_mb_s": 900.0,
+      "initial_seed_transfer_minutes": 16.19,
+      "monthly_delta_transfer_minutes": 1.81,
+      "total_change_window_minutes": 19.81
+    },
+    "canonical_transfer_pass": {
+      "bundle_id": "ALDERMOOR-BUNDLE-2026-12-03-GPTOSS120B",
+      "change_ticket": "CHG-2026-1203-LEIPZIG-01",
+      "merkle_root_sha256": "c51d2280d4d5b5bec0f58ba1bc01fd248b5fe14fad78748cfe227cd0740a71fb",
+      "custodian_signatures_valid": 2,
+      "custodian_signatures_required": 2,
+      "distinct_custodians_ok": true,
+      "osi_licence_verified": true,
+      "pinned_metadata_complete": true,
+      "pickle_quarantine_clean": true,
+      "file_checks": [
+        {
+          "rel_path": "model-00001-of-00001.safetensors",
+          "size_bytes": 33122,
+          "sha256": "30dcb3b258327932b5e8e899c6d1f4149d030570fd24f552595833cd019f76e9",
+          "file_kind": "safetensors_weights",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "rel_path": "LICENSE",
+          "size_bytes": 79,
+          "sha256": "bcf23e692c85240307b72cae0f63bb8c6f3cc114c5a7248cd912b7e7592d23dd",
+          "file_kind": "metadata_or_licence",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "rel_path": "config.json",
+          "size_bytes": 160,
+          "sha256": "87bc0ad4632afc0ce6bafbc7af342d53c1d7bd11a904e63733f675ed854b5222",
+          "file_kind": "metadata_or_licence",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "rel_path": "tokenizer.json",
+          "size_bytes": 66,
+          "sha256": "f0165fab310f56c45f87d20e456180cea9130da82ab263e557e4cbf31debcde5",
+          "file_kind": "metadata_or_licence",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "rel_path": "tokenizer_config.json",
+          "size_bytes": 59,
+          "sha256": "36fdc31465d4712e663f52884336f948345236faba39171f284b7e011620c12f",
+          "file_kind": "metadata_or_licence",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "rel_path": "chat_template.jinja",
+          "size_bytes": 92,
+          "sha256": "6a399c92a2b694711372a2b6742784fc6e7106f47fbc98f4025985b56421943c",
+          "file_kind": "metadata_or_licence",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "rel_path": "generation_config.json",
+          "size_bytes": 58,
+          "sha256": "be13fb2220c08d41234c8641afdaaccfd4f7c082dbd8de09f124359c711f9700",
+          "file_kind": "metadata_or_licence",
+          "passed": true,
+          "findings": []
+        }
+      ],
+      "blocking_errors": [],
+      "verdict": "RELEASE_TO_AIRGAP_MIRROR"
+    },
+    "adversarial_checks": {
+      "disguised_zip_pickle": {
+        "verdict": "QUARANTINE_REJECTED",
+        "blocking_errors": [
+          "Quarantine blocked 'model-00001-of-00001.safetensors': ZIP magic (PK\\x03\\x04) detected inside .safetensors \u2014 disguised PyTorch pickle archive",
+          "Bundle contains zero valid .safetensors weight shards",
+          "Invalid cryptographic signature from custodian 'custodian_a_release_eng' (tampered bytes or wrong key)",
+          "Invalid cryptographic signature from custodian 'custodian_b_dpo_sec' (tampered bytes or wrong key)",
+          "Dual-custodian quorum failed: 0 valid distinct signatures < 2 required"
+        ]
+      },
+      "single_custodian_self_approval": {
+        "verdict": "QUARANTINE_REJECTED",
+        "blocking_errors": [
+          "Dual-custodian quorum failed: 1 valid distinct signatures < 2 required"
+        ]
+      },
+      "non_osi_custom_licence": {
+        "verdict": "QUARANTINE_REJECTED",
+        "blocking_errors": [
+          "LICENSE SPDX 'Llama-3.3-Community-License' is not in Change Board OSI allowlist"
+        ]
+      },
+      "missing_pinned_tokenizer_config": {
+        "verdict": "QUARANTINE_REJECTED",
+        "blocking_errors": [
+          "Missing required pinned files: tokenizer_config.json"
+        ]
+      }
+    }
+  },
+  "section_d_zero_egress": {
+    "production_soak_proof": {
+      "plane1_runtime_pass": true,
+      "plane2_network_pass": true,
+      "plane3_perimeter_pass": true,
+      "all_three_planes_pass": true,
+      "soak_hours": 72.0,
+      "inspected_requests": 120000,
+      "clopper_pearson_95_upper_leak_prob": 2.496e-05,
+      "clopper_pearson_95_upper_ppm": 24.96,
+      "findings": [],
+      "proof_digest_sha256": "a88fb8df7dd05a5903e913a27ee87fb341e26ebcb4c795bf8d5231f7f3b8261f",
+      "verdict": "ZERO_EGRESS_PROVEN"
+    },
+    "adversarial_telemetry_leak": {
+      "verdict": "ZERO_EGRESS_FAILED",
+      "findings": [
+        "Plane 1 env lock violation: STREAMLIT_BROWSER_GATHER_USAGE_STATS='true' (expected 'false')",
+        "Plane 1 unsafe bind_address '0.0.0.0' outside localhost/air-gap VLAN",
+        "Plane 1 emitted 1 external telemetry beacons",
+        "Plane 3 perimeter TAP observed 412 external bytes!",
+        "Plane 3 perimeter TAP observed 1 external DNS queries",
+        "Plane 3 perimeter TAP observed 1 unexpected TLS SNIs"
+      ]
+    }
+  },
+  "section_e_audit_and_regulatory": {
+    "worm_audit_chain": {
+      "entries_count": 6,
+      "verified_intact": true,
+      "errors": [],
+      "tip_hash_sha256": "a5818f5dae8702b5c2b6827318ec0c9ea9f2f70881a1881bacf690520422f5b3"
+    },
+    "auditor_inspection_pack": {
+      "organisation": "Aldermoor Health Data GmbH (Leipzig, EU)",
+      "inspection_date": "2026-12-03",
+      "total_controls": 18,
+      "passed_controls": 18,
+      "coverage_pct": 100.0,
+      "stale_controls": [],
+      "missing_digest_controls": [],
+      "regime_summary": {
+        "EU_AI_ACT": {
+          "total": 7,
+          "passed": 7,
+          "stale": 0
+        },
+        "GDPR": {
+          "total": 6,
+          "passed": 6,
+          "stale": 0
+        },
+        "ISO_42001": {
+          "total": 5,
+          "passed": 5,
+          "stale": 0
+        }
+      },
+      "pack_seal_sha256": "0160e5a2bc05a90fcebdf68dfc7695a4fc9e52c336f44a9f3544ee916e0f0a77",
+      "verdict": "AUDIT_READY",
+      "controls": [
+        {
+          "control_id": "EUAI-01",
+          "regime": "EU_AI_ACT",
+          "citation": "Art. 9 & Art. 6 (Reg 2024/1689 + 2026/1744)",
+          "requirement": "Continuous AI risk management & MDR/Annex I clinical boundary classification",
+          "artefact_id": "ART-RISK-REG-2026Q4",
+          "artefact_path": "evidence/eu_ai_act/risk_management_register_v4.json",
+          "artefact_sha256": "9ccb867999f9fafbe03b43fe7e1ad80c75cb644edc32ebf6a973abc3ccda5e67",
+          "collected_date": "2026-11-20",
+          "max_age_days": 180,
+          "owner_role": "Clinical Safety Officer & DPO",
+          "age_days": 13,
+          "days_until_expiry": 167,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "EUAI-02",
+          "regime": "EU_AI_ACT",
+          "citation": "Art. 10 (Data & Data Governance)",
+          "requirement": "Golden-set curation, calibration text provenance & zero unauthorised training proof",
+          "artefact_id": "ART-DATA-GOV-2026Q4",
+          "artefact_path": "evidence/eu_ai_act/calibration_and_eval_provenance.json",
+          "artefact_sha256": "49e59094fef48f4c8a3b8c747aa746d092a259905b4823a727b93ba8084fdc25",
+          "collected_date": "2026-11-28",
+          "max_age_days": 180,
+          "owner_role": "ML Governance Lead",
+          "age_days": 5,
+          "days_until_expiry": 175,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "EUAI-03",
+          "regime": "EU_AI_ACT",
+          "citation": "Art. 11 & Annex IV (Technical Documentation)",
+          "requirement": "Complete AI-BOM, pinned model/tokenizer/LICENSE manifest & hardware sizing dossier",
+          "artefact_id": "ART-TRANSFER-MANIFEST",
+          "artefact_path": "evidence/supply_chain/signed_transfer_manifest.json",
+          "artefact_sha256": "c51d2280d4d5b5bec0f58ba1bc01fd248b5fe14fad78748cfe227cd0740a71fb",
+          "collected_date": "2026-12-03",
+          "max_age_days": 90,
+          "owner_role": "Platform Engineering Lead",
+          "age_days": 0,
+          "days_until_expiry": 90,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "EUAI-04",
+          "regime": "EU_AI_ACT",
+          "citation": "Art. 12 & Art. 26(6) (Automatic Logging & Retention)",
+          "requirement": "Tamper-evident hash-chained WORM inference log with profile fingerprints (>=6 mo EU AI Act / 10 yr clinical)",
+          "artefact_id": "ART-WORM-AUDIT-LOG",
+          "artefact_path": "evidence/logging/worm_hash_chain_tip.json",
+          "artefact_sha256": "a5818f5dae8702b5c2b6827318ec0c9ea9f2f70881a1881bacf690520422f5b3",
+          "collected_date": "2026-12-03",
+          "max_age_days": 30,
+          "owner_role": "SRE / Security Engineering",
+          "age_days": 0,
+          "days_until_expiry": 30,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "EUAI-05",
+          "regime": "EU_AI_ACT",
+          "citation": "Art. 13 & Art. 50 (Transparency \u2014 grace ended 2 Dec 2026)",
+          "requirement": "Clinician UI AI-generation disclosure banner, non-diagnostic disclaimer & model version stamp",
+          "artefact_id": "ART-ART50-DISCLOSURE",
+          "artefact_path": "evidence/eu_ai_act/art50_transparency_verification.json",
+          "artefact_sha256": "0288972fc53dba295581b0e9a5909fb950bfd0072473b54aa03050fbb67c6df7",
+          "collected_date": "2026-12-02",
+          "max_age_days": 90,
+          "owner_role": "Clinical Product Owner",
+          "age_days": 1,
+          "days_until_expiry": 89,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "EUAI-06",
+          "regime": "EU_AI_ACT",
+          "citation": "Art. 14 & Art. 26(2) (Human Oversight)",
+          "requirement": "Mandatory clinician review workflow, override logging & nightly 2% batch-invariant replay",
+          "artefact_id": "ART-HUMAN-OVERSIGHT",
+          "artefact_path": "evidence/eu_ai_act/clinician_oversight_and_replay_report.json",
+          "artefact_sha256": "f568af6338203612bb4e7ef315465794a1e616ac001b769ee92b275212e43ccf",
+          "collected_date": "2026-12-01",
+          "max_age_days": 90,
+          "owner_role": "Chief Medical Information Officer",
+          "age_days": 2,
+          "days_until_expiry": 88,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "EUAI-07",
+          "regime": "EU_AI_ACT",
+          "citation": "Art. 15 (Accuracy, Robustness & Cybersecurity)",
+          "requirement": "Pickle-blocking quarantine receipt, offline CVE scan & clinical golden-set parity proof",
+          "artefact_id": "ART-SEC-ROBUSTNESS",
+          "artefact_path": "evidence/security/quarantine_cve_and_redteam_pack.json",
+          "artefact_sha256": "66e1285d13a99710343051c53adf9115c5f50ddbaef4ad85091f6efe574542c5",
+          "collected_date": "2026-11-30",
+          "max_age_days": 30,
+          "owner_role": "CISO / Security Team",
+          "age_days": 3,
+          "days_until_expiry": 27,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "GDPR-01",
+          "regime": "GDPR",
+          "citation": "Art. 6(1) & Art. 9(2)(h) (Special-Category Health Data)",
+          "requirement": "Lawful basis register & hospital data-processing mandate for clinical summarisation",
+          "artefact_id": "ART-GDPR-ART9-BASIS",
+          "artefact_path": "evidence/gdpr/art9_health_data_basis_and_dpa.json",
+          "artefact_sha256": "cf301083f850bfea73ab31f0abc4e1625a066741bf4df5d72283064abfd544f3",
+          "collected_date": "2026-10-15",
+          "max_age_days": 365,
+          "owner_role": "Data Protection Officer",
+          "age_days": 49,
+          "days_until_expiry": 316,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "GDPR-02",
+          "regime": "GDPR",
+          "citation": "Art. 28 & Art. 30 (Processor Obligations & RoPA)",
+          "requirement": "Record of Processing Activities confirming zero external AI sub-processors in air gap",
+          "artefact_id": "ART-GDPR-ROPA",
+          "artefact_path": "evidence/gdpr/ropa_aldermoor_leipzig_2026.json",
+          "artefact_sha256": "329441e9da132055db54999cb69215b6ce8c5d1b14c6a4eab1e0aec8401b1f22",
+          "collected_date": "2026-11-10",
+          "max_age_days": 180,
+          "owner_role": "Data Protection Officer",
+          "age_days": 23,
+          "days_until_expiry": 157,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "GDPR-03",
+          "regime": "GDPR",
+          "citation": "Art. 32 (Security of Processing & Isolation)",
+          "requirement": "Two-browser session isolation proof, localhost bind check, rack cage & TPM measured boot",
+          "artefact_id": "ART-GDPR-ART32-SEC",
+          "artefact_path": "evidence/gdpr/art32_technical_organisational_measures.json",
+          "artefact_sha256": "945c489dc7ddf886feb74191d34f2b4e850efb8dd34a9af0f898f54c0b5c5674",
+          "collected_date": "2026-11-29",
+          "max_age_days": 90,
+          "owner_role": "CISO / Infrastructure Lead",
+          "age_days": 4,
+          "days_until_expiry": 86,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "GDPR-04",
+          "regime": "GDPR",
+          "citation": "Art. 33 & Art. 34 (72-Hour Breach Notification Drill)",
+          "requirement": "Tested 24h NIS2 / 72h GDPR incident notification runbook & tabletop drill transcript",
+          "artefact_id": "ART-BREACH-DRILL",
+          "artefact_path": "evidence/gdpr/breach_72h_tabletop_drill_2026Q4.json",
+          "artefact_sha256": "c27b55535c2487214aab353be36a79a295932b34e459e5b62c6eb286e3dd6182",
+          "collected_date": "2026-10-28",
+          "max_age_days": 180,
+          "owner_role": "DPO & Incident Commander",
+          "age_days": 36,
+          "days_until_expiry": 144,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "GDPR-05",
+          "regime": "GDPR",
+          "citation": "Art. 35 (Data Protection Impact Assessment)",
+          "requirement": "Signed DPIA for Leipzig air-gapped records summarisation & sovereign cloud coding partition",
+          "artefact_id": "ART-GDPR-DPIA",
+          "artefact_path": "evidence/gdpr/dpia_aldermoor_records_v3.json",
+          "artefact_sha256": "c4a3530f0645f353ab4b247b0745cec7451c1a99470c5d0368396f01a72cac67",
+          "collected_date": "2026-11-15",
+          "max_age_days": 180,
+          "owner_role": "Data Protection Officer",
+          "age_days": 18,
+          "days_until_expiry": 162,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "GDPR-06",
+          "regime": "GDPR",
+          "citation": "Chapter V Art. 44-49 (Zero Third-Country Transfer)",
+          "requirement": "Empirical three-plane 72-hour zero-egress proof (Runtime + K8s/nftables + Perimeter TAP)",
+          "artefact_id": "ART-ZERO-EGRESS-PROOF",
+          "artefact_path": "evidence/sovereignty/three_plane_zero_egress_proof.json",
+          "artefact_sha256": "a88fb8df7dd05a5903e913a27ee87fb341e26ebcb4c795bf8d5231f7f3b8261f",
+          "collected_date": "2026-12-03",
+          "max_age_days": 90,
+          "owner_role": "Network Security & DPO",
+          "age_days": 0,
+          "days_until_expiry": 90,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "ISO42-01",
+          "regime": "ISO_42001",
+          "citation": "Clause 6.1 & 8.2 (AI Risk Assessment & Treatment)",
+          "requirement": "Change Board risk-treatment register & strict OSI-only model admission policy",
+          "artefact_id": "ART-ISO42-RISK",
+          "artefact_path": "evidence/iso42001/clause_6_1_risk_treatment.json",
+          "artefact_sha256": "090ccd53cdf8087555d7171940ed2a3fac6e66a1465de3e66744e9899ef8ef66",
+          "collected_date": "2026-11-18",
+          "max_age_days": 180,
+          "owner_role": "AIMS Manager",
+          "age_days": 15,
+          "days_until_expiry": 165,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "ISO42-02",
+          "regime": "ISO_42001",
+          "citation": "Clause 8.4 (AI System Impact Assessment)",
+          "requirement": "Patient & clinician impact assessment covering omission, hallucination & language equity",
+          "artefact_id": "ART-ISO42-AIIA",
+          "artefact_path": "evidence/iso42001/clause_8_4_ai_impact_assessment.json",
+          "artefact_sha256": "f1241cf4685bd56008faf443fef365495c3290e4e0380cf7fcbfc47d3cd853cf",
+          "collected_date": "2026-11-22",
+          "max_age_days": 180,
+          "owner_role": "AIMS Manager & Clinical Lead",
+          "age_days": 11,
+          "days_until_expiry": 169,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "ISO42-03",
+          "regime": "ISO_42001",
+          "citation": "Clause 9.1 (Monitoring, Measurement & Evaluation)",
+          "requirement": "Continuous clinical summary quality telemetry, drift alerts & exit-drill clock (12 <= 60 days)",
+          "artefact_id": "ART-ISO42-MON",
+          "artefact_path": "evidence/iso42001/clause_9_1_monitoring_and_exit_drill.json",
+          "artefact_sha256": "b497562f0c91f50f3b83d5469a8bd75557ba1f29215708e107866dbb6447bdae",
+          "collected_date": "2026-11-25",
+          "max_age_days": 90,
+          "owner_role": "Platform Engineering Lead",
+          "age_days": 8,
+          "days_until_expiry": 82,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "ISO42-04",
+          "regime": "ISO_42001",
+          "citation": "Clause 9.2 & 9.3 (Internal AIMS Audit & Management Review)",
+          "requirement": "Annual independent internal audit findings & Leipzig executive board sign-off minutes",
+          "artefact_id": "ART-ISO42-AUDIT",
+          "artefact_path": "evidence/iso42001/clause_9_2_internal_audit_2026.json",
+          "artefact_sha256": "1a5ce44b58d72809cd6ba639c999e1068fea6c17de4dda3d2dac93605a47b2a2",
+          "collected_date": "2026-11-05",
+          "max_age_days": 365,
+          "owner_role": "Internal Audit & Managing Director",
+          "age_days": 28,
+          "days_until_expiry": 337,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        },
+        {
+          "control_id": "ISO42-05",
+          "regime": "ISO_42001",
+          "citation": "Annex A.6 / A.7 / A.10 (Lifecycle, Data & Third-Party Suppliers)",
+          "requirement": "Dual-custodian outside/inside environment parity record & five-registry mirror inventory",
+          "artefact_id": "ART-ISO42-LIFECYCLE",
+          "artefact_path": "evidence/iso42001/annex_a_supply_chain_and_mirrors.json",
+          "artefact_sha256": "a4d0d6fcfad6833821f5f9ba7504ee205e9e06976cb148ecd9c18723344dfd32",
+          "collected_date": "2026-12-01",
+          "max_age_days": 90,
+          "owner_role": "Release Engineering Lead",
+          "age_days": 2,
+          "days_until_expiry": 88,
+          "fresh": true,
+          "digest_valid": true,
+          "status": "PASS"
+        }
+      ]
+    },
+    "evidence_decay_simulation_plus_120d": {
+      "inspection_date": "2027-04-02",
+      "verdict": "BLOCKED_STALE_EVIDENCE",
+      "stale_controls_count": 9,
+      "stale_controls": [
+        "EUAI-03",
+        "EUAI-04",
+        "EUAI-05",
+        "EUAI-06",
+        "EUAI-07",
+        "GDPR-03",
+        "GDPR-06",
+        "ISO42-03",
+        "ISO42-05"
+      ]
+    }
+  }
+}
