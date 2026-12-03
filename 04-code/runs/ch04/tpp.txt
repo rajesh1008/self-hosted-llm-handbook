@@ -1,9 +1,0 @@
-Total processing performance (TPP = 2 x MacTOPS x bit length = dense TFLOPS x bit length)
-
-H100 SXM, dense FP16 989.4 TFLOPS        TPP    15,830   GPUs at the 12,000,000 TPP remote-access threshold: 758
-H100 SXM, dense FP8 1,978.9 TFLOPS       TPP    15,831   GPUs at the 12,000,000 TPP remote-access threshold: 758
-B200 HGX, dense FP8 4,500 TFLOPS         TPP    36,000   GPUs at the 12,000,000 TPP remote-access threshold: 333
-B200 in GB200, dense FP8 5,000 TFLOPS    TPP    40,000   GPUs at the 12,000,000 TPP remote-access threshold: 300
-
-Aldermoor air-gapped node, 8 x H100: TPP 126,650 = 1.06% of the threshold
-Saffron contract-review rental, 2 x H100: TPP 31,662 = 0.26% of the threshold

@@ -1,2 +1,0 @@
-# Optional target adapter; install from reviewed platform wheel, record SHA256 and resolved lock.
-sqlite-vec==0.1.6

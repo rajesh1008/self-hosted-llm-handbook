@@ -1,5 +1,0 @@
-triage schema v0: 3 finding(s)
-  $.confidence: [number-bounds] minimum/maximum/exclusive bounds only for type integer, not number
-  $.client_email: [format] string formats lack uri and email
-  $.notice_ref: [pattern-anchors] patterns must start with ^ and end with $
-triage schema v1: 0 finding(s)

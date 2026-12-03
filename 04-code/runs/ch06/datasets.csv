@@ -1,8 +1,0 @@
-dataset,terms,commercial_training,reason,obligations
-client-documents,Saffron engagement letter (case),review,"letter permits processing to deliver services; silent on training (Leena Kapoor, 28 Nov 2026)",evaluation and golden sets allowed as quality assurance; training waits for the 2027 letter clause
-cc-by-4.0,CC BY 4.0,obligation,attribution to the dataset's creators,"credit, licence link, changes indicated"
-cc-by-sa-4.0,CC BY-SA 4.0,review,share-alike binds adapted material; whether trained weights are adapted material is contested,attribution; share-alike if the weights are adapted material
-cc-by-nc-4.0,CC BY-NC 4.0,blocked,non-commercial only,
-frontier-api-outputs,frontier API vendor terms,review,at least one vendor's terms forbid using output to develop competing models (S-0071),
-open-weight-outputs,outputs of an Apache-2.0 or MIT model,ok,these licences make no claim over outputs,
-llama-outputs,outputs of a Llama 3.1 model,obligation,a model trained on them and made available must start its name with 'Llama',name prefix; licence copy

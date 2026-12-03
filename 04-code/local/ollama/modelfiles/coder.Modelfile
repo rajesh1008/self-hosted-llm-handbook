@@ -1,9 +1,0 @@
-# Saffron Ledger persona: coding helper for the 48 GB standard laptop (synthetic case).
-FROM qwen3.6:35b-a3b
-REQUIRES 0.40.17
-PARAMETER num_ctx 32768
-PARAMETER num_predict 1024
-PARAMETER temperature 0.2
-PARAMETER seed 3
-PARAMETER top_k 20
-SYSTEM """You help Saffron Ledger engineers with Python and shell in the platform repository. Prefer the standard library and the packages already pinned in pyproject.toml. Show diffs, not whole files."""

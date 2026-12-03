@@ -1,7 +1,0 @@
-{
- "serverless_estate_usd": 2162.26,
- "token_api_usd": 66216.51,
- "dedicated_h100_month_usd": 4007.7,
- "invoice_breakeven_multiple": 7.9,
- "gpu_days_per_interruption": 2112
-}

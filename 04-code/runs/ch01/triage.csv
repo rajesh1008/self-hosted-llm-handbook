@@ -1,8 +1,0 @@
-workload,usd,share,daily_cv_weekdays,narrow_task,structured_output,data_sensitivity,first_look
-knowledge_assistant,27739,0.4057,0.049,partly,no,medium,later
-coding_assistant,22776,0.3331,0.192,no,no,medium,no
-invoice_extraction,6328,0.0926,0.05,yes,yes,high,yes
-contract_review,4350,0.0636,0.06,no,no,high,no
-tax_notice_triage,3381,0.0495,0.431,yes,yes,high,yes
-meeting_summaries,839,0.0123,0.048,yes,no,high,no
-email_drafting,803,0.0117,0.054,partly,no,medium,later

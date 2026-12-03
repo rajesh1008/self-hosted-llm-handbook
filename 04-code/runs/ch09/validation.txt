@@ -1,6 +1,0 @@
-model,precision,weights_gb,cache_gb,predicted_gb,apple_gb,residual_gb
-Qwen3-8B,BF16,16.400,0.623,17.023,17.460,0.437
-Qwen3-8B,4-bit,4.612,0.623,5.235,5.610,0.375
-Qwen3-14B,4-bit,8.325,0.692,9.017,9.160,0.143
-gpt-oss-20b,MXFP4,13.752,0.107,13.859,12.080,-1.779
-Qwen3-30B-A3B,4-bit,17.156,0.415,17.571,17.310,-0.261

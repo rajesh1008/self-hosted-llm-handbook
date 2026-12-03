@@ -1,6 +1,0 @@
-gemma4:26b               manifest sha256:5e653cdfc7a2a8e1... layers 3 ok=True
-gpt-oss:20b              manifest sha256:c67f50169d8b1699... layers 3 ok=False
-qwen3.6:35b-a3b          manifest sha256:4290cc15e4eeb325... layers 3 ok=True
-saffron/coder:v1         manifest sha256:ef640cc7ae75ef7d... layers 3 ok=True
-saffron/drafter:v1       manifest sha256:bcd48568fdb2c061... layers 3 ok=True
-saffron/triage:v1        manifest sha256:dd708d75cb29e1d1... layers 3 ok=False

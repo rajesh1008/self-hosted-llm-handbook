@@ -1,6 +1,0 @@
-prompt [3, 14, 15, 9, 26, 5, 35, 8]
-cached   : [35, 11, 44, 52, 62, 31, 11, 44, 11, 44, 52, 62, 31, 11, 44, 11, 44, 52, 62, 31, 11, 44, 11, 44]
-uncached : [35, 11, 44, 52, 62, 31, 11, 44, 11, 44, 52, 62, 31, 11, 44, 11, 44, 52, 62, 31, 11, 44, 11, 44]
-same tokens: True; largest absolute logit difference over 24 steps: 1.55e-15
-cache after 8 + 23 positions: 31 positions per layer; K shape (2, 31, 8) (KV heads, positions, head_dim)
-bytes if stored at BF16: 3,968 = 2 tensors x 2 layers x 2 KV heads x 8 dims x 31 positions x 2 bytes

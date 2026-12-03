@@ -1,6 +1,0 @@
-policy,max_prompt,turns_over_window,cache_misses,uncached,prefill_s,eu_fact,restricted_fact,marked_fact
-keep all (no policy),17499,8,0,17499,7.2,True,True,True
-drop oldest pairs,15179,0,8,88019,37.1,False,False,True
-pin first pair + recent,15179,0,8,85659,36.3,True,False,True
-"summary when history passes 6,000 (keep 6 pairs, 300-token summary)",12174,0,2,21143,8.4,True,True,True
-"block drop to half the budget, first pair pinned",15179,0,1,21624,8.8,True,False,False

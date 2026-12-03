@@ -1,6 +1,0 @@
-Exit time as insurance for EU contract review (synthetic case)
-
-incumbent API, no fallback                   extra USD      0.0/month  exit 45 days  30-day clause: no   break-even exits/year: 
-full move to self-operated EU GPU            extra USD  1,081.0/month  exit 24 days  30-day clause: yes  break-even exits/year: 0.2162
-incumbent + standby self-operated EU path    extra USD    100.4/month  exit  4 days  30-day clause: yes  break-even exits/year: 0.0103
-incumbent + pre-qualified EU-vendor API      extra USD    159.5/month  exit  3 days  30-day clause: yes  break-even exits/year: 0.016

@@ -1,7 +1,0 @@
-Marathi test sentence under vocabulary B: 25 tokens
-tokens whose bytes are not complete UTF-8 on their own: 2
-naive per-token decoding prints 2 replacement characters
-buffered decoding prints none; 1 streaming step(s) emit nothing while a character is incomplete
-naive : कृपया |   | 15 |  द | ि | [U+FFFD] | [U+FFFD] | स | ा | ं | त |  क | र |  नो | ट | ि | श | ी | ल | ा |  उत्तर |  द | ् | या | .
-buffer: कृपया |   | 15 |  द | ि |  | व | स | ा | ं | त |  क | र |  नो | ट | ि | श | ी | ल | ा |  उत्तर |  द | ् | या | .
-buffered text equals the sentence: True

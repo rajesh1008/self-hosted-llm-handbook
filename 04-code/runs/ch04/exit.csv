@@ -1,5 +1,0 @@
-option,extra_usd_per_month,exit_working_days,meets_30_day_clause,breakeven_exits_per_year,expected_cost_at_0.2_per_year
-"incumbent API, no fallback",0.0,45,no,,2142.9
-full move to self-operated EU GPU,1081.0,24,yes,0.2162,1142.9
-incumbent + standby self-operated EU path,100.4,4,yes,0.0103,190.5
-incumbent + pre-qualified EU-vendor API,159.5,3,yes,0.016,142.9

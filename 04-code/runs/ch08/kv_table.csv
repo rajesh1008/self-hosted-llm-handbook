@@ -1,8 +1,0 @@
-model,growing_bytes_per_token_bf16,seq_4k_mib,seq_32k_mib,seq_128k_mib
-"8B-class dense, GQA (illustrative)",131072,512.0,4096.0,16384.0
-"70B-class dense, GQA (illustrative)",327680,1280.0,10240.0,40960.0
-gpt-oss-120b,36864,148.5,1156.5,4612.5
-Gemma 4 31B,40960,960.0,2080.0,5920.0
-Qwen3.5-397B-A17B,30720,210.0,1050.0,3930.0
-DeepSeek-V3 (MLA),70272,274.5,2196.0,8784.0
-DeepSeek-V3.2-style (MLA + indexer),85888,335.5,2684.0,10736.0

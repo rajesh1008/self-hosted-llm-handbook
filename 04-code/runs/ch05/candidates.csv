@@ -1,8 +1,0 @@
-slot,model,modality_gate,context_gate,min_context,context,h100_bf16,h100_fp8,h100_mxfp4,licence_class,capability_gate
-tax_notice_triage,gpt-oss-120b,pass (claimed),pass (claimed),1780,131072,4,2,1,osi,unknown (golden set)
-tax_notice_triage,gpt-oss-20b,pass (claimed),pass (claimed),1780,131072,1,1,1,osi,unknown (golden set)
-invoice_extraction,gemma-4-31b,pass (claimed),pass (claimed),2020,262144,1,1,1,osi,unknown (golden set)
-invoice_extraction,gemma-4-26b-a4b,pass (claimed),pass (claimed),2020,262144,1,1,1,osi,unknown (golden set)
-invoice_extraction,qwen3.5-397b-a17b,pass (claimed),pass (claimed),2020,262144,12,6,3,unknown,unknown (golden set)
-contract_review_eu_fallback,gemma-4-31b,pass (claimed),pass (claimed),44500,262144,1,1,1,osi,unknown (golden set)
-contract_review_eu_fallback,mistral-large-4,pass (claimed),unknown,44500,,28,14,8,open-weight-custom,unknown (golden set)

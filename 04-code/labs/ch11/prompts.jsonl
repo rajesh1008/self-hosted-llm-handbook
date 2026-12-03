@@ -1,3 +1,0 @@
-{"id": "notice-01", "persona": "triage", "messages": [{"role": "user", "content": "SYNTHETIC NOTICE. Form GST ASMT-10. Discrepancy in return for tax period 2026-08. Reply within 30 days of 2026-11-03 to the proper officer."}], "expect": "{\"queue\": \"gst\", \"deadline\": \"2026-12-03\", \"confidence\": 0.9}"}
-{"id": "email-01", "persona": "drafter", "messages": [{"role": "user", "content": "SYNTHETIC. Tell the client (Ms Rao) we received her October invoices and will file the GSTR-3B by the 20th. Sign as Meera."}]}
-{"id": "code-01", "persona": "coder", "messages": [{"role": "user", "content": "Write a Python function that returns the sha256 of a file in 1 MiB chunks."}]}

@@ -1,9 +1,0 @@
-scenario,outside_readers,outside_storers,who
-on-device engine on a managed laptop,0,0,none
-"desk-side engine, own logs",0,0,none
-"rented GPU, firm's own telemetry",1,0,GPU provider
-"rented GPU, hosted tracing captures prompts",2,1,GPU provider; observability vendor
-"managed endpoint, zero retention",1,0,endpoint provider
-"managed endpoint, stored responses (30 days)",1,1,endpoint provider
-frontier API with 30-day abuse retention,1,1,frontier vendor
-frontier API and hosted tracing,2,2,frontier vendor; observability vendor
