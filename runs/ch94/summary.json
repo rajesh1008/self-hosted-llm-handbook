@@ -1,0 +1,666 @@
+{
+  "unit": 94,
+  "lab": "Lab P (Tier T0 CPU)",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "runtime_ms": 25.61,
+  "section_a_otel_genai": {
+    "raw_trace_valid": false,
+    "raw_trace_error_count": 7,
+    "raw_trace_errors": [
+      "[gateway:00f067aa0ba902b7] Prohibited raw-identifier attribute 'enduser.email' present on span",
+      "[gateway:00f067aa0ba902b7] Unredacted PII detected in span attributes: {'EMAIL': 1}",
+      "[mcp:33c367aa0ba902ea] Content attribute 'gen_ai.tool.call.arguments' exported while content_policy='off'",
+      "[mcp:33c367aa0ba902ea] Unredacted PII detected in span attributes: {'API_SECRET': 1, 'GSTIN': 1, 'PAN': 1, 'EU_IBAN': 1}",
+      "[engine:44d467aa0ba902fb] Content attribute 'gen_ai.prompt' exported while content_policy='off'",
+      "[engine:44d467aa0ba902fb] Content attribute 'gen_ai.completion' exported while content_policy='off'",
+      "[engine:44d467aa0ba902fb] Unredacted PII detected in span attributes: {'DE_KVNR': 1, 'AADHAAR': 1, 'EMAIL': 1}"
+    ],
+    "sanitized_off_valid": true,
+    "sanitized_off_redactions": {
+      "PROHIBITED_ATTR_DROPPED": 1,
+      "API_SECRET": 1,
+      "GSTIN": 1,
+      "PAN": 1,
+      "EU_IBAN": 1,
+      "DE_KVNR": 1,
+      "AADHAAR": 1,
+      "EMAIL": 1
+    },
+    "sanitized_redacted_valid": true,
+    "sanitized_redacted_counts": {
+      "PROHIBITED_ATTR_DROPPED": 1,
+      "API_SECRET": 1,
+      "GSTIN": 1,
+      "PAN": 1,
+      "EU_IBAN": 1,
+      "DE_KVNR": 1,
+      "AADHAAR": 1,
+      "EMAIL": 1
+    },
+    "stage_durations_ms": {
+      "gateway": 1860.0,
+      "router": 1840.0,
+      "rag": 140.0,
+      "mcp": 120.0,
+      "engine": 1540.0
+    },
+    "total_trace_duration_ms": 1860.0,
+    "bandwidth_budgets": {
+      "off_10pct_sampled": {
+        "requests_per_second": 40.0,
+        "spans_per_request": 5,
+        "sampling_ratio": 0.1,
+        "content_policy": "off",
+        "bytes_per_span": 1150,
+        "bytes_per_sampled_trace": 5750,
+        "export_mib_per_second": 0.021935,
+        "export_mb_per_second": 0.023,
+        "daily_storage_gib": 1.8507,
+        "daily_storage_gb": 1.9872,
+        "monthly_30d_storage_gib": 55.522
+      },
+      "off_100pct": {
+        "requests_per_second": 40.0,
+        "spans_per_request": 5,
+        "sampling_ratio": 1.0,
+        "content_policy": "off",
+        "bytes_per_span": 1150,
+        "bytes_per_sampled_trace": 5750,
+        "export_mib_per_second": 0.219345,
+        "export_mb_per_second": 0.23,
+        "daily_storage_gib": 18.5072,
+        "daily_storage_gb": 19.872,
+        "monthly_30d_storage_gib": 555.217
+      },
+      "redacted_100pct": {
+        "requests_per_second": 40.0,
+        "spans_per_request": 5,
+        "sampling_ratio": 1.0,
+        "content_policy": "redacted",
+        "bytes_per_span": 2830,
+        "bytes_per_sampled_trace": 14150,
+        "export_mib_per_second": 0.53978,
+        "export_mb_per_second": 0.566,
+        "daily_storage_gib": 45.5439,
+        "daily_storage_gb": 48.9024,
+        "monthly_30d_storage_gib": 1366.317
+      }
+    }
+  },
+  "section_b_prometheus_histograms": {
+    "sample_count": 20000,
+    "seed": 20261203,
+    "ttft_log_bucket_count": 29,
+    "tpot_log_bucket_count": 25,
+    "ttft_comparison": [
+      {
+        "scheme": "default_http_11",
+        "kind": "classic",
+        "bucket_count": 11,
+        "series_per_label_tuple": 14,
+        "true_p50_ms": 169.25,
+        "est_p50_ms": 207.02,
+        "err_p50_pct": 22.32,
+        "true_p95_ms": 1846.08,
+        "est_p95_ms": 2290.98,
+        "err_p95_pct": 24.1,
+        "true_p99_ms": 4972.01,
+        "est_p99_ms": 4959.39,
+        "err_p99_pct": -0.25
+      },
+      {
+        "scheme": "coarse_linear_20",
+        "kind": "classic",
+        "bucket_count": 20,
+        "series_per_label_tuple": 23,
+        "true_p50_ms": 169.25,
+        "est_p50_ms": 351.96,
+        "err_p50_pct": 107.96,
+        "true_p95_ms": 1846.08,
+        "est_p95_ms": 1891.37,
+        "err_p95_pct": 2.45,
+        "true_p99_ms": 4972.01,
+        "est_p99_ms": 4947.06,
+        "err_p99_pct": -0.5
+      },
+      {
+        "scheme": "logarithmic_29",
+        "kind": "classic",
+        "bucket_count": 29,
+        "series_per_label_tuple": 32,
+        "true_p50_ms": 169.25,
+        "est_p50_ms": 171.57,
+        "err_p50_pct": 1.37,
+        "true_p95_ms": 1846.08,
+        "est_p95_ms": 1880.14,
+        "err_p95_pct": 1.85,
+        "true_p99_ms": 4972.01,
+        "est_p99_ms": 5109.22,
+        "err_p99_pct": 2.76
+      },
+      {
+        "scheme": "native_schema_3",
+        "kind": "native",
+        "bucket_count": 66,
+        "series_per_label_tuple": 1,
+        "true_p50_ms": 169.25,
+        "est_p50_ms": 169.15,
+        "err_p50_pct": -0.06,
+        "true_p95_ms": 1846.08,
+        "est_p95_ms": 1844.22,
+        "err_p95_pct": -0.1,
+        "true_p99_ms": 4972.01,
+        "est_p99_ms": 4984.54,
+        "err_p99_pct": 0.25
+      },
+      {
+        "scheme": "native_schema_4",
+        "kind": "native",
+        "bucket_count": 130,
+        "series_per_label_tuple": 1,
+        "true_p50_ms": 169.25,
+        "est_p50_ms": 169.27,
+        "err_p50_pct": 0.01,
+        "true_p95_ms": 1846.08,
+        "est_p95_ms": 1844.49,
+        "err_p95_pct": -0.09,
+        "true_p99_ms": 4972.01,
+        "est_p99_ms": 4974.61,
+        "err_p99_pct": 0.05
+      }
+    ],
+    "tpot_comparison": [
+      {
+        "scheme": "default_http_11",
+        "kind": "classic",
+        "bucket_count": 11,
+        "series_per_label_tuple": 14,
+        "true_p50_ms": 19.51,
+        "est_p50_ms": 18.87,
+        "err_p50_pct": -3.28,
+        "true_p95_ms": 47.91,
+        "est_p95_ms": 48.84,
+        "err_p95_pct": 1.93,
+        "true_p99_ms": 71.38,
+        "est_p99_ms": 89.93,
+        "err_p99_pct": 25.99
+      },
+      {
+        "scheme": "coarse_linear_10",
+        "kind": "classic",
+        "bucket_count": 10,
+        "series_per_label_tuple": 13,
+        "true_p50_ms": 19.51,
+        "est_p50_ms": 18.15,
+        "err_p50_pct": -6.95,
+        "true_p95_ms": 47.91,
+        "est_p95_ms": 49.1,
+        "err_p95_pct": 2.48,
+        "true_p99_ms": 71.38,
+        "est_p99_ms": 75.46,
+        "err_p99_pct": 5.71
+      },
+      {
+        "scheme": "logarithmic_25",
+        "kind": "classic",
+        "bucket_count": 25,
+        "series_per_label_tuple": 28,
+        "true_p50_ms": 19.51,
+        "est_p50_ms": 19.5,
+        "err_p50_pct": -0.03,
+        "true_p95_ms": 47.91,
+        "est_p95_ms": 48.21,
+        "err_p95_pct": 0.63,
+        "true_p99_ms": 71.38,
+        "est_p99_ms": 73.66,
+        "err_p99_pct": 3.19
+      },
+      {
+        "scheme": "native_schema_3",
+        "kind": "native",
+        "bucket_count": 34,
+        "series_per_label_tuple": 1,
+        "true_p50_ms": 19.51,
+        "est_p50_ms": 19.5,
+        "err_p50_pct": -0.06,
+        "true_p95_ms": 47.91,
+        "est_p95_ms": 47.95,
+        "err_p95_pct": 0.09,
+        "true_p99_ms": 71.38,
+        "est_p99_ms": 71.72,
+        "err_p99_pct": 0.47
+      },
+      {
+        "scheme": "native_schema_4",
+        "kind": "native",
+        "bucket_count": 62,
+        "series_per_label_tuple": 1,
+        "true_p50_ms": 19.51,
+        "est_p50_ms": 19.51,
+        "err_p50_pct": 0.03,
+        "true_p95_ms": 47.91,
+        "est_p95_ms": 47.95,
+        "err_p95_pct": 0.09,
+        "true_p99_ms": 71.38,
+        "est_p99_ms": 71.25,
+        "err_p99_pct": -0.19
+      }
+    ],
+    "native_schema_theoretical_bounds": {
+      "schema_1": {
+        "growth_factor": 1.414214,
+        "max_rel_error_pct": 41.4214
+      },
+      "schema_2": {
+        "growth_factor": 1.189207,
+        "max_rel_error_pct": 18.9207
+      },
+      "schema_3": {
+        "growth_factor": 1.090508,
+        "max_rel_error_pct": 9.0508
+      },
+      "schema_4": {
+        "growth_factor": 1.044274,
+        "max_rel_error_pct": 4.4274
+      }
+    }
+  },
+  "section_c_cardinality_budgets": {
+    "saffron_classic_logarithmic": {
+      "total_active_series": 14080,
+      "per_metric_series": {
+        "vllm:time_to_first_token_seconds": 5120,
+        "vllm:time_per_output_token_seconds": 4480,
+        "vllm:e2e_request_latency_seconds": 3680,
+        "llm_gateway_requests_total": 160,
+        "vllm:engine_gauges": 192,
+        "dcgm_gpu_telemetry": 448
+      },
+      "samples_per_second": 938.67,
+      "head_ram_gib": 0.0537,
+      "head_ram_gb": 0.0577,
+      "retention_disk_gib": 4.079,
+      "retention_disk_gb": 4.379,
+      "forbidden_labels_found": [],
+      "within_series_budget": true,
+      "series_budget_limit": 150000
+    },
+    "saffron_native_histograms": {
+      "total_active_series": 1280,
+      "per_metric_series": {
+        "vllm:time_to_first_token_seconds": 160,
+        "vllm:time_per_output_token_seconds": 160,
+        "vllm:e2e_request_latency_seconds": 160,
+        "llm_gateway_requests_total": 160,
+        "vllm:engine_gauges": 192,
+        "dcgm_gpu_telemetry": 448
+      },
+      "samples_per_second": 85.33,
+      "head_ram_gib": 0.0049,
+      "head_ram_gb": 0.0052,
+      "retention_disk_gib": 0.371,
+      "retention_disk_gb": 0.398,
+      "forbidden_labels_found": [],
+      "within_series_budget": true,
+      "series_budget_limit": 150000
+    },
+    "saffron_explosion_user_id": {
+      "total_active_series": 24072960,
+      "per_metric_series": {
+        "vllm:time_to_first_token_seconds": 24064000,
+        "vllm:time_per_output_token_seconds": 4480,
+        "vllm:e2e_request_latency_seconds": 3680,
+        "llm_gateway_requests_total": 160,
+        "vllm:engine_gauges": 192,
+        "dcgm_gpu_telemetry": 448
+      },
+      "samples_per_second": 1604864.0,
+      "head_ram_gib": 91.8311,
+      "head_ram_gb": 98.6028,
+      "retention_disk_gib": 6973.421,
+      "retention_disk_gb": 7487.653,
+      "forbidden_labels_found": [
+        "vllm:time_to_first_token_seconds:user_id"
+      ],
+      "within_series_budget": false,
+      "series_budget_limit": 150000
+    },
+    "saffron_explosion_request_id": {
+      "total_active_series": 16013920,
+      "per_metric_series": {
+        "vllm:time_to_first_token_seconds": 5120,
+        "vllm:time_per_output_token_seconds": 4480,
+        "vllm:e2e_request_latency_seconds": 3680,
+        "llm_gateway_requests_total": 16000000,
+        "vllm:engine_gauges": 192,
+        "dcgm_gpu_telemetry": 448
+      },
+      "samples_per_second": 1067594.67,
+      "head_ram_gib": 61.0883,
+      "head_ram_gb": 65.593,
+      "retention_disk_gib": 4638.89,
+      "retention_disk_gb": 4980.97,
+      "forbidden_labels_found": [
+        "llm_gateway_requests_total:request_id"
+      ],
+      "within_series_budget": false,
+      "series_budget_limit": 150000
+    },
+    "nilgiri_desk_side": {
+      "total_active_series": 40,
+      "per_metric_series": {
+        "vllm:time_to_first_token_seconds": 6,
+        "vllm:time_per_output_token_seconds": 6,
+        "llm_gateway_requests_total": 18,
+        "host_gpu_gauges": 10
+      },
+      "samples_per_second": 2.67,
+      "head_ram_gib": 0.0002,
+      "head_ram_gb": 0.0002,
+      "retention_disk_gib": 0.005,
+      "retention_disk_gb": 0.006,
+      "forbidden_labels_found": [],
+      "within_series_budget": true,
+      "series_budget_limit": 5000
+    },
+    "aldermoor_air_gapped": {
+      "total_active_series": 616,
+      "per_metric_series": {
+        "vllm:time_to_first_token_seconds": 256,
+        "vllm:time_per_output_token_seconds": 224,
+        "dcgm_gpu_telemetry": 112,
+        "vllm:engine_gauges": 24
+      },
+      "samples_per_second": 41.07,
+      "head_ram_gib": 0.0023,
+      "head_ram_gb": 0.0025,
+      "retention_disk_gib": 0.535,
+      "retention_disk_gb": 0.575,
+      "forbidden_labels_found": [],
+      "within_series_budget": true,
+      "series_budget_limit": 10000
+    }
+  },
+  "section_d_dcgm_correlation": {
+    "classification_runtime_ms": 0.053,
+    "scenario_count": 7,
+    "scenarios": [
+      {
+        "scenario": "Nominal baseline",
+        "signature": "HEALTHY_NOMINAL",
+        "severity": "NOMINAL",
+        "confidence": 0.94,
+        "dcgm": {
+          "gr_engine_active": 0.62,
+          "pipe_tensor_active": 0.36,
+          "dram_active": 0.48,
+          "fb_used_ratio": 0.714,
+          "gpu_temp_c": 64.0,
+          "throttle_reasons": [],
+          "xid_error_code": 0,
+          "ecc_dbe_volatile": 0,
+          "pcie_gbps": 2.4,
+          "nvlink_gbps": 145.0
+        },
+        "engine": {
+          "running": 18,
+          "waiting": 1,
+          "gpu_cache_usage_perc": 0.58,
+          "preemption_rate_per_s": 0.0,
+          "prefix_cache_hit_rate": 0.68,
+          "ttft_p95_ms": 340.0,
+          "tpot_p95_ms": 24.0
+        },
+        "evidence": [
+          "TTFT p95=340 ms, TPOT p95=24.0 ms",
+          "KV cache=58.0%, waiting=1, preemptions=0.00/s",
+          "DCGM GR=62.0%, Tensor=36.0%, DRAM=48.0%, XID=0"
+        ],
+        "mitigation": "No action required; continue normal SLO burn-rate monitoring."
+      },
+      {
+        "scenario": "S1: KV-cache exhaustion & preemption storm",
+        "signature": "KV_CACHE_EXHAUSTION_PREEMPTION",
+        "severity": "P1_HIGH",
+        "confidence": 0.96,
+        "dcgm": {
+          "gr_engine_active": 0.88,
+          "pipe_tensor_active": 0.44,
+          "dram_active": 0.76,
+          "fb_used_ratio": 0.95,
+          "gpu_temp_c": 73.0,
+          "throttle_reasons": [],
+          "xid_error_code": 0,
+          "ecc_dbe_volatile": 0,
+          "pcie_gbps": 3.1,
+          "nvlink_gbps": 180.0
+        },
+        "engine": {
+          "running": 44,
+          "waiting": 37,
+          "gpu_cache_usage_perc": 0.97,
+          "preemption_rate_per_s": 2.4,
+          "prefix_cache_hit_rate": 0.41,
+          "ttft_p95_ms": 4250.0,
+          "tpot_p95_ms": 92.0
+        },
+        "evidence": [
+          "gpu_cache_usage_perc=97.0% (>= 90% ceiling)",
+          "preemption_rate=2.40/s, waiting=37",
+          "DCGM FB used=95.0%, DRAM active=76.0%",
+          "Tail latency collapse: TTFT p95=4250 ms, TPOT p95=92.0 ms"
+        ],
+        "mitigation": "Cap max_num_seqs / admission concurrency at the router, enforce max_tokens caps, enable FP8 KV cache where validated, or scale out replicas immediately."
+      },
+      {
+        "scenario": "S2: Prefill compute bottleneck (prefix-cache invalidation)",
+        "signature": "PREFILL_COMPUTE_BOTTLENECK",
+        "severity": "P2_DEGRADED",
+        "confidence": 0.92,
+        "dcgm": {
+          "gr_engine_active": 0.94,
+          "pipe_tensor_active": 0.78,
+          "dram_active": 0.52,
+          "fb_used_ratio": 0.753,
+          "gpu_temp_c": 76.0,
+          "throttle_reasons": [],
+          "xid_error_code": 0,
+          "ecc_dbe_volatile": 0,
+          "pcie_gbps": 4.2,
+          "nvlink_gbps": 210.0
+        },
+        "engine": {
+          "running": 16,
+          "waiting": 22,
+          "gpu_cache_usage_perc": 0.61,
+          "preemption_rate_per_s": 0.0,
+          "prefix_cache_hit_rate": 0.06,
+          "ttft_p95_ms": 3180.0,
+          "tpot_p95_ms": 31.0
+        },
+        "evidence": [
+          "PIPE_TENSOR_ACTIVE=78.0% (compute-bound GEMM saturation)",
+          "TTFT p95=3180 ms, prefix_cache_hit_rate=6.0%",
+          "Waiting queue=22, KV cache=61.0% (not exhausted)"
+        ],
+        "mitigation": "Audit system-prompt prefix stability (remove per-request timestamps/IDs), verify prefix-aware routing affinity, enable chunked prefill, or isolate prefill/decode pools."
+      },
+      {
+        "scenario": "S3: Decode HBM memory-bandwidth saturation",
+        "signature": "DECODE_MEMORY_BANDWIDTH_SATURATION",
+        "severity": "P2_DEGRADED",
+        "confidence": 0.9,
+        "dcgm": {
+          "gr_engine_active": 0.84,
+          "pipe_tensor_active": 0.21,
+          "dram_active": 0.87,
+          "fb_used_ratio": 0.845,
+          "gpu_temp_c": 69.0,
+          "throttle_reasons": [],
+          "xid_error_code": 0,
+          "ecc_dbe_volatile": 0,
+          "pcie_gbps": 2.8,
+          "nvlink_gbps": 165.0
+        },
+        "engine": {
+          "running": 64,
+          "waiting": 3,
+          "gpu_cache_usage_perc": 0.78,
+          "preemption_rate_per_s": 0.0,
+          "prefix_cache_hit_rate": 0.64,
+          "ttft_p95_ms": 490.0,
+          "tpot_p95_ms": 68.5
+        },
+        "evidence": [
+          "DRAM_ACTIVE=87.0% (HBM bandwidth ceiling) vs PIPE_TENSOR_ACTIVE=21.0%",
+          "TPOT p95=68.5 ms with 64 concurrent running sequences",
+          "Zero/minimal preemption (0.00/s), KV cache=78.0%"
+        ],
+        "mitigation": "Reduce max_num_seqs per replica to stay inside TPOT SLO, evaluate FP8/INT8 KV cache or weight quantisation to cut bytes read per decode step, or add decode replicas."
+      },
+      {
+        "scenario": "S4: Interconnect / collective communication stall (PCIe fallback)",
+        "signature": "INTERCONNECT_COLLECTIVE_STALL",
+        "severity": "P1_HIGH",
+        "confidence": 0.91,
+        "dcgm": {
+          "gr_engine_active": 0.91,
+          "pipe_tensor_active": 0.14,
+          "dram_active": 0.22,
+          "fb_used_ratio": 0.733,
+          "gpu_temp_c": 58.0,
+          "throttle_reasons": [],
+          "xid_error_code": 0,
+          "ecc_dbe_volatile": 0,
+          "pcie_gbps": 26.4,
+          "nvlink_gbps": 0.0
+        },
+        "engine": {
+          "running": 20,
+          "waiting": 14,
+          "gpu_cache_usage_perc": 0.55,
+          "preemption_rate_per_s": 0.0,
+          "prefix_cache_hit_rate": 0.62,
+          "ttft_p95_ms": 1420.0,
+          "tpot_p95_ms": 84.0
+        },
+        "evidence": [
+          "High GR_ENGINE_ACTIVE (91.0%) with collapsed Tensor (14.0%) and DRAM (22.0%)",
+          "PCIe throughput=26.4 GB/s, NVLink throughput=0.0 GB/s",
+          "TPOT p95=84.0 ms, TTFT p95=1420 ms at cache=55.0%"
+        ],
+        "mitigation": "Check NCCL_DEBUG=INFO and nvidia-smi nvlink --status for NVLink fallback to PCIe/SHM, verify NUMA/PCIe topology affinity, and inspect tensor-parallel all-reduce stragglers."
+      },
+      {
+        "scenario": "S5: Thermal & hardware clock throttling",
+        "signature": "THERMAL_OR_POWER_THROTTLING",
+        "severity": "P1_HIGH",
+        "confidence": 0.95,
+        "dcgm": {
+          "gr_engine_active": 0.89,
+          "pipe_tensor_active": 0.41,
+          "dram_active": 0.58,
+          "fb_used_ratio": 0.737,
+          "gpu_temp_c": 88.0,
+          "throttle_reasons": [
+            "HW_SLOWDOWN",
+            "SW_THERMAL_SLOWDOWN"
+          ],
+          "xid_error_code": 0,
+          "ecc_dbe_volatile": 0,
+          "pcie_gbps": 2.2,
+          "nvlink_gbps": 110.0
+        },
+        "engine": {
+          "running": 22,
+          "waiting": 11,
+          "gpu_cache_usage_perc": 0.64,
+          "preemption_rate_per_s": 0.0,
+          "prefix_cache_hit_rate": 0.66,
+          "ttft_p95_ms": 1120.0,
+          "tpot_p95_ms": 54.0
+        },
+        "evidence": [
+          "Active harmful throttle flags=['HW_SLOWDOWN', 'SW_THERMAL_SLOWDOWN']",
+          "GPU temp=88.0 C, power=465 W / 700 W",
+          "Uniform latency rise: TTFT p95=1120 ms, TPOT p95=54.0 ms"
+        ],
+        "mitigation": "Shift traffic away from affected host, verify nvidia-smi power limit and rack cooling/fans, and inspect BMC/IPMI chassis inlet temperature before restoring capacity."
+      },
+      {
+        "scenario": "S6: Hardware XID 48 / double-bit ECC memory fault",
+        "signature": "HARDWARE_XID_OR_ECC_FAULT",
+        "severity": "P0_CRITICAL",
+        "confidence": 0.99,
+        "dcgm": {
+          "gr_engine_active": 0.12,
+          "pipe_tensor_active": 0.04,
+          "dram_active": 0.09,
+          "fb_used_ratio": 0.662,
+          "gpu_temp_c": 61.0,
+          "throttle_reasons": [],
+          "xid_error_code": 48,
+          "ecc_dbe_volatile": 3,
+          "pcie_gbps": 0.5,
+          "nvlink_gbps": 12.0
+        },
+        "engine": {
+          "running": 2,
+          "waiting": 48,
+          "gpu_cache_usage_perc": 0.22,
+          "preemption_rate_per_s": 0.0,
+          "prefix_cache_hit_rate": 0.5,
+          "ttft_p95_ms": 9800.0,
+          "tpot_p95_ms": 140.0
+        },
+        "evidence": [
+          "DCGM XID=48 (Double-bit ECC error (uncorrectable HBM memory fault))",
+          "Uncorrectable double-bit ECC errors=3",
+          "Engine request error rate=18.50%",
+          "Queue waiting=48, running=2"
+        ],
+        "mitigation": "Cordon node immediately, drain in-flight requests to healthy replicas, capture nvidia-bug-report.sh and dmesg XID lines, and trigger GPU health-check / RMA."
+      }
+    ]
+  },
+  "section_e_grafana_dashboards": {
+    "dashboard_uid": "shlh-llm-obs-v1",
+    "dashboard_validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "panel_count": 14,
+      "query_count": 27
+    },
+    "broken_dashboard_validation": {
+      "valid": false,
+      "errors": [
+        "Panel 1 uses histogram_quantile without rate()/increase()",
+        "Panel 1 uses histogram_quantile without preserving 'le' label in sum by (le, ...)",
+        "Panel 1 references forbidden high-cardinality label 'user_id'"
+      ],
+      "warnings": [
+        "Dashboard missing recommended telemetry signal 'tpot' (time_per_output_token)",
+        "Dashboard missing recommended telemetry signal 'tokens' (tokens_total)",
+        "Dashboard missing recommended telemetry signal 'kv_cache' (gpu_cache_usage_perc)",
+        "Dashboard missing recommended telemetry signal 'preemptions' (num_preemptions_total)",
+        "Dashboard missing recommended telemetry signal 'dcgm_tensor' (DCGM_FI_PROF_PIPE_TENSOR_ACTIVE)",
+        "Dashboard missing recommended telemetry signal 'dcgm_dram' (DCGM_FI_PROF_DRAM_ACTIVE)",
+        "Dashboard missing recommended telemetry signal 'dcgm_xid' (DCGM_FI_DEV_XID_ERRORS)",
+        "Dashboard missing recommended telemetry signal 'tsdb_cardinality' (prometheus_tsdb_head_series)",
+        "Dashboard has editable=True; GitOps dashboards-as-code should set editable=False"
+      ],
+      "panel_count": 1,
+      "query_count": 1
+    },
+    "alert_rule_count": 6,
+    "alert_names": [
+      "LLMInferenceTTFTFastBurn",
+      "LLMInferenceTTFTSlowBurn",
+      "VLLMKVCachePreemptionStorm",
+      "DCGMHardwareXIDError",
+      "DCGMThermalOrPowerThrottling",
+      "PrometheusCardinalityBudgetExceeded"
+    ]
+  }
+}

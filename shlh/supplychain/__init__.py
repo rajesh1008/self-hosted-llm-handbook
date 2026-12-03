@@ -1,0 +1,128 @@
+"""Supply-chain security scanners, AI-BOM generators, and policy evaluators for Chapter 89.
+
+Implements:
+- Safe non-executing pickle opcode disassembly and ZIP-checkpoint inspection
+- Safetensors binary header, duplicate-key, and byte-offset bounds verification
+- GGUF v2/v3 metadata header inspection and Jinja2 chat-template SSTI static scanning
+- Hugging Face repository ``trust_remote_code`` risk auditing
+- CycloneDX 1.6 ML-BOM and SPDX 3.0 AI Profile generation
+- Composite bundle hashing, Cosign/SLSA Level 3 provenance gate, and Kyverno/OPA admission checks
+- Reachability-aware CVE triage, VEX classification, and multi-stage container slimming analysis
+- Layer-delta weight fingerprinting and LoRA adapter provenance checks
+"""
+
+from shlh.supplychain.scanners import (
+    GGUFInspectionResult,
+    HFRepoAuditResult,
+    JinjaFinding,
+    JinjaScanResult,
+    PickleFinding,
+    PickleScanResult,
+    SafetensorsResult,
+    TensorLayout,
+    build_synthetic_benign_pickle,
+    build_synthetic_gguf,
+    build_synthetic_malicious_pickle,
+    build_synthetic_safetensors,
+    inspect_gguf_header_bytes,
+    inspect_safetensors_bytes,
+    scan_hf_repo_manifest,
+    scan_jinja2_template,
+    scan_pickle_bytes,
+    scan_pickle_zip_checkpoint,
+)
+from shlh.supplychain.aibom import (
+    AIBOMBundle,
+    AdmissionDecision,
+    DatasetProvenance,
+    GateCheckResult,
+    LoRALineage,
+    ModelArtifactRecord,
+    RuntimeStack,
+    SLSAProvenance,
+    SignatureAttestation,
+    TokenizerAsset,
+    build_reference_saffron_bundle,
+    compute_bundle_composite_digest,
+    evaluate_k8s_admission,
+    export_cyclonedx_1_6,
+    export_spdx_3_0_ai,
+    render_kyverno_policy,
+    render_opa_rego_policy,
+    sign_attestation,
+    verify_supply_chain_gate,
+)
+from shlh.supplychain.cve_triage import (
+    CVEInventoryReport,
+    CVERecord,
+    CVETriageDecision,
+    ContainerProfile,
+    build_synthetic_gpu_container_cves,
+    compare_container_profiles,
+    evaluate_cve,
+    triage_cve_inventory,
+)
+from shlh.supplychain.weight_audit import (
+    LayerFingerprint,
+    LoRAAuditResult,
+    WeightDriftReport,
+    audit_lora_adapter,
+    compare_weight_fingerprints,
+    compute_layer_fingerprint,
+    simulate_weight_poisoning_detection,
+)
+
+__all__ = [
+    "AIBOMBundle",
+    "AdmissionDecision",
+    "CVEInventoryReport",
+    "CVERecord",
+    "CVETriageDecision",
+    "ContainerProfile",
+    "DatasetProvenance",
+    "GGUFInspectionResult",
+    "GateCheckResult",
+    "HFRepoAuditResult",
+    "JinjaFinding",
+    "JinjaScanResult",
+    "LayerFingerprint",
+    "LoRAAuditResult",
+    "LoRALineage",
+    "ModelArtifactRecord",
+    "PickleFinding",
+    "PickleScanResult",
+    "RuntimeStack",
+    "SLSAProvenance",
+    "SafetensorsResult",
+    "SignatureAttestation",
+    "TensorLayout",
+    "TokenizerAsset",
+    "WeightDriftReport",
+    "audit_lora_adapter",
+    "build_reference_saffron_bundle",
+    "build_synthetic_benign_pickle",
+    "build_synthetic_gguf",
+    "build_synthetic_malicious_pickle",
+    "build_synthetic_gpu_container_cves",
+    "build_synthetic_safetensors",
+    "compare_container_profiles",
+    "compare_weight_fingerprints",
+    "compute_bundle_composite_digest",
+    "compute_layer_fingerprint",
+    "evaluate_cve",
+    "evaluate_k8s_admission",
+    "export_cyclonedx_1_6",
+    "export_spdx_3_0_ai",
+    "inspect_gguf_header_bytes",
+    "inspect_safetensors_bytes",
+    "render_kyverno_policy",
+    "render_opa_rego_policy",
+    "scan_hf_repo_manifest",
+    "scan_jinja2_template",
+    "scan_pickle_bytes",
+    "scan_pickle_zip_checkpoint",
+    "sign_attestation",
+    "simulate_weight_poisoning_detection",
+    "triage_cve_inventory",
+    "verify_supply_chain_gate",
+]

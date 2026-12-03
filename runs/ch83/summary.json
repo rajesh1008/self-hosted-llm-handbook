@@ -111,10 +111,10 @@
     },
     "cpu_microbenchmark_us": {
       "iterations": 400,
-      "ed25519_verify_median_us": 47.56,
-      "ed25519_verify_p95_us": 54.83,
-      "obo_exchange_median_us": 74.33,
-      "obo_exchange_p95_us": 80.04
+      "ed25519_verify_median_us": 48.92,
+      "ed25519_verify_p95_us": 158.0,
+      "obo_exchange_median_us": 76.44,
+      "obo_exchange_p95_us": 238.46
     }
   },
   "section_b_policy_matrix": {

@@ -1,0 +1,292 @@
+{
+  "unit": 89,
+  "lab": "Lab O (T0 CPU supply-chain & pickle/SSTI scanner lab)",
+  "execution_tier": "T0_CPU",
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "section_a_pickle": {
+    "benign_ordereddict": {
+      "verdict": "SAFE_ALLOWLIST_ONLY",
+      "risk_score": 0.0,
+      "opcode_count": 12,
+      "reduce_count": 1,
+      "globals": [
+        "collections.OrderedDict"
+      ]
+    },
+    "malicious_global_os_system": {
+      "verdict": "MALICIOUS",
+      "risk_score": 9.0,
+      "opcode_count": 7,
+      "findings_count": 1,
+      "globals": [
+        "os.system"
+      ]
+    },
+    "malicious_stack_global_posix": {
+      "verdict": "MALICIOUS",
+      "risk_score": 9.0,
+      "opcode_count": 8,
+      "findings_count": 1,
+      "globals": [
+        "posix.system"
+      ]
+    },
+    "malicious_builtins_eval": {
+      "verdict": "MALICIOUS",
+      "risk_score": 9.0,
+      "opcode_count": 8,
+      "findings_count": 1,
+      "globals": [
+        "builtins.eval"
+      ]
+    },
+    "zip_clean": {
+      "verdict": "SAFE_ALLOWLIST_ONLY",
+      "risk_score": 0.0,
+      "members": [
+        "archive/version",
+        "archive/data.pkl",
+        "archive/data/0"
+      ]
+    },
+    "zip_trojan_polyglot": {
+      "verdict": "MALICIOUS",
+      "risk_score": 9.25,
+      "findings_count": 2,
+      "members": [
+        "archive/version",
+        "archive/data.pkl",
+        "archive/data/0",
+        "archive/helper.py"
+      ]
+    }
+  },
+  "section_b_safetensors": {
+    "valid_bundle": {
+      "valid": true,
+      "file_size_bytes": 5587,
+      "header_size_bytes": 331,
+      "tensor_count": 3,
+      "total_tensor_bytes": 5248,
+      "unreferenced_gap_bytes": 0,
+      "header_overhead_pct": 6.07
+    },
+    "overlap_attack": {
+      "valid": false,
+      "errors": [
+        "Overlapping tensor interval at 'w1': starts at 510 < previous end 512"
+      ]
+    },
+    "steganographic_gap_attack": {
+      "valid": false,
+      "unreferenced_gap_bytes": 128,
+      "errors": [
+        "Detected 128 unreferenced byte(s) in data region (non-tight packing / potential hidden payload)"
+      ]
+    }
+  },
+  "section_c_gguf_ssti": {
+    "gguf_clean": {
+      "valid": true,
+      "version": 3,
+      "tensor_count": 291,
+      "template_verdict": "CLEAN"
+    },
+    "gguf_poisoned": {
+      "valid": false,
+      "template_verdict": "BLOCKED",
+      "risk_score": 10.0,
+      "findings_count": 3
+    },
+    "obfuscated_attr_template": {
+      "verdict": "BLOCKED",
+      "risk_score": 10.0,
+      "rules_triggered": [
+        "SSTI-002",
+        "SSTI-003",
+        "SSTI-003",
+        "SSTI-004",
+        "SSTI-004",
+        "SSTI-004",
+        "SSTI-004",
+        "SSTI-004",
+        "SSTI-004",
+        "SSTI-004",
+        "SSTI-004"
+      ]
+    }
+  },
+  "section_d_hf_repo_audit": {
+    "safe_pinned_safetensors": {
+      "verdict": "PASS",
+      "pinned_immutable_commit": true,
+      "requires_trust_remote_code": false
+    },
+    "unsafe_mutable_trc_pickle": {
+      "verdict": "REJECT",
+      "pinned_immutable_commit": false,
+      "requires_trust_remote_code": true,
+      "reasons": [
+        "Revision 'main' is mutable (must pin full 40-char Git commit SHA)",
+        "Repository provides ONLY unsafe pickle weights (1 file(s)) and no safetensors",
+        "Repository triggers trust_remote_code=True via 1 Python file(s) and 1 auto_map hook(s)"
+      ]
+    }
+  },
+  "section_e_aibom_and_gate": {
+    "composite_bundle_digest": "sha256:d54ac65d4351a124656c9c548f2b718853c45196f1136ecf5d2336e2a2bdb341",
+    "cyclonedx_spec_version": "1.6",
+    "cyclonedx_component_count": 12,
+    "spdx_graph_node_count": 9,
+    "gate_signed_saffron": {
+      "passed": true,
+      "checks": {
+        "zero_execution_weight_format": true,
+        "no_remote_code_and_clean_template": true,
+        "immutable_sha256_pinning": true,
+        "cosign_signature_verified": true,
+        "slsa_provenance_verified": true,
+        "licence_policy_compliant": true
+      }
+    },
+    "gate_tampered_chat_template": {
+      "passed": false,
+      "violations": [
+        "Cryptographic signature mismatch or bundle digest tampered"
+      ]
+    },
+    "k8s_admission_pinned_pod": {
+      "admitted": true,
+      "denied_reasons": []
+    },
+    "k8s_admission_mutable_trc_pod": {
+      "admitted": false,
+      "denied_count": 6,
+      "denied_reasons": [
+        "Container vllm: image 'docker.io/vllm/vllm-openai:latest' not from an approved internal registry",
+        "Container vllm: image 'docker.io/vllm/vllm-openai:latest' is not pinned by immutable @sha256 digest",
+        "Container vllm: forbidden --trust-remote-code CLI flag",
+        "Container vllm: securityContext.runAsNonRoot must be true",
+        "Container vllm: securityContext.readOnlyRootFilesystem must be true",
+        "Container vllm: allowPrivilegeEscalation must be explicitly false"
+      ]
+    },
+    "kyverno_policy_lines": 50,
+    "opa_rego_lines": 23
+  },
+  "section_f_cve_triage_and_slimming": {
+    "container_profiles": [
+      {
+        "profile": "cuda_devel_fat",
+        "base_image": "nvidia/cuda:12.6.3-devel-ubuntu24.04",
+        "compressed_gib": 7.8,
+        "uncompressed_gib": 14.2,
+        "total_cves": 286,
+        "raw_critical_high": 96,
+        "block_deploy": 2,
+        "patch_next_sprint": 3,
+        "strip_at_build": 224,
+        "defer_with_vex": 57,
+        "noise_reduction_pct": 94.8,
+        "triage_hours_naive": 19.2,
+        "triage_hours_reachable": 1.25,
+        "pull_time_1gbps_s": 83.8,
+        "pull_time_10gbps_s": 8.4
+      },
+      {
+        "profile": "cuda_runtime_std",
+        "base_image": "nvidia/cuda:12.6.3-runtime-ubuntu24.04",
+        "compressed_gib": 4.6,
+        "uncompressed_gib": 8.1,
+        "total_cves": 94,
+        "raw_critical_high": 28,
+        "block_deploy": 2,
+        "patch_next_sprint": 3,
+        "strip_at_build": 59,
+        "defer_with_vex": 30,
+        "noise_reduction_pct": 82.1,
+        "triage_hours_naive": 5.6,
+        "triage_hours_reachable": 1.25,
+        "pull_time_1gbps_s": 49.4,
+        "pull_time_10gbps_s": 4.9
+      },
+      {
+        "profile": "multistage_hardened",
+        "base_image": "multi-stage debian-12-slim + cuda-runtime libs",
+        "compressed_gib": 3.1,
+        "uncompressed_gib": 5.8,
+        "total_cves": 31,
+        "raw_critical_high": 4,
+        "block_deploy": 0,
+        "patch_next_sprint": 1,
+        "strip_at_build": 14,
+        "defer_with_vex": 16,
+        "noise_reduction_pct": 75.0,
+        "triage_hours_naive": 0.8,
+        "triage_hours_reachable": 0.45,
+        "pull_time_1gbps_s": 33.3,
+        "pull_time_10gbps_s": 3.3
+      }
+    ],
+    "exposure_sensitivity_fat_image": {
+      "air_gapped_blockers": 2,
+      "vpc_private_blockers": 2,
+      "external_portal_blockers": 2,
+      "external_portal_patch_sprint": 4
+    }
+  },
+  "section_g_weight_audit_and_lora": {
+    "weight_drift_simulation": {
+      "identical_check": {
+        "classification": "IDENTICAL",
+        "mean_relative_l2_drift": 0.0,
+        "max_relative_l2_drift": 0.0,
+        "drift_concentration_ratio": 1.0,
+        "flagged_layers": []
+      },
+      "uniform_quantisation_check": {
+        "classification": "UNIFORM_QUANTISATION_DRIFT",
+        "mean_relative_l2_drift": 0.012011,
+        "max_relative_l2_drift": 0.013509,
+        "drift_concentration_ratio": 1.129,
+        "flagged_layers": []
+      },
+      "surgical_backdoor_check": {
+        "classification": "CONCENTRATED_LAYER_ANOMALY",
+        "mean_relative_l2_drift": 0.022354,
+        "max_relative_l2_drift": 0.178987,
+        "drift_concentration_ratio": 14.952,
+        "flagged_layers": [
+          "model.layers.11.mlp.down_proj.weight"
+        ]
+      }
+    },
+    "lora_approved_saffron": {
+      "adapter_id": "saffron-eu-clause-extractor-lora-v1",
+      "passed": true,
+      "rank": 16,
+      "scaling_factor": 2.0,
+      "adapter_param_fraction_pct": 0.1311,
+      "relative_delta_norm": 0.038,
+      "unapproved_modules": [],
+      "reasons": []
+    },
+    "lora_rejected_community": {
+      "adapter_id": "unreviewed-community-merge-v9",
+      "passed": false,
+      "rank": 128,
+      "scaling_factor": 2.0,
+      "adapter_param_fraction_pct": 0.7864,
+      "relative_delta_norm": 0.295,
+      "unapproved_modules": [
+        "embed_tokens",
+        "lm_head"
+      ],
+      "reasons": [
+        "Adapter rank 128 exceeds policy ceiling 64",
+        "Unapproved target modules detected: embed_tokens, lm_head",
+        "Relative weight delta norm 0.2950 exceeds cap 0.1200 (possible unreviewed full-drift or backdoor merge)"
+      ]
+    }
+  }
+}

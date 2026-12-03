@@ -1,0 +1,344 @@
+{
+  "lab": "Lab O (Hardening, Secrets Lifecycle, Audit Chain & Drift Detection)",
+  "section_a_hardening": {
+    "nodes": {
+      "aldermoor_airgap": {
+        "cis_pass": true,
+        "compliance_pct": 100.0,
+        "critical_failures": 0,
+        "failed_count": 0,
+        "failed_rules": [],
+        "high_failures": 0,
+        "nsa_cisa_pass": true,
+        "passed_count": 9,
+        "pss_restricted_pass": true,
+        "risk_score": 100,
+        "target_kind": "GpuNode",
+        "target_name": "aldermoor-leipzig-h100x8-01"
+      },
+      "saffron_hardened": {
+        "cis_pass": true,
+        "compliance_pct": 100.0,
+        "critical_failures": 0,
+        "failed_count": 0,
+        "failed_rules": [],
+        "high_failures": 0,
+        "nsa_cisa_pass": true,
+        "passed_count": 9,
+        "pss_restricted_pass": true,
+        "risk_score": 100,
+        "target_kind": "GpuNode",
+        "target_name": "saffron-eu-h100-01"
+      },
+      "saffron_legacy": {
+        "cis_pass": false,
+        "compliance_pct": 0.0,
+        "critical_failures": 3,
+        "failed_count": 9,
+        "failed_rules": [
+          "NODE-001",
+          "NODE-002",
+          "NODE-003",
+          "NODE-004",
+          "NODE-005",
+          "NODE-006",
+          "NODE-007",
+          "NODE-008",
+          "NODE-009"
+        ],
+        "high_failures": 5,
+        "nsa_cisa_pass": false,
+        "passed_count": 0,
+        "pss_restricted_pass": true,
+        "risk_score": 0,
+        "target_kind": "GpuNode",
+        "target_name": "saffron-gpu-node-legacy-01"
+      }
+    },
+    "pods": {
+      "aldermoor_hardened": {
+        "cis_pass": true,
+        "compliance_pct": 100.0,
+        "critical_failures": 0,
+        "failed_count": 0,
+        "failed_rules": [],
+        "high_failures": 0,
+        "nsa_cisa_pass": true,
+        "passed_count": 13,
+        "pss_restricted_pass": true,
+        "risk_score": 100,
+        "target_kind": "Pod",
+        "target_name": "aldermoor-airgap/vllm-records-sum-r0"
+      },
+      "saffron_baseline": {
+        "cis_pass": false,
+        "compliance_pct": 0.0,
+        "critical_failures": 6,
+        "failed_count": 13,
+        "failed_rules": [
+          "POD-001",
+          "POD-002",
+          "POD-003",
+          "POD-004",
+          "POD-005",
+          "POD-006",
+          "POD-007",
+          "POD-008",
+          "POD-009",
+          "POD-010",
+          "POD-011",
+          "POD-012",
+          "POD-013"
+        ],
+        "high_failures": 4,
+        "nsa_cisa_pass": false,
+        "passed_count": 0,
+        "pss_restricted_pass": false,
+        "risk_score": 0,
+        "target_kind": "Pod",
+        "target_name": "saffron-inference/vllm-triage-baseline"
+      },
+      "saffron_hardened": {
+        "cis_pass": true,
+        "compliance_pct": 100.0,
+        "critical_failures": 0,
+        "failed_count": 0,
+        "failed_rules": [],
+        "high_failures": 0,
+        "nsa_cisa_pass": true,
+        "passed_count": 13,
+        "pss_restricted_pass": true,
+        "risk_score": 100,
+        "target_kind": "Pod",
+        "target_name": "saffron-eu-inference/vllm-eu-fallback"
+      }
+    },
+    "tmpfs_budgets": {
+      "1x_h100_256gib": {
+        "host_ram_pct": 1.367,
+        "shm_mib": 1024,
+        "total_gb": 3.7581,
+        "total_gib": 3.5,
+        "total_mib": 3584
+      },
+      "4x_h100_1024gib": {
+        "host_ram_pct": 0.635,
+        "shm_mib": 4096,
+        "total_gb": 6.9793,
+        "total_gib": 6.5,
+        "total_mib": 6656
+      },
+      "8x_h100_2048gib": {
+        "host_ram_pct": 0.513,
+        "shm_mib": 8192,
+        "total_gb": 11.2743,
+        "total_gib": 10.5,
+        "total_mib": 10752
+      }
+    }
+  },
+  "section_b_secrets": {
+    "exposure_windows": [
+      {
+        "credential_mode": "static_90d_api_key",
+        "expected_detected_hours": 12.9609,
+        "expected_residual_hours": 1080.0,
+        "max_undetected_hours": 2160.0,
+        "rotation_interval_hours": 2160.0
+      },
+      {
+        "credential_mode": "static_30d_secret",
+        "expected_detected_hours": 12.8826,
+        "expected_residual_hours": 360.0,
+        "max_undetected_hours": 720.0,
+        "rotation_interval_hours": 720.0
+      },
+      {
+        "credential_mode": "eso_24h_synced_key",
+        "expected_detected_hours": 9.4792,
+        "expected_residual_hours": 12.0,
+        "max_undetected_hours": 24.0,
+        "rotation_interval_hours": 24.0
+      },
+      {
+        "credential_mode": "spiffe_1h_svid",
+        "expected_detected_hours": 0.5,
+        "expected_residual_hours": 0.5,
+        "max_undetected_hours": 1.0,
+        "rotation_interval_hours": 1.0
+      },
+      {
+        "credential_mode": "vault_15m_dynamic_lease",
+        "expected_detected_hours": 0.125,
+        "expected_residual_hours": 0.125,
+        "max_undetected_hours": 0.25,
+        "rotation_interval_hours": 0.25
+      }
+    ],
+    "kms_envelope": {
+      "high_scale_5m_day": {
+        "invocations_per_dek": 312500.0,
+        "kms_calls_per_day": 32.0,
+        "kms_calls_per_month": 960.0,
+        "monthly_kms_cost_usd": 0.00288,
+        "nonce_safe": true,
+        "nonce_wear_fraction": 7.275957614183426e-05
+      },
+      "saffron_70k_day": {
+        "invocations_per_dek": 8767.12,
+        "kms_calls_per_day": 16.0,
+        "kms_calls_per_month": 480.0,
+        "monthly_kms_cost_usd": 0.00144,
+        "nonce_safe": true,
+        "nonce_wear_fraction": 2.0412553567439318e-06
+      }
+    },
+    "rotation_compliance": {
+      "compliance_pct": 50.0,
+      "compliant_count": 2,
+      "non_compliant_count": 2,
+      "non_compliant_ids": [
+        "saffron-fallback-api-key",
+        "saffron-legacy-hf-pull-token"
+      ],
+      "total_secrets": 4
+    },
+    "secret_leaks_detected": {
+      "build_layer_count": 6,
+      "crash_log_count": 3,
+      "rules": [
+        "HF_TOKEN",
+        "DOCKER_ARG_ENV_SECRET",
+        "HIGH_ENTROPY_ASSIGNMENT",
+        "OPENAI_KEY",
+        "DOCKER_ARG_ENV_SECRET",
+        "HIGH_ENTROPY_ASSIGNMENT",
+        "HIGH_ENTROPY_ASSIGNMENT",
+        "VAULT_TOKEN",
+        "HIGH_ENTROPY_ASSIGNMENT"
+      ],
+      "total_leaks": 9
+    }
+  },
+  "section_c_audit_escrow": {
+    "clean_chain_valid": true,
+    "dual_key_escrow": {
+      "commitment_verified": true,
+      "dual_key_roundtrip_match": true,
+      "escrow_id": "escrow-eu-2026-0017",
+      "single_key_blocked": true
+    },
+    "event_count": 64,
+    "genesis_hash_prefix": "c357874990d835c6",
+    "head_hash_prefix": "ef738132a5d1ca59",
+    "merkle_proof_bytes": 192,
+    "merkle_proof_steps": 6,
+    "merkle_proof_valid": true,
+    "merkle_root_prefix": "14eff4e5975d93e8",
+    "storage_footprints": {
+      "aldermoor_420k_monthly": {
+        "merkle_height_16k": 14,
+        "merkle_proof_bytes": 448,
+        "monthly_mb": 215.04,
+        "monthly_mib": 205.08,
+        "yearly_gb": 2.58,
+        "yearly_gib": 2.403
+      },
+      "saffron_2_1m_monthly": {
+        "merkle_height_64k": 16,
+        "merkle_proof_bytes": 512,
+        "monthly_mb": 1077.31,
+        "monthly_mib": 1027.4,
+        "yearly_gb": 12.928,
+        "yearly_gib": 12.04
+      }
+    },
+    "stream_id": "saffron-eu-contracts-2026-12",
+    "tamper_detected": true,
+    "tamper_first_bad_seq": 17,
+    "tamper_reason": "TAMPERED_PAYLOAD at seq 17"
+  },
+  "section_d_drift": {
+    "clean_cluster": {
+      "compliance_score": 100,
+      "critical_drifts": 0,
+      "desired_bundle_digest": "7de1acbf37675fa56df571cc8823ab570544dbfff4abec2cce7bb8eacf6f985d",
+      "drift_free_pct": 100.0,
+      "drifted_count": 0,
+      "drifted_resources": [],
+      "high_drifts": 0,
+      "in_sync_count": 4,
+      "live_bundle_digest": "7de1acbf37675fa56df571cc8823ab570544dbfff4abec2cce7bb8eacf6f985d",
+      "total_desired": 4,
+      "total_live": 4
+    },
+    "drifted_incident": {
+      "compliance_score": 25,
+      "critical_drifts": 2,
+      "desired_bundle_digest": "7de1acbf37675fa56df571cc8823ab570544dbfff4abec2cce7bb8eacf6f985d",
+      "drift_free_pct": 40.0,
+      "drifted_count": 3,
+      "drifted_resources": [
+        {
+          "diff_count": 2,
+          "drift_type": "SECURITY_REGRESSION",
+          "remediation_action": "QUARANTINE_AND_PAGE",
+          "resource_id": "Deployment/saffron-eu-inference/vllm-eu-fallback",
+          "severity": "CRITICAL"
+        },
+        {
+          "diff_count": 0,
+          "drift_type": "DELETED_REQUIRED",
+          "remediation_action": "QUARANTINE_AND_PAGE",
+          "resource_id": "NetworkPolicy/saffron-eu-inference/default-deny-egress",
+          "severity": "CRITICAL"
+        },
+        {
+          "diff_count": 0,
+          "drift_type": "ADDED_UNMANAGED",
+          "remediation_action": "QUARANTINE_AND_PAGE",
+          "resource_id": "Pod/saffron-eu-inference/gpu-debug-shell",
+          "severity": "HIGH"
+        }
+      ],
+      "high_drifts": 1,
+      "in_sync_count": 2,
+      "live_bundle_digest": "51234042f4f6ad5d9cf98b4a217fb02abdacd7e74a068727a3a91c6353a4b013",
+      "total_desired": 4,
+      "total_live": 4
+    },
+    "mttd_comparison_20rps": [
+      {
+        "expected_exposed_requests": 18000.0,
+        "expected_mttd_seconds": 900.0,
+        "mode": "gitops-poll",
+        "poll_interval_seconds": 1800.0,
+        "worst_case_detection_seconds": 1800.0
+      },
+      {
+        "expected_exposed_requests": 1800.0,
+        "expected_mttd_seconds": 90.0,
+        "mode": "gitops-poll",
+        "poll_interval_seconds": 180.0,
+        "worst_case_detection_seconds": 180.0
+      },
+      {
+        "expected_exposed_requests": 40.0,
+        "expected_mttd_seconds": 2.0,
+        "mode": "watch-reconcile",
+        "poll_interval_seconds": 0.0,
+        "worst_case_detection_seconds": 4.0
+      },
+      {
+        "expected_exposed_requests": 0.0,
+        "expected_mttd_seconds": 0.0,
+        "mode": "admission-block",
+        "poll_interval_seconds": 0.0,
+        "worst_case_detection_seconds": 0.0
+      }
+    ]
+  },
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "tier": "T0",
+  "unit": 93
+}
