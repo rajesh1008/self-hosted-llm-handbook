@@ -1,0 +1,754 @@
+{
+  "aldermoor_change_board": {
+    "error_decomposition": {
+      "confidence": 0.95,
+      "cpt_share": 0.0,
+      "dominant_category": "format_schema",
+      "dominant_share": 0.591304347826087,
+      "irreducible_share": 0.034782608695652174,
+      "overall_error_rate": 0.23,
+      "rag_context_share": 0.0782608695652174,
+      "recommended_diagnostic_focus": "Formatting, style/policy, and reasoning shortcuts dominate (>= 50%): workload is an architectural candidate for Rung 4 (LoRA SFT) or Rung 5 (DPO/GRPO), subject to capability, governance, and ROI gates.",
+      "sft_dpo_share": 0.8869565217391304,
+      "shares": {
+        "context_assembly": {
+          "category": "context_assembly",
+          "ci_high": 0.12030348359073781,
+          "ci_low": 0.05007459659068939,
+          "count": 18,
+          "primary_rung": 2,
+          "share": 0.0782608695652174
+        },
+        "format_schema": {
+          "category": "format_schema",
+          "ci_high": 0.6528298767117583,
+          "ci_low": 0.5267789925273142,
+          "count": 136,
+          "primary_rung": 4,
+          "share": 0.591304347826087
+        },
+        "irreducible_ambiguity": {
+          "category": "irreducible_ambiguity",
+          "ci_high": 0.06712173161596557,
+          "ci_low": 0.017728315594474735,
+          "count": 8,
+          "primary_rung": 0,
+          "share": 0.034782608695652174
+        },
+        "parametric_knowledge": {
+          "category": "parametric_knowledge",
+          "ci_high": 0.016427620833650777,
+          "ci_low": 0.0,
+          "count": 0,
+          "primary_rung": 7,
+          "share": 0.0
+        },
+        "reasoning_shortcut": {
+          "category": "reasoning_shortcut",
+          "ci_high": 0.15056595946430146,
+          "ci_low": 0.07112894049971784,
+          "count": 24,
+          "primary_rung": 5,
+          "share": 0.10434782608695652
+        },
+        "retrieval_miss": {
+          "category": "retrieval_miss",
+          "ci_high": 0.016427620833650777,
+          "ci_low": 0.0,
+          "count": 0,
+          "primary_rung": 3,
+          "share": 0.0
+        },
+        "style_policy": {
+          "category": "style_policy",
+          "ci_high": 0.2470428714255109,
+          "ci_low": 0.14570809448048228,
+          "count": 44,
+          "primary_rung": 4,
+          "share": 0.19130434782608696
+        }
+      },
+      "total_eval_cases": 1000,
+      "total_failures": 230
+    },
+    "forgetting_estimate": {
+      "adapter_bf16_mib": 257.0,
+      "effective_update_pressure": 0.3212340964823055,
+      "passes_regression_gate": true,
+      "predicted_anchor_accuracy": 0.9064121113162387,
+      "predicted_anchor_drop_pp": 0.3587888683761309,
+      "risk_band": "low",
+      "status": "SIMULATED (Tier T0 analytical planning model)",
+      "trainable_fraction": 0.004210688
+    },
+    "lora_budget": {
+      "base_params": 32000000000,
+      "bf16_mb": 269.484032,
+      "bf16_mib": 257.0,
+      "trainable_params": 134742016,
+      "trainable_pct": 0.42106879999999997
+    },
+    "roi": {
+      "annual_discount_rate": 0.1,
+      "baseline_monthly_usd": 8788.5,
+      "fx_inr_per_usd": 90.0,
+      "gross_monthly_inference_saving_usd": 8168.5,
+      "horizon_months": 18,
+      "monthly_retrain_tax_usd": 950.0,
+      "net_monthly_inference_saving_usd": 7218.5,
+      "net_monthly_total_saving_usd": 7218.5,
+      "npv_inference_only_usd": 98592.1143090542,
+      "npv_with_quality_usd": 98592.1143090542,
+      "payback_months_inference_only": 3.0477245965228232,
+      "payback_months_with_quality": 3.0477245965228232,
+      "specialised_monthly_inference_usd": 620.0,
+      "upfront_cost_inr": 1980000.0,
+      "upfront_cost_usd": 22000.0,
+      "workload": "clinical_coding_hints"
+    },
+    "submission_v1": {
+      "action_plan": [
+        "Resolve contractual training rights, PII scrubbing, OSI base licence, or air-gap manifest before training."
+      ],
+      "blocking_reasons": [
+        "Governance gate failed: base model lacks OSI-approved licence; deterministic air-gap training manifest incomplete."
+      ],
+      "gates": [
+        {
+          "detail": "Golden set n=1000 (min 200), lower_rungs_exhausted=True.",
+          "gate_id": "G1",
+          "name": "Golden set & lower-rung baseline",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Retrieval + context failures = 7.8% (block threshold 40%); SFT/DPO-addressable share = 88.7%.",
+          "gate_id": "G2",
+          "name": "Error-decomposition gate",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "No parametric capability-boundary violations.",
+          "gate_id": "G3",
+          "name": "Capability boundary (weights vs RAG)",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "base model lacks OSI-approved licence; deterministic air-gap training manifest incomplete.",
+          "gate_id": "G4",
+          "name": "Data rights, licence & change board",
+          "passed": false,
+          "severity": "hard"
+        },
+        {
+          "detail": "Payback=3.05 mo (limit <= 6.0 mo), 18m NPV=$98,592.11, re-training tax=$950.00/mo.",
+          "gate_id": "G5",
+          "name": "ROI & base-rotation re-training tax",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Predicted general-anchor drop=0.36 pp (risk=low, trainable=0.421%).",
+          "gate_id": "G6",
+          "name": "Catastrophic-forgetting bound",
+          "passed": true,
+          "severity": "hard"
+        }
+      ],
+      "proposal_approved": false,
+      "proposed_rung": 4,
+      "recommended_rung": 2,
+      "recommended_rung_name": "Context Engineering",
+      "verdict": "REJECTED Rung 4 \u2014 hold at Rung 2 (Context Engineering)",
+      "workload": "aldermoor_clinical_coding_v1"
+    },
+    "submission_v2": {
+      "action_plan": [
+        "Proceed to Rung 4 with pinned golden set, replay mix, and base-model rotation schedule."
+      ],
+      "blocking_reasons": [],
+      "gates": [
+        {
+          "detail": "Golden set n=1000 (min 200), lower_rungs_exhausted=True.",
+          "gate_id": "G1",
+          "name": "Golden set & lower-rung baseline",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Retrieval + context failures = 7.8% (block threshold 40%); SFT/DPO-addressable share = 88.7%.",
+          "gate_id": "G2",
+          "name": "Error-decomposition gate",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "No parametric capability-boundary violations.",
+          "gate_id": "G3",
+          "name": "Capability boundary (weights vs RAG)",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Data rights, PII hygiene, licence, and change-board manifest verified.",
+          "gate_id": "G4",
+          "name": "Data rights, licence & change board",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Payback=3.05 mo (limit <= 6.0 mo), 18m NPV=$98,592.11, re-training tax=$950.00/mo.",
+          "gate_id": "G5",
+          "name": "ROI & base-rotation re-training tax",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Predicted general-anchor drop=0.36 pp (risk=low, trainable=0.421%).",
+          "gate_id": "G6",
+          "name": "Catastrophic-forgetting bound",
+          "passed": true,
+          "severity": "hard"
+        }
+      ],
+      "proposal_approved": true,
+      "proposed_rung": 4,
+      "recommended_rung": 4,
+      "recommended_rung_name": "Supervised Fine-Tuning (LoRA / QLoRA)",
+      "verdict": "APPROVED \u2014 climb to Rung 4 (Supervised Fine-Tuning (LoRA / QLoRA))",
+      "workload": "aldermoor_clinical_coding_v2"
+    }
+  },
+  "forgetting_model_status": "SIMULATED (Tier T0)",
+  "forgetting_sweep": [
+    {
+      "adapter_bf16_mib": 40.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 0.8,
+      "rank": 8,
+      "replay_ratio": 0.0,
+      "trainable_params": 20971520,
+      "trainable_pct": 0.2612
+    },
+    {
+      "adapter_bf16_mib": 40.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 0.476,
+      "rank": 8,
+      "replay_ratio": 0.15,
+      "trainable_params": 20971520,
+      "trainable_pct": 0.2612
+    },
+    {
+      "adapter_bf16_mib": 40.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 0.283,
+      "rank": 8,
+      "replay_ratio": 0.3,
+      "trainable_params": 20971520,
+      "trainable_pct": 0.2612
+    },
+    {
+      "adapter_bf16_mib": 80.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 1.124,
+      "rank": 16,
+      "replay_ratio": 0.0,
+      "trainable_params": 41943040,
+      "trainable_pct": 0.5223
+    },
+    {
+      "adapter_bf16_mib": 80.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 0.671,
+      "rank": 16,
+      "replay_ratio": 0.15,
+      "trainable_params": 41943040,
+      "trainable_pct": 0.5223
+    },
+    {
+      "adapter_bf16_mib": 80.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 0.399,
+      "rank": 16,
+      "replay_ratio": 0.3,
+      "trainable_params": 41943040,
+      "trainable_pct": 0.5223
+    },
+    {
+      "adapter_bf16_mib": 160.0,
+      "passes_gate": false,
+      "predicted_anchor_drop_pp": 1.574,
+      "rank": 32,
+      "replay_ratio": 0.0,
+      "trainable_params": 83886080,
+      "trainable_pct": 1.0447
+    },
+    {
+      "adapter_bf16_mib": 160.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 0.944,
+      "rank": 32,
+      "replay_ratio": 0.15,
+      "trainable_params": 83886080,
+      "trainable_pct": 1.0447
+    },
+    {
+      "adapter_bf16_mib": 160.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 0.563,
+      "rank": 32,
+      "replay_ratio": 0.3,
+      "trainable_params": 83886080,
+      "trainable_pct": 1.0447
+    },
+    {
+      "adapter_bf16_mib": 320.0,
+      "passes_gate": false,
+      "predicted_anchor_drop_pp": 2.197,
+      "rank": 64,
+      "replay_ratio": 0.0,
+      "trainable_params": 167772160,
+      "trainable_pct": 2.0893
+    },
+    {
+      "adapter_bf16_mib": 320.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 1.324,
+      "rank": 64,
+      "replay_ratio": 0.15,
+      "trainable_params": 167772160,
+      "trainable_pct": 2.0893
+    },
+    {
+      "adapter_bf16_mib": 320.0,
+      "passes_gate": true,
+      "predicted_anchor_drop_pp": 0.792,
+      "rank": 64,
+      "replay_ratio": 0.3,
+      "trainable_params": 167772160,
+      "trainable_pct": 2.0893
+    }
+  ],
+  "nilgiri_prompt_compression": {
+    "frontier_6k_prompt_sweep": [
+      {
+        "breakeven_monthly_calls": 46252.777777777774,
+        "cache_hit_rate": 0.0,
+        "current_monthly_calls": 180000,
+        "exceeds_breakeven": true,
+        "monthly_fixed_burden_usd": 2775.1666666666665,
+        "saved_prompt_tokens": 6000,
+        "saving_per_call_usd": 0.06,
+        "utilization_ratio": 3.8916581586691494
+      },
+      {
+        "breakeven_monthly_calls": 84095.95959595959,
+        "cache_hit_rate": 0.5,
+        "current_monthly_calls": 180000,
+        "exceeds_breakeven": true,
+        "monthly_fixed_burden_usd": 2775.1666666666665,
+        "saved_prompt_tokens": 6000,
+        "saving_per_call_usd": 0.033,
+        "utilization_ratio": 2.140411987268032
+      },
+      {
+        "breakeven_monthly_calls": 165188.49206349207,
+        "cache_hit_rate": 0.8,
+        "current_monthly_calls": 180000,
+        "exceeds_breakeven": true,
+        "monthly_fixed_burden_usd": 2775.1666666666665,
+        "saved_prompt_tokens": 6000,
+        "saving_per_call_usd": 0.0168,
+        "utilization_ratio": 1.0896642844273616
+      },
+      {
+        "breakeven_monthly_calls": 243435.67251461986,
+        "cache_hit_rate": 0.9,
+        "current_monthly_calls": 180000,
+        "exceeds_breakeven": false,
+        "monthly_fixed_burden_usd": 2775.1666666666665,
+        "saved_prompt_tokens": 6000,
+        "saving_per_call_usd": 0.0114,
+        "utilization_ratio": 0.7394150501471384
+      }
+    ],
+    "mid_tier_cached_65pct": {
+      "breakeven_monthly_calls": 1178355.9577677227,
+      "cache_hit_rate": 0.65,
+      "current_monthly_calls": 45000,
+      "exceeds_breakeven": false,
+      "monthly_fixed_burden_usd": 2250.0,
+      "saved_prompt_tokens": 2400,
+      "saving_per_call_usd": 0.0019094399999999997,
+      "utilization_ratio": 0.038188799999999995
+    },
+    "mid_tier_uncached_0pct": {
+      "breakeven_monthly_calls": 450721.1538461539,
+      "cache_hit_rate": 0.0,
+      "current_monthly_calls": 45000,
+      "exceeds_breakeven": false,
+      "monthly_fixed_burden_usd": 2250.0,
+      "saved_prompt_tokens": 2400,
+      "saving_per_call_usd": 0.004992,
+      "utilization_ratio": 0.09984
+    }
+  },
+  "saffron_invoice_extraction": {
+    "baseline_cost": {
+      "cached_input_usd": 53.42400000000001,
+      "cost_per_primary_call_usd": 0.00530212,
+      "effective_monthly_calls": 1272000.0,
+      "guardrail_usd": 0.0,
+      "output_and_reasoning_usd": 2798.3999999999996,
+      "retry_waste_monthly_usd": 360.14399999999995,
+      "tier": "mid",
+      "total_monthly_inr": 572628.96,
+      "total_monthly_usd": 6362.544,
+      "uncached_input_usd": 3510.72,
+      "workload": "invoice_extraction"
+    },
+    "decision": {
+      "action_plan": [
+        "Proceed to Rung 4 with pinned golden set, replay mix, and base-model rotation schedule."
+      ],
+      "blocking_reasons": [],
+      "gates": [
+        {
+          "detail": "Golden set n=2000 (min 200), lower_rungs_exhausted=True.",
+          "gate_id": "G1",
+          "name": "Golden set & lower-rung baseline",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Retrieval + context failures = 4.0% (block threshold 40%); SFT/DPO-addressable share = 94.0%.",
+          "gate_id": "G2",
+          "name": "Error-decomposition gate",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "No parametric capability-boundary violations.",
+          "gate_id": "G3",
+          "name": "Capability boundary (weights vs RAG)",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Data rights, PII hygiene, licence, and change-board manifest verified.",
+          "gate_id": "G4",
+          "name": "Data rights, licence & change board",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Payback=3.02 mo (limit <= 6.0 mo), 18m NPV=$53,337.02, re-training tax=$816.33/mo.",
+          "gate_id": "G5",
+          "name": "ROI & base-rotation re-training tax",
+          "passed": true,
+          "severity": "hard"
+        },
+        {
+          "detail": "Predicted general-anchor drop=0.67 pp (risk=low, trainable=0.522%).",
+          "gate_id": "G6",
+          "name": "Catastrophic-forgetting bound",
+          "passed": true,
+          "severity": "hard"
+        }
+      ],
+      "proposal_approved": true,
+      "proposed_rung": 4,
+      "recommended_rung": 4,
+      "recommended_rung_name": "Supervised Fine-Tuning (LoRA / QLoRA)",
+      "verdict": "APPROVED \u2014 climb to Rung 4 (Supervised Fine-Tuning (LoRA / QLoRA))",
+      "workload": "saffron_invoice_extraction"
+    },
+    "error_decomposition": {
+      "confidence": 0.95,
+      "cpt_share": 0.0,
+      "dominant_category": "format_schema",
+      "dominant_share": 0.56,
+      "irreducible_share": 0.02,
+      "overall_error_rate": 0.15,
+      "rag_context_share": 0.04,
+      "recommended_diagnostic_focus": "Formatting, style/policy, and reasoning shortcuts dominate (>= 50%): workload is an architectural candidate for Rung 4 (LoRA SFT) or Rung 5 (DPO/GRPO), subject to capability, governance, and ROI gates.",
+      "sft_dpo_share": 0.94,
+      "shares": {
+        "context_assembly": {
+          "category": "context_assembly",
+          "ci_high": 0.06860421203864003,
+          "ci_low": 0.023027321487942308,
+          "count": 12,
+          "primary_rung": 2,
+          "share": 0.04
+        },
+        "format_schema": {
+          "category": "format_schema",
+          "ci_high": 0.6150608050151765,
+          "ci_low": 0.503422038437878,
+          "count": 168,
+          "primary_rung": 4,
+          "share": 0.56
+        },
+        "irreducible_ambiguity": {
+          "category": "irreducible_ambiguity",
+          "ci_high": 0.042939620817860576,
+          "ci_low": 0.009197631557703617,
+          "count": 6,
+          "primary_rung": 0,
+          "share": 0.02
+        },
+        "parametric_knowledge": {
+          "category": "parametric_knowledge",
+          "ci_high": 0.012642971224546036,
+          "ci_low": 0.0,
+          "count": 0,
+          "primary_rung": 7,
+          "share": 0.0
+        },
+        "reasoning_shortcut": {
+          "category": "reasoning_shortcut",
+          "ci_high": 0.194817611145329,
+          "ci_low": 0.11403246871185316,
+          "count": 45,
+          "primary_rung": 5,
+          "share": 0.15
+        },
+        "retrieval_miss": {
+          "category": "retrieval_miss",
+          "ci_high": 0.012642971224546036,
+          "ci_low": 0.0,
+          "count": 0,
+          "primary_rung": 3,
+          "share": 0.0
+        },
+        "style_policy": {
+          "category": "style_policy",
+          "ci_high": 0.28085538638822466,
+          "ci_low": 0.18597181807303015,
+          "count": 69,
+          "primary_rung": 4,
+          "share": 0.23
+        }
+      },
+      "total_eval_cases": 2000,
+      "total_failures": 300
+    },
+    "forgetting_estimate": {
+      "adapter_bf16_mib": 80.0,
+      "effective_update_pressure": 0.60462009126115,
+      "passes_regression_gate": true,
+      "predicted_anchor_accuracy": 0.8532897241899384,
+      "predicted_anchor_drop_pp": 0.6710275810061617,
+      "risk_band": "low",
+      "status": "SIMULATED (Tier T0 analytical planning model)",
+      "trainable_fraction": 0.005223292652552927
+    },
+    "lora_budget": {
+      "adamw_fp32_state_mib": 640.0,
+      "base_params": 8030000000,
+      "bf16_bytes": 83886080,
+      "bf16_mb": 83.88608,
+      "bf16_mib": 80.0,
+      "trainable_params": 41943040,
+      "trainable_pct": 0.5223292652552927
+    },
+    "roi": {
+      "annual_discount_rate": 0.1,
+      "baseline_monthly_usd": 6362.544,
+      "fx_inr_per_usd": 90.0,
+      "gross_monthly_inference_saving_usd": 4712.544,
+      "horizon_months": 18,
+      "monthly_retrain_tax_usd": 816.3333333333334,
+      "net_monthly_inference_saving_usd": 3896.2106666666664,
+      "net_monthly_total_saving_usd": 6560.210666666666,
+      "npv_inference_only_usd": 53337.01622038138,
+      "npv_with_quality_usd": 97841.74608383232,
+      "payback_months_inference_only": 3.016520667260292,
+      "payback_months_with_quality": 1.7915583198750937,
+      "specialised_monthly_inference_usd": 1650.0,
+      "upfront_cost_inr": 1057770.0,
+      "upfront_cost_usd": 11753.0,
+      "workload": "invoice_extraction"
+    },
+    "rotation_sensitivity": [
+      {
+        "base_rotation_months": 3.0,
+        "monthly_retrain_tax_usd": 1349.6666666666667,
+        "net_monthly_inference_saving_usd": 3362.877333333333,
+        "npv_inference_only_usd": 44427.16039186267,
+        "payback_months_inference_only": 3.4949237914516065
+      },
+      {
+        "base_rotation_months": 6.0,
+        "monthly_retrain_tax_usd": 816.3333333333334,
+        "net_monthly_inference_saving_usd": 3896.2106666666664,
+        "npv_inference_only_usd": 53337.01622038138,
+        "payback_months_inference_only": 3.016520667260292
+      },
+      {
+        "base_rotation_months": 9.0,
+        "monthly_retrain_tax_usd": 638.5555555555555,
+        "net_monthly_inference_saving_usd": 4073.988444444444,
+        "npv_inference_only_usd": 56306.968163220954,
+        "payback_months_inference_only": 2.8848879078258447
+      },
+      {
+        "base_rotation_months": 12.0,
+        "monthly_retrain_tax_usd": 549.6666666666667,
+        "net_monthly_inference_saving_usd": 4162.877333333333,
+        "npv_inference_only_usd": 57791.94413464074,
+        "payback_months_inference_only": 2.823287610684661
+      },
+      {
+        "base_rotation_months": 18.0,
+        "monthly_retrain_tax_usd": 460.77777777777777,
+        "net_monthly_inference_saving_usd": 4251.7662222222225,
+        "npv_inference_only_usd": 59276.92010606053,
+        "payback_months_inference_only": 2.7642629875960565
+      }
+    ]
+  },
+  "saffron_knowledge_assistant": {
+    "baseline_cost": {
+      "cached_input_usd": 352.80000000000007,
+      "cost_per_primary_call_usd": 0.15330000000000002,
+      "effective_monthly_calls": 201600.00000000003,
+      "guardrail_usd": 25.2,
+      "output_and_reasoning_usd": 12600.000000000002,
+      "retry_waste_monthly_usd": 0.0,
+      "tier": "frontier",
+      "total_monthly_inr": 2483460.0000000005,
+      "total_monthly_usd": 27594.000000000004,
+      "uncached_input_usd": 14616.000000000002,
+      "workload": "knowledge_assistant"
+    },
+    "decision": {
+      "action_plan": [
+        "Stay at Rung 3 (RAG): repair document chunking, add BM25+dense hybrid retrieval, and add a cross-encoder reranker.",
+        "Keep volatile facts, ACL filtering, and auditable clause citations strictly in Rung 3 retrieval.",
+        "Resolve contractual training rights, PII scrubbing, OSI base licence, or air-gap manifest before training."
+      ],
+      "blocking_reasons": [
+        "Exhaust Rungs 1\u20133 with a golden set of at least 200 examples before mutating weights.",
+        "Retrieval/context misses account for 86.8% of failures; weight updates cannot fix missing or poorly chunked context.",
+        "Capability boundary violated: fact half-life 30d <= 90d (volatile facts belong in RAG); per-user/per-tenant ACL required (weights cannot enforce row-level security); verifiable audit citations required (parametric memory hallucinates provenance).",
+        "Governance gate failed: training data rights not cleared under client contracts; training corpus not verified PII-clean / pseudonymised."
+      ],
+      "gates": [
+        {
+          "detail": "Golden set n=1000 (min 200), lower_rungs_exhausted=False.",
+          "gate_id": "G1",
+          "name": "Golden set & lower-rung baseline",
+          "passed": false,
+          "severity": "hard"
+        },
+        {
+          "detail": "Retrieval + context failures = 86.8% (block threshold 40%); SFT/DPO-addressable share = 12.0%.",
+          "gate_id": "G2",
+          "name": "Error-decomposition gate",
+          "passed": false,
+          "severity": "hard"
+        },
+        {
+          "detail": "fact half-life 30d <= 90d (volatile facts belong in RAG); per-user/per-tenant ACL required (weights cannot enforce row-level security); verifiable audit citations required (parametric memory hallucinates provenance).",
+          "gate_id": "G3",
+          "name": "Capability boundary (weights vs RAG)",
+          "passed": false,
+          "severity": "hard"
+        },
+        {
+          "detail": "training data rights not cleared under client contracts; training corpus not verified PII-clean / pseudonymised.",
+          "gate_id": "G4",
+          "name": "Data rights, licence & change board",
+          "passed": false,
+          "severity": "hard"
+        }
+      ],
+      "proposal_approved": false,
+      "proposed_rung": 4,
+      "recommended_rung": 3,
+      "recommended_rung_name": "Retrieval-Augmented Generation (RAG)",
+      "verdict": "REJECTED Rung 4 \u2014 hold at Rung 3 (Retrieval-Augmented Generation (RAG))",
+      "workload": "saffron_knowledge_assistant"
+    },
+    "error_decomposition": {
+      "confidence": 0.95,
+      "cpt_share": 0.0,
+      "dominant_category": "retrieval_miss",
+      "dominant_share": 0.78,
+      "irreducible_share": 0.012,
+      "overall_error_rate": 0.25,
+      "rag_context_share": 0.868,
+      "recommended_diagnostic_focus": "Retrieval and context assembly dominate (>= 40% of failures): repair chunking, hybrid retrieval, reranking, and prompt assembly (Rungs 2\u20133) before considering weight updates.",
+      "sft_dpo_share": 0.12,
+      "shares": {
+        "context_assembly": {
+          "category": "context_assembly",
+          "ci_high": 0.12963848283046467,
+          "ci_low": 0.05883135595378163,
+          "count": 22,
+          "primary_rung": 2,
+          "share": 0.088
+        },
+        "format_schema": {
+          "category": "format_schema",
+          "ci_high": 0.07205272358126646,
+          "ci_low": 0.021869911954542545,
+          "count": 10,
+          "primary_rung": 4,
+          "share": 0.04
+        },
+        "irreducible_ambiguity": {
+          "category": "irreducible_ambiguity",
+          "ci_high": 0.0346807804270196,
+          "ci_low": 0.0040893198805342975,
+          "count": 3,
+          "primary_rung": 0,
+          "share": 0.012
+        },
+        "parametric_knowledge": {
+          "category": "parametric_knowledge",
+          "ci_high": 0.015133299495444574,
+          "ci_low": 0.0,
+          "count": 0,
+          "primary_rung": 7,
+          "share": 0.0
+        },
+        "reasoning_shortcut": {
+          "category": "reasoning_shortcut",
+          "ci_high": 0.09662289271688271,
+          "ci_low": 0.036694410839108495,
+          "count": 15,
+          "primary_rung": 5,
+          "share": 0.06
+        },
+        "retrieval_miss": {
+          "category": "retrieval_miss",
+          "ci_high": 0.8268980758845258,
+          "ci_low": 0.7246272763980252,
+          "count": 195,
+          "primary_rung": 3,
+          "share": 0.78
+        },
+        "style_policy": {
+          "category": "style_policy",
+          "ci_high": 0.045955643131568594,
+          "ci_low": 0.008572324384058198,
+          "count": 5,
+          "primary_rung": 4,
+          "share": 0.02
+        }
+      },
+      "total_eval_cases": 1000,
+      "total_failures": 250
+    }
+  },
+  "status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "tier": "T0 CPU",
+  "title": "The specialisation ladder",
+  "unit": 53
+}

@@ -1,0 +1,688 @@
+{
+  "unit": 54,
+  "title": "Data for specialisation",
+  "execution_status": "EXECUTED \u2014 PASS (Tier T0 CPU)",
+  "note": "All case organisations, volumes, and financial inputs are synthetic/fictional.",
+  "saffron_attrition_funnel": [
+    {
+      "stage": "1. Raw candidate pool",
+      "count": 600
+    },
+    {
+      "stage": "2. Post-Consent Gate",
+      "count": 380
+    },
+    {
+      "stage": "3. Post-Exact SHA-256 Dedup",
+      "count": 353
+    },
+    {
+      "stage": "4. Post-MinHash LSH Dedup",
+      "count": 325
+    },
+    {
+      "stage": "5. Post-Quality & Schema Filter",
+      "count": 313
+    },
+    {
+      "stage": "6. Post-Golden Decontamination",
+      "count": 309
+    }
+  ],
+  "section_a_consent_gates": {
+    "saffron_training": {
+      "total_candidates": 600,
+      "admitted": 380,
+      "blocked": 220,
+      "reason_counts": {
+        "ADMIT_CLIENT_TRAINING": 100,
+        "ADMIT_SYNTHETIC_INTERNAL": 280,
+        "BLOCK_CONSENT_WITHDRAWN": 40,
+        "BLOCK_ENGAGEMENT_LETTER_SILENT": 180
+      },
+      "c26_client_records_admitted_for_eval": 180
+    },
+    "aldermoor_clinical": {
+      "total_candidates": 200,
+      "admitted": 100,
+      "blocked": 100,
+      "reason_counts": {
+        "ADMIT_CLINICAL_GOVERNED": 100,
+        "BLOCK_MISSING_DPIA": 25,
+        "BLOCK_NO_ART9_BASIS": 15,
+        "BLOCK_UNPSEUDONYMISED_HEALTH": 60
+      }
+    },
+    "nilgiri_public_diffs": {
+      "total_candidates": 240,
+      "admitted": 192,
+      "blocked": 48,
+      "reason_counts": {
+        "ADMIT_PUBLIC_PERMISSIVE": 192,
+        "BLOCK_NON_PERMISSIVE_LICENCE": 48
+      }
+    }
+  },
+  "section_b_pii_redaction": {
+    "checksum_false_positive_benchmark": {
+      "decoy_non_aadhaar_12digit_refs": 200,
+      "decoy_invalid_ibans": 40,
+      "naive_regex_false_positives": 240,
+      "checksum_verified_false_positives": 0,
+      "false_positive_reduction_pct": 100.0
+    },
+    "format_preserving_checks": {
+      "sample_entities_detected": {
+        "IN_GSTIN": 2,
+        "IN_PAN": 1,
+        "IN_AADHAAR": 1,
+        "EU_IBAN": 1,
+        "US_EIN": 1,
+        "US_SSN": 1,
+        "EMAIL": 1,
+        "PHONE": 1
+      },
+      "mask_example_snippet": "Vendor GSTIN <IN_GSTIN_1> (confirmed GSTIN <IN_GSTIN_1>) PAN <IN_PAN_1>, director Aadhaar <IN_AADHAAR_1>, EU s",
+      "coreference_preserved": true,
+      "synthetic_gstin_valid_and_state_preserved": true,
+      "synthetic_aadhaar_verhoeff_valid": true,
+      "synthetic_iban_mod97_valid": true
+    },
+    "saffron_corpus_pii_replaced": {
+      "EMAIL": 96,
+      "EU_IBAN": 96,
+      "IN_GSTIN": 468
+    },
+    "manual_audit_statistics": {
+      "required_n_95pct_max_0p5pct_leak": 598,
+      "required_n_95pct_max_1p0pct_leak": 299,
+      "required_n_99pct_max_0p5pct_leak": 919,
+      "upper_bound_95pct_600_inspected_0_leaks": 0.00498,
+      "upper_bound_95pct_600_inspected_1_leak": 0.007435
+    }
+  },
+  "section_c_deduplication": {
+    "analytical_banding_table": [
+      {
+        "bands": 64,
+        "rows_per_band": 2,
+        "num_hashes": 128,
+        "inflection_threshold": 0.125,
+        "p_match_s050": 1.0,
+        "p_match_s070": 1.0,
+        "p_match_s080": 1.0,
+        "p_match_s090": 1.0
+      },
+      {
+        "bands": 32,
+        "rows_per_band": 4,
+        "num_hashes": 128,
+        "inflection_threshold": 0.4204,
+        "p_match_s050": 0.873211,
+        "p_match_s070": 0.999847,
+        "p_match_s080": 1.0,
+        "p_match_s090": 1.0
+      },
+      {
+        "bands": 16,
+        "rows_per_band": 8,
+        "num_hashes": 128,
+        "inflection_threshold": 0.7071,
+        "p_match_s050": 0.060702,
+        "p_match_s070": 0.613268,
+        "p_match_s080": 0.947049,
+        "p_match_s090": 0.999877
+      },
+      {
+        "bands": 8,
+        "rows_per_band": 16,
+        "num_hashes": 128,
+        "inflection_threshold": 0.8781,
+        "p_match_s050": 0.000122,
+        "p_match_s070": 0.026279,
+        "p_match_s080": 0.204202,
+        "p_match_s090": 0.805923
+      },
+      {
+        "bands": 20,
+        "rows_per_band": 6,
+        "num_hashes": 120,
+        "inflection_threshold": 0.607,
+        "p_match_s050": 0.270187,
+        "p_match_s070": 0.918186,
+        "p_match_s080": 0.997712,
+        "p_match_s090": 1.0
+      }
+    ],
+    "memory_1m_docs_m128_64bit": {
+      "raw_bytes": 1024000000.0,
+      "decimal_mb": 1024.0,
+      "binary_mib": 976.5625,
+      "decimal_gb": 1.024,
+      "binary_gib": 0.9537
+    },
+    "memory_1m_docs_m128_32bit": {
+      "raw_bytes": 512000000.0,
+      "decimal_mb": 512.0,
+      "binary_mib": 488.2812,
+      "decimal_gb": 0.512,
+      "binary_gib": 0.4768
+    },
+    "saffron_exact_dedup": {
+      "input_count": 380,
+      "kept_count": 353,
+      "dropped_count": 27,
+      "duplicate_clusters": 25
+    },
+    "saffron_minhash_lsh": {
+      "bands": 16,
+      "rows_per_band": 8,
+      "shingle_k": 5,
+      "jaccard_threshold": 0.8,
+      "input_count": 353,
+      "kept_count": 325,
+      "dropped_count": 28,
+      "candidate_pairs_checked": 29,
+      "verified_duplicate_pairs": 28,
+      "false_positive_candidates_rejected": 1
+    }
+  },
+  "section_d_quality_filtering": {
+    "input_count": 325,
+    "passed_count": 313,
+    "rejected_count": 12,
+    "rejection_reason_counts": {
+      "HIGH_ENTROPY_NOISE": 3,
+      "INCOMPRESSIBLE_GARBAGE": 2,
+      "LOW_ALNUM_RATIO": 1,
+      "LOW_ENTROPY_REPETITIVE": 1,
+      "REPETITIVE_COMPRESSION": 1,
+      "SCHEMA_INVALID_AMOUNT": 4,
+      "SCHEMA_MISSING_FIELDS": 6,
+      "TOO_SHORT": 2
+    },
+    "mean_passed_char_entropy_bits": 5.0084,
+    "mean_passed_compression_ratio": 0.7456
+  },
+  "section_e_decontamination": {
+    "before_decontamination": {
+      "train_count": 313,
+      "eval_count": 50,
+      "contaminated_train_count": 4,
+      "contaminated_eval_count": 9,
+      "eval_contamination_rate": 0.18,
+      "hits_by_channel": {
+        "DOCUMENT_ID": 1,
+        "ENTITY_ID": 1,
+        "EXACT_SHA256": 1,
+        "NGRAM_OVERLAP": 7
+      },
+      "raw_unmatched_exact_sha256_hits": 0,
+      "contaminated_train_ids": [
+        "saf-syn-0276",
+        "saf-syn-0277",
+        "saf-syn-0278",
+        "saf-syn-0279"
+      ]
+    },
+    "after_decontamination": {
+      "clean_train_count": 309,
+      "residual_hits": 0,
+      "zero_leak_verified": true
+    },
+    "score_inflation_sweep": [
+      {
+        "contamination_rate": 0.0,
+        "observed_accuracy": 0.89,
+        "illusory_lift_pp": 0.0,
+        "saffron_monthly_hidden_field_errors": 0,
+        "saffron_monthly_hidden_cost_usd": 0.0,
+        "saffron_monthly_hidden_cost_inr": 0.0
+      },
+      {
+        "contamination_rate": 0.02,
+        "observed_accuracy": 0.8921,
+        "illusory_lift_pp": 0.21,
+        "saffron_monthly_hidden_field_errors": 2520,
+        "saffron_monthly_hidden_cost_usd": 932.4,
+        "saffron_monthly_hidden_cost_inr": 83916.0
+      },
+      {
+        "contamination_rate": 0.05,
+        "observed_accuracy": 0.8952,
+        "illusory_lift_pp": 0.52,
+        "saffron_monthly_hidden_field_errors": 6300,
+        "saffron_monthly_hidden_cost_usd": 2331.0,
+        "saffron_monthly_hidden_cost_inr": 209790.0
+      },
+      {
+        "contamination_rate": 0.08,
+        "observed_accuracy": 0.8984,
+        "illusory_lift_pp": 0.84,
+        "saffron_monthly_hidden_field_errors": 10080,
+        "saffron_monthly_hidden_cost_usd": 3729.6,
+        "saffron_monthly_hidden_cost_inr": 335664.0
+      },
+      {
+        "contamination_rate": 0.1,
+        "observed_accuracy": 0.9005,
+        "illusory_lift_pp": 1.05,
+        "saffron_monthly_hidden_field_errors": 12600,
+        "saffron_monthly_hidden_cost_usd": 4662.0,
+        "saffron_monthly_hidden_cost_inr": 419580.0
+      },
+      {
+        "contamination_rate": 0.12,
+        "observed_accuracy": 0.9026,
+        "illusory_lift_pp": 1.26,
+        "saffron_monthly_hidden_field_errors": 15120,
+        "saffron_monthly_hidden_cost_usd": 5594.4,
+        "saffron_monthly_hidden_cost_inr": 503496.0
+      },
+      {
+        "contamination_rate": 0.15,
+        "observed_accuracy": 0.9057,
+        "illusory_lift_pp": 1.57,
+        "saffron_monthly_hidden_field_errors": 18900,
+        "saffron_monthly_hidden_cost_usd": 6993.0,
+        "saffron_monthly_hidden_cost_inr": 629370.0
+      },
+      {
+        "contamination_rate": 0.2,
+        "observed_accuracy": 0.911,
+        "illusory_lift_pp": 2.1,
+        "saffron_monthly_hidden_field_errors": 25200,
+        "saffron_monthly_hidden_cost_usd": 9324.0,
+        "saffron_monthly_hidden_cost_inr": 839160.0
+      }
+    ]
+  },
+  "section_f_synthetic_and_collapse": {
+    "rejection_sampling_sweep": [
+      {
+        "verifier_pass_rate": 0.2,
+        "effective_yield": 0.1619,
+        "raw_teacher_calls": 61759,
+        "cost_per_1k_kept_usd": 48.17,
+        "total_usd_10k": 481.72,
+        "total_inr_10k": 43354.82
+      },
+      {
+        "verifier_pass_rate": 0.4,
+        "effective_yield": 0.3238,
+        "raw_teacher_calls": 30880,
+        "cost_per_1k_kept_usd": 24.09,
+        "total_usd_10k": 240.86,
+        "total_inr_10k": 21677.76
+      },
+      {
+        "verifier_pass_rate": 0.6,
+        "effective_yield": 0.4858,
+        "raw_teacher_calls": 20587,
+        "cost_per_1k_kept_usd": 16.06,
+        "total_usd_10k": 160.58,
+        "total_inr_10k": 14452.07
+      },
+      {
+        "verifier_pass_rate": 0.75,
+        "effective_yield": 0.6072,
+        "raw_teacher_calls": 16470,
+        "cost_per_1k_kept_usd": 12.85,
+        "total_usd_10k": 128.47,
+        "total_inr_10k": 11561.94
+      },
+      {
+        "verifier_pass_rate": 0.9,
+        "effective_yield": 0.7286,
+        "raw_teacher_calls": 13725,
+        "cost_per_1k_kept_usd": 10.71,
+        "total_usd_10k": 107.05,
+        "total_inr_10k": 9634.95
+      }
+    ],
+    "model_collapse_trajectories": {
+      "pure_synthetic_alpha_0p00": [
+        {
+          "generation": 0.0,
+          "shannon_entropy_bits": 3.7241072850896355,
+          "entropy_retention": 1.0,
+          "surviving_tail_classes": 10.0,
+          "tail_survival_fraction": 1.0,
+          "tail_probability_mass": 0.08,
+          "analytical_gaussian_variance_ratio": 1.0
+        },
+        {
+          "generation": 1.0,
+          "shannon_entropy_bits": 3.5806491937081963,
+          "entropy_retention": 0.9614785288394326,
+          "surviving_tail_classes": 8.0,
+          "tail_survival_fraction": 0.8,
+          "tail_probability_mass": 0.054,
+          "analytical_gaussian_variance_ratio": 0.998
+        },
+        {
+          "generation": 2.0,
+          "shannon_entropy_bits": 3.475440021179588,
+          "entropy_retention": 0.9332276852211947,
+          "surviving_tail_classes": 5.0,
+          "tail_survival_fraction": 0.5,
+          "tail_probability_mass": 0.034,
+          "analytical_gaussian_variance_ratio": 0.996004
+        },
+        {
+          "generation": 3.0,
+          "shannon_entropy_bits": 3.409198955596653,
+          "entropy_retention": 0.9154405860556718,
+          "surviving_tail_classes": 5.0,
+          "tail_survival_fraction": 0.5,
+          "tail_probability_mass": 0.024,
+          "analytical_gaussian_variance_ratio": 0.994011992
+        },
+        {
+          "generation": 4.0,
+          "shannon_entropy_bits": 3.343418221230546,
+          "entropy_retention": 0.8977770953636942,
+          "surviving_tail_classes": 4.0,
+          "tail_survival_fraction": 0.4,
+          "tail_probability_mass": 0.014,
+          "analytical_gaussian_variance_ratio": 0.992023968016
+        },
+        {
+          "generation": 5.0,
+          "shannon_entropy_bits": 3.215704311858516,
+          "entropy_retention": 0.8634832634208381,
+          "surviving_tail_classes": 2.0,
+          "tail_survival_fraction": 0.2,
+          "tail_probability_mass": 0.004,
+          "analytical_gaussian_variance_ratio": 0.990039920079968
+        },
+        {
+          "generation": 6.0,
+          "shannon_entropy_bits": 3.1728161276639635,
+          "entropy_retention": 0.8519668969707453,
+          "surviving_tail_classes": 0.0,
+          "tail_survival_fraction": 0.0,
+          "tail_probability_mass": 0.0,
+          "analytical_gaussian_variance_ratio": 0.9880598402398081
+        },
+        {
+          "generation": 7.0,
+          "shannon_entropy_bits": 3.131266616393758,
+          "entropy_retention": 0.8408099919490885,
+          "surviving_tail_classes": 0.0,
+          "tail_survival_fraction": 0.0,
+          "tail_probability_mass": 0.0,
+          "analytical_gaussian_variance_ratio": 0.9860837205593285
+        },
+        {
+          "generation": 8.0,
+          "shannon_entropy_bits": 3.0978281414190247,
+          "entropy_retention": 0.8318310682997585,
+          "surviving_tail_classes": 0.0,
+          "tail_survival_fraction": 0.0,
+          "tail_probability_mass": 0.0,
+          "analytical_gaussian_variance_ratio": 0.9841115531182097
+        },
+        {
+          "generation": 9.0,
+          "shannon_entropy_bits": 3.005622913173358,
+          "entropy_retention": 0.8070720532695437,
+          "surviving_tail_classes": 0.0,
+          "tail_survival_fraction": 0.0,
+          "tail_probability_mass": 0.0,
+          "analytical_gaussian_variance_ratio": 0.9821433300119734
+        },
+        {
+          "generation": 10.0,
+          "shannon_entropy_bits": 2.8861702035983523,
+          "entropy_retention": 0.7749965247117968,
+          "surviving_tail_classes": 0.0,
+          "tail_survival_fraction": 0.0,
+          "tail_probability_mass": 0.0,
+          "analytical_gaussian_variance_ratio": 0.9801790433519494
+        }
+      ],
+      "mixed_anchor_alpha_0p25": [
+        {
+          "generation": 0.0,
+          "shannon_entropy_bits": 3.7241072850896355,
+          "entropy_retention": 1.0,
+          "surviving_tail_classes": 10.0,
+          "tail_survival_fraction": 1.0,
+          "tail_probability_mass": 0.08,
+          "analytical_gaussian_variance_ratio": 1.0
+        },
+        {
+          "generation": 1.0,
+          "shannon_entropy_bits": 3.5938931751753844,
+          "entropy_retention": 0.9650348123869592,
+          "surviving_tail_classes": 9.0,
+          "tail_survival_fraction": 0.9,
+          "tail_probability_mass": 0.058,
+          "analytical_gaussian_variance_ratio": 0.9984999999999999
+        },
+        {
+          "generation": 2.0,
+          "shannon_entropy_bits": 3.5657514313653613,
+          "entropy_retention": 0.9574781708469329,
+          "surviving_tail_classes": 9.0,
+          "tail_survival_fraction": 0.9,
+          "tail_probability_mass": 0.048,
+          "analytical_gaussian_variance_ratio": 0.997003
+        },
+        {
+          "generation": 3.0,
+          "shannon_entropy_bits": 3.5314116167813694,
+          "entropy_retention": 0.9482572188293904,
+          "surviving_tail_classes": 7.0,
+          "tail_survival_fraction": 0.7,
+          "tail_probability_mass": 0.046,
+          "analytical_gaussian_variance_ratio": 0.995508994
+        },
+        {
+          "generation": 4.0,
+          "shannon_entropy_bits": 3.5104207364135593,
+          "entropy_retention": 0.9426207323479584,
+          "surviving_tail_classes": 8.0,
+          "tail_survival_fraction": 0.8,
+          "tail_probability_mass": 0.04,
+          "analytical_gaussian_variance_ratio": 0.994017976012
+        },
+        {
+          "generation": 5.0,
+          "shannon_entropy_bits": 3.5291689597128704,
+          "entropy_retention": 0.9476550189203067,
+          "surviving_tail_classes": 10.0,
+          "tail_survival_fraction": 1.0,
+          "tail_probability_mass": 0.044,
+          "analytical_gaussian_variance_ratio": 0.992529940059976
+        },
+        {
+          "generation": 6.0,
+          "shannon_entropy_bits": 3.50215636724409,
+          "entropy_retention": 0.9404015779206524,
+          "surviving_tail_classes": 8.0,
+          "tail_survival_fraction": 0.8,
+          "tail_probability_mass": 0.036000000000000004,
+          "analytical_gaussian_variance_ratio": 0.991044880179856
+        },
+        {
+          "generation": 7.0,
+          "shannon_entropy_bits": 3.5484420589533414,
+          "entropy_retention": 0.9528302455625776,
+          "surviving_tail_classes": 9.0,
+          "tail_survival_fraction": 0.9,
+          "tail_probability_mass": 0.048,
+          "analytical_gaussian_variance_ratio": 0.9895627904194964
+        },
+        {
+          "generation": 8.0,
+          "shannon_entropy_bits": 3.5464964110334742,
+          "entropy_retention": 0.9523077987663595,
+          "surviving_tail_classes": 7.0,
+          "tail_survival_fraction": 0.7,
+          "tail_probability_mass": 0.052000000000000005,
+          "analytical_gaussian_variance_ratio": 0.9880836648386573
+        },
+        {
+          "generation": 9.0,
+          "shannon_entropy_bits": 3.5099284759847014,
+          "entropy_retention": 0.9424885502191489,
+          "surviving_tail_classes": 7.0,
+          "tail_survival_fraction": 0.7,
+          "tail_probability_mass": 0.042,
+          "analytical_gaussian_variance_ratio": 0.98660749750898
+        },
+        {
+          "generation": 10.0,
+          "shannon_entropy_bits": 3.5495196470379042,
+          "entropy_retention": 0.9531196002997188,
+          "surviving_tail_classes": 8.0,
+          "tail_survival_fraction": 0.8,
+          "tail_probability_mass": 0.052000000000000005,
+          "analytical_gaussian_variance_ratio": 0.9851342825139621
+        }
+      ],
+      "mixed_anchor_alpha_0p50": [
+        {
+          "generation": 0.0,
+          "shannon_entropy_bits": 3.7241072850896355,
+          "entropy_retention": 1.0,
+          "surviving_tail_classes": 10.0,
+          "tail_survival_fraction": 1.0,
+          "tail_probability_mass": 0.08,
+          "analytical_gaussian_variance_ratio": 1.0
+        },
+        {
+          "generation": 1.0,
+          "shannon_entropy_bits": 3.6488194061426285,
+          "entropy_retention": 0.979783643922279,
+          "surviving_tail_classes": 10.0,
+          "tail_survival_fraction": 1.0,
+          "tail_probability_mass": 0.068,
+          "analytical_gaussian_variance_ratio": 0.999
+        },
+        {
+          "generation": 2.0,
+          "shannon_entropy_bits": 3.636935491397581,
+          "entropy_retention": 0.9765925664813504,
+          "surviving_tail_classes": 9.0,
+          "tail_survival_fraction": 0.9,
+          "tail_probability_mass": 0.062,
+          "analytical_gaussian_variance_ratio": 0.9980020000000001
+        },
+        {
+          "generation": 3.0,
+          "shannon_entropy_bits": 3.6337914114609036,
+          "entropy_retention": 0.9757483158473084,
+          "surviving_tail_classes": 10.0,
+          "tail_survival_fraction": 1.0,
+          "tail_probability_mass": 0.062,
+          "analytical_gaussian_variance_ratio": 0.997005996
+        },
+        {
+          "generation": 4.0,
+          "shannon_entropy_bits": 3.5692093260877953,
+          "entropy_retention": 0.9584066872557588,
+          "surviving_tail_classes": 8.0,
+          "tail_survival_fraction": 0.8,
+          "tail_probability_mass": 0.048,
+          "analytical_gaussian_variance_ratio": 0.996011984008
+        },
+        {
+          "generation": 5.0,
+          "shannon_entropy_bits": 3.6018529449881855,
+          "entropy_retention": 0.9671721755732106,
+          "surviving_tail_classes": 9.0,
+          "tail_survival_fraction": 0.9,
+          "tail_probability_mass": 0.058,
+          "analytical_gaussian_variance_ratio": 0.995019960039984
+        },
+        {
+          "generation": 6.0,
+          "shannon_entropy_bits": 3.5908253498971714,
+          "entropy_retention": 0.9642110377093349,
+          "surviving_tail_classes": 9.0,
+          "tail_survival_fraction": 0.9,
+          "tail_probability_mass": 0.052000000000000005,
+          "analytical_gaussian_variance_ratio": 0.9940299201199041
+        },
+        {
+          "generation": 7.0,
+          "shannon_entropy_bits": 3.6745404644415416,
+          "entropy_retention": 0.9866902812261755,
+          "surviving_tail_classes": 10.0,
+          "tail_survival_fraction": 1.0,
+          "tail_probability_mass": 0.07,
+          "analytical_gaussian_variance_ratio": 0.9930418602796642
+        },
+        {
+          "generation": 8.0,
+          "shannon_entropy_bits": 3.667992212019988,
+          "entropy_retention": 0.9849319397176559,
+          "surviving_tail_classes": 10.0,
+          "tail_survival_fraction": 1.0,
+          "tail_probability_mass": 0.07,
+          "analytical_gaussian_variance_ratio": 0.9920557765591049
+        },
+        {
+          "generation": 9.0,
+          "shannon_entropy_bits": 3.592210864211997,
+          "entropy_retention": 0.964583077022051,
+          "surviving_tail_classes": 9.0,
+          "tail_survival_fraction": 0.9,
+          "tail_probability_mass": 0.054,
+          "analytical_gaussian_variance_ratio": 0.9910716650059868
+        },
+        {
+          "generation": 10.0,
+          "shannon_entropy_bits": 3.6096755300230825,
+          "entropy_retention": 0.9692727018030044,
+          "surviving_tail_classes": 9.0,
+          "tail_survival_fraction": 0.9,
+          "tail_probability_mass": 0.06,
+          "analytical_gaussian_variance_ratio": 0.9900895216759746
+        }
+      ]
+    },
+    "generation_10_comparison": {
+      "alpha_0p00_surviving_tail": 0,
+      "alpha_0p00_entropy_retention": 0.775,
+      "alpha_0p25_surviving_tail": 8,
+      "alpha_0p25_entropy_retention": 0.9531,
+      "alpha_0p50_surviving_tail": 9,
+      "alpha_0p50_entropy_retention": 0.9693
+    }
+  },
+  "section_g_dataset_card_governance": {
+    "saffron_compliant_card": {
+      "dataset_id": "saffron-invoices-sft-2027q1",
+      "train_count": 263,
+      "validation_count": 46,
+      "golden_eval_count": 50,
+      "synthetic_fraction": 0.9125,
+      "merkle_root_sha256": "a666a2171137aff50415bcae8c62d688a1bb6b4bd50c5d2e052ef47cd424690d",
+      "payload_sha256": "94bf7de6ceaa8c6cbed1b6e9448e071eeddf11f284c4b2f5140ae30d0085278f",
+      "signature_prefix": "2467709f62c6b0f9",
+      "dpdp_verdict": "PASS",
+      "gdpr_verdict": "PASS",
+      "validation_passed": true,
+      "validation_errors": []
+    },
+    "tamper_check": {
+      "tampered_signature_valid": false
+    },
+    "non_compliant_2026_card": {
+      "validation_passed": false,
+      "validation_errors": [
+        "GOLDEN_SET_CONTAMINATION_DETECTED",
+        "PII_AUDIT_BOUND_EXCEEDED (0.0500 > 0.0100)",
+        "RESTRICTED_TEACHER_LICENCE (PROPRIETARY_NO_DISTILL)",
+        "DPDP_REVIEW_BLOCK",
+        "GDPR_REVIEW_BLOCK"
+      ],
+      "dpdp_verdict": "BLOCK",
+      "gdpr_verdict": "BLOCK"
+    }
+  }
+}

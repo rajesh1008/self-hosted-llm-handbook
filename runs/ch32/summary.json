@@ -656,7 +656,7 @@
     "defective_caught": 8,
     "defect_capture_rate": 1.0,
     "false_reject_rate": 0.0,
-    "total_runtime_ms": 0.155,
+    "total_runtime_ms": 0.19,
     "marginal_llm_judge_cost_usd": 0.0,
     "defect_breakdown": [
       {
