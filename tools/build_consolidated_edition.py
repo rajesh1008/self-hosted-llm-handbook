@@ -2032,8 +2032,16 @@ def assemble_consolidated() -> dict[str, Any]:
         fonts_css_prefix + BASE_TOKENS_CSS + EPUB_CSS + "\n" + PRINT_A5_CSS, encoding="utf-8"
     )
 
-    generate_clean_cover_png(CONS / "images" / "cover.png")
-    generate_intro_arch_png(CONS / "images" / "fig-intro-arch.png")
+    custom_cover = FIGS / "_custom" / "cover.png"
+    custom_intro = FIGS / "_custom" / "fig-intro-arch.png"
+    if custom_cover.exists():
+        shutil.copy2(custom_cover, CONS / "images" / "cover.png")
+    else:
+        generate_clean_cover_png(CONS / "images" / "cover.png")
+    if custom_intro.exists():
+        shutil.copy2(custom_intro, CONS / "images" / "fig-intro-arch.png")
+    else:
+        generate_intro_arch_png(CONS / "images" / "fig-intro-arch.png")
 
     # Optimise all 375 figures in parallel for crisp A5 print + lightweight EPUB/PDF/HTML
     fig_jobs: list[tuple[Path, Path]] = []
@@ -2731,30 +2739,32 @@ items.forEach(li => li.querySelector('a').addEventListener('click', e => {{
 
 
 def _render_a5_chrome_pdf(args: tuple[int, str, str, str]) -> tuple[int, str]:
-    """Render one XHTML spine document to exact A5 two-column PDF using Headless Chrome 158 (with 3x retry)."""
+    """Render one XHTML spine document to exact A5 two-column PDF using Headless Chrome 158 (fresh profile per attempt)."""
     import time
     idx, html_path, out_pdf, user_data_dir = args
-    cmd = [
-        CHROME_BIN,
-        "--headless=new",
-        "--disable-gpu",
-        "--no-sandbox",
-        "--disable-extensions",
-        "--disable-background-networking",
-        "--no-first-run",
-        "--no-pdf-header-footer",
-        f"--user-data-dir={user_data_dir}",
-        f"--print-to-pdf={out_pdf}",
-        Path(html_path).as_uri(),
-    ]
     last_err = ""
-    for attempt in range(1, 4):
+    for attempt in range(1, 5):
+        prof = f"{user_data_dir}_a{attempt}"
+        Path(prof).mkdir(parents=True, exist_ok=True)
+        cmd = [
+            CHROME_BIN,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--disable-extensions",
+            "--disable-background-networking",
+            "--no-first-run",
+            "--no-pdf-header-footer",
+            f"--user-data-dir={prof}",
+            f"--print-to-pdf={out_pdf}",
+            Path(html_path).as_uri(),
+        ]
         res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
         if res.returncode == 0 and Path(out_pdf).exists() and Path(out_pdf).stat().st_size > 1000:
             return idx, out_pdf
         last_err = res.stderr[:500]
         time.sleep(1.5 * attempt)
-    raise RuntimeError(f"Headless Chrome failed after 3 attempts on {html_path}: {last_err}")
+    raise RuntimeError(f"Headless Chrome failed after 4 attempts on {html_path}: {last_err}")
 
 
 def _wrap_for_chrome_print(xhtml_path: Path, out_html_path: Path) -> None:
@@ -2808,11 +2818,11 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
         _wrap_for_chrome_print(CONS / item["href"], wrapped)
         jobs.append((i, str(wrapped), str(pdf_parts_dir / f"{i:03d}_{item['id']}.pdf"), make_prof(i)))
 
-    # Pass 1: Render all spine documents with 2 reliable Chrome workers (zero macOS launch contention)
+    # Pass 1: Render all spine documents sequentially with zero macOS Chrome launch contention
     rendered: dict[int, str] = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
-        for idx, out_pdf in ex.map(_render_a5_chrome_pdf, jobs):
-            rendered[idx] = out_pdf
+    for job in jobs:
+        idx, out_pdf = _render_a5_chrome_pdf(job)
+        rendered[idx] = out_pdf
 
     # Two-pass convergence loop until pages.json stops changing (SKILL.md §9)
     prev_pages: dict[str, int] = {}
