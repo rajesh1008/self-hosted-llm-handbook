@@ -1,39 +1,46 @@
 #!/usr/bin/env python3
 """Build The Self-Hosted LLM Handbook (FULL UNABRIDGED 25-Chapter / 112-Unit Edition)
-formatted in the royal-navy / gold / sage / dark-lab visual design system:
+formatted cleanly in the full A5 two-column Visual Edition design system (royal navy,
+gold, sage, terracotta, dashed thought-experiment, dark full-span labs, 5 rotating
+light figure frames, 1-page Contents + About Author, 2-page Intro, 2-page Cheat Sheet,
+2-3 page References tiles, clean cream Back Cover) WITHOUT edition pills or headers/footers.
 
 Outputs in workspace/06-deliverables/:
-1. Self_Hosted_LLM_Handbook.epub  — Kindle/Apple-Books-ready EPUB 3 (zero whitespace bloat,
-   EPUBCheck 3.3 clean, single-column reflowable, no edition markers, liberal bolding,
-   chapter-wise GitHub links).
-2. Self_Hosted_LLM_Handbook.pdf   — A5 (148 x 210 mm) two-column full-colour print PDF
-   (zero running headers/footers, two-pass exact clickable 1-page Contents + About the Author,
-   2-page Introduction, 2-page 25-Chapter Cheat Sheet, full unabridged 25 chapters + 1,540 Q&As
-   + Appendices A-I + clean cream Back Cover).
-3. Self_Hosted_LLM_Handbook_HTML/ — Complete standalone HTML edition with an interactive
-   "One column / Two columns" screen-reading toggle and searchable sidebar.
+1. Self_Hosted_LLM_Handbook.pdf   — A5 (148 x 210 mm) two-column full-colour print PDF
+   rendered with Headless Chrome (true column-span: all on openers, labs, figures, outcomes;
+   two-pass exact clickable 1-page Contents + 2-page Cheat Sheet; zero headers/footers).
+2. Self_Hosted_LLM_Handbook.html  — Single self-contained HTML file with embedded base64
+   WOFF webfonts + embedded WebP figures and an interactive "One column / Two columns"
+   screen-reading toggle + chapter jump bar.
+3. Self_Hosted_LLM_Handbook.epub  — Kindle/Apple-Books-ready EPUB 3 (W3C EPUBCheck 3.3 clean,
+   zero whitespace bloat, all 6 colour-coded box types, liberal bolding, GitHub code links).
+4. Self_Hosted_LLM_Handbook_HTML/ — Multi-page HTML mirror with searchable sidebar.
 
-Zero summarisation: every single unit (U001-U112), figure (375/375), Q&A (1,540), and appendix
-is preserved losslessly.
+Zero summarisation: every single unit (U001-U112), figure (375/375), Q&A (1,540), and
+appendix (A-I) is preserved losslessly. Never writes to Google Drive.
 """
 from __future__ import annotations
 
+import base64
 import concurrent.futures
 import csv
 import datetime as dt
 import hashlib
 import html
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 from typing import Any
 
 from lxml import etree
+from PIL import Image
 
 XHTML_NS = "http://www.w3.org/1999/xhtml"
 EPUB_NS = "http://www.idpf.org/2007/ops"
@@ -50,6 +57,7 @@ CODE = WS / "04-code"
 CONS = WS / "05-consolidated"
 DELIV = WS / "06-deliverables"
 REPO_URL = "https://github.com/rajesh1008/self-hosted-llm-handbook"
+CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 PART_META = [
     (1, "Part I", "Foundations and Architectural Decision-Making", [1, 2, 3]),
@@ -73,7 +81,7 @@ APPENDICES = [
     ("app-i", "Appendix I", "Glossary, Recent-Terms Register, Indexes and Source Register", "app-i-glossary-indexes.xhtml"),
 ]
 
-# 25-chapter Cheat Sheet ("The Book on Two Pages") — crisp plain Ideas + bold capitalised Rules
+# 25-chapter Cheat Sheet ("The Book on Two Pages") — plain Ideas with bold key phrases + bold capitalised Rules
 CHEATSHEET = [
     (1, "Foundations, Strategy and Economics",
      "Decompose the <strong>token bill</strong> by workload, purpose and hidden reasoning volume before buying a single GPU; self-hosting wins only on <strong>steady, checkable, high-volume or sensitive</strong> workloads.",
@@ -177,80 +185,213 @@ CHAPTER_OUTCOMES = {
     21: ["Close cross-tenant prefix-cache timing side channels and noisy-neighbour GPU contention.", "Propagate human, service and agent OBO identities safely from gateway to RAG and MCP tools.", "Threat-model self-hosted estates across STRIDE, OWASP LLM and MITRE ATLAS with air-gap proofs.", "Harden supply chains (safetensors, AI-BOMs, Cosign), GPU TEEs and EU AI Act / DPDP audit trails."],
     22: ["Construct task golden sets and statistical acceptance gates that reflect real business value.", "Expose public benchmark contamination and calibrate automated LLM judges against humans.", "Benchmark single nodes honestly for SLO-compliant goodput under realistic concurrency.", "Run replayable request records, online drift detection and machine-checked Model Cards."],
     23: ["Instrument inference stacks with OpenTelemetry GenAI, custom Prometheus buckets and DCGM.", "Configure prompt-stratified SLOs, multi-burn-rate error budgets and six GPU on-call runbooks.", "Execute safe model and engine rollouts via shadow traffic, mSPRT canaries and auto-rollback.", "Verify RPO/RTO disaster recovery drills, chaos game days and humane platform team staffing."],
-    24: ["Profile workload token distributions and compute honest fully-loaded cost per million tokens.", "Evaluate buy, rent, colocate, sovereign cloud and commercial API options rigorously.", "Allocate shared GPU cluster costs fairly by GPU-seconds and reserved share rather than tokens.", "Optimise reserved/on-demand/spot portfolios and report J/tok, PUE and Scope 2/3 carbon honestly."],
+    24: ["Profile workload token distributions and compute realistic fully-loaded cost per million tokens.", "Evaluate buy, rent, colocate, sovereign cloud and commercial API options rigorously.", "Allocate shared GPU cluster costs fairly by GPU-seconds and reserved share rather than tokens.", "Optimise reserved/on-demand/spot portfolios and report J/tok, PUE and Scope 2/3 carbon accurately."],
     25: ["Assemble complete offline developer workstations and small-team desk-side AI servers.", "Launch production cloud and Kubernetes multi-tenant AI endpoints with CFO-grade proof.", "Operate specialised fleets and air-gapped sovereign estates meeting EU and national regulations.", "Run Day-2 outages, upgrades, audits, year-end P&L reviews and quarterly architecture refreshes."],
 }
 
-# Clean high-signal domain terms for tasteful liberal bolding (longest first, case-sensitive or smart boundary)
-BOLD_TERMS = [
-    # Core LLM & serving architecture
-    "Multi-Head Latent Attention", "Grouped-Query Attention", "FlashAttention", "PagedAttention",
-    "continuous batching", "chunked prefill", "automatic prefix caching", "prefix caching",
-    "RadixAttention", "speculative decoding", "disaggregated serving", "prefill/decode disaggregation",
-    "KV cache", "KV-cache", "memory bandwidth", "memory-bandwidth-bound", "compute-bound",
-    "arithmetic intensity", "ridge point", "roofline model", "Tensor Cores", "unified memory",
-    "wired memory", "tensor parallelism", "pipeline parallelism", "expert parallelism",
-    "context parallelism", "data parallelism", "Mixture-of-Experts", "all-reduce", "all-to-all",
-    "NVLink", "InfiniBand", "RoCEv2", "NIXL", "CUDA graphs", "CUDA graph",
-    # Formats & compression
-    "post-training quantisation", "KV-cache quantisation", "Quantisation Risk Card",
-    "MXFP4", "FP8", "INT4", "INT8", "BF16", "FP16", "AWQ", "GPTQ", "GGUF", "safetensors",
-    # Specialisation & RAG & Agents
-    "specialisation ladder", "supervised fine-tuning", "preference optimisation", "QLoRA", "LoRA",
-    "DPO", "RLVR", "GRPO", "distillation", "hybrid retrieval", "cross-encoder reranker",
-    "reciprocal rank fusion", "BM25", "Model Context Protocol", "confused deputy",
-    "privilege separation", "structured outputs", "grammar-constrained decoding",
-    # Economics, routing & FinOps
-    "token bill", "hidden volume", "reasoning tokens", "cost per correct answer",
-    "break-even utilisation", "self-host decision ledger", "sovereignty control map",
-    "selection funnel", "model size ladder", "capacity envelope", "memory budget equation",
-    "confidence-gated cascade", "fail-closed egress", "egress gate", "egress policy",
-    "goodput", "TTFT", "TPOT", "ITL", "newsvendor", "chargeback", "showback",
-    "Scope 2", "Scope 3", "PUE", "WUE", "Joules per token",
-    # Kubernetes, IaC, Security, SRE & Governance
-    "Gateway API Inference Extension", "Endpoint Picker", "LeaderWorkerSet", "GPU Operator",
-    "Dynamic Resource Allocation", "Multi-Instance GPU", "KEDA", "hysteresis",
-    "AI Gateway", "OpenTofu", "Terraform", "immutable infrastructure", "mTLS", "SPIFFE", "SPIRE",
-    "timing side channel", "prefix-cache side channel", "noisy neighbour", "noisy-neighbour",
-    "Confidential Computing", "Trusted Execution Environment", "remote attestation",
-    "Intel TDX", "AMD SEV-SNP", "AI-BOM", "SBOM", "Sigstore Cosign", "Cosign",
-    "prompt injection", "indirect prompt injection", "red-teaming", "air-gapped", "zero-egress",
-    "OpenTelemetry GenAI", "DCGM", "error budget", "multi-burn-rate", "mSPRT",
-    "shadow traffic", "canary rollout", "automatic rollback", "RPO", "RTO", "chaos engineering",
-    "blameless postmortem", "golden set", "replayable request record", "Model Card",
-    "EU AI Act", "Digital Omnibus", "GDPR", "DPDP", "Decision Framework", "Reference Architecture",
-    # Runtimes & cases & foundational terms
-    "vLLM", "SGLang", "TensorRT-LLM", "llama.cpp", "Ollama", "MLX", "llm-d", "NVIDIA Dynamo",
-    "KServe", "Ray Serve", "Saffron Ledger", "Nilgiri Labs", "Aldermoor",
-    "NVIDIA H100", "NVIDIA H200", "NVIDIA B200", "NVIDIA GB200", "AMD MI300X", "Apple Silicon",
-    "key-value cache", "forward pass", "decode step", "batch size", "context window",
-    "memory footprint", "throughput", "latency", "quantisation", "fine-tuning",
-    "tokeniser", "tokenisation", "structured output", "JSON schema", "chat template",
-    "prompt cache", "prefix cache", "multi-tenancy", "audit trail", "data residency",
-    "sovereignty", "residency", "guardrail", "sandbox", "encryption", "observability",
-    "runbook", "rollback", "canary", "autoscaling", "utilisation", "break-even", "payback",
-    "total cost of ownership", "TCO", "NPV", "IRR", "SLI", "SLO", "VRAM", "HBM", "SRAM",
-    "prefill", "decode", "attention", "weights", "embeddings", "reranker", "Kubernetes",
-    "commercial API", "open-weight", "open-source", "self-hosting", "self-hosted",
+# Curated verified References tiles grouped by Part I–VII + final Regulation/Standards/Tools tile (SKILL.md §2.6)
+REFERENCES_BY_PART = [
+    ("Part I · Foundations, Licensing & Transformers (Ch 1–3)", [
+        ("Vaswani et al. (2017)", "Attention Is All You Need (NeurIPS 2017, arXiv:1706.03762). Foundational transformer self-attention and scaled dot-product formulation."),
+        ("Dao et al. (2022–2024)", "FlashAttention (arXiv:2205.14135), FlashAttention-2 (arXiv:2307.08691) and FlashAttention-3 (arXiv:2407.08608). IO-aware exact attention tiling."),
+        ("DeepSeek-AI (2024)", "DeepSeek-V2 (arXiv:2405.04434) and DeepSeek-V3 Technical Report (arXiv:2412.19437). Multi-Head Latent Attention (MLA), sparse MoE and FP8 training."),
+        ("OSI Open Source AI Definition (OSAID 1.0)", "Open Source Initiative criteria distinguishing true OSI open-source weights from MAU/revenue-gated open-weight licences."),
+    ]),
+    ("Part II · Hardware, Local Runtimes, RAG & Agents (Ch 4–10)", [
+        ("Apple Silicon Local Serving Benchmark (2025)", "Comparative study of MLX, llama.cpp, Ollama, MLC-LLM and PyTorch MPS on unified memory (arXiv:2511.05502)."),
+        ("Apple MLX & mlx-lm", "Official Apple ML Research framework for M-series GPU Neural Accelerators and distributed unified-memory inference (github.com/ml-explore/mlx-lm)."),
+        ("llama.cpp & GGUF v3 Specification", "ggml-org bare-metal C++/CUDA/Metal inference runtime and binary quantisation format (github.com/ggml-org/llama.cpp; docs/gguf.md)."),
+        ("Ollama & Modelfile Reference", "Local runtime packaging, KV concurrency defaults and Apple Silicon MLX backend releases (github.com/ollama/ollama/releases)."),
+        ("Model Context Protocol (MCP 2025-11-25)", "Standardised tool, prompt and resource discovery transport (stdio / Streamable HTTP) separating schema discovery from runtime authorisation."),
+    ]),
+    ("Part III · GPU Kernels, Quantisation & Serving Engines (Ch 11–15)", [
+        ("Kwon et al. (2023)", "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM, SOSP 2023, arXiv:2309.06180)."),
+        ("Zheng et al. (2024)", "SGLang: Efficient Execution of Structured Language Model Programs (RadixAttention, NeurIPS 2024, arXiv:2312.07104)."),
+        ("Agrawal et al. (2024)", "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve (Chunked Prefill, OSDI 2024, arXiv:2403.02310)."),
+        ("Zhong et al. (2024)", "DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized LLM Serving (OSDI 2024, arXiv:2401.09670)."),
+        ("Lin et al. (2024); Frantar et al. (2023); Dettmers et al. (2022)", "AWQ (arXiv:2306.00978), GPTQ (arXiv:2210.17323) and LLM.int8() (arXiv:2208.07339) post-training weight quantisation."),
+        ("Microscaling FP4 & NVFP4 Studies (2025–2026)", "Post-training MXFP4 and NVFP4 accuracy and block-scaling analyses (arXiv:2509.23202, ICLR 2026; arXiv:2603.08713)."),
+        ("Leviathan et al. (2023); Li et al. (2025)", "Speculative Decoding (ICML 2023, arXiv:2211.17192) and EAGLE-3 feature-level speculative heads (arXiv:2503.01840)."),
+        ("System-Aware KV-Cache Surveys (2026)", "Towards Efficient LLM Serving (ACL 2026 Findings, arXiv:2607.08057) and Distributed Memory Hierarchy Survey (arXiv:2607.02574)."),
+        ("DeepSeek DeepEP", "All-to-all Mixture-of-Experts communication kernels over NVLink and RDMA (github.com/deepseek-ai/DeepEP)."),
+    ]),
+    ("Part IV · Fine-Tuning, Alignment & Routing (Ch 16–18)", [
+        ("Hu et al. (2021); Dettmers et al. (2023)", "LoRA: Low-Rank Adaptation of Large Language Models (arXiv:2106.09685) and QLoRA 4-bit NormalFloat fine-tuning (arXiv:2305.14314)."),
+        ("Rafailov et al. (2023); Hong et al. (2024)", "Direct Preference Optimization (DPO, arXiv:2305.18290) and Odds Ratio Preference Optimization (ORPO, arXiv:2403.07691)."),
+        ("Shao et al. (2024); DeepSeek-AI (2025)", "DeepSeekMath / GRPO (arXiv:2402.03300) and DeepSeek-R1 Reinforcement Learning with Verifiable Rewards (arXiv:2501.12948)."),
+        ("Signal-Driven Semantic Routing (2026)", "Multi-model semantic decision routing and Envoy ext-proc classification for heterogeneous LLM fleets (arXiv:2603.04444)."),
+        ("Hugging Face TRL & PEFT", "Official fine-tuning, DPO/GRPO trainer and adapter lifecycle documentation (huggingface.co/docs/trl/)."),
+    ]),
+    ("Part V · Kubernetes, IaC, Gateways & Security (Ch 19–21)", [
+        ("Kubernetes Gateway API Inference Extension (GAIE)", "Endpoint Picker Protocol (EPP) for KV-cache-aware and prefix-aware inference load balancing (kubernetes-sigs/gateway-api-inference-extension)."),
+        ("llm-d Distributed Serving (CNCF Sandbox 1.0)", "Well-lit Kubernetes serving paths combining vLLM, GAIE, NIXL disaggregation and KEDA autoscaling (github.com/llm-d/llm-d)."),
+        ("NVIDIA Dynamo 1.0, NIXL & Confidential Computing", "Disaggregated serving runtime, RDMA KV transfer, H100/B200 GPU TEE attestation and DCGM telemetry (github.com/ai-dynamo/dynamo)."),
+        ("Safetensors & Sigstore Cosign", "Zero-pickle safe tensor serialisation (github.com/huggingface/safetensors) and keyless OCI/weight cryptographic signing (docs.sigstore.dev)."),
+        ("OWASP Top 10 for LLM Applications & MITRE ATLAS", "Adversarial threat matrices for prompt injection, confused-deputy tool abuse, prefix-cache side channels and supply-chain compromise."),
+    ]),
+    ("Part VI · Evaluation, SRE, FinOps & Carbon (Ch 22–24)", [
+        ("Johari, Koomen, Pekelis & Walsh (2022)", "Always Valid Inference: Continuous Monitoring of A/B Tests (mSPRT, Operations Research 70(3)). Foundation for continuous canary rollback gates."),
+        ("OpenTelemetry GenAI Semantic Conventions", "Standardised span attributes, token-usage counters and prompt-stratified latency histograms for production LLM tracing."),
+        ("Prometheus, DCGM & KEDA Autoscaling", "GPU utilisation/XID/thermal metrics, custom TTFT/TPOT histogram buckets and queue/KV-driven autoscaling with hysteresis (keda.sh/docs)."),
+        ("Green Software & Carbon Accounting Standards", "GHG Protocol Scope 2/3 methodology, ASHRAE PUE/WUE data-centre metrics and Joules-per-token workload reporting."),
+    ]),
+    ("Part VII · Enterprise Reference Architectures & Capstones (Ch 25)", [
+        ("Companion Repository (Rajesh Ranjan Mahapatra)", "Complete chapter-wise Python packages, 18 lab families (Lab A–R), 12 Decision Frameworks, 20 Reference Architectures and 2,584 automated tests: github.com/rajesh1008/self-hosted-llm-handbook."),
+        ("Saffron Ledger, Nilgiri Labs & Aldermoor Case Ledgers", "Deterministic synthetic running-case telemetry and Year-End P&L reconciliation models shipped under chapters/ch01–ch25 in the companion repository."),
+    ]),
 ]
-# Compile single fast regex sorted longest-first
-BOLD_REGEX = re.compile(
-    r"(?<![A-Za-z0-9_/-])(" + "|".join(re.escape(t) for t in sorted(set(BOLD_TERMS), key=len, reverse=True)) + r")(?![A-Za-z0-9_/-])"
+
+REFERENCES_REG_STANDARDS = [
+    ("EU AI Act & Digital Omnibus", "Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (in force 27 Jul 2026; GPAI & Art. 50 from 2 Aug 2026; Annex III Dec 2027; Annex I Aug 2028)."),
+    ("EU GDPR & DORA", "Regulation (EU) 2016/679 (Chapter V cross-border transfers, data minimisation, erasure) and Regulation (EU) 2022/2554 (financial ICT concentration risk & exit drills)."),
+    ("India DPDP Act 2023 & DPDP Rules 2025", "Digital Personal Data Protection Act 2023 and Rules notified 13 Nov 2025 (phased to May 2027); RBI/SEBI sectoral guidance and IndiaAI Mission compute pool."),
+    ("US HIPAA Privacy & Security Rules", "45 CFR Parts 160 & 164 governing PHI isolation, encryption in transit/at rest/in use (GPU TEEs) and immutable audit trails."),
+    ("ISO/IEC 42001:2023 & NIST AI RMF 1.0 / AI 600-1", "AI Management System certification standard (ISO 42001) and NIST Generative AI Risk Management Framework."),
+    ("Primary Engine & Platform Docs", "vLLM (docs.vllm.ai), SGLang (docs.sglang.ai), Kubernetes DRA/NetworkPolicy (kubernetes.io/docs), OpenTofu (opentofu.org/docs), Hugging Face TGI Migration Notice."),
+]
+
+# Expanded 320+ high-signal domain terms for genuinely liberal, executive-scannable bolding
+BOLD_TERMS = [
+    # Core LLM & Transformer internals
+    "Multi-Head Latent Attention", "Grouped-Query Attention", "Multi-Query Attention", "FlashAttention",
+    "PagedAttention", "RadixAttention", "continuous batching", "chunked prefill", "automatic prefix caching",
+    "prefix caching", "prefix cache", "prompt caching", "prompt cache", "speculative decoding",
+    "disaggregated serving", "prefill/decode disaggregation", "prefill-decode disaggregation",
+    "KV cache", "KV-cache", "key-value cache", "memory bandwidth", "memory-bandwidth-bound",
+    "compute-bound", "launch-bound", "arithmetic intensity", "ridge point", "roofline model",
+    "roofline", "Tensor Cores", "unified memory", "wired memory", "tensor parallelism",
+    "pipeline parallelism", "expert parallelism", "context parallelism", "data parallelism",
+    "Mixture-of-Experts", "sparse MoE", "all-reduce", "all-to-all", "collective communication",
+    "NVLink", "NVSwitch", "InfiniBand", "RoCEv2", "RDMA", "NIXL", "CUDA graphs", "CUDA graph",
+    "kernel fusion", "self-attention", "rotary positional embeddings", "RoPE", "RMSNorm", "SwiGLU",
+    "autoregressive decode", "forward pass", "decode step", "prefill phase", "decode phase",
+    "batch size", "context window", "active parameters", "total parameters", "hidden state",
+    "byte-pair encoding", "BPE", "token inflation", "vocab size", "logit bias", "softmax",
+    # Formats, compression & hardware
+    "post-training quantisation", "quantisation-aware training", "KV-cache quantisation",
+    "Quantisation Risk Card", "activation-aware weight quantisation", "block scaling",
+    "MXFP4", "NVFP4", "FP8", "FP4", "INT4", "INT8", "BF16", "FP16", "AWQ", "GPTQ", "GGUF",
+    "safetensors", "weight digest", "SHA-256", "memory footprint", "memory budget",
+    "memory budget equation", "capacity envelope", "binary GiB", "VRAM", "HBM", "HBM3e", "SRAM",
+    "PCIe", "NVIDIA H100", "NVIDIA H200", "NVIDIA B200", "NVIDIA GB200", "NVIDIA L40S",
+    "AMD MI300X", "AMD Instinct", "Intel Gaudi", "Apple Silicon", "M5 Max", "M5 Pro",
+    "RTX 4090", "RTX 5090", "Metal", "Nsight", "memory thrashing",
+    # Local runtimes, generation control, multimodal, RAG & agents
+    "vLLM", "SGLang", "TensorRT-LLM", "llama.cpp", "llama-server", "Ollama", "MLX", "mlx-lm",
+    "llm-d", "NVIDIA Dynamo", "KServe", "Ray Serve", "LM Studio",
+    "chat template", "chat-template drift", "structured outputs", "structured output",
+    "grammar-constrained decoding", "constrained decoding", "JSON schema", "tool calling",
+    "temperature", "top-p", "min-p", "top-k", "sampling", "deterministic seed",
+    "word error rate", "WER", "diarisation", "vision-language", "OCR", "PDF ingestion",
+    "hybrid retrieval", "cross-encoder reranker", "cross-encoder", "reranker", "reranking",
+    "reciprocal rank fusion", "BM25", "dense embeddings", "vector index", "semantic cache",
+    "semantic caching", "retrieval recall", "citation faithfulness", "retrieval poisoning",
+    "chunking", "Model Context Protocol", "MCP", "Streamable HTTP", "stdio",
+    "confused deputy", "privilege separation", "least-privilege sandbox", "least privilege",
+    "git worktree", "approval gate", "human-in-the-loop", "session affinity",
+    "sticky prefix routing", "step budget", "token budget", "tool output",
+    # Specialisation, fine-tuning, alignment & routing
+    "specialisation ladder", "supervised fine-tuning", "preference optimisation",
+    "reinforcement fine-tuning", "verifiable rewards", "QLoRA", "LoRA", "DoRA",
+    "DPO", "ORPO", "RLVR", "GRPO", "PPO", "distillation", "knowledge distillation",
+    "reward hacking", "verbosity collapse", "catastrophic forgetting", "data deduplication",
+    "data leakage", "dataset provenance", "adapter merging", "model registry",
+    "confidence-gated cascade", "calibrated cascade", "semantic router", "model routing",
+    "fail-closed egress", "fail-closed", "egress gate", "egress policy", "pseudonymisation",
+    "PII redaction", "PII scanning", "counterfactual replay", "bootstrap confidence interval",
+    # Economics, FinOps & Strategy
+    "token bill", "hidden volume", "hidden reasoning", "reasoning tokens",
+    "cost per correct answer", "cost per million tokens", "break-even utilisation", "break-even",
+    "self-host decision ledger", "decision ledger", "sovereignty control map",
+    "staged selection funnel", "selection funnel", "model size ladder", "goodput",
+    "SLO-compliant goodput", "TTFT", "TPOT", "ITL", "inter-token latency",
+    "time to first token", "time per output token", "tail latency", "head-of-line blocking",
+    "queue depth", "KV pressure", "KV-cache utilisation", "diurnal load", "newsvendor",
+    "chargeback", "showback", "GPU-seconds", "reserved capacity", "on-demand", "spot instances",
+    "total cost of ownership", "TCO", "payback period", "payback", "NPV", "IRR", "P&L",
+    "Scope 2", "Scope 3", "PUE", "WUE", "Joules per token", "carbon intensity",
+    "open-weight", "open-source", "OSI-only", "commercial licence", "MAU threshold",
+    "commercial API", "serverless API", "self-hosting", "self-hosted", "frontier fallback",
+    # Kubernetes, IaC, Gateway, Security, SRE & Governance
+    "Kubernetes", "Gateway API Inference Extension", "GAIE", "Endpoint Picker", "EPP",
+    "LeaderWorkerSet", "StatefulSet", "GPU Operator", "Dynamic Resource Allocation", "DRA",
+    "Multi-Instance GPU", "MIG", "KEDA", "hysteresis", "cold start", "cold-start",
+    "OCI streaming", "NVMe cache", "weight logistics", "AI Gateway", "virtual keys",
+    "OpenTofu", "Terraform", "immutable infrastructure", "immutable node image",
+    "mTLS", "SPIFFE", "SPIRE", "zero trust", "NetworkPolicy", "external secrets",
+    "timing side channel", "prefix-cache side channel", "tenant-salted prefix keying",
+    "noisy neighbour", "noisy-neighbour", "multi-tenancy", "multi-tenant", "tenant isolation",
+    "Confidential Computing", "Trusted Execution Environment", "GPU TEE", "remote attestation",
+    "Intel TDX", "AMD SEV-SNP", "AI-BOM", "SBOM", "Sigstore Cosign", "Cosign",
+    "pickle", "supply-chain", "prompt injection", "indirect prompt injection", "jailbreak",
+    "red-teaming", "air-gapped", "air gap", "zero-egress", "data residency", "sovereignty",
+    "operational autonomy", "audit trail", "audit log", "WORM", "HSM",
+    "OpenTelemetry GenAI", "OpenTelemetry", "Prometheus", "DCGM", "XID",
+    "error budget", "multi-burn-rate", "burn rate", "mSPRT", "shadow traffic",
+    "canary rollout", "automatic rollback", "rollback trigger", "RPO", "RTO",
+    "disaster recovery", "chaos engineering", "game day", "blameless postmortem",
+    "golden set", "task golden set", "benchmark contamination", "LLM judge",
+    "replayable request record", "drift detection", "Model Card", "lifecycle governance",
+    "EU AI Act", "Digital Omnibus", "GDPR", "DPDP", "DORA", "HIPAA", "ISO/IEC 42001", "NIST AI RMF",
+    "Decision Framework", "Reference Architecture", "Architecture Decision Record",
+    # Running cases & core engineering nouns
+    "Saffron Ledger", "Nilgiri Labs", "Aldermoor",
+    "input tokens", "output tokens", "cached tokens", "image tokens", "usage records", "usage record",
+    "price tier", "price tiers", "frontier-tier", "mid-tier", "small-tier", "platform engineer",
+    "internal gateway", "rule of thumb", "word counts", "vision model", "retry rate",
+    "schema-failure", "staging environment", "production traffic", "evaluation set",
+    "field-level accuracy", "hardware decision", "configuration changes", "model update",
+    "throughput", "latency", "quantisation", "fine-tuning", "tokeniser", "tokenisation",
+    "embeddings", "guardrail", "guardrails", "sandbox", "sandboxing", "encryption",
+    "observability", "runbook", "rollback", "canary", "autoscaling", "utilisation",
+    "prefill", "decode", "attention", "weights", "SLI", "SLO", "SLA",
+]
+
+# Separate case-sensitive short acronyms vs case-insensitive multi-char terms
+_CS_TERMS = [t for t in set(BOLD_TERMS) if len(t) <= 4 and any(c.isupper() for c in t)]
+_CI_TERMS = [t for t in set(BOLD_TERMS) if t not in _CS_TERMS]
+
+BOLD_REGEX_CS = re.compile(
+    r"(?<![A-Za-z0-9_/-])(" + "|".join(re.escape(t) for t in sorted(_CS_TERMS, key=len, reverse=True)) + r")(?![A-Za-z0-9_/-])"
 )
-# Secondary pattern for crisp quantitative metrics / decision rules when no domain term hits
+BOLD_REGEX_CI = re.compile(
+    r"(?<![A-Za-z0-9_/-])(" + "|".join(re.escape(t) for t in sorted(_CI_TERMS, key=len, reverse=True)) + r")(?![A-Za-z0-9_/-])",
+    re.I,
+)
+
+# Quantitative thresholds, budgets, currencies, SLOs, hardware & lab badges
 QUANT_REGEX = re.compile(
     r"(?<![A-Za-z0-9_/-])("
-    r"USD\s[\d,]+(?:\.\d+)?(?:/\w+)?|"
-    r"INR\s[\d,]+(?:\.\d+)?|"
-    r"\d+(?:\.\d+)?\s*(?:%|GiB|GB/s|TB/s|TB per second|GB|MB|TFLOPS|TOPS|ms|milliseconds|tok/s|tokens per second|J/tok|kW|MW|billion|million|x\b)|"
+    r"(?:USD|INR|EUR)\s+[\d,]+(?:\.\d+)?(?:/[A-Za-z0-9]+)?|"
+    r"Rs\.?\s+[\d,]+(?:\.\d+)?\s*(?:lakh|crore)?|"
+    r"\d+(?:,\d{3})*(?:\.\d+)?\s*(?:%|GiB|GB/s|TB/s|TB per second|GB|MB|TFLOPS|TOPS|ms|milliseconds|seconds|tok/s|tokens per second|J/tok|kW|MW|Gbps|billion|million|lakh|x\b)|"
     r"p9[59]\s+(?:TTFT|TPOT|latency|ITL)|"
     r"Tier\s+T[0-5]|"
+    r"Framework\s+(?:1[0-2]|[1-9])\b|"
+    r"RA\s+(?:20|1\d|[1-9])\b|"
     r"Lab\s+[A-R](?:\.\d+)?"
     r")(?![A-Za-z0-9_/-])"
 )
-# Definitional opener pattern ("A/An/The <short noun phrase> is/means/defines/controls")
+
+# Short, punchy takeaway / rule sentences (4-16 words containing strong insight markers)
+TAKEAWAY_SIGNAL_RE = re.compile(
+    r"\b(?:never|always|only|poor guide|beats|fails|dominates|determines|bottleneck|"
+    r"ceiling|floor|rule is|wins only|matters most|cannot be assumed|must be|"
+    r"is bounded by|is limited by|pays for itself|stand out|consequences affect|"
+    r"not the most expensive|cheaper than|faster than|breaks down|is not a|"
+    r"does not confer|is never|no single|the real cost|hard cap|fail closed)\b",
+    re.I,
+)
+
+# Substantive definitional opener (explicitly rejecting weak pronouns & ordinals)
 DEF_REGEX = re.compile(
-    r"^((?:A|An|The)\s+[A-Za-z0-9][A-Za-z0-9\s-]{3,38}?)(?=\s+(?:is|are|means|measures|defines|determines|controls|governs|represents|sets|caps)\b)"
+    r"^((?:A|An|The)\s+[A-Za-z0-9][A-Za-z0-9\s-]{4,42}?)(?=\s+(?:is|are|means|measures|defines|determines|controls|governs|represents|sets|caps|requires|causes|prevents|separates|eliminates|protects)\b)"
+)
+WEAK_DEF_PREFIXES = (
+    "the first", "the second", "the third", "the fourth", "the fifth", "the last", "the next",
+    "the other", "the same", "the only", "the rest", "the result", "the answer", "the question",
+    "the message", "the problem", "the point", "the difference", "the reason", "the trouble",
+    "this ", "that ", "these ", "those ", "there ", "it ",
 )
 
 # Global lookup tables populated at assembly start from chapter_crosswalk.csv
@@ -284,7 +425,7 @@ EDITION_SCRUB_PATTERNS = [
     (re.compile(r"\b(?:per cent|percent)\b", re.I), "%"),
 ]
 
-# AI-tell vocabulary replacements (case-aware, deterministic rotation for natural cadence)
+# AI-tell vocabulary replacements (case-aware, deterministic rotation)
 AI_TELL_MAP: list[tuple[re.Pattern, list[str]]] = [
     (re.compile(r"\bcrucially\b", re.I), ["critically", "above all", "decisively"]),
     (re.compile(r"\bcrucial\b", re.I), ["essential", "central", "decisive"]),
@@ -311,7 +452,17 @@ AI_TELL_MAP: list[tuple[re.Pattern, list[str]]] = [
     (re.compile(r"\bdelv(?:e|es|ed|ing)\b", re.I), ["examine", "inspect"]),
 ]
 
-LABEL_PERIOD_RE = re.compile(r"^(Problem|Picture it|Solution|Check|Setup|Question|Answer|Rule)\.$")
+LABEL_PERIOD_RE = re.compile(r"^(Problem|Picture it|Solution|Check|Setup|Question|Answer|Rule|Q|A)\.$")
+
+# Crisp small box icons (Unicode geometric glyphs that render identically in IBM Plex Sans / EPUB / Chrome)
+BOX_ICONS = {
+    "harbor": "◈ ",
+    "tx": "◆ ",
+    "model": "❖ ",
+    "take": "★ ",
+    "lab": "▸ ",
+    "check": "✓ ",
+}
 
 
 def _match_case(orig: str, repl: str) -> str:
@@ -323,7 +474,7 @@ def _match_case(orig: str, repl: str) -> str:
 
 
 def remap_legacy_references(s: str) -> str:
-    """Remap legacy 112-unit Chapter/Section/Figure/Table/Problem/Lab numbers (>25) to consolidated 25-chapter numbers."""
+    """Remap ALL legacy 112-unit Chapter/Section/Figure/Table/Problem/Lab numbers (>25) to 25-chapter numbers."""
     if not UNIT_TO_CH_SEC:
         return s
 
@@ -339,30 +490,44 @@ def remap_legacy_references(s: str) -> str:
 
     s = re.sub(r"\bChapters\s+(\d+)(\s+to\s+|–|-)(\d+)\b", repl_ch_range, s)
 
-    # 2. Single legacy Chapter 26..112
+    # 2. Plural multi-chapter lists like "Chapters 37 and 86", "Chapters 29, 64 and 111"
+    def repl_ch_plural(m: re.Match) -> str:
+        raw_nums = [int(n) for n in re.findall(r"\d+", m.group(1))]
+        if all(n <= 25 for n in raw_nums):
+            return m.group(0)
+        mapped = sorted({UNIT_TO_CH_SEC.get(n, (n, 1))[0] for n in raw_nums})
+        if len(mapped) == 1:
+            return f"Chapter {mapped[0]}"
+        if len(mapped) == 2:
+            return f"Chapters {mapped[0]} and {mapped[1]}"
+        return "Chapters " + ", ".join(str(x) for x in mapped[:-1]) + f" and {mapped[-1]}"
+
+    s = re.sub(r"\bChapters\s+((?:\d+\s*(?:,\s*and\s+|,\s*|\s+and\s+|\s*&\s*))+\d+)\b", repl_ch_plural, s)
+
+    # 3. Single legacy Chapter 26..112
     def repl_ch_single(m: re.Match) -> str:
         u = int(m.group(1))
         if u <= 25:
             return m.group(0)
-        c, sec = UNIT_TO_CH_SEC.get(u, (u, 1))
+        c, _ = UNIT_TO_CH_SEC.get(u, (u, 1))
         return f"Chapter {c}"
 
     s = re.sub(r"\bChapter\s+(2[6-9]|[3-9]\d|10\d|11[0-2])\b", repl_ch_single, s)
 
-    # 3. Legacy Figure 26.x .. 112.x -> exact consolidated Figure C.M
+    # 4. Legacy Figure 26.x[A-Z] .. 112.x[A-Z] -> exact consolidated Figure C.M[A-Z]
     def repl_fig(m: re.Match) -> str:
-        lbl, u, fidx = m.group(1), int(m.group(2)), int(m.group(3))
+        lbl, u, fidx, panel = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4) or ""
         if u <= 25:
             return m.group(0)
         mapped = UNIT_FIG_TO_CH_FIG.get((u, fidx))
         if mapped:
-            return f"{lbl} {mapped[0]}.{mapped[1]}"
-        c, sec = UNIT_TO_CH_SEC.get(u, (u, 1))
-        return f"{lbl} {c}.{fidx}"
+            return f"{lbl} {mapped[0]}.{mapped[1]}{panel}"
+        c, _ = UNIT_TO_CH_SEC.get(u, (u, 1))
+        return f"{lbl} {c}.{fidx}{panel}"
 
-    s = re.sub(r"\b(Figure|FIGURE)\s+(2[6-9]|[3-9]\d|10\d|11[0-2])\.(\d+)\b", repl_fig, s)
+    s = re.sub(r"\b(Figure|FIGURE)\s+(2[6-9]|[3-9]\d|10\d|11[0-2])\.(\d+)([A-Za-z]?)\b", repl_fig, s)
 
-    # 4. Legacy Section / § 26.x .. 112.x -> Section C.k
+    # 5. Legacy Section / § 26.x .. 112.x -> Section C.k
     def repl_sec(m: re.Match) -> str:
         prefix, u = m.group(1), int(m.group(2))
         c, sec = UNIT_TO_CH_SEC.get(u, (u, 1))
@@ -370,7 +535,7 @@ def remap_legacy_references(s: str) -> str:
 
     s = re.sub(r"\b(Section\s+|§\s*)(2[6-9]|[3-9]\d|10\d|11[0-2])\.\d+\b", repl_sec, s)
 
-    # 5. Legacy Table / Worked problem / Lab 26.x .. 112.x -> C.k.x
+    # 6. Legacy Table / Worked problem / Lab 26.x .. 112.x -> C.k.x
     def repl_obj(m: re.Match) -> str:
         lbl, u, sub = m.group(1), int(m.group(2)), m.group(3)
         c, sec = UNIT_TO_CH_SEC.get(u, (u, 1))
@@ -384,16 +549,13 @@ def scrub_em_dashes_contextually(s: str) -> str:
     """Replace em-dashes cleanly without creating ': yet' / ': and' / double-colon glitches."""
     if "—" not in s:
         return s
-    # 1. Paired parenthetical em-dashes: "X — parenthetical — Y" -> "X (parenthetical) Y"
     s = re.sub(r"\s*—\s*([^—\n]{3,95}?)\s*—\s*", r" (\1) ", s)
-    # 2. Em-dash before coordinating/subordinating conjunction -> natural comma
     s = re.sub(
         r"\s*—\s*(and|but|yet|or|so|whereas|while|because|although|though|which|who|where|when|not|even|still|only|rather|instead|meaning|making|leaving|giving|turning|proving)\b",
         r", \1",
         s,
         flags=re.I,
     )
-    # 3. Remaining em-dashes: use semicolon if colon already precedes in the same sentence, else colon
     out_parts = []
     segs = re.split(r"\s*—\s*", s)
     for idx, seg in enumerate(segs):
@@ -405,14 +567,12 @@ def scrub_em_dashes_contextually(s: str) -> str:
         sep = "; " if ":" in last_sent else ": "
         out_parts.append(sep + seg)
     s = "".join(out_parts)
-    # Fix any rare residual double punctuation
     s = re.sub(r":\s*:", ":", s)
     s = re.sub(r"\s+([,.;:])", r"\1", s)
     return s
 
 
 def scrub_ai_tells(s: str) -> str:
-    """Thin out AI-tell vocabulary with deterministic, natural, context-clean replacements."""
     h = sum(ord(ch) for ch in s[:48])
     for pat, choices in AI_TELL_MAP:
         if pat.search(s):
@@ -435,7 +595,8 @@ def scrub_text(s: str | None) -> str | None:
     out = re.sub(r"  +", " ", out)
     return out
 
-BASE_TOKENS_CSS = """/* Visual Style System — Royal Navy, Gold, Sage, Dark Labs */
+
+BASE_TOKENS_CSS = """/* Visual Design Tokens (visual-edition-book-design skill) */
 :root {
   --navy: #022E8D;
   --navy2: #023298;
@@ -456,23 +617,25 @@ BASE_TOKENS_CSS = """/* Visual Style System — Royal Navy, Gold, Sage, Dark Lab
   --labbg: #0B1D3A;
   --labink: #D7E6FF;
   --body: 'Newsreader', Georgia, "Iowan Old Style", serif;
-  --sans: 'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
   --head: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', Menlo, Consolas, monospace;
 }
 """
 
 EPUB_CSS = BASE_TOKENS_CSS + """
-/* EPUB 3 Reflowable Stylesheet — Zero Whitespace Bloat */
+/* EPUB 3 Reflowable Stylesheet — Full 6-Box Visual System, Zero Whitespace Bloat */
 html { font-size: 100%; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--body);
+  font-variant-numeric: oldstyle-nums;
   line-height: 1.5;
   color: var(--ink);
   background: #ffffff;
   margin: 0;
   padding: 0;
   text-align: justify;
+  text-align-last: left;
   hyphens: auto;
   word-wrap: break-word;
   overflow-wrap: break-word;
@@ -485,6 +648,7 @@ h1, h2, h3, h4, h5 {
   page-break-after: avoid;
   break-after: avoid;
 }
+strong, b { font-weight: 700; }
 .opener {
   background: var(--navy);
   color: #ffffff;
@@ -504,7 +668,7 @@ h1, h2, h3, h4, h5 {
 }
 .opener h1 {
   color: #ffffff;
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   margin: 0;
   border: none;
   padding: 0;
@@ -528,6 +692,7 @@ h1, h2, h3, h4, h5 {
   font-family: var(--sans);
   font-size: 0.88rem;
   text-align: justify;
+  text-align-last: left;
 }
 .outcomes-box .box-label {
   font-family: var(--head);
@@ -552,15 +717,14 @@ nav.chapter-map {
 }
 nav.chapter-map ol { margin: 0.25rem 0 0 1.2rem; padding: 0; }
 nav.chapter-map li { margin-bottom: 0.16rem; }
-h1 { font-size: 1.55rem; margin: 0.2rem 0 0.55rem 0; }
-h2 { font-size: 1.24rem; margin: 1.15rem 0 0.4rem 0; border-bottom: 1.5px solid var(--soft2); padding-bottom: 0.18rem; }
-h3 { font-size: 1.05rem; margin: 0.85rem 0 0.3rem 0; color: var(--navy2); }
-h4 { font-size: 0.96rem; margin: 0.65rem 0 0.25rem 0; color: var(--em); }
+h1 { font-size: 1.5rem; margin: 0.2rem 0 0.55rem 0; }
+h2 { font-size: 1.22rem; margin: 1.15rem 0 0.4rem 0; border-bottom: 1.5px solid var(--soft2); padding-bottom: 0.18rem; }
+h3 { font-size: 1.04rem; margin: 0.85rem 0 0.3rem 0; color: var(--navy2); }
+h4 { font-size: 0.95rem; margin: 0.65rem 0 0.25rem 0; color: var(--em); }
 p { margin: 0 0 0.58rem 0; }
 ul, ol { margin: 0.2rem 0 0.6rem 1.2rem; padding: 0; }
 li { margin-bottom: 0.22rem; }
-.chapter-deck { font-style: italic; color: var(--muted); font-size: 0.96rem; margin-bottom: 0.65rem; }
-.unit-block { margin-top: 1rem; }
+.chapter-deck { font-style: italic; color: var(--muted); font-size: 0.95rem; margin-bottom: 0.65rem; }
 .unit-badge {
   font-family: var(--sans);
   font-size: 0.76rem;
@@ -568,11 +732,13 @@ li { margin-bottom: 0.22rem; }
   background: var(--paper);
   border-left: 3px solid var(--gold);
   padding: 0.2rem 0.5rem;
-  margin: 0 0 0.3rem 0;
+  margin: 0 0 0.4rem 0;
   text-align: left;
 }
-/* Callouts — NO break-inside:avoid in EPUB to eliminate blank whitespace pages! */
-.problem, .harbor {
+
+/* === ALL 6 SKILL.MD §6 BOX TYPES (NO break-inside:avoid in EPUB so zero blank whitespace pages!) === */
+/* 1. harbor: Running Case / Worked Problem / Field / ADR — sage #F3F6F2 + sage left border */
+.harbor, .problem {
   background: #F3F6F2;
   border: 1px solid #D3DDD1;
   border-left: 4px solid var(--sage);
@@ -581,61 +747,132 @@ li { margin-bottom: 0.22rem; }
   font-family: var(--sans);
   font-size: 0.9rem;
   text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
 }
+.harbor .label, .harbor .box-head, .problem .label, .problem .box-head { color: #2E5236; }
+
+/* 2. tx: Thought Experiment / Pause & Predict — white, dashed blue border, solid blue top */
+.tx, .thought {
+  background: #ffffff;
+  border: 1px dashed var(--em);
+  border-top: 3.5px solid var(--em);
+  padding: 0.65rem 0.8rem;
+  margin: 0.75rem 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+}
+.tx .label, .tx .box-head, .thought .label, .thought .box-head { color: var(--em); }
+
+/* 3. model: Where Experts Disagree / Recent Research — white, faint navy outline, terracotta top */
+.model, .disagree {
+  background: #ffffff;
+  border: 1px solid var(--soft2);
+  border-top: 3.5px solid var(--terra);
+  padding: 0.65rem 0.8rem;
+  margin: 0.75rem 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+}
+.model .label, .model .box-head, .disagree .label, .disagree .box-head { color: var(--terra); }
+
+/* 4. take: For the Decision-Maker — gold #FCAA05 fill, ink text */
+.take, .decision {
+  background: var(--gold);
+  color: var(--ink);
+  border: 1px solid #E09600;
+  padding: 0.65rem 0.85rem;
+  margin: 0.75rem 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+}
+.take .label, .take .box-head, .decision .label, .decision .box-head { color: #022E8D; }
+.take code, .decision code { background: rgba(255,255,255,0.45); color: var(--ink); }
+
+/* 5. lab: Dark Navy #0B1D3A, light text #D7E6FF, gold top, yellow code chips, dark tables */
 .lab {
   background: var(--labbg);
   color: var(--labink);
-  border-top: 3px solid var(--gold);
+  border-top: 3.5px solid var(--gold);
   padding: 0.7rem 0.85rem;
   margin: 0.8rem 0;
   font-family: var(--sans);
   font-size: 0.9rem;
   text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
 }
 .lab h2, .lab h3, .lab h4, .lab strong { color: #ffffff; }
-.lab .label { color: var(--gold); }
+.lab .label, .lab .box-head { color: var(--gold); }
+.lab .listing-label { color: var(--tint); font-family: var(--mono); font-size: 0.78rem; margin: 0.4rem 0 0.15rem 0; text-align: left; }
 .lab a { color: var(--tint); }
-.lab code { background: #162E55; color: var(--tint); padding: 0.05rem 0.25rem; border-radius: 2px; }
+.lab code { background: #162E55; color: var(--tint); padding: 0.06rem 0.25rem; border-radius: 2px; }
 .lab pre { background: #071326; color: #E9ECF1; border: 1px solid #23406E; }
 .lab table { background: #0E2344; color: var(--labink); }
 .lab th { background: #163360; color: var(--gold); border-color: #2A4B7C; }
 .lab td { border-color: #23406E; }
-.formula, .check {
+
+/* 6. check: Key Ideas / Check / Questions / Claim Status — #FFF8E6 cream-gold, gold left border */
+.check, .keyideas {
   background: #FFF8E6;
   border: 1px solid #EBD7A0;
   border-left: 4px solid var(--gold);
-  padding: 0.55rem 0.75rem;
+  padding: 0.65rem 0.8rem;
+  margin: 0.75rem 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+}
+.check .label, .check .box-head, .keyideas .label, .keyideas .box-head { color: #8A5A00; }
+
+/* Standalone math formulas */
+p.formula, div.formula {
+  background: #FFF8E6;
+  border: 1px solid #EBD7A0;
+  border-left: 4px solid var(--gold);
+  padding: 0.5rem 0.75rem;
   margin: 0.65rem 0;
   font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   text-align: left;
 }
-.tx {
-  background: #ffffff;
-  border: 1px dashed var(--em);
-  border-top: 3px solid var(--em);
-  padding: 0.6rem 0.75rem;
-  margin: 0.7rem 0;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-}
-.take {
-  background: var(--gold);
-  color: var(--ink);
-  padding: 0.6rem 0.8rem;
-  margin: 0.7rem 0;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-}
-.label {
+.label, .box-head {
   font-family: var(--head);
   font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--navy);
-  margin-bottom: 0.3rem;
+  margin: 0 0 0.3rem 0;
   text-align: left;
+}
+.listing-label {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin: 0.45rem 0 0.15rem 0;
+  text-align: left;
+}
+.status {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72em;
+  font-weight: 700;
+  padding: 0.04rem 0.28rem;
+  border-radius: 2px;
+  background: #163360;
+  color: var(--gold);
 }
 pre {
   background: var(--dark);
@@ -648,7 +885,7 @@ pre {
   white-space: pre-wrap;
   word-break: break-word;
   overflow-x: auto;
-  margin: 0.6rem 0;
+  margin: 0.55rem 0;
   text-align: left;
 }
 code {
@@ -666,139 +903,138 @@ table {
   margin: 0.7rem 0;
   font-family: var(--sans);
   font-size: 0.84rem;
-  line-height: 1.35;
-}
-th, td { border: 1px solid var(--line); padding: 0.35rem 0.45rem; text-align: left; vertical-align: top; }
-th { background: var(--soft); color: var(--navy); font-weight: 700; }
-/* Five rotating light figure frames */
-figure {
-  margin: 0.75rem 0;
-  padding: 0.5rem 0.6rem;
-  text-align: center;
-}
-figure.fig-card { background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--gold); }
-figure.fig-paper { background: var(--cream); border: 1px solid #E5D9B8; }
-figure.fig-ink { background: #EEF3FB; border-left: 4px solid var(--navy); }
-figure.fig-rule { background: #ffffff; border-top: 3px solid var(--navy); border-bottom: 1px solid var(--line); }
-figure.fig-grid { background: #F4F7FC; border: 1px solid #C8D6EE; }
-figure img {
-  max-width: 100%;
-  max-height: 52vh;
-  width: auto;
-  height: auto;
-  display: block;
-  margin: 0 auto 0.4rem auto;
-  background: #ffffff;
-}
-figcaption {
-  font-family: var(--sans);
-  font-size: 0.82rem;
-  color: var(--muted);
   text-align: left;
-  line-height: 1.38;
 }
+th, td { border: 1px solid var(--line); padding: 0.32rem 0.42rem; vertical-align: top; }
+th { background: var(--paper); color: var(--navy); font-weight: 700; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+caption { font-family: var(--sans); font-weight: 700; color: var(--navy); text-align: left; margin-bottom: 0.3rem; }
+
+/* 5 Rotating Light Figure Frames (SKILL.md §7) */
+figure { margin: 0.85rem 0; padding: 0.6rem 0.75rem; text-align: center; }
+figure.fig-card { background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--gold); }
+figure.fig-paper { background: var(--cream); border: 1px solid #E5D9BD; }
+figure.fig-ink { background: #EEF3FB; border: 1px solid #C8D7EE; border-left: 4px solid var(--navy); }
+figure.fig-rule { background: #ffffff; border-top: 3px solid var(--navy); border-bottom: 1px solid var(--line); padding-left: 0.2rem; padding-right: 0.2rem; }
+figure.fig-grid {
+  background-color: #F7FAFF;
+  background-image: linear-gradient(to right, rgba(9,84,206,0.06) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(9,84,206,0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+  border: 1px solid #C8D7EE;
+}
+figure img { max-width: 100%; max-height: 52vh; width: auto; height: auto; display: block; margin: 0 auto 0.4rem auto; }
+figcaption { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); text-align: left; line-height: 1.38; font-style: normal; }
+figure.fig-paper .fig-kicker { text-align: center; font-variant: small-caps; }
 .fig-kicker {
+  display: block;
   font-family: var(--head);
   font-size: 0.74rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--navy);
-  display: block;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   margin-bottom: 0.15rem;
 }
+
+/* Chapter notes (5pt small notes) */
 section.notes {
-  border-top: 1.5px solid var(--line);
-  margin-top: 1rem;
-  padding-top: 0.55rem;
+  margin-top: 1.2rem;
+  padding-top: 0.6rem;
+  border-top: 1.5px solid var(--soft2);
   font-family: var(--sans);
   font-size: 0.8rem;
   color: var(--muted);
 }
-.qa { border-top: 1px solid var(--soft2); padding-top: 0.65rem; margin-top: 0.75rem; }
+section.notes h2 { font-size: 0.9rem; border: none; margin: 0 0 0.3rem 0; }
+section.notes ol { margin: 0 0 0 1.2rem; }
+
+/* Q&A cards */
+.qa { margin: 0.85rem 0; padding: 0.55rem 0.7rem; background: var(--paper); border-left: 3px solid var(--navy); }
 .qa p.q { font-family: var(--head); font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; text-align: left; }
-.qa p.meta { font-family: var(--sans); font-size: 0.78rem; color: var(--em); margin-bottom: 0.4rem; text-align: left; }
-.qa p.weak { background: #FFF5F5; border-left: 3px solid var(--red); padding: 0.4rem 0.6rem; font-family: var(--sans); font-size: 0.86rem; color: #5C1914; }
-/* Special Front Matter Tiles */
-table.contents-tbl { border: none; margin: 0; }
-table.contents-tbl td.contents-col { border: none; padding: 0 0.5rem 0 0; vertical-align: top; }
-.toc-part-hdr { font-family: var(--head); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gold); background: var(--navy); padding: 0.2rem 0.45rem; margin: 0.55rem 0 0.2rem 0; text-align: left; }
-.toc-row { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 0.84rem; padding: 0.12rem 0; border-bottom: 1px dotted var(--soft2); text-align: left; }
-.toc-row a { text-decoration: none; color: var(--ink); }
-.toc-pg { font-weight: 700; color: var(--navy); margin-left: 0.5rem; }
-.author-tile { background: var(--paper); border: 1px solid var(--soft2); border-left: 4px solid var(--navy); padding: 0.65rem 0.8rem; margin-top: 0.8rem; font-family: var(--sans); font-size: 0.82rem; }
-.contact-grid { display: table; width: 100%; margin-top: 0.4rem; font-size: 0.78rem; }
-.contact-cell { display: table-cell; width: 33.3%; padding-right: 0.4rem; vertical-align: top; }
-.cs-tile { background: var(--paper); border: 1px solid var(--soft2); border-left: 3px solid var(--navy); padding: 0.45rem 0.55rem; margin-bottom: 0.45rem; font-family: var(--sans); font-size: 0.82rem; }
-.cs-badge { display: inline-block; background: var(--navy); color: var(--gold); font-family: var(--head); font-weight: 700; font-size: 0.74rem; padding: 0.05rem 0.35rem; margin-right: 0.35rem; }
-.back-cover { background: var(--cream); text-align: center; padding: 3rem 1rem; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+.qa p.meta { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); margin-bottom: 0.35rem; text-align: left; }
+.qa p.weak { background: #FFF5F5; border-left: 3px solid var(--red); padding: 0.35rem 0.55rem; font-family: var(--sans); font-size: 0.86rem; }
+
+/* Front Matter: Contents, Intro, Cheat Sheet, References, Back Cover */
+.toc-part-hdr { font-family: var(--head); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); background: var(--navy); padding: 0.2rem 0.45rem; margin: 0.55rem 0 0.2rem 0; }
+.toc-row { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--sans); font-size: 0.84rem; padding: 0.12rem 0; border-bottom: 1px dotted var(--line); }
+.toc-row a { color: var(--ink); text-decoration: none; }
+.toc-pg { display: none; font-family: var(--head); font-weight: 700; color: var(--navy); margin-left: 0.5rem; }
+.author-tile { background: var(--paper); border: 1px solid var(--soft2); border-left: 4px solid var(--navy); padding: 0.6rem 0.75rem; margin-top: 0.7rem; font-family: var(--sans); font-size: 0.82rem; }
+.contact-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; font-size: 0.78rem; }
+.contact-cell { flex: 1 1 30%; min-width: 140px; }
+.cs-tile { background: var(--paper); border: 1px solid var(--soft2); border-left: 3px solid var(--navy); padding: 0.45rem 0.6rem; margin-bottom: 0.45rem; font-family: var(--sans); font-size: 0.82rem; }
+.cs-badge { display: inline-block; background: var(--navy); color: var(--gold); font-family: var(--head); font-weight: 700; font-size: 0.72rem; padding: 0.05rem 0.35rem; margin-right: 0.3rem; }
+.ref-tile { background: var(--paper); border: 1px solid var(--soft2); border-top: 2.5px solid var(--navy); padding: 0.5rem 0.65rem; margin-bottom: 0.55rem; font-family: var(--sans); font-size: 0.8rem; }
+.ref-tile.reg-tile { background: #FFF8E6; border-top-color: var(--gold); border-color: #EBD7A0; }
+.ref-tile h3 { font-size: 0.82rem; color: var(--navy); margin: 0 0 0.25rem 0; text-transform: uppercase; letter-spacing: 0.04em; }
+.ref-tile ul { margin: 0.1rem 0 0 0.9rem; padding: 0; }
+.ref-tile li { margin-bottom: 0.16rem; text-align: justify; text-align-last: left; }
+.back-cover { background: var(--cream); min-height: 80vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 2rem; text-align: center; }
 """
 
-PRINT_A5_CSS = """/* A5 Two-Column Full-Colour Print Stylesheet — ZERO Running Headers & Footers */
+# Headless Chrome A5 Two-Column Print Stylesheet (SKILL.md §3–§9, ZERO headers/footers)
+PRINT_A5_CSS = """
+/* === HEADLESS CHROME A5 TWO-COLUMN PRINT LAYOUT (148mm x 210mm, ZERO HEADERS/FOOTERS) === */
 @page {
   size: 148mm 210mm;
-  margin: 10mm 8.5mm 10mm 8.5mm;
-  @top-left { content: none; }
-  @top-center { content: none; }
-  @top-right { content: none; }
-  @bottom-left { content: none; }
-  @bottom-center { content: none; }
-  @bottom-right { content: none; }
+  margin: 11mm 8.5mm 10.5mm 8.5mm;
 }
 @page cover {
   size: 148mm 210mm;
   margin: 0;
-  @top-left { content: none; }
-  @top-right { content: none; }
-  @bottom-left { content: none; }
-  @bottom-right { content: none; }
 }
 @page backcover {
   size: 148mm 210mm;
   margin: 0;
   background: #FBF5E6;
 }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 html { font-size: 6.35pt !important; }
 body {
-  font-family: var(--body) !important;
+  font-family: var(--body);
   font-size: 6.35pt !important;
+  font-variant-numeric: oldstyle-nums;
   line-height: 1.32 !important;
   color: var(--ink);
+  margin: 0 !important;
+  padding: 0 !important;
   text-align: justify;
   text-align-last: left;
   hyphens: auto;
-  margin: 0 !important;
-  padding: 0 !important;
+  -webkit-hyphens: auto;
 }
-/* Two-column chapters & Q&A */
 .two-col-body {
   column-count: 2;
   column-gap: 4.6mm;
   column-fill: auto;
 }
-.opener, .repo-bar, .outcomes-box, nav.chapter-map, .lab, figure, .full-span {
+/* True Chrome column-span: all (because chapter children are direct children of .two-col-body!) */
+.opener, .repo-bar, nav.chapter-map, .outcomes-box, figure, .lab, .ref-tile.reg-tile {
   column-span: all;
+  -webkit-column-span: all;
 }
 .opener {
   background: var(--navy);
   color: #ffffff;
-  padding: 3.6mm 4.6mm 3.2mm 4.6mm !important;
-  border-bottom: 1.2mm solid var(--gold);
-  margin: 0 0 2.2mm 0 !important;
+  padding: 3.4mm 4.4mm 3.0mm 4.4mm !important;
+  border-bottom: 1.4mm solid var(--gold);
+  margin: 0 0 2.4mm 0 !important;
+  break-inside: avoid;
 }
 .opener .kicker {
   font-family: var(--sans);
-  font-size: 5.4pt !important;
+  font-size: 5.5pt !important;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold);
-  margin: 0 0 0.8mm 0 !important;
+  margin: 0 0 1.0mm 0 !important;
 }
 .opener h1 {
   font-family: var(--head);
-  font-size: 13.5pt !important;
-  line-height: 1.15 !important;
+  font-size: 15pt !important;
+  line-height: 1.12 !important;
   color: #ffffff;
   margin: 0 !important;
   border: none;
@@ -806,148 +1042,241 @@ body {
 }
 .repo-bar {
   font-family: var(--sans);
-  font-size: 5.6pt !important;
+  font-size: 5.5pt !important;
   background: var(--paper);
   border-left: 1.2mm solid var(--em);
-  padding: 1.2mm 2.4mm !important;
-  margin: 0 0 2mm 0 !important;
+  padding: 1.1mm 2.3mm !important;
+  margin: 0 0 1.9mm 0 !important;
+  break-inside: avoid;
 }
 nav.chapter-map {
   background: var(--paper);
   border: 0.25mm solid var(--soft2);
-  padding: 1.8mm 2.6mm !important;
-  margin: 0 0 2.2mm 0 !important;
+  padding: 1.7mm 2.5mm !important;
+  margin: 0 0 2.0mm 0 !important;
   font-family: var(--sans);
-  font-size: 5.7pt !important;
-  line-height: 1.25 !important;
+  font-size: 5.6pt !important;
+  line-height: 1.24 !important;
+  break-inside: avoid;
 }
-nav.chapter-map ol { column-count: 2; column-gap: 3.8mm; margin: 0.8mm 0 0 3.2mm !important; padding: 0; }
-nav.chapter-map li { margin-bottom: 0.45mm !important; }
+nav.chapter-map ol { column-count: 2; column-gap: 6.5mm; margin: 0.7mm 0 0 3.0mm !important; padding: 0; }
+nav.chapter-map li { margin-bottom: 0.4mm !important; }
 .outcomes-box {
   background: #ffffff;
   border: 0.25mm solid var(--line);
-  border-left: 1.4mm solid var(--gold);
-  padding: 1.8mm 2.6mm !important;
-  margin: 0 0 2.6mm 0 !important;
+  border-left: 1.5mm solid var(--gold);
+  padding: 1.8mm 2.5mm !important;
+  margin: 0 0 2.5mm 0 !important;
   font-family: var(--sans);
   font-size: 5.8pt !important;
   line-height: 1.25 !important;
+  break-inside: avoid;
 }
-.outcomes-box .box-label { font-size: 5.7pt !important; margin-bottom: 0.8mm !important; }
-.outcomes-box ul { column-count: 2; column-gap: 3.8mm; margin: 0.4mm 0 0 3.2mm !important; padding: 0; }
-.outcomes-box li { margin-bottom: 0.6mm !important; }
-.chapter-deck { font-size: 6.4pt !important; line-height: 1.32 !important; margin: 0 0 1.8mm 0 !important; }
+.outcomes-box .box-label { font-size: 5.6pt !important; margin-bottom: 0.7mm !important; }
+.outcomes-box ul { column-count: 2; column-gap: 6.5mm; margin: 0.4mm 0 0 3.0mm !important; padding: 0; }
+.outcomes-box li { margin-bottom: 0.55mm !important; }
+.chapter-deck { font-size: 6.35pt !important; line-height: 1.3 !important; margin: 0 0 1.7mm 0 !important; }
 h1 { font-size: 12pt !important; margin: 0 0 2mm 0 !important; }
-h2 { font-size: 8.4pt !important; margin: 3.2mm 0 1.2mm 0 !important; padding-bottom: 0.5mm !important; border-bottom: 0.35mm solid var(--soft2); break-after: avoid; }
-h3 { font-size: 7.2pt !important; margin: 2.4mm 0 0.9mm 0 !important; break-after: avoid; }
-h4 { font-size: 6.6pt !important; margin: 1.8mm 0 0.7mm 0 !important; break-after: avoid; }
-p { margin: 0 0 1.6mm 0 !important; }
-ul, ol { margin: 0.5mm 0 1.6mm 3.2mm !important; padding: 0; }
-li { margin-bottom: 0.6mm !important; }
-.unit-block { margin-top: 2.2mm !important; }
-.unit-badge { font-size: 5.3pt !important; padding: 0.7mm 1.6mm !important; margin-bottom: 1mm !important; }
-.label { font-size: 5.6pt !important; margin-bottom: 0.8mm !important; }
-.problem, .harbor {
+h2 { font-size: 8.4pt !important; margin: 3.0mm 0 1.1mm 0 !important; padding-bottom: 0.45mm !important; border-bottom: 0.35mm solid var(--soft2); break-after: avoid; }
+h3 { font-size: 7.2pt !important; margin: 2.2mm 0 0.85mm 0 !important; break-after: avoid; }
+h4 { font-size: 6.6pt !important; margin: 1.7mm 0 0.65mm 0 !important; break-after: avoid; }
+p { margin: 0 0 1.55mm 0 !important; orphans: 2; widows: 2; }
+ul, ol { margin: 0.45mm 0 1.5mm 3.1mm !important; padding: 0; }
+li { margin-bottom: 0.55mm !important; }
+.unit-badge { font-size: 5.2pt !important; padding: 0.65mm 1.5mm !important; margin: 0 0 1.1mm 0 !important; border-left-width: 1.0mm !important; }
+.label, .box-head { font-size: 5.6pt !important; margin: 0 0 0.75mm 0 !important; letter-spacing: 0.055em; }
+.listing-label { font-size: 5.1pt !important; margin: 0.9mm 0 0.35mm 0 !important; }
+
+/* === ALL 6 SKILL.MD §6 BOXES AT EXACT 6.15pt JUSTIFIED SANS-SERIF === */
+.harbor, .problem {
   background: #F3F6F2;
-  border: 0.2mm solid #D3DDD1;
-  border-left: 1.5mm solid var(--sage);
+  border: 0.22mm solid #D3DDD1;
+  border-left: 1.6mm solid var(--sage);
   padding: 1.8mm 2.3mm !important;
-  margin: 2mm 0 !important;
+  margin: 2.0mm 0 !important;
   font-family: var(--sans) !important;
-  font-size: 6.0pt !important;
+  font-size: 6.15pt !important;
   line-height: 1.28 !important;
   text-align: justify;
   text-align-last: left;
   break-inside: auto;
 }
-.lab {
-  background: var(--labbg);
-  color: var(--labink);
-  border-top: 1.3mm solid var(--gold);
-  padding: 2.2mm 2.8mm !important;
-  margin: 2.4mm 0 !important;
+.tx, .thought {
+  background: #ffffff;
+  border: 0.3mm dashed var(--em);
+  border-top: 1.4mm solid var(--em);
+  padding: 1.8mm 2.3mm !important;
+  margin: 2.0mm 0 !important;
   font-family: var(--sans) !important;
-  font-size: 6.0pt !important;
+  font-size: 6.15pt !important;
   line-height: 1.28 !important;
   text-align: justify;
   text-align-last: left;
-  column-span: all;
+  break-inside: avoid;
 }
-.formula, .check {
+.model, .disagree {
+  background: #ffffff;
+  border: 0.22mm solid var(--soft2);
+  border-top: 1.4mm solid var(--terra);
+  padding: 1.8mm 2.3mm !important;
+  margin: 2.0mm 0 !important;
+  font-family: var(--sans) !important;
+  font-size: 6.15pt !important;
+  line-height: 1.28 !important;
+  text-align: justify;
+  text-align-last: left;
+  break-inside: avoid;
+}
+.take, .decision {
+  background: var(--gold);
+  color: var(--ink);
+  border: 0.22mm solid #E09600;
+  padding: 1.9mm 2.4mm !important;
+  margin: 2.0mm 0 !important;
+  font-family: var(--sans) !important;
+  font-size: 6.15pt !important;
+  line-height: 1.28 !important;
+  text-align: justify;
+  text-align-last: left;
+  break-inside: avoid;
+}
+.lab {
+  background: var(--labbg);
+  color: var(--labink);
+  border-top: 1.4mm solid var(--gold);
+  padding: 2.2mm 2.8mm !important;
+  margin: 2.4mm 0 !important;
+  font-family: var(--sans) !important;
+  font-size: 6.1pt !important;
+  line-height: 1.27 !important;
+  text-align: justify;
+  text-align-last: left;
+  break-inside: auto;
+}
+.lab .label, .lab .box-head, .lab .listing-label, .lab > p:first-of-type { break-after: avoid; }
+.lab pre { break-inside: auto; }
+.check, .keyideas {
   background: #FFF8E6;
-  border: 0.2mm solid #EBD7A0;
+  border: 0.22mm solid #EBD7A0;
+  border-left: 1.5mm solid var(--gold);
+  padding: 1.8mm 2.3mm !important;
+  margin: 2.0mm 0 !important;
+  font-family: var(--sans) !important;
+  font-size: 6.15pt !important;
+  line-height: 1.28 !important;
+  text-align: justify;
+  text-align-last: left;
+  break-inside: avoid;
+}
+.tall-box { break-inside: auto !important; }
+p.formula, div.formula {
+  background: #FFF8E6;
+  border: 0.22mm solid #EBD7A0;
   border-left: 1.3mm solid var(--gold);
-  padding: 1.6mm 2.2mm !important;
-  margin: 1.8mm 0 !important;
+  padding: 1.4mm 2.0mm !important;
+  margin: 1.6mm 0 !important;
   font-family: var(--mono) !important;
-  font-size: 5.5pt !important;
+  font-size: 5.4pt !important;
   line-height: 1.26 !important;
+  break-inside: avoid;
 }
 pre {
   background: var(--dark);
   color: #E9ECF1;
-  padding: 1.6mm 2mm !important;
+  padding: 1.6mm 2.1mm !important;
   font-family: var(--mono) !important;
-  font-size: 5.2pt !important;
-  line-height: 1.26 !important;
-  margin: 1.6mm 0 !important;
+  font-size: 5.25pt !important;
+  line-height: 1.28 !important;
+  margin: 1.4mm 0 !important;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-code { font-family: var(--mono) !important; font-size: 5.4pt !important; padding: 0.1mm 0.5mm !important; }
-table { width: 100%; border-collapse: collapse; margin: 1.8mm 0 !important; font-family: var(--sans) !important; font-size: 5.3pt !important; line-height: 1.22 !important; }
-th, td { border: 0.2mm solid var(--line); padding: 0.9mm 1.1mm !important; }
+.lab pre {
+  font-size: 5.35pt !important;
+  padding: 1.6mm 2.2mm !important;
+}
+code { font-family: var(--mono) !important; font-size: 5.45pt !important; padding: 0.1mm 0.45mm !important; }
+table { width: 100%; border-collapse: collapse; margin: 1.6mm 0 !important; font-family: var(--sans) !important; font-size: 5.25pt !important; line-height: 1.22 !important; }
+th, td { border: 0.2mm solid var(--line); padding: 0.85mm 1.05mm !important; }
 thead { display: table-header-group; }
+
+/* Full-width figures spanning both columns with 5 rotating light frames */
 figure {
-  column-span: all;
-  margin: 2.4mm 0 !important;
-  padding: 1.8mm 2.2mm !important;
+  margin: 2.3mm 0 !important;
+  padding: 1.8mm 2.4mm !important;
   break-inside: avoid;
 }
-figure img { max-width: 100%; max-height: 76mm !important; width: auto; height: auto; margin: 0 auto 1mm auto !important; }
-figcaption { font-family: var(--sans) !important; font-size: 5.5pt !important; line-height: 1.24 !important; }
-.fig-kicker { font-size: 5.3pt !important; }
-section.notes { margin-top: 2.6mm !important; padding-top: 1.2mm !important; font-family: var(--sans) !important; font-size: 5.0pt !important; line-height: 1.24 !important; }
-.qa { margin-top: 1.8mm !important; padding-top: 1.4mm !important; }
-.qa p.q { font-size: 6.4pt !important; margin-bottom: 0.7mm !important; }
-.qa p.meta { font-size: 5.3pt !important; margin-bottom: 0.9mm !important; }
-.qa p.weak { font-size: 5.7pt !important; padding: 1.1mm 1.6mm !important; line-height: 1.26 !important; }
+figure img { max-width: 100%; max-height: 78mm !important; width: auto; height: auto; margin: 0 auto 1.0mm auto !important; }
+figcaption { font-family: var(--sans) !important; font-size: 5.5pt !important; line-height: 1.25 !important; font-style: normal !important; }
+.fig-kicker { font-size: 5.3pt !important; margin-bottom: 0.4mm !important; }
 
-/* Exact 1-page Contents + About Author (borderless 2-col table so it NEVER spills!) */
-.contents-page { column-count: 1; }
+/* Chapter notes (5pt) */
+section.notes {
+  column-span: all;
+  -webkit-column-span: all;
+  margin-top: 2.4mm !important;
+  padding-top: 1.2mm !important;
+  font-family: var(--sans) !important;
+  font-size: 5.0pt !important;
+  line-height: 1.22 !important;
+}
+section.notes ol { column-count: 2; column-gap: 4.2mm; margin: 0.6mm 0 0 3.0mm !important; }
+
+/* Q&A cards */
+.qa { margin: 1.8mm 0 !important; padding: 1.5mm 2.0mm !important; border-left-width: 1.1mm !important; break-inside: auto; }
+.qa p.q { font-size: 6.35pt !important; margin-bottom: 0.65mm !important; break-after: avoid; }
+.qa p.meta { font-size: 5.25pt !important; margin-bottom: 0.85mm !important; }
+.qa p.weak { font-size: 5.75pt !important; padding: 1.0mm 1.5mm !important; line-height: 1.25 !important; }
+
+/* Exact 1-page Contents + About Author */
+.contents-page { column-count: 1; height: 188mm; overflow: hidden; }
+.contents-page .opener { padding: 2.6mm 3.8mm 2.2mm 3.8mm !important; margin-bottom: 2.0mm !important; }
+.contents-page .opener h1 { font-size: 13pt !important; }
 table.contents-tbl { width: 100%; border-collapse: collapse; margin: 0 !important; border: none !important; }
-table.contents-tbl td.contents-col { width: 50%; vertical-align: top; border: none !important; padding: 0 2mm 0 0 !important; }
-table.contents-tbl td.contents-col:last-child { padding: 0 0 0 2mm !important; }
-.toc-part-hdr { font-size: 5.1pt !important; padding: 0.5mm 1.4mm !important; margin: 1.3mm 0 0.45mm 0 !important; }
-.toc-row { display: flex; justify-content: space-between; font-size: 5.15pt !important; padding: 0.3mm 0 !important; line-height: 1.15 !important; }
-.toc-pg { font-size: 5.15pt !important; }
-.author-tile { font-size: 5.2pt !important; line-height: 1.22 !important; padding: 1.6mm 2.2mm !important; margin-top: 2mm !important; }
+table.contents-tbl td.contents-col { width: 50%; vertical-align: top; border: none !important; padding: 0 2.0mm 0 0 !important; }
+table.contents-tbl td.contents-col:last-child { padding: 0 0 0 2.0mm !important; }
+.toc-part-hdr { font-size: 5.0pt !important; padding: 0.55mm 1.4mm !important; margin: 1.25mm 0 0.45mm 0 !important; }
+.toc-row { display: flex; justify-content: space-between; font-size: 5.1pt !important; padding: 0.32mm 0 !important; line-height: 1.16 !important; }
+.toc-pg { display: inline !important; font-size: 5.1pt !important; }
+.author-tile { font-size: 5.2pt !important; line-height: 1.24 !important; padding: 1.6mm 2.2mm !important; margin-top: 2.2mm !important; }
 .author-tile p { margin: 0 0 0.7mm 0 !important; }
-.contact-grid { font-size: 4.9pt !important; margin-top: 0.8mm !important; }
+.contact-grid { display: flex; gap: 2.0mm; font-size: 4.85pt !important; margin-top: 0.8mm !important; }
+.contact-cell { flex: 1; min-width: 0; }
+
+/* Exact 2-page Introduction (height: 187mm; overflow: hidden per SKILL.md §9) */
+.intro-page { height: 187mm; overflow: hidden; break-after: page; position: relative; }
+.intro-page .opener { padding: 2.6mm 3.8mm 2.2mm 3.8mm !important; margin-bottom: 1.8mm !important; }
+.intro-page .opener h1 { font-size: 12.2pt !important; }
+.intro-page figure { margin: 1.0mm 0 1.8mm 0 !important; padding: 1.2mm 1.6mm !important; }
+.intro-page figure img { max-height: 49mm !important; }
+.intro-grid { column-count: 2; column-gap: 3.4mm; }
+.intro-tile { background: var(--paper); border: 0.22mm solid var(--soft2); border-left: 1.3mm solid var(--navy); padding: 1.6mm 2.1mm !important; margin-bottom: 1.8mm !important; font-family: var(--sans) !important; font-size: 5.65pt !important; line-height: 1.26 !important; break-inside: avoid; text-align: justify; text-align-last: left; }
+.intro-tile h3 { font-size: 6.4pt !important; margin: 0 0 0.7mm 0 !important; }
+.intro-footnote { position: absolute; bottom: 0; left: 0; right: 0; font-family: var(--sans) !important; font-size: 4.9pt !important; color: var(--muted); border-top: 0.25mm solid var(--line); padding-top: 0.9mm !important; margin: 0 !important; }
 
 /* Exact 2-page Cheat Sheet (12 tiles p1, 13 tiles p2) */
-.cs-page { break-after: page; }
-.cs-page .opener { padding: 2.2mm 3.5mm 2mm 3.5mm !important; margin-bottom: 1.6mm !important; }
-.cs-page .opener h1 { font-size: 10.5pt !important; }
+.cs-page { height: 187mm; overflow: hidden; break-after: page; }
+.cs-page .opener { padding: 2.2mm 3.5mm 1.9mm 3.5mm !important; margin-bottom: 1.6mm !important; }
+.cs-page .opener h1 { font-size: 10.6pt !important; }
 .cs-grid { column-count: 2; column-gap: 2.6mm; }
-.cs-tile { break-inside: avoid; padding: 1.1mm 1.5mm !important; margin-bottom: 1.2mm !important; font-size: 5.05pt !important; line-height: 1.17 !important; }
+.cs-tile { break-inside: avoid; padding: 1.15mm 1.55mm !important; margin-bottom: 1.25mm !important; font-size: 5.1pt !important; line-height: 1.18 !important; text-align: justify; text-align-last: left; }
 .cs-tile p { margin: 0 0 0.45mm 0 !important; }
-.cs-badge { font-size: 4.9pt !important; padding: 0.15mm 0.9mm !important; }
+.cs-badge { font-size: 4.95pt !important; padding: 0.15mm 0.9mm !important; }
 
-/* Exact 2-page Introduction */
-.intro-page { height: 188mm; overflow: hidden; break-after: page; }
-.intro-page .opener { padding: 2.8mm 4mm 2.4mm 4mm !important; margin-bottom: 1.8mm !important; }
-.intro-page .opener h1 { font-size: 12pt !important; }
-.intro-page figure { margin: 1.2mm 0 1.8mm 0 !important; padding: 1.2mm 1.6mm !important; }
-.intro-page figure img { max-height: 46mm !important; }
-.intro-grid { column-count: 2; column-gap: 3.5mm; }
-.intro-tile { background: var(--paper); border: 0.2mm solid var(--soft2); border-left: 1.3mm solid var(--navy); padding: 1.6mm 2.1mm !important; margin-bottom: 1.8mm !important; font-family: var(--sans) !important; font-size: 5.5pt !important; line-height: 1.24 !important; break-inside: avoid; }
-.intro-tile h3 { font-size: 6.4pt !important; margin: 0 0 0.7mm 0 !important; }
-.intro-footnote { font-family: var(--sans) !important; font-size: 4.9pt !important; color: var(--muted); border-top: 0.25mm solid var(--line); padding-top: 0.8mm !important; margin-top: 1.2mm !important; }
+/* Visual References Tiles (4.75pt compact fit, zero trailing overflow page) */
+.refs-section { column-count: 2; column-gap: 3.6mm; column-fill: auto; height: 187mm; overflow: hidden; }
+.refs-section .opener { padding: 2.0mm 3.4mm 1.7mm 3.4mm !important; margin-bottom: 1.5mm !important; }
+.refs-section .opener h1 { font-size: 11.4pt !important; }
+.ref-tile { padding: 1.25mm 1.8mm !important; margin-bottom: 1.35mm !important; font-size: 4.7pt !important; line-height: 1.19 !important; break-inside: avoid; }
+.ref-tile h3 { font-size: 5.3pt !important; margin: 0 0 0.55mm 0 !important; }
+.ref-tile ul { margin: 0.15mm 0 0 2.3mm !important; }
+.ref-tile li { margin-bottom: 0.45mm !important; }
+.ref-tile.reg-tile { margin-bottom: 0 !important; }
+.ref-tile.reg-tile ul { column-count: 2; column-gap: 6.2mm; }
 
-/* Clean 1-page Cream Back Cover */
-.back-cover-page { page: backcover; height: 208mm !important; width: 148mm !important; padding: 0 !important; margin: 0 !important; position: relative; background: #FBF5E6; overflow: hidden; }
-.back-cover-copy { position: absolute; bottom: 11mm; left: 0; right: 0; text-align: center !important; font-family: var(--sans) !important; font-size: 6.5pt !important; color: var(--muted); margin: 0 !important; }
+/* Clean 1-page Cream Back Cover (centred copyright line at bottom) */
+.back-cover-page { page: backcover; height: 210mm !important; width: 148mm !important; padding: 0 !important; margin: 0 !important; position: relative; background: #FBF5E6; overflow: hidden; }
+.back-cover-copy { position: absolute; bottom: 11mm; left: 0; right: 0; width: 100%; text-align: center !important; text-align-last: center !important; font-family: var(--sans) !important; font-size: 6.5pt !important; color: var(--muted); margin: 0 !important; }
 """
 
 
@@ -965,33 +1294,81 @@ def sanitize_id(raw: str) -> str:
     return cleaned
 
 
-def bold_text_fragment(text: str, max_bolds: int) -> list[tuple[bool, str]]:
-    """Split plain text into [(is_bold, chunk)] applying up to max_bolds tasteful spans."""
-    if not text or max_bolds <= 0:
+def _collect_non_overlapping(spans: list[tuple[int, int]], candidate: tuple[int, int], max_bolds: int, max_chars: int, cur_chars: int) -> tuple[bool, int]:
+    s, e = candidate
+    if e <= s:
+        return False, cur_chars
+    if any(not (e <= ps or s >= pe) for ps, pe in spans):
+        return False, cur_chars
+    seg_len = e - s
+    if cur_chars + seg_len > max_chars and spans:
+        return False, cur_chars
+    spans.append((s, e))
+    return True, cur_chars + seg_len
+
+
+def bold_text_fragment(text: str, max_bolds: int, max_bold_chars: int, allow_takeaway: bool = True) -> list[tuple[bool, str]]:
+    """Split plain text into [(is_bold, chunk)] applying liberal, high-signal executive bolding."""
+    if not text or max_bolds <= 0 or max_bold_chars <= 0:
         return [(False, text)]
     spans: list[tuple[int, int]] = []
-    # 1. Try domain glossary terms first
-    for m in BOLD_REGEX.finditer(text):
-        s, e = m.span()
-        if any(not (e <= ps or s >= pe) for ps, pe in spans):
-            continue
-        spans.append((s, e))
-        if len(spans) >= max_bolds:
-            break
-    # 2. If still room, try quantitative metric/rule patterns
+    cur_chars = 0
+
+    # Tier 1: Punchy takeaway sentences (4–16 words containing strong insight markers)
+    if allow_takeaway and len(text) >= 45:
+        for sm in re.finditer(r"(?:^|(?<=[.!?]\s))([A-Z][^.!?]{16,115}[.!?])", text):
+            sent = sm.group(1)
+            wc = len(sent.split())
+            if 4 <= wc <= 16 and TAKEAWAY_SIGNAL_RE.search(sent):
+                added, cur_chars = _collect_non_overlapping(spans, sm.span(1), max_bolds, max_bold_chars, cur_chars)
+                if added and len(spans) >= max_bolds:
+                    break
+
+    # Tier 2: Rich multi-word & acronym domain glossary (case-insensitive + case-sensitive)
+    if len(spans) < max_bolds:
+        matches: list[tuple[int, int, int]] = []
+        for m in BOLD_REGEX_CI.finditer(text):
+            matches.append((m.start(), m.end(), m.end() - m.start()))
+        for m in BOLD_REGEX_CS.finditer(text):
+            matches.append((m.start(), m.end(), m.end() - m.start()))
+        # Prefer longer, higher-signal phrases first while keeping natural distribution
+        seen_lower: set[str] = set()
+        for s, e, _ in sorted(matches, key=lambda x: (-x[2], x[0])):
+            tok_l = text[s:e].lower()
+            if tok_l in seen_lower:
+                continue
+            added, cur_chars = _collect_non_overlapping(spans, (s, e), max_bolds, max_bold_chars, cur_chars)
+            if added:
+                seen_lower.add(tok_l)
+                if len(spans) >= max_bolds:
+                    break
+
+    # Tier 3: Quantitative metrics, prices, SLOs, hardware & lab badges
     if len(spans) < max_bolds:
         for m in QUANT_REGEX.finditer(text):
-            s, e = m.span()
-            if any(not (e <= ps or s >= pe) for ps, pe in spans):
-                continue
-            spans.append((s, e))
-            if len(spans) >= max_bolds:
+            added, cur_chars = _collect_non_overlapping(spans, m.span(), max_bolds, max_bold_chars, cur_chars)
+            if added and len(spans) >= max_bolds:
                 break
-    # 3. If still 0 spans and starts with crisp definitional phrase, bold the subject
+
+    # Tier 4: Substantive definitional subject if still zero spans
     if not spans:
-        dm = DEF_REGEX.match(text)
+        dm = DEF_REGEX.match(text.lstrip())
         if dm:
-            spans.append(dm.span(1))
+            lead_ws = len(text) - len(text.lstrip())
+            cand_txt = dm.group(1).strip().lower()
+            if not any(cand_txt.startswith(wp) for wp in WEAK_DEF_PREFIXES) and len(cand_txt.split()) >= 2:
+                s, e = dm.span(1)
+                _collect_non_overlapping(spans, (s + lead_ws, e + lead_ws), max_bolds, max_bold_chars, cur_chars)
+
+    # Tier 5: High-value closing/opening concise sentence fallback for long unbolded paragraphs (>= 140 chars)
+    if not spans and allow_takeaway and len(text) >= 140:
+        sents = list(re.finditer(r"(?:^|(?<=[.!?]\s))([A-Z][^.!?]{20,105}[.!?])", text))
+        # Prefer the crispest concise sentence (5–16 words), favouring the closing takeaway sentence
+        candidates = [sm for sm in sents if 5 <= len(sm.group(1).split()) <= 16]
+        if candidates:
+            pick = candidates[-1]
+            _collect_non_overlapping(spans, pick.span(1), max_bolds, max_bold_chars, cur_chars)
+
     if not spans:
         return [(False, text)]
     spans.sort()
@@ -1008,40 +1385,58 @@ def bold_text_fragment(text: str, max_bolds: int) -> list[tuple[bool, str]]:
 
 
 def apply_liberal_bolding(root_el: etree._Element) -> tuple[int, int]:
-    """Liberally bold high-signal technical concepts & rules across narrative <p> and <li>."""
+    """Liberally bold key takeaways, domain concepts, and quantitative thresholds across narrative <p> and <li>."""
     total_p = 0
     bold_p = 0
-    skip_classes = {"label", "meta", "weak", "chapter-number", "part-number", "unit-badge",
-                    "kicker", "box-label", "fig-kicker", "q", "toc-pg", "intro-footnote", "back-cover-copy"}
+    skip_classes = {
+        "label", "box-head", "listing-label", "meta", "weak", "chapter-number", "part-number",
+        "unit-badge", "kicker", "box-label", "fig-kicker", "q", "toc-pg", "intro-footnote",
+        "back-cover-copy", "formula", "equation",
+    }
 
     for el in root_el.xpath(".//*[local-name()='p' or local-name()='li']"):
         cls_set = set((el.get("class") or "").split())
         if cls_set & skip_classes:
             continue
-        # Skip inside notes, nav, figcaption, pre, code, table, toc
-        if el.xpath("ancestor::*[local-name()='nav' or local-name()='figcaption' or local-name()='pre' or local-name()='table' or @class='notes' or @class='repo-bar' or @class='toc-row' or @class='author-tile']"):
+        if el.xpath(
+            "ancestor::*[local-name()='nav' or local-name()='figcaption' or local-name()='pre' "
+            "or local-name()='table' or @class='notes' or @class='repo-bar' or @class='toc-row' "
+            "or @class='author-tile' or @class='ref-tile' or @class='outcomes-box']"
+        ):
             continue
         full_txt = "".join(el.itertext()).strip()
         wcount = len(full_txt.split())
-        if local_tag(el) == "p":
+        is_p = local_tag(el) == "p"
+        if is_p:
             total_p += 1
-        existing_strong = len(el.xpath(".//*[local-name()='strong' or local-name()='b']"))
-        if existing_strong >= 2 or (existing_strong >= 1 and wcount < 75):
-            if local_tag(el) == "p":
-                bold_p += 1
-            continue
-        if wcount < 14:
-            if existing_strong and local_tag(el) == "p":
+
+        existing_strong_els = el.xpath(".//*[local-name()='strong' or local-name()='b']")
+        existing_strong = len(existing_strong_els)
+        existing_bold_chars = sum(len("".join(s.itertext())) for s in existing_strong_els)
+
+        # Liberal quota scaled to length (2–5 spans per substantive paragraph, capped at ~30% chars)
+        if wcount < 10:
+            target = 1 if existing_strong == 0 else existing_strong
+        elif wcount < 40:
+            target = 2
+        elif wcount < 80:
+            target = 3
+        elif wcount < 140:
+            target = 4
+        else:
+            target = 5
+
+        max_bold_chars = max(35, int(len(full_txt) * 0.30)) - existing_bold_chars
+        quota = max(0, target - existing_strong)
+        if quota <= 0 or max_bold_chars < 12:
+            if is_p and existing_strong > 0:
                 bold_p += 1
             continue
 
-        quota = 2 if wcount >= 65 else 1
-        quota = max(0, quota - existing_strong)
         added = 0
-
-        # Bold inside el.text (before first child)
-        if el.text and quota > 0:
-            segs = bold_text_fragment(el.text, quota)
+        # 1. Bold inside el.text (before first child)
+        if el.text and len(el.text.strip()) >= 8 and quota > 0 and max_bold_chars >= 12:
+            segs = bold_text_fragment(el.text, quota, max_bold_chars, allow_takeaway=(existing_strong <= 1))
             if any(b for b, _ in segs):
                 el.text = ""
                 insert_pos = 0
@@ -1056,20 +1451,21 @@ def apply_liberal_bolding(root_el: etree._Element) -> tuple[int, int]:
                         insert_pos += 1
                         prev_node = st
                         added += 1
+                        quota -= 1
+                        max_bold_chars -= len(chunk)
                     else:
                         if prev_node is None:
                             el.text = (el.text or "") + chunk
                         else:
                             prev_node.tail = (prev_node.tail or "") + chunk
-                quota -= added
 
-        # Bold inside child tails if still under quota
-        if quota > 0:
+        # 2. Bold inside child tails if still under quota
+        if quota > 0 and max_bold_chars >= 12:
             i = 0
-            while i < len(el) and quota > 0:
+            while i < len(el) and quota > 0 and max_bold_chars >= 12:
                 child = el[i]
-                if child.tail and len(child.tail.strip()) > 12:
-                    segs = bold_text_fragment(child.tail, quota)
+                if child.tail and len(child.tail.strip()) >= 10:
+                    segs = bold_text_fragment(child.tail, quota, max_bold_chars, allow_takeaway=(added == 0 and existing_strong == 0))
                     if any(b for b, _ in segs):
                         child.tail = ""
                         prev_node = child
@@ -1085,15 +1481,56 @@ def apply_liberal_bolding(root_el: etree._Element) -> tuple[int, int]:
                                 prev_node = st
                                 quota -= 1
                                 added += 1
+                                max_bold_chars -= len(chunk)
                             else:
                                 prev_node.tail = (prev_node.tail or "") + chunk
                         i = ins
                         continue
                 i += 1
 
-        if local_tag(el) == "p" and (existing_strong + added) > 0:
+        if is_p and (existing_strong + added) > 0:
             bold_p += 1
     return total_p, bold_p
+
+
+def normalize_box_element(div_el: etree._Element) -> None:
+    """Map every manuscript callout div onto exact SKILL.md §6 classes and add its icon prefix."""
+    cls_tokens = set((div_el.get("class") or "").split())
+    if not cls_tokens or "opener" in cls_tokens or "repo-bar" in cls_tokens or "outcomes-box" in cls_tokens:
+        return
+    if "qa" in cls_tokens or "cs-tile" in cls_tokens or "intro-tile" in cls_tokens or "ref-tile" in cls_tokens or "author-tile" in cls_tokens:
+        return
+
+    mapped_kind = None
+    if "lab" in cls_tokens:
+        mapped_kind = "lab"
+    elif "decision" in cls_tokens or "take" in cls_tokens:
+        mapped_kind = "take"
+    elif "disagree" in cls_tokens or "research" in cls_tokens or "model" in cls_tokens:
+        mapped_kind = "model"
+    elif "thought" in cls_tokens or "example" in cls_tokens or "tx" in cls_tokens:
+        mapped_kind = "tx"
+    elif "keyideas" in cls_tokens or "try" in cls_tokens or "claim" in cls_tokens or "warning" in cls_tokens or "summary" in cls_tokens or "check" in cls_tokens:
+        mapped_kind = "check"
+    elif "problem" in cls_tokens or "field" in cls_tokens or "harbor" in cls_tokens or cls_tokens == {"box"}:
+        mapped_kind = "harbor"
+    else:
+        return
+
+    # Allow very tall boxes (> 850 chars or holding a table/pre) to split across pages cleanly so Chrome never leaves huge blank halves
+    text_len = len("".join(div_el.itertext()))
+    has_tbl_or_pre = bool(div_el.xpath(".//*[local-name()='table' or local-name()='pre']"))
+    extra = " tall-box" if (text_len > 850 or has_tbl_or_pre) else ""
+    div_el.set("class", mapped_kind + extra)
+
+    # Prepend clean geometric icon to first .label or .box-head inside this box
+    icon = BOX_ICONS.get(mapped_kind, "")
+    if icon:
+        hdrs = div_el.xpath("./*[contains(@class,'label') or contains(@class,'box-head')]")
+        if hdrs:
+            h0 = hdrs[0]
+            if h0.text and not h0.text.startswith(icon):
+                h0.text = icon + h0.text
 
 
 def strip_ns_and_rebuild(
@@ -1162,7 +1599,6 @@ def strip_ns_and_rebuild(
     if ltag == "img" and "alt" not in new_el.attrib:
         new_el.set("alt", "Technical figure")
 
-    # Replace empty table cells with n/a per writing rules
     if ltag == "td" and not list(node) and (new_el.text is None or new_el.text.strip() in ("", "-", "—", "–")):
         new_el.text = "n/a"
 
@@ -1170,6 +1606,9 @@ def strip_ns_and_rebuild(
         cloned = strip_ns_and_rebuild(child, unit_prefix, id_map, heading_shift, used_ids, now_code)
         if cloned is not None:
             new_el.append(cloned)
+
+    if ltag == "div":
+        normalize_box_element(new_el)
     return new_el
 
 
@@ -1191,7 +1630,7 @@ def rewrite_internal_links(root_el: etree._Element, id_map: dict[str, str], vali
                 a.attrib.pop("href", None)
                 a.attrib.pop(f"{{{EPUB_NS}}}type", None)
         elif (href.endswith(".xhtml") or ".xhtml#" in href) and not href.startswith("http"):
-            if not re.match(r"^(front-|ch\d{2}|qa-|app-|back-)", href):
+            if not re.match(r"^(front-|ch\d{2}|qa-|app-|refs|back-)", href):
                 a.tag = f"{{{XHTML_NS}}}span"
                 a.attrib.pop("href", None)
 
@@ -1221,11 +1660,12 @@ def make_xhtml_doc(
 
 
 def generate_clean_cover_png(out_path: Path) -> None:
-    """Clean, timeless royal-navy + gold cover — ZERO edition pills, ZERO draft watermarks."""
+    """Clean, timeless cream (#FBF5E6) + royal navy (#022E8D) + gold (#FCAA05) cover matching Back Cover cream.
+    ZERO edition pills, ZERO draft watermarks."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Rectangle
+    from matplotlib.patches import FancyBboxPatch, Rectangle
 
     fig = plt.figure(figsize=(7.4, 10.5), dpi=240)  # Exact A5 148:210 ratio (1776 x 2520)
     ax = fig.add_axes([0, 0, 1, 1])
@@ -1233,46 +1673,51 @@ def generate_clean_cover_png(out_path: Path) -> None:
     ax.set_ylim(0, 210)
     ax.axis("off")
 
-    # Background cream-paper top + royal navy architectural panel
-    ax.add_patch(Rectangle((0, 0), 148, 210, facecolor="#022E8D", edgecolor="none"))
-    ax.add_patch(Rectangle((0, 0), 8.5, 210, facecolor="#FCAA05", edgecolor="none"))
-    ax.add_patch(Rectangle((8.5, 174), 139.5, 1.4, facecolor="#FCAA05", edgecolor="none"))
-    ax.add_patch(Rectangle((8.5, 32), 139.5, 1.0, facecolor="#FECF73", edgecolor="none", alpha=0.8))
+    # Warm cream canvas matching Back Cover (#FBF5E6) + royal navy architectural title block
+    ax.add_patch(Rectangle((0, 0), 148, 210, facecolor="#FBF5E6", edgecolor="none"))
+    ax.add_patch(Rectangle((0, 0), 7.5, 210, facecolor="#022E8D", edgecolor="none"))
+    ax.add_patch(Rectangle((7.5, 0), 2.2, 210, facecolor="#FCAA05", edgecolor="none"))
 
-    # Subtle architectural grid
-    for x in range(18, 142, 10):
-        ax.plot([x, x], [44, 96], color="#0954CE", linewidth=0.8, alpha=0.5)
-    for y in range(44, 98, 10):
-        ax.plot([18, 138], [y, y], color="#0954CE", linewidth=0.8, alpha=0.5)
+    # Upper royal navy masthead block
+    ax.add_patch(Rectangle((16, 122), 122, 74, facecolor="#022E8D", edgecolor="none"))
+    ax.add_patch(Rectangle((16, 120.2), 122, 2.2, facecolor="#FCAA05", edgecolor="none"))
 
+    ax.text(23, 184, "FROM FIRST PRINCIPLES TO PRODUCTION-SCALE", color="#FCAA05", fontsize=10.5,
+            fontweight="bold", family="DejaVu Sans")
+    ax.text(23, 177.5, "MODEL INFRASTRUCTURE", color="#FECF73", fontsize=10.5,
+            fontweight="bold", family="DejaVu Sans")
+
+    ax.text(23, 157, "THE SELF-HOSTED", color="#FFFFFF", fontsize=29.5, fontweight="bold", family="DejaVu Sans")
+    ax.text(23, 141, "LLM HANDBOOK", color="#FFFFFF", fontsize=29.5, fontweight="bold", family="DejaVu Sans")
+
+    ax.text(23, 128.5, "Architecture, Local AI, GPUs, vLLM/SGLang, Kubernetes, Security & FinOps",
+            color="#DCE1EB", fontsize=10.2, family="DejaVu Sans")
+
+    # Crisp light architectural stack diagram in the cream middle panel
+    ax.text(16, 111.5, "COMPLETE 25-CHAPTER PRODUCTION STACK", color="#022E8D", fontsize=9.8,
+            fontweight="bold", family="DejaVu Sans")
     layers = [
-        ("Governance · Sovereignty · Security · FinOps", "#0B1D3A", "#FCAA05", 83),
-        ("Kubernetes · GAIE · llm-d · Multi-Tenant Gateway", "#0954CE", "#FECF73", 71),
-        ("vLLM · SGLang · Disaggregated P/D · FP8 / FP4", "#1547A8", "#DCE1EB", 59),
-        ("Transformers · KV Cache · GPU Roofline · Local MLX", "#1E58C2", "#DCE1EB", 47),
+        ("Governance · Sovereignty · GPU TEEs · FinOps & Carbon", "#FFF8E6", "#FCAA05", "#1C1916", 94),
+        ("Kubernetes · GAIE · llm-d · Multi-Tenant AI Gateway", "#EEF3FB", "#022E8D", "#022E8D", 79),
+        ("vLLM · SGLang · Disaggregated P/D · FP8 / FP4 · LoRA & RLVR", "#F3F6F2", "#6B8F71", "#1C1916", 64),
+        ("Transformers · KV Cache · GPU Roofline · Local MLX & llama.cpp", "#FFFFFF", "#0954CE", "#022E8D", 49),
     ]
-    for label, fill, edge, y in layers:
-        ax.add_patch(Rectangle((18, y), 116, 8.8, facecolor=fill, edgecolor=edge, linewidth=1.2))
-        ax.text(76, y + 4.4, label, color="#FFFFFF", fontsize=11.5, fontweight="bold",
+    for label, fill, edge, txtc, y in layers:
+        ax.add_patch(FancyBboxPatch((17, y), 120, 10.5, boxstyle="round,pad=0.6",
+                                    facecolor=fill, edgecolor=edge, linewidth=1.6))
+        ax.text(77, y + 5.25, label, color=txtc, fontsize=10.5, fontweight="bold",
                 ha="center", va="center", family="DejaVu Sans")
 
-    ax.text(18, 186, "FROM FIRST PRINCIPLES TO PRODUCTION-SCALE", color="#FECF73", fontsize=11,
-            fontweight="bold", family="DejaVu Sans")
-    ax.text(18, 179.5, "MODEL INFRASTRUCTURE", color="#FECF73", fontsize=11,
-            fontweight="bold", family="DejaVu Sans")
-
-    ax.text(18, 154, "THE SELF-HOSTED", color="#FFFFFF", fontsize=33, fontweight="bold", family="DejaVu Sans")
-    ax.text(18, 136, "LLM HANDBOOK", color="#FFFFFF", fontsize=33, fontweight="bold", family="DejaVu Sans")
-
-    ax.text(18, 117, "Architecture, Local Engineering, High-Performance", color="#DCE1EB", fontsize=14.5, family="DejaVu Serif")
-    ax.text(18, 108.5, "Inference, Kubernetes, Security and FinOps", color="#DCE1EB", fontsize=14.5, family="DejaVu Serif")
-
-    ax.text(18, 19.5, "Rajesh Ranjan Mahapatra", color="#FFFFFF", fontsize=19, fontweight="bold", family="DejaVu Sans")
-    ax.text(18, 11.5, "Companion Code: github.com/rajesh1008/self-hosted-llm-handbook", color="#FECF73", fontsize=9.8,
-            family="DejaVu Sans")
+    # Clean bottom author signature strip
+    ax.add_patch(Rectangle((16, 36.5), 122, 0.8, facecolor="#022E8D", edgecolor="none"))
+    ax.text(16, 25.5, "Rajesh Ranjan Mahapatra", color="#022E8D", fontsize=20, fontweight="bold", family="DejaVu Sans")
+    ax.text(16, 17.5, "25 Chapters · 18 Lab Families · 20 Reference Architectures · 1,540 Q&As",
+            color="#5C584E", fontsize=9.5, family="DejaVu Sans")
+    ax.text(16, 10.8, "Companion Code: github.com/rajesh1008/self-hosted-llm-handbook",
+            color="#0954CE", fontsize=9.5, fontweight="bold", family="DejaVu Sans")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=240)
+    fig.savefig(out_path, dpi=240, facecolor="#FBF5E6")
     plt.close(fig)
 
 
@@ -1283,7 +1728,7 @@ def generate_intro_arch_png(out_path: Path) -> None:
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyBboxPatch
 
-    fig, ax = plt.subplots(figsize=(8.6, 3.0), dpi=240)
+    fig, ax = plt.subplots(figsize=(8.6, 3.0), dpi=220)
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 36)
     ax.axis("off")
@@ -1310,8 +1755,27 @@ def generate_intro_arch_png(out_path: Path) -> None:
         ax.annotate("", xy=(cx, 22.3), xytext=(cx, 16.8), arrowprops=dict(arrowstyle="<->", color="#6B8F71", lw=1.1))
 
     plt.tight_layout(pad=0.2)
-    fig.savefig(out_path, dpi=240, facecolor="#FFFFFF")
+    fig.savefig(out_path, dpi=220, facecolor="#FFFFFF")
     plt.close(fig)
+
+
+def optimise_figure_png(src: Path, dst: Path, max_w: int = 1600) -> None:
+    """Copy a figure PNG to consolidated/images/, downsampling oversized >1600px masters cleanly (~300 DPI at A5)."""
+    with Image.open(src) as im:
+        if im.width > max_w:
+            new_h = max(1, int(im.height * (max_w / im.width)))
+            im = im.resize((max_w, new_h), Image.Resampling.LANCZOS)
+        # Flatten alpha onto pure white for smaller, lighter PNGs (all 375 figures are light-background)
+        if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+            bg = Image.new("RGB", im.size, (255, 255, 255))
+            rgba = im.convert("RGBA")
+            bg.paste(rgba, mask=rgba.split()[3])
+            im = bg
+        elif im.mode != "RGB":
+            im = im.convert("RGB")
+        # Quantise diagrams cleanly to 256-colour adaptive palette for crisp charts at ~3x smaller size
+        im_p = im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+        im_p.save(dst, format="PNG", optimize=True)
 
 
 def load_crosswalk() -> dict[int, list[dict[str, str]]]:
@@ -1365,12 +1829,12 @@ def build_contents_xhtml(chapters_map: dict[int, list[dict[str, str]]], page_num
                 sp = etree.SubElement(row, f"{{{XHTML_NS}}}span", {"class": "toc-pg"})
                 sp.text = str(pnums[href])
 
-    # Back Matter & Appendices compact rows at bottom of right column
     bm_hdr = etree.SubElement(col_r, f"{{{XHTML_NS}}}div", {"class": "toc-part-hdr"})
-    bm_hdr.text = "Back Matter & Appendices"
+    bm_hdr.text = "Back Matter, Appendices & References"
     for label, href in [
-        ("Consolidated Interview Q&A Bank (Ch 1-25)", "qa-ch01.xhtml"),
-        ("Appendices A-I: Setup, K8s, Licences, Flags & Glossary", "app-a.xhtml"),
+        ("Consolidated Interview Q&A Bank (Ch 1–25)", "qa-ch01.xhtml"),
+        ("Appendices A–I: Setup, K8s, Licences, Flags & Glossary", "app-a.xhtml"),
+        ("References & Primary Sources by Part", "refs.xhtml"),
     ]:
         row = etree.SubElement(col_r, f"{{{XHTML_NS}}}div", {"class": "toc-row"})
         a = etree.SubElement(row, f"{{{XHTML_NS}}}a", href=href)
@@ -1382,7 +1846,11 @@ def build_contents_xhtml(chapters_map: dict[int, list[dict[str, str]]], page_num
     auth = etree.SubElement(root, f"{{{XHTML_NS}}}div", {"class": "author-tile"})
     etree.SubElement(auth, f"{{{XHTML_NS}}}p", {"class": "label"}).text = "About the Author"
     bio = etree.SubElement(auth, f"{{{XHTML_NS}}}p")
-    bio.text = "Rajesh Ranjan Mahapatra is an engineering leader, systems architect and author writing practical technical handbooks on enterprise AI infrastructure, evaluation and production engineering. He holds a "
+    bio.text = (
+        "Rajesh Ranjan Mahapatra is an engineering leader, systems architect and author writing "
+        "practical technical handbooks on enterprise AI infrastructure, evaluation and production engineering. "
+        "He holds a "
+    )
     s1 = etree.SubElement(bio, f"{{{XHTML_NS}}}strong")
     s1.text = "B.Tech in Computer Science"
     s1.tail = " and an "
@@ -1396,11 +1864,11 @@ def build_contents_xhtml(chapters_map: dict[int, list[dict[str, str]]], page_num
          ("Web: ", "rajeshrmahapatra.com", "https://rajeshrmahapatra.com")],
         [("LinkedIn: ", "linkedin.com/in/rajeshranjanmahapatra", "https://linkedin.com/in/rajeshranjanmahapatra"),
          ("Author Page: ", "amazon.com/stores/author/B0HQPJXTBD", "https://amazon.com/stores/author/B0HQPJXTBD")],
-        [("Companion Code (Ch 1-25): ", "github.com/rajesh1008/self-hosted-llm-handbook", REPO_URL)],
+        [("Companion Code (Ch 1–25): ", "github.com/rajesh1008/self-hosted-llm-handbook", REPO_URL)],
     ]:
         cell = etree.SubElement(cg, f"{{{XHTML_NS}}}div", {"class": "contact-cell"})
         for k, txt, url in items:
-            p = etree.SubElement(cell, f"{{{XHTML_NS}}}p", style="margin:0 0 0.8mm 0;")
+            p = etree.SubElement(cell, f"{{{XHTML_NS}}}p", style="margin:0 0 0.7mm 0;")
             etree.SubElement(p, f"{{{XHTML_NS}}}strong").text = k
             a = etree.SubElement(p, f"{{{XHTML_NS}}}a", href=url)
             a.text = txt
@@ -1409,7 +1877,7 @@ def build_contents_xhtml(chapters_map: dict[int, list[dict[str, str]]], page_num
 
 
 def build_intro_2page_xhtml() -> bytes:
-    """2-page visual overview of the running cases, architecture diagram and reading routes."""
+    """2-page visual overview of the running cases, architecture diagram and reading routes (SKILL.md §2.3)."""
     p1 = etree.Element(f"{{{XHTML_NS}}}section", {"class": "intro-page", "id": "intro-p1"})
     p1.set(f"{{{EPUB_NS}}}type", "frontmatter")
     op1 = etree.SubElement(p1, f"{{{XHTML_NS}}}div", {"class": "opener"})
@@ -1420,16 +1888,15 @@ def build_intro_2page_xhtml() -> bytes:
     etree.SubElement(fig, f"{{{XHTML_NS}}}img", src="images/fig-intro-arch.png", alt="Self-hosted LLM estate architecture across local, gateway, Kubernetes serving, data/RAG, observability and governance")
     cap = etree.SubElement(fig, f"{{{XHTML_NS}}}figcaption")
     etree.SubElement(cap, f"{{{XHTML_NS}}}span", {"class": "fig-kicker"}).text = "FIGURE 0.1 · ESTATE ARCHITECTURE"
-    cap.tail = None
     sp = etree.SubElement(cap, f"{{{XHTML_NS}}}span")
     sp.text = "End-to-end architecture connecting local workstations, a policy-enforcing AI Gateway, Kubernetes GPU pools, specialisation pipelines and selective commercial API fallback."
 
     g1 = etree.SubElement(p1, f"{{{XHTML_NS}}}div", {"class": "intro-grid"})
     for title, txt in [
-        ("Saffron Ledger Services*", "A fictional accounting, tax and compliance firm of <strong>900 staff and 45 engineers</strong> across Pune and Bengaluru (INR 90/USD). Its October 2026 commercial API invoice of <strong>USD 68,376/month</strong> anchors the book's token-bill, routing, Kubernetes, FinOps and Year-End P&amp;L calculations."),
-        ("Nilgiri Labs*", "A fictional <strong>6-person product startup</strong> in Coimbatore operating four MacBook Pro M5 Pro 24 GB laptops and one <strong>128 GB unified-memory desk-side box</strong> against a USD 1,900/month API baseline."),
-        ("Aldermoor Health Data GmbH*", "A fictional Leipzig EU health-records processor running an <strong>air-gapped 8x H100-class node</strong> under a strict <strong>OSI-only weight policy</strong>, GDPR Chapter V isolation and EU AI Act (Regulation (EU) 2026/1744) audit trails."),
-        ("Companion Code Repository", f"Every chapter links directly to runnable chapter-wise Python packages, deterministic Tier T0 CPU labs and <strong>2,584 passing tests</strong> at <a href='{REPO_URL}'>github.com/rajesh1008/self-hosted-llm-handbook</a>."),
+        ("Saffron Ledger Services*", "A fictional accounting, tax and compliance firm of <strong>900 staff and 45 engineers</strong> across Pune and Bengaluru (<strong>INR 90/USD</strong>). Its October 2026 commercial API invoice of <strong>USD 68,376/month</strong> anchors the book's <strong>token-bill, routing, Kubernetes, FinOps and Year-End P&amp;L</strong> calculations."),
+        ("Nilgiri Labs*", "A fictional <strong>6-person product startup</strong> in Coimbatore operating four <strong>MacBook Pro M5 Pro 24 GB</strong> laptops and one <strong>128 GB unified-memory desk-side box</strong> against a <strong>USD 1,900/month</strong> commercial API baseline."),
+        ("Aldermoor Health Data GmbH*", "A fictional Leipzig EU health-records processor running an <strong>air-gapped 8x H100-class node</strong> under a strict <strong>OSI-only weight policy</strong>, <strong>GDPR Chapter V</strong> isolation and <strong>EU AI Act (Regulation (EU) 2026/1744)</strong> audit trails."),
+        ("Companion Code Repository", f"Every chapter links directly to runnable chapter-wise Python packages, <strong>18 deterministic Tier T0 CPU lab families</strong> and <strong>2,584 passing tests</strong> at <a href='{REPO_URL}'>github.com/rajesh1008/self-hosted-llm-handbook</a>."),
     ]:
         t = etree.SubElement(g1, f"{{{XHTML_NS}}}div", {"class": "intro-tile"})
         etree.SubElement(t, f"{{{XHTML_NS}}}h3").text = title
@@ -1446,12 +1913,12 @@ def build_intro_2page_xhtml() -> bytes:
 
     g2 = etree.SubElement(p2, f"{{{XHTML_NS}}}div", {"class": "intro-grid"})
     for title, txt in [
-        ("Route 1: Local AI & Developer Workstation", "Read <strong>Chapters 1, 2, 4, 5, 6, 7, 8, 9, 10</strong> and <strong>Chapter 25 (§25.1-25.2)</strong> to build offline Mac/GPU coding, voice, RAG and MCP agent stacks."),
-        ("Route 2: GPU & Inference Performance Engineer", "Read <strong>Chapters 3, 4, 11, 12, 13, 14, 15</strong> and <strong>Chapter 22 (§22.4)</strong> to master KV-cache physics, CUDA kernels, quantisation, vLLM/SGLang, TP/PP/EP and P/D disaggregation."),
-        ("Route 3: Fine-Tuning & Specialised Fleet Architect", "Read <strong>Chapters 2, 9, 16, 17, 18, 22</strong> and <strong>Chapter 25 (§25.5)</strong> to build golden sets, LoRA/QLoRA/DPO/RLVR/distillation pipelines and calibrated cascades."),
-        ("Route 4: Kubernetes Platform, Security & SRE Lead", "Read <strong>Chapters 19, 20, 21, 22, 23</strong> and <strong>Chapter 25 (§25.4, §25.6-25.7)</strong> to run GAIE/llm-d, IaC, AI Gateways, GPU TEEs, mSPRT canaries and DR drills."),
-        ("Route 5: CTO, Principal Architect & CFO Track", "Read <strong>Chapters 1, 2, 18, 21, 24</strong> and <strong>Chapter 25 (§25.3, §25.8-25.9)</strong> for build-vs-buy ledgers, shared-GPU chargeback, staffing economics and quarterly refresh governance."),
-        ("Evidence Discipline (Tiers T0-T5)", "<strong>Tier T0 CPU</strong> reference harnesses and <strong>2,584 automated tests</strong> verify every derivation and workflow deterministically. Live physical hardware gates (<strong>T1-T5</strong>: Metal, CUDA, multi-node clusters, TEEs) are never fabricated and remain explicitly labelled when unexecuted."),
+        ("Route 1: Local AI & Developer Workstation", "Read <strong>Chapters 1, 2, 4, 5, 6, 7, 8, 9, 10</strong> and <strong>Chapter 25 (§25.1–25.2)</strong> to build offline Mac/GPU coding, voice, RAG and <strong>MCP agent stacks</strong>."),
+        ("Route 2: GPU & Inference Performance Engineer", "Read <strong>Chapters 3, 4, 11, 12, 13, 14, 15</strong> and <strong>Chapter 22 (§22.4)</strong> to master <strong>KV-cache physics, CUDA kernels, quantisation, vLLM/SGLang, TP/PP/EP and P/D disaggregation</strong>."),
+        ("Route 3: Fine-Tuning & Specialised Fleet Architect", "Read <strong>Chapters 2, 9, 16, 17, 18, 22</strong> and <strong>Chapter 25 (§25.5)</strong> to build <strong>golden sets, LoRA/QLoRA/DPO/RLVR/distillation pipelines and calibrated cascades</strong>."),
+        ("Route 4: Kubernetes Platform, Security & SRE Lead", "Read <strong>Chapters 19, 20, 21, 22, 23</strong> and <strong>Chapter 25 (§25.4, §25.6–25.7)</strong> to run <strong>GAIE/llm-d, IaC, AI Gateways, GPU TEEs, mSPRT canaries and DR drills</strong>."),
+        ("Route 5: CTO, Principal Architect & CFO Track", "Read <strong>Chapters 1, 2, 18, 21, 24</strong> and <strong>Chapter 25 (§25.3, §25.8–25.9)</strong> for <strong>build-vs-buy ledgers, shared-GPU chargeback, staffing economics and quarterly refresh governance</strong>."),
+        ("Evidence Discipline (Tiers T0–T5)", "<strong>Tier T0 CPU</strong> reference harnesses and <strong>2,584 automated tests</strong> verify every derivation and workflow deterministically. Live physical hardware gates (<strong>T1–T5</strong>: Metal, CUDA, multi-node clusters, TEEs) are <strong>never fabricated</strong> and remain explicitly labelled when unexecuted."),
     ]:
         t = etree.SubElement(g2, f"{{{XHTML_NS}}}div", {"class": "intro-tile"})
         etree.SubElement(t, f"{{{XHTML_NS}}}h3").text = title
@@ -1464,8 +1931,8 @@ def build_cheatsheet_2page_xhtml() -> bytes:
     """2-page visual summary ("The Book on Two Pages") — 12 tiles on page 1, 13 tiles on page 2."""
     sections = []
     for pg_i, subset, sub_title in [
-        (1, CHEATSHEET[:12], "Chapters 1-12: Foundations, Local AI, GPUs & Compression"),
-        (2, CHEATSHEET[12:], "Chapters 13-25: Serving, Fine-Tuning, Kubernetes, Security, FinOps & Capstones"),
+        (1, CHEATSHEET[:12], "Chapters 1–12: Foundations, Local AI, GPUs & Compression"),
+        (2, CHEATSHEET[12:], "Chapters 13–25: Serving, Fine-Tuning, Kubernetes, Security, FinOps & Capstones"),
     ]:
         sec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "cs-page", "id": f"cheatsheet-p{pg_i}"})
         sec.set(f"{{{EPUB_NS}}}type", "frontmatter")
@@ -1475,7 +1942,7 @@ def build_cheatsheet_2page_xhtml() -> bytes:
         grid = etree.SubElement(sec, f"{{{XHTML_NS}}}div", {"class": "cs-grid"})
         for cnum, ctitle, idea_html, rule_txt in subset:
             tile = etree.SubElement(grid, f"{{{XHTML_NS}}}div", {"class": "cs-tile"})
-            hdr = etree.SubElement(tile, f"{{{XHTML_NS}}}p", style="margin-bottom:0.8mm;")
+            hdr = etree.SubElement(tile, f"{{{XHTML_NS}}}p", style="margin-bottom:0.6mm;")
             etree.SubElement(hdr, f"{{{XHTML_NS}}}span", {"class": "cs-badge"}).text = f"{cnum:02d}"
             a = etree.SubElement(hdr, f"{{{XHTML_NS}}}a", href=f"ch{cnum:02d}.xhtml", style="font-weight:700;color:#022E8D;text-decoration:none;")
             a.text = ctitle
@@ -1489,12 +1956,61 @@ def build_cheatsheet_2page_xhtml() -> bytes:
     return make_xhtml_doc("The Book on Two Pages", sections)
 
 
+def build_references_xhtml() -> bytes:
+    """2-3 pages of compact small-type reference tiles grouped by Part + Regulation/Standards/Docs tile (SKILL.md §2.6)."""
+    sec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "refs-section", "id": "references"})
+    sec.set(f"{{{EPUB_NS}}}type", "backmatter")
+
+    op = etree.SubElement(sec, f"{{{XHTML_NS}}}div", {"class": "opener"})
+    etree.SubElement(op, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = "Back Matter · Verified Primary Sources"
+    etree.SubElement(op, f"{{{XHTML_NS}}}h1").text = "References by Part, Standards and Regulation"
+
+    for part_title, entries in REFERENCES_BY_PART:
+        tile = etree.SubElement(sec, f"{{{XHTML_NS}}}div", {"class": "ref-tile"})
+        etree.SubElement(tile, f"{{{XHTML_NS}}}h3").text = part_title
+        ul = etree.SubElement(tile, f"{{{XHTML_NS}}}ul")
+        for author, desc in entries:
+            li = etree.SubElement(ul, f"{{{XHTML_NS}}}li")
+            st = etree.SubElement(li, f"{{{XHTML_NS}}}strong")
+            st.text = author + ": "
+            st.tail = desc
+
+    # Final tile for Regulation, Standards and Tool Documentation spanning both columns
+    reg_tile = etree.SubElement(sec, f"{{{XHTML_NS}}}div", {"class": "ref-tile reg-tile"})
+    etree.SubElement(reg_tile, f"{{{XHTML_NS}}}h3").text = "Regulation, Standards and Official Tool Documentation"
+    rul = etree.SubElement(reg_tile, f"{{{XHTML_NS}}}ul")
+    for k, desc in REFERENCES_REG_STANDARDS:
+        li = etree.SubElement(rul, f"{{{XHTML_NS}}}li")
+        st = etree.SubElement(li, f"{{{XHTML_NS}}}strong")
+        st.text = k + ": "
+        st.tail = desc
+
+    return make_xhtml_doc("References by Part, Standards and Regulation", [sec])
+
+
 def build_back_cover_xhtml() -> bytes:
     sec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "back-cover-page back-cover", "id": "back-cover"})
     sec.set(f"{{{EPUB_NS}}}type", "backmatter")
     p = etree.SubElement(sec, f"{{{XHTML_NS}}}p", {"class": "back-cover-copy"})
     p.text = "© Rajesh Ranjan Mahapatra"
     return make_xhtml_doc("Back Cover", [sec])
+
+
+def build_embedded_fonts_css() -> str:
+    """Embed all 12 local WOFF fonts as base64 data URIs so Chrome & single-file HTML never miss a glyph."""
+    if not (FONTS / "fonts.css").exists():
+        return ""
+    raw = (FONTS / "fonts.css").read_text(encoding="utf-8")
+
+    def _inline_font(m: re.Match) -> str:
+        fname = os.path.basename(m.group(1))
+        fp = FONTS / fname
+        if not fp.exists():
+            return m.group(0)
+        b64 = base64.b64encode(fp.read_bytes()).decode("ascii")
+        return f"url('data:font/woff;base64,{b64}')"
+
+    return re.sub(r"url\(['\"]([^'\"]+)['\"]\)", _inline_font, raw)
 
 
 def assemble_consolidated() -> dict[str, Any]:
@@ -1504,7 +2020,6 @@ def assemble_consolidated() -> dict[str, Any]:
     (CONS / "images").mkdir(parents=True)
     (CONS / "fonts").mkdir(parents=True)
 
-    # Copy downloaded fonts if present
     fonts_css_prefix = ""
     if (FONTS / "fonts.css").exists():
         for fp in FONTS.glob("*"):
@@ -1513,26 +2028,33 @@ def assemble_consolidated() -> dict[str, Any]:
         fonts_css_prefix = (FONTS / "fonts.css").read_text(encoding="utf-8") + "\n"
 
     (CONS / "css" / "epub.css").write_text(EPUB_CSS, encoding="utf-8")
-    (CONS / "css" / "print-a5.css").write_text(fonts_css_prefix + BASE_TOKENS_CSS + EPUB_CSS + "\n" + PRINT_A5_CSS, encoding="utf-8")
+    (CONS / "css" / "print-a5.css").write_text(
+        fonts_css_prefix + BASE_TOKENS_CSS + EPUB_CSS + "\n" + PRINT_A5_CSS, encoding="utf-8"
+    )
 
     generate_clean_cover_png(CONS / "images" / "cover.png")
     generate_intro_arch_png(CONS / "images" / "fig-intro-arch.png")
 
-    copied_figs: dict[str, Path] = {}
+    # Optimise all 375 figures in parallel for crisp A5 print + lightweight EPUB/PDF/HTML
+    fig_jobs: list[tuple[Path, Path]] = []
+    seen_figs: set[str] = set()
     for u in range(1, 113):
         fig_dir = FIGS / f"ch{u:02d}"
         if not fig_dir.exists():
             continue
         for png in sorted(fig_dir.glob("*.png")):
-            if png.name in copied_figs:
+            if png.name in seen_figs:
                 raise RuntimeError(f"Duplicate figure collision: {png.name}")
-            shutil.copy2(png, CONS / "images" / png.name)
-            copied_figs[png.name] = png
+            seen_figs.add(png.name)
+            fig_jobs.append((png, CONS / "images" / png.name))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        list(ex.map(lambda pair: optimise_figure_png(pair[0], pair[1]), fig_jobs))
 
     chapters_map = load_crosswalk()
     code_map = load_chapter_code_map()
 
-    # Populate global UNIT_TO_CH_SEC and UNIT_FIG_TO_CH_FIG before any chapter/frontmatter/appendix scrubbing!
+    # Populate global UNIT_TO_CH_SEC and UNIT_FIG_TO_CH_FIG before any scrubbing
     UNIT_TO_CH_SEC.clear()
     UNIT_FIG_TO_CH_FIG.clear()
     for cnum in range(1, 26):
@@ -1553,7 +2075,7 @@ def assemble_consolidated() -> dict[str, Any]:
     spine_items: list[dict[str, str]] = []
     toc_entries: list[dict[str, Any]] = []
 
-    # 1. Visual Front Matter (Contents + 2-page Intro + 2-page Cheat Sheet)
+    # 1. Fixed-Budget Visual Front Matter (1-page Contents, 2-page Intro, 2-page Cheat Sheet)
     (CONS / "front-00-contents.xhtml").write_bytes(build_contents_xhtml(chapters_map))
     spine_items.append({"id": "front-00", "href": "front-00-contents.xhtml", "title": "Contents & About the Author", "kind": "front"})
     toc_entries.append({"href": "front-00-contents.xhtml", "title": "Contents & About the Author", "children": []})
@@ -1593,7 +2115,7 @@ def assemble_consolidated() -> dict[str, Any]:
         spine_items.append({"id": fid, "href": out_name, "title": ftitle, "kind": "front"})
         toc_entries.append({"href": out_name, "title": ftitle, "children": []})
 
-    # 3. All 25 Consolidated Chapters (FULL UNABRIDGED TEXT OF ALL 112 UNITS!)
+    # 3. 25 Consolidated Chapters — DIRECT children inside .chapter.two-col-body so Chrome column-span: all works 100%!
     fig_frame_cycle = ["fig-card", "fig-paper", "fig-ink", "fig-rule", "fig-grid"]
     fig_global = 0
     total_p_all = 0
@@ -1611,12 +2133,10 @@ def assemble_consolidated() -> dict[str, Any]:
         csec = etree.Element(f"{{{XHTML_NS}}}section", {"class": "chapter two-col-body", "id": ch_id})
         csec.set(f"{{{EPUB_NS}}}type", "chapter")
 
-        # Navy Opener spanning both columns
         op = etree.SubElement(csec, f"{{{XHTML_NS}}}div", {"class": "opener"})
         etree.SubElement(op, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = f"Chapter {cnum} · {plabel} · {ptitle}"
         etree.SubElement(op, f"{{{XHTML_NS}}}h1").text = ctitle
 
-        # Direct clickable chapter-wise GitHub Companion Code Bar
         rbar = etree.SubElement(csec, f"{{{XHTML_NS}}}div", {"class": "repo-bar"})
         etree.SubElement(rbar, f"{{{XHTML_NS}}}strong").text = f"Chapter {cnum} Companion Code: "
         ra1 = etree.SubElement(rbar, f"{{{XHTML_NS}}}a", href=c_code["chapter_url"])
@@ -1625,13 +2145,11 @@ def assemble_consolidated() -> dict[str, Any]:
         ra2 = etree.SubElement(rbar, f"{{{XHTML_NS}}}a", href=c_code["runner_url"])
         ra2.text = "Run all chapter labs (run_chapter.py)"
 
-        # "In this chapter" box
         cnav = etree.SubElement(csec, f"{{{XHTML_NS}}}nav", {"class": "chapter-map", "id": f"{ch_id}-map"})
         cnp = etree.SubElement(cnav, f"{{{XHTML_NS}}}p", style="margin:0 0 0.25rem 0;")
         etree.SubElement(cnp, f"{{{XHTML_NS}}}strong").text = "In this chapter"
         col = etree.SubElement(cnav, f"{{{XHTML_NS}}}ol")
 
-        # "After this chapter you can" outcomes box (SKILL.md §5)
         outbox = etree.SubElement(csec, f"{{{XHTML_NS}}}div", {"class": "outcomes-box"})
         etree.SubElement(outbox, f"{{{XHTML_NS}}}p", {"class": "box-label"}).text = "After this chapter you can"
         oul = etree.SubElement(outbox, f"{{{XHTML_NS}}}ul")
@@ -1642,6 +2160,7 @@ def assemble_consolidated() -> dict[str, Any]:
         ch_fig_idx = 0
         ch_toc_subs = []
         unit_code_by_uid = {u["unit_num"]: u for u in c_code["units"]}
+        chapter_id_map: dict[str, str] = {}
 
         for u_idx, urow in enumerate(unit_rows, start=1):
             uid = int(urow["original_unit_id"][1:])
@@ -1660,19 +2179,13 @@ def assemble_consolidated() -> dict[str, Any]:
             top_nodes = list(ubody)
             inner_nodes = list(top_nodes[0]) if (len(top_nodes) == 1 and local_tag(top_nodes[0]) == "section") else top_nodes
 
-            ublock = etree.SubElement(csec, f"{{{XHTML_NS}}}section", {
-                "class": "unit-block",
-                "id": sec_anchor,
-                "data-unit": urow["original_unit_id"],
-            })
-
-            # Section header with direct clickable code links!
-            uh2 = etree.SubElement(ublock, f"{{{XHTML_NS}}}h2")
+            # Append directly to csec (NO wrapper <section class="unit-block">) so column-span: all works natively in Chrome!
+            uh2 = etree.SubElement(csec, f"{{{XHTML_NS}}}h2", {"id": sec_anchor, "data-unit": urow["original_unit_id"]})
             uh2.text = f"{cnum}.{u_idx} {u_title}"
 
             uc = unit_code_by_uid.get(uid)
             if uc and (uc.get("pkg") or uc.get("lab_url")):
-                ubadge = etree.SubElement(ublock, f"{{{XHTML_NS}}}p", {"class": "unit-badge"})
+                ubadge = etree.SubElement(csec, f"{{{XHTML_NS}}}p", {"class": "unit-badge"})
                 etree.SubElement(ubadge, f"{{{XHTML_NS}}}strong").text = f"Section {cnum}.{u_idx} Code: "
                 links_added = False
                 if uc.get("pkg"):
@@ -1692,6 +2205,7 @@ def assemble_consolidated() -> dict[str, Any]:
                     ta.text = "Tests"
 
             u_id_map: dict[str, str] = {}
+            unit_new_nodes: list[etree._Element] = []
             for node in inner_nodes:
                 lt = local_tag(node)
                 cls = node.get("class", "")
@@ -1703,42 +2217,39 @@ def assemble_consolidated() -> dict[str, Any]:
                     continue
                 cloned = strip_ns_and_rebuild(node, u_prefix, u_id_map, heading_shift=1, used_ids=used_ids)
                 if cloned is not None:
-                    ublock.append(cloned)
+                    csec.append(cloned)
+                    unit_new_nodes.append(cloned)
 
-            # Renumber legacy internal unit headings (e.g. "82.4 Prefix-cache defences" -> "21.1.4 Prefix-cache defences")
-            for h_el in ublock.xpath(".//*[local-name()='h3' or local-name()='h4']"):
-                if h_el.text:
-                    h_el.text = re.sub(
-                        rf"^\s*{uid}\.(\d+)\s+",
-                        f"{cnum}.{u_idx}.\\1 ",
-                        h_el.text,
-                    )
+            # Renumber legacy internal unit headings ("82.4 Prefix-cache defences" -> "21.1.4 Prefix-cache defences")
+            for n_el in unit_new_nodes:
+                for h_el in ([n_el] if local_tag(n_el) in ("h3", "h4") else []) + n_el.xpath(".//*[local-name()='h3' or local-name()='h4']"):
+                    if h_el.text:
+                        h_el.text = re.sub(rf"^\s*{uid}\.(\d+)\s+", f"{cnum}.{u_idx}.\\1 ", h_el.text)
+                for fig in ([n_el] if local_tag(n_el) == "figure" else []) + n_el.xpath(".//*[local-name()='figure']"):
+                    ch_fig_idx += 1
+                    fig_global += 1
+                    frame_cls = fig_frame_cycle[(fig_global - 1) % len(fig_frame_cycle)]
+                    fig.set("class", frame_cls)
+                    caps = fig.xpath(".//*[local-name()='figcaption']")
+                    if caps:
+                        cap = caps[0]
+                        if len(cap) > 0 and local_tag(cap[0]) in ("strong", "b"):
+                            first_txt = "".join(cap[0].itertext()).strip()
+                            if re.match(r"^Figure\s+\d+\.\d+[:.\s—–-]*$", first_txt, re.I):
+                                tail_save = (cap[0].tail or "").lstrip(" .:-—–")
+                                cap.remove(cap[0])
+                                cap.text = ((cap.text or "") + " " + tail_save).strip()
+                        raw_cap = (cap.text or "").strip()
+                        raw_cap = re.sub(r"^Figure\s+\d+\.\d+[:.\s—–-]*", "", raw_cap, flags=re.I)
+                        kicker = etree.Element(f"{{{XHTML_NS}}}span", {"class": "fig-kicker"})
+                        kicker.text = f"FIGURE {cnum}.{ch_fig_idx}"
+                        kicker.tail = raw_cap
+                        cap.text = ""
+                        cap.insert(0, kicker)
 
-            # Apply rotating 5 light figure frames + clean uppercase sans FIGURE N.M kickers (strip duplicate child <strong>Figure XX.Y</strong>!)
-            for fig in ublock.xpath(".//*[local-name()='figure']"):
-                ch_fig_idx += 1
-                fig_global += 1
-                frame_cls = fig_frame_cycle[(fig_global - 1) % len(fig_frame_cycle)]
-                fig.set("class", frame_cls)
-                caps = fig.xpath(".//*[local-name()='figcaption']")
-                if caps:
-                    cap = caps[0]
-                    # Strip legacy leading <strong>Figure XX.Y</strong> or <b>Figure XX.Y</b> child element
-                    if len(cap) > 0 and local_tag(cap[0]) in ("strong", "b"):
-                        first_txt = "".join(cap[0].itertext()).strip()
-                        if re.match(r"^Figure\s+\d+\.\d+[:.\s—–-]*$", first_txt, re.I):
-                            tail_save = (cap[0].tail or "").lstrip(" .:-—–")
-                            cap.remove(cap[0])
-                            cap.text = ((cap.text or "") + " " + tail_save).strip()
-                    raw_cap = (cap.text or "").strip()
-                    raw_cap = re.sub(r"^Figure\s+\d+\.\d+[:.\s—–-]*", "", raw_cap, flags=re.I)
-                    kicker = etree.Element(f"{{{XHTML_NS}}}span", {"class": "fig-kicker"})
-                    kicker.text = f"FIGURE {cnum}.{ch_fig_idx}"
-                    kicker.tail = raw_cap
-                    cap.text = ""
-                    cap.insert(0, kicker)
-
-            rewrite_internal_links(ublock, u_id_map, used_ids)
+            for n_el in unit_new_nodes:
+                rewrite_internal_links(n_el, u_id_map, used_ids)
+            chapter_id_map.update(u_id_map)
 
         tp, bp = apply_liberal_bolding(csec)
         total_p_all += tp
@@ -1755,7 +2266,7 @@ def assemble_consolidated() -> dict[str, Any]:
             "children": part_toc_groups[pnum],
         })
 
-    # 4. Consolidated Back-Matter Interview Q&A Bank (Ch 1-25, NO sparse intro blank page!)
+    # 4. Consolidated Back-Matter Interview Q&A Bank (Ch 1-25)
     total_qa = 0
     qa_toc_children = []
     for cnum in range(1, 26):
@@ -1777,27 +2288,35 @@ def assemble_consolidated() -> dict[str, Any]:
             top_nodes = list(qbody)
             inner_nodes = list(top_nodes[0]) if (len(top_nodes) == 1 and local_tag(top_nodes[0]) == "section") else top_nodes
 
-            sub = etree.SubElement(qsec, f"{{{XHTML_NS}}}section", {"id": f"{u_prefix}-sec", "data-unit": urow["original_unit_id"]})
-            used_ids.add(f"{u_prefix}-sec")
-            etree.SubElement(sub, f"{{{XHTML_NS}}}h2").text = f"Section {cnum}.{u_idx}: {scrub_text(urow['original_title'])}"
+            sec_id = f"{u_prefix}-sec"
+            used_ids.add(sec_id)
+            etree.SubElement(qsec, f"{{{XHTML_NS}}}h2", {"id": sec_id, "data-unit": urow["original_unit_id"]}).text = (
+                f"Section {cnum}.{u_idx}: {scrub_text(urow['original_title'])}"
+            )
             u_id_map: dict[str, str] = {}
+            added_nodes = []
             for node in inner_nodes:
                 if local_tag(node) == "h1":
                     continue
                 cloned = strip_ns_and_rebuild(node, u_prefix, u_id_map, heading_shift=1, used_ids=used_ids)
                 if cloned is not None:
-                    sub.append(cloned)
-            total_qa += len(sub.xpath(".//*[@class='qa']"))
-            rewrite_internal_links(sub, u_id_map, used_ids)
+                    qsec.append(cloned)
+                    added_nodes.append(cloned)
+                    if cloned.get("class") == "qa":
+                        total_qa += 1
+                    else:
+                        total_qa += len(cloned.xpath(".//*[@class='qa']"))
+            for n_el in added_nodes:
+                rewrite_internal_links(n_el, u_id_map, used_ids)
 
         apply_liberal_bolding(qsec)
         (CONS / qh).write_bytes(make_xhtml_doc(f"Interview Questions: Chapter {cnum}", [qsec]))
         spine_items.append({"id": qid, "href": qh, "title": f"Q&A Chapter {cnum}: {ctitle}", "kind": "qa"})
         qa_toc_children.append({"href": qh, "title": f"Chapter {cnum} Q&A: {ctitle}", "children": []})
 
-    toc_entries.append({"href": "qa-ch01.xhtml", "title": "Back Matter: Interview Q&A Bank (Chapters 1-25)", "children": qa_toc_children})
+    toc_entries.append({"href": "qa-ch01.xhtml", "title": "Back Matter: Interview Q&A Bank (Chapters 1–25)", "children": qa_toc_children})
 
-    # 5. Appendices A-I
+    # 5. Appendices A–I
     app_toc_children = []
     for aid, alabel, atitle, src_name in APPENDICES:
         out_name = f"{aid}.xhtml"
@@ -1822,9 +2341,14 @@ def assemble_consolidated() -> dict[str, Any]:
         spine_items.append({"id": aid, "href": out_name, "title": f"{alabel}: {atitle}", "kind": "appendix"})
         app_toc_children.append({"href": out_name, "title": f"{alabel}: {atitle}", "children": []})
 
-    toc_entries.append({"href": "app-a.xhtml", "title": "Appendices A-I", "children": app_toc_children})
+    toc_entries.append({"href": "app-a.xhtml", "title": "Appendices A–I", "children": app_toc_children})
 
-    # 6. Clean Cream Back Cover (ONLY "© Rajesh Ranjan Mahapatra")
+    # 6. Dedicated 2-3 Page Visual References Tiles (SKILL.md §2.6)
+    (CONS / "refs.xhtml").write_bytes(build_references_xhtml())
+    spine_items.append({"id": "refs", "href": "refs.xhtml", "title": "References & Primary Sources by Part", "kind": "refs"})
+    toc_entries.append({"href": "refs.xhtml", "title": "References & Primary Sources by Part", "children": []})
+
+    # 7. Clean Cream Back Cover (ONLY "© Rajesh Ranjan Mahapatra")
     (CONS / "back-cover.xhtml").write_bytes(build_back_cover_xhtml())
     spine_items.append({"id": "back-cover", "href": "back-cover.xhtml", "title": "Back Cover", "kind": "backcover"})
 
@@ -1872,7 +2396,6 @@ def build_nav_xhtml(toc_entries: list[dict[str, Any]]) -> bytes:
 
 
 def build_toc_ncx(book_uid: str, toc_entries: list[dict[str, Any]]) -> bytes:
-    """NCX with deduplicated playOrder whenever a parent Part shares the href of its first chapter."""
     ncx_ns = "http://www.daisy.org/z3986/2005/ncx/"
     ncx = etree.Element(f"{{{ncx_ns}}}ncx", nsmap={None: ncx_ns}, version="2005-1")
     head = etree.SubElement(ncx, f"{{{ncx_ns}}}head")
@@ -1911,7 +2434,7 @@ def build_toc_ncx(book_uid: str, toc_entries: list[dict[str, Any]]) -> bytes:
 def build_epub(meta: dict[str, Any]) -> Path:
     DELIV.mkdir(parents=True, exist_ok=True)
     epub_path = DELIV / "Self_Hosted_LLM_Handbook.epub"
-    book_uid = "urn:uuid:7c3a8e5f-2026-4d8e-b701-51a4b25c9002"
+    book_uid = "urn:uuid:7c3a8e5f-2026-4d8e-b701-51a4b25c9003"
     modified = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     nav_bytes = build_nav_xhtml(meta["toc"])
@@ -1985,7 +2508,132 @@ def build_epub(meta: dict[str, Any]) -> Path:
     return epub_path
 
 
-def build_html_edition(meta: dict[str, Any]) -> Path:
+def build_single_file_html(meta: dict[str, Any]) -> Path:
+    """Build ONE self-contained HTML file with embedded base64 WOFF webfonts + embedded WebP images
+    and an interactive 'One column / Two columns' screen-reading toggle (SKILL.md §1)."""
+    out_html = DELIV / "Self_Hosted_LLM_Handbook.html"
+    embedded_fonts_css = build_embedded_fonts_css()
+
+    # Encode all images as compact crisp lossless/high-quality WebP base64 data URIs
+    img_data_uris: dict[str, str] = {}
+    for img_p in sorted((CONS / "images").glob("*.png")):
+        buf = io.BytesIO()
+        with Image.open(img_p) as im:
+            im.convert("RGB").save(buf, format="WEBP", quality=90, method=4)
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        img_data_uris[f"images/{img_p.name}"] = f"data:image/webp;base64,{b64}"
+
+    href_to_anchor = {item["href"]: f"doc-{item['id']}" for item in meta["spine"]}
+    jump_opts = []
+    body_blocks = [
+        f'<section class="cover-screen" id="doc-cover"><img src="{img_data_uris["images/cover.png"]}" alt="The Self-Hosted LLM Handbook Cover"/></section>'
+    ]
+
+    for item in meta["spine"]:
+        doc_anchor = href_to_anchor[item["href"]]
+        jump_opts.append(f'<option value="#{doc_anchor}">{html.escape(item["title"])}</option>')
+        xdoc = etree.parse(str(CONS / item["href"]))
+        b_el = xdoc.xpath("//*[local-name()='body']")[0]
+
+        # Rewrite internal cross-file hrefs -> single-file #doc-... anchors, and inline images
+        for a in b_el.xpath(".//*[local-name()='a']"):
+            href = a.get("href") or ""
+            if href in href_to_anchor:
+                a.set("href", "#" + href_to_anchor[href])
+            elif ".xhtml#" in href and not href.startswith("http"):
+                fpart, frag = href.split("#", 1)
+                if fpart in href_to_anchor:
+                    a.set("href", "#" + frag)
+        for img in b_el.xpath(".//*[local-name()='img']"):
+            src = img.get("src") or ""
+            if src in img_data_uris:
+                img.set("src", img_data_uris[src])
+
+        inner_html = "".join(etree.tostring(ch, encoding="unicode", method="html") for ch in b_el)
+        body_blocks.append(f'<div class="spine-doc" id="{doc_anchor}">\n{inner_html}\n</div>')
+
+    screen_css = """
+/* Interactive single-file screen reading shell (default two-column A5-inspired card, toggleable to One column) */
+body.screen-shell {
+  background: #EAECEF;
+  margin: 0;
+  padding: 52px 16px 40px 16px;
+}
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: #022E8D; color: #ffffff; border-bottom: 3px solid #FCAA05;
+  display: flex; align-items: center; gap: 10px; padding: 8px 16px;
+  font-family: var(--sans); font-size: 13px;
+}
+.topbar strong { color: #FCAA05; font-family: var(--head); letter-spacing: 0.02em; }
+.topbar select {
+  flex: 1; max-width: 440px; padding: 4px 8px; border-radius: 3px;
+  border: 1px solid #3060C0; background: #0B1D3A; color: #ffffff; font-size: 12.5px;
+}
+.topbar button {
+  background: #FCAA05; color: #022E8D; border: none; border-radius: 3px;
+  padding: 5px 12px; font-weight: 700; cursor: pointer; font-family: var(--head); font-size: 12px;
+}
+.book-stage {
+  max-width: 1060px; margin: 0 auto;
+}
+body.one-col .book-stage { max-width: 760px; }
+.spine-doc, .cover-screen {
+  background: #ffffff; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  padding: 28px 34px; margin-bottom: 22px; border-radius: 3px;
+}
+.cover-screen { background: #FBF5E6; text-align: center; padding: 16px; }
+.cover-screen img { max-height: 82vh; width: auto; max-width: 100%; border-radius: 2px; }
+body:not(.one-col) .two-col-body { column-count: 2; column-gap: 28px; column-fill: auto; }
+body:not(.one-col) .opener, body:not(.one-col) .repo-bar, body:not(.one-col) nav.chapter-map,
+body:not(.one-col) .outcomes-box, body:not(.one-col) figure, body:not(.one-col) .lab,
+body:not(.one-col) section.notes, body:not(.one-col) .ref-tile.reg-tile { column-span: all; }
+body.one-col .two-col-body { column-count: 1 !important; }
+@media (max-width: 820px) { body:not(.one-col) .two-col-body { column-count: 1; } }
+@media print {
+  .topbar { display: none !important; }
+  body.screen-shell { background: #fff !important; padding: 0 !important; }
+  .spine-doc { box-shadow: none !important; padding: 0 !important; margin: 0 !important; break-after: page; }
+}
+"""
+
+    full_html = (
+        "<!DOCTYPE html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"utf-8\"/>\n"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n"
+        "<title>The Self-Hosted LLM Handbook — Rajesh Ranjan Mahapatra</title>\n"
+        "<style>\n"
+        + embedded_fonts_css + "\n"
+        + EPUB_CSS + "\n"
+        + screen_css + "\n"
+        + "@media print {\n" + PRINT_A5_CSS + "\n}\n"
+        + "</style>\n</head>\n<body class=\"screen-shell\">\n"
+        + '<div class="topbar">'
+        + '<strong>The Self-Hosted LLM Handbook</strong>'
+        + '<select id="jumpSel" aria-label="Jump to section">'
+        + '<option value="#doc-cover">Cover</option>' + "".join(jump_opts)
+        + '</select>'
+        + '<button id="colToggle" type="button">One column</button>'
+        + '</div>\n'
+        + '<main class="book-stage">\n'
+        + "\n".join(body_blocks)
+        + '\n</main>\n'
+        + "<script>\n"
+        + "const btn = document.getElementById('colToggle');\n"
+        + "btn.addEventListener('click', () => {\n"
+        + "  const one = document.body.classList.toggle('one-col');\n"
+        + "  btn.textContent = one ? 'Two columns' : 'One column';\n"
+        + "});\n"
+        + "document.getElementById('jumpSel').addEventListener('change', (e) => {\n"
+        + "  const target = document.querySelector(e.target.value);\n"
+        + "  if (target) target.scrollIntoView({behavior:'smooth'});\n"
+        + "});\n"
+        + "</script>\n</body>\n</html>\n"
+    )
+    out_html.write_text(full_html, encoding="utf-8")
+    return out_html
+
+
+def build_html_edition_dir(meta: dict[str, Any]) -> Path:
     html_dir = DELIV / "Self_Hosted_LLM_Handbook_HTML"
     if html_dir.exists():
         shutil.rmtree(html_dir)
@@ -2029,7 +2677,7 @@ def build_html_edition(meta: dict[str, Any]) -> Path:
     <p>25 Chapters · Companion Code Linked</p>
     <div class="controls">
       <input id="filter" type="search" placeholder="Filter chapters, Q&amp;As..."/>
-      <button id="toggleCol" class="col-btn" type="button">Two columns</button>
+      <button id="toggleCol" class="col-btn" type="button">One column</button>
     </div>
   </header>
   <ul id="toc-list">{"".join(nav_links)}</ul>
@@ -2038,20 +2686,23 @@ def build_html_edition(meta: dict[str, Any]) -> Path:
   <iframe id="reader" name="reader" src="front-00-contents.xhtml"></iframe>
 </main>
 <script>
-let twoCol = false;
+let twoCol = true;
 const frame = document.getElementById('reader');
 const btn = document.getElementById('toggleCol');
 function applyCols() {{
   try {{
     const doc = frame.contentDocument;
     if (!doc) return;
-    doc.body.style.maxWidth = twoCol ? '1100px' : '780px';
+    doc.body.style.maxWidth = twoCol ? '1060px' : '760px';
     doc.body.style.margin = '1.2rem auto';
     doc.body.style.padding = '0 1.4rem';
     const secs = doc.querySelectorAll('.two-col-body');
     secs.forEach(s => {{
       s.style.columnCount = twoCol ? '2' : '1';
       s.style.columnGap = twoCol ? '2.2rem' : '0';
+    }});
+    doc.querySelectorAll('.opener,.repo-bar,nav.chapter-map,.outcomes-box,figure,.lab,section.notes').forEach(el => {{
+      el.style.columnSpan = twoCol ? 'all' : 'none';
     }});
   }} catch (e) {{}}
 }}
@@ -2079,80 +2730,128 @@ items.forEach(li => li.querySelector('a').addEventListener('click', e => {{
     return html_dir
 
 
-def _render_a5_pdf(args: tuple[int, str, str]) -> tuple[int, str]:
-    idx, xhtml_path, out_pdf = args
+def _render_a5_chrome_pdf(args: tuple[int, str, str, str]) -> tuple[int, str]:
+    """Render one XHTML spine document to exact A5 two-column PDF using Headless Chrome 158 (with 3x retry)."""
+    import time
+    idx, html_path, out_pdf, user_data_dir = args
     cmd = [
-        "/opt/homebrew/bin/weasyprint",
-        xhtml_path,
-        out_pdf,
-        "--stylesheet", str(CONS / "css" / "print-a5.css"),
-        "--quiet",
+        CHROME_BIN,
+        "--headless=new",
+        "--disable-gpu",
+        "--no-sandbox",
+        "--disable-extensions",
+        "--disable-background-networking",
+        "--no-first-run",
+        "--no-pdf-header-footer",
+        f"--user-data-dir={user_data_dir}",
+        f"--print-to-pdf={out_pdf}",
+        Path(html_path).as_uri(),
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    if res.returncode != 0:
-        raise RuntimeError(f"WeasyPrint failed on {xhtml_path}: {res.stderr[:500]}")
-    return idx, out_pdf
+    last_err = ""
+    for attempt in range(1, 4):
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+        if res.returncode == 0 and Path(out_pdf).exists() and Path(out_pdf).stat().st_size > 1000:
+            return idx, out_pdf
+        last_err = res.stderr[:500]
+        time.sleep(1.5 * attempt)
+    raise RuntimeError(f"Headless Chrome failed after 3 attempts on {html_path}: {last_err}")
+
+
+def _wrap_for_chrome_print(xhtml_path: Path, out_html_path: Path) -> None:
+    """Create a print-ready HTML wrapper in CONS/ linking print-a5.css for Headless Chrome."""
+    raw = xhtml_path.read_text(encoding="utf-8")
+    # Strip XML declaration and inject print-a5.css instead of epub.css
+    raw = re.sub(r"^<\?xml[^?]*\?>\s*", "", raw)
+    raw = raw.replace('href="css/epub.css"', 'href="css/print-a5.css"')
+    out_html_path.write_text(raw, encoding="utf-8")
 
 
 def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
-    """Two-pass A5 two-column PDF with ZERO headers/footers, exact real Contents page numbers & clickable links."""
+    """Two-pass Headless Chrome A5 two-column PDF: true column-span: all, ZERO headers/footers,
+    exact converged Contents page numbers & clickable GoTo links."""
     import fitz
 
-    pdf_parts_dir = DELIV / "_pdf_a5_parts"
+    pdf_parts_dir = DELIV / "_pdf_a5_chrome_parts"
     if pdf_parts_dir.exists():
         shutil.rmtree(pdf_parts_dir)
     pdf_parts_dir.mkdir(parents=True)
 
-    # Cover A5 full-bleed
-    cover_xhtml = pdf_parts_dir / "cover.xhtml"
-    cover_xhtml.write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
-        '<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB"><head><meta charset="utf-8"/>'
-        '<style>@page{size:148mm 210mm;margin:0;} body{margin:0;padding:0;background:#022E8D;} '
+    # Create print HTML wrappers inside CONS so relative images/ and fonts/ resolve cleanly
+    print_html_dir = CONS / "_print_html"
+    if print_html_dir.exists():
+        shutil.rmtree(print_html_dir)
+    print_html_dir.mkdir(parents=True)
+
+    # Full-bleed cream-matched cover HTML
+    cover_html = CONS / "_print_cover.html"
+    cover_html.write_text(
+        '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"/>'
+        '<style>@page{size:148mm 210mm;margin:0;} html,body{margin:0;padding:0;width:148mm;height:210mm;background:#FBF5E6;overflow:hidden;} '
         'img{width:148mm;height:210mm;object-fit:contain;display:block;}</style>'
-        f'</head><body><img src="file://{CONS / "images" / "cover.png"}" alt="Cover"/></body></html>',
+        '</head><body><img src="images/cover.png" alt="Cover"/></body></html>',
         encoding="utf-8",
     )
 
-    jobs: list[tuple[int, str, str]] = [(0, str(cover_xhtml), str(pdf_parts_dir / "000_cover.pdf"))]
-    for i, item in enumerate(meta["spine"], start=1):
-        jobs.append((i, str(CONS / item["href"]), str(pdf_parts_dir / f"{i:03d}_{item['id']}.pdf")))
+    jobs: list[tuple[int, str, str, str]] = []
+    # Use a dedicated temporary profile dir per worker index to avoid Chrome profile lock contention
+    tmp_profiles_root = Path(tempfile.mkdtemp(prefix="shlh_chrome_"))
 
-    # Pass 1: render all spine docs in parallel across 6 cores
+    def make_prof(k: int) -> str:
+        d = tmp_profiles_root / f"p{k:03d}"
+        d.mkdir(exist_ok=True)
+        return str(d)
+
+    jobs.append((0, str(cover_html), str(pdf_parts_dir / "000_cover.pdf"), make_prof(0)))
+    for i, item in enumerate(meta["spine"], start=1):
+        # Put wrapped HTML right next to CONS root (prefix _p_) so relative css/, images/, fonts/ paths stay valid!
+        wrapped = CONS / f"_p_{item['id']}.html"
+        _wrap_for_chrome_print(CONS / item["href"], wrapped)
+        jobs.append((i, str(wrapped), str(pdf_parts_dir / f"{i:03d}_{item['id']}.pdf"), make_prof(i)))
+
+    # Pass 1: Render all spine documents with 2 reliable Chrome workers (zero macOS launch contention)
     rendered: dict[int, str] = {}
-    with concurrent.futures.ProcessPoolExecutor(max_workers=6) as ex:
-        for idx, out_pdf in ex.map(_render_a5_pdf, jobs):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+        for idx, out_pdf in ex.map(_render_a5_chrome_pdf, jobs):
             rendered[idx] = out_pdf
 
-    # Compute exact 1-based PDF page numbers for every spine document
+    # Two-pass convergence loop until pages.json stops changing (SKILL.md §9)
+    prev_pages: dict[str, int] = {}
     href_to_page: dict[str, int] = {}
-    cur_pg = 1
-    with fitz.open(rendered[0]) as d:
-        cur_pg += d.page_count
-    for i, item in enumerate(meta["spine"], start=1):
-        href_to_page[item["href"]] = cur_pg
-        with fitz.open(rendered[i]) as d:
+    contents_pages = 1
+    for _pass in range(3):
+        href_to_page = {}
+        cur_pg = 1
+        with fitz.open(rendered[0]) as d:
             cur_pg += d.page_count
-
-    # Pass 2: rebuild front-00-contents.xhtml with exact real page numbers & re-render ONLY contents PDF!
-    (CONS / "front-00-contents.xhtml").write_bytes(build_contents_xhtml(meta["chapters_map"], href_to_page))
-    _render_a5_pdf((1, str(CONS / "front-00-contents.xhtml"), rendered[1]))
-    # Verify contents page count didn't shift (should stay 1 page!)
-    with fitz.open(rendered[1]) as d:
-        contents_pages = d.page_count
-    if contents_pages != (href_to_page["front-00b-intro.xhtml"] - href_to_page["front-00-contents.xhtml"]):
-        # Recalculate once if contents page count changed
-        cur_pg = 2
         for i, item in enumerate(meta["spine"], start=1):
             href_to_page[item["href"]] = cur_pg
             with fitz.open(rendered[i]) as d:
                 cur_pg += d.page_count
+        if href_to_page == prev_pages:
+            break
+        prev_pages = dict(href_to_page)
+        # Rebuild Contents XHTML with real page numbers & re-render ONLY Contents PDF
         (CONS / "front-00-contents.xhtml").write_bytes(build_contents_xhtml(meta["chapters_map"], href_to_page))
-        _render_a5_pdf((1, str(CONS / "front-00-contents.xhtml"), rendered[1]))
+        wrapped_c = CONS / "_p_front-00.html"
+        _wrap_for_chrome_print(CONS / "front-00-contents.xhtml", wrapped_c)
+        _render_a5_chrome_pdf((1, str(wrapped_c), rendered[1], make_prof(900 + _pass)))
+        with fitz.open(rendered[1]) as d:
+            contents_pages = d.page_count
+
+    # Measure front-matter & references exact page counts for verification
+    def _pg_cnt(href: str) -> int:
+        idx_map = {item["href"]: i for i, item in enumerate(meta["spine"], start=1)}
+        with fitz.open(rendered[idx_map[href]]) as d:
+            return d.page_count
+
+    intro_pages = _pg_cnt("front-00b-intro.xhtml")
+    cs_pages = _pg_cnt("front-00c-cheatsheet.xhtml")
+    refs_pages = _pg_cnt("refs.xhtml")
+    back_pages = _pg_cnt("back-cover.xhtml")
 
     (DELIV / "pages.json").write_text(json.dumps(href_to_page, indent=2), encoding="utf-8")
 
-    # Merge final A5 PDF (ZERO running headers/footers!) + wire clickable internal links on Contents & Cheat Sheet
+    # Merge final A5 PDF + wire clickable internal links on Contents & Cheat Sheet
     final_pdf = DELIV / "Self_Hosted_LLM_Handbook.pdf"
     merged = fitz.open()
     toc_bookmarks: list[list[Any]] = []
@@ -2164,31 +2863,35 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
         start_pg = merged.page_count + 1
         with fitz.open(rendered[i]) as part_doc:
             merged.insert_pdf(part_doc)
-        lvl = 1 if item["kind"] in ("front", "chapter", "backcover") else 2
+        lvl = 1 if item["kind"] in ("front", "chapter", "refs", "backcover") else 2
         toc_bookmarks.append([lvl, item["title"], start_pg])
 
-    # Wire clickable PDF GoTo links on the 1-page Contents (page 2) and 2-page Cheat Sheet (pages 5-6)
+    # Wire clickable PDF GoTo links on Contents (page 2) and Cheat Sheet (pages 5-6)
     if merged.page_count > 6:
         contents_pg = merged[href_to_page["front-00-contents.xhtml"] - 1]
         for cnum in range(1, 26):
             href = f"ch{cnum:02d}.xhtml"
             target_pg = href_to_page[href] - 1
             for r in contents_pg.search_for(f"{cnum}. "):
-                if 80 < r.y0 < 270:
+                if 75 < r.y0 < 360:
                     contents_pg.insert_link({
                         "kind": fitz.LINK_GOTO,
-                        "from": fitz.Rect(r.x0, r.y0 - 1, r.x0 + 185, r.y1 + 1),
+                        "from": fitz.Rect(r.x0, r.y0 - 1, r.x0 + 182, r.y1 + 1),
                         "page": target_pg,
                         "to": fitz.Point(0, 0),
                     })
                     break
-        for lbl, href in [("Consolidated Interview Q&A Bank", "qa-ch01.xhtml"), ("Appendices A-I:", "app-a.xhtml")]:
+        for lbl, href in [
+            ("Consolidated Interview Q&A Bank", "qa-ch01.xhtml"),
+            ("Appendices A–I:", "app-a.xhtml"),
+            ("References & Primary Sources", "refs.xhtml"),
+        ]:
             rects = contents_pg.search_for(lbl)
             if rects:
                 r = rects[0]
                 contents_pg.insert_link({
                     "kind": fitz.LINK_GOTO,
-                    "from": fitz.Rect(r.x0, r.y0 - 1, r.x0 + 185, r.y1 + 1),
+                    "from": fitz.Rect(r.x0, r.y0 - 1, r.x0 + 182, r.y1 + 1),
                     "page": href_to_page[href] - 1,
                     "to": fitz.Point(0, 0),
                 })
@@ -2198,7 +2901,7 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
                 pg = merged[pg_idx]
                 for cnum in range(1, 26):
                     for r in pg.search_for(f"{cnum:02d}"):
-                        if r.y0 > 65:
+                        if r.y0 > 55:
                             pg.insert_link({
                                 "kind": fitz.LINK_GOTO,
                                 "from": fitz.Rect(r.x0, r.y0 - 1, r.x0 + 175, r.y1 + 2),
@@ -2216,11 +2919,29 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
     merged.save(str(final_pdf), garbage=4, deflate=True)
     total_pages = merged.page_count
 
-    # Render PNG contact-sheet inspection pages (Cover, Contents, Intro p1/p2, Cheat Sheet p1/p2, Ch1 opener, Ch1 body/lab/fig, Ch19/21, Back Cover)
+    # Render PNG visual inspection contact sheet across every single box type & section (SKILL.md §10)
     sample_dir = DELIV / "visual_check_pages"
     if sample_dir.exists():
         shutil.rmtree(sample_dir)
     sample_dir.mkdir(parents=True)
+
+    # Locate actual pages containing each box type inside Chapter 1 & Chapter 21
+    ch1_start = href_to_page["ch01.xhtml"]
+    ch1_end = href_to_page["ch02.xhtml"] - 1
+    box_pages: dict[str, int] = {}
+    for pno in range(ch1_start, min(ch1_end + 1, ch1_start + 25)):
+        txt = merged[pno - 1].get_text()
+        if "lab" not in box_pages and "LAB 1.1" in txt.upper():
+            box_pages["ch01_lab"] = pno
+        if "tx" not in box_pages and "PAUSE AND PREDICT" in txt.upper():
+            box_pages["ch01_tx"] = pno
+        if "take" not in box_pages and "FOR THE DECISION-MAKER" in txt.upper():
+            box_pages["ch01_take"] = pno
+        if "model" not in box_pages and "WHERE EXPERTS DISAGREE" in txt.upper():
+            box_pages["ch01_model"] = pno
+        if "check" not in box_pages and "KEY IDEAS" in txt.upper():
+            box_pages["ch01_check"] = pno
+
     inspect_targets = {
         "01_cover": 1,
         "02_contents": href_to_page["front-00-contents.xhtml"],
@@ -2228,12 +2949,13 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
         "04_intro_p2": href_to_page["front-00b-intro.xhtml"] + 1,
         "05_cheatsheet_p1": href_to_page["front-00c-cheatsheet.xhtml"],
         "06_cheatsheet_p2": href_to_page["front-00c-cheatsheet.xhtml"] + 1,
-        "07_ch01_opener": href_to_page["ch01.xhtml"],
-        "08_ch01_body": min(total_pages, href_to_page["ch01.xhtml"] + 3),
-        "09_ch13_opener": href_to_page["ch13.xhtml"],
-        "10_ch21_body": min(total_pages, href_to_page["ch21.xhtml"] + 5),
-        "11_qa_ch01": href_to_page["qa-ch01.xhtml"],
-        "12_back_cover": total_pages,
+        "07_ch01_opener": ch1_start,
+        "08_ch01_lab": box_pages.get("ch01_lab", ch1_start + 3),
+        "09_ch01_decision_disagree": box_pages.get("ch01_take", box_pages.get("ch01_model", ch1_start + 6)),
+        "10_ch01_keyideas": box_pages.get("ch01_check", ch1_start + 7),
+        "11_ch21_fig_problem": min(total_pages, href_to_page["ch21.xhtml"] + 4),
+        "12_refs_p1": href_to_page["refs.xhtml"],
+        "13_back_cover": total_pages,
     }
     sample_files = {}
     for label, pg in inspect_targets.items():
@@ -2243,13 +2965,29 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
             pix.save(str(sp))
             sample_files[label] = str(sp)
     merged.close()
-    shutil.rmtree(pdf_parts_dir)
+
+    # Clean up temporary print wrappers and Chrome profile dirs
+    for tmpf in CONS.glob("_p_*.html"):
+        tmpf.unlink()
+    if cover_html.exists():
+        cover_html.unlink()
+    if print_html_dir.exists():
+        shutil.rmtree(print_html_dir)
+    shutil.rmtree(pdf_parts_dir, ignore_errors=True)
+    shutil.rmtree(tmp_profiles_root, ignore_errors=True)
+
     return {
         "pdf_path": str(final_pdf),
         "pdf_bytes": final_pdf.stat().st_size,
         "pdf_sha256": hashlib.sha256(final_pdf.read_bytes()).hexdigest(),
         "pdf_pages": total_pages,
-        "contents_pages": contents_pages,
+        "page_budgets": {
+            "contents": contents_pages,
+            "intro": intro_pages,
+            "cheatsheet": cs_pages,
+            "refs": refs_pages,
+            "back_cover": back_pages,
+        },
         "bookmarks": len(toc_bookmarks),
         "sample_pages": sample_files,
     }
@@ -2265,16 +3003,20 @@ def main() -> None:
         "total_qa_items": meta["total_qa"],
         "bold_stats": meta["bold_stats"],
     }
+    if mode in ("all", "pdf"):
+        pdf_info = build_a5_two_col_pdf(meta)
+        summary.update(pdf_info)
     if mode in ("all", "epub", "html"):
         epub_path = build_epub(meta)
         summary["epub_path"] = str(epub_path)
         summary["epub_bytes"] = epub_path.stat().st_size
         summary["epub_sha256"] = hashlib.sha256(epub_path.read_bytes()).hexdigest()
-        html_dir = build_html_edition(meta)
+        single_html = build_single_file_html(meta)
+        summary["single_html_path"] = str(single_html)
+        summary["single_html_bytes"] = single_html.stat().st_size
+        summary["single_html_sha256"] = hashlib.sha256(single_html.read_bytes()).hexdigest()
+        html_dir = build_html_edition_dir(meta)
         summary["html_dir"] = str(html_dir)
-    if mode in ("all", "pdf"):
-        pdf_info = build_a5_two_col_pdf(meta)
-        summary.update(pdf_info)
     (DELIV / "visual_edition_build_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
