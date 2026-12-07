@@ -351,10 +351,10 @@ def make_fig87_1() -> str:
 
     # Bottom 9-Asset-Class Legend Band
     s.append(f'<rect x="20" y="416" width="940" height="58" rx="4" fill="{C["navy_l"]}" stroke="{C["navy_b"]}" stroke-width="1.2"/>')
-    s.append(f'<text x="32" y="434" font-family="{FONT_HEAD}" font-size="8.8" font-weight="700" fill="{C["navy"]}">CANONICAL ASSETS (AST-01–AST-09):</text>')
-    s.append(f'<text x="228" y="434" font-family="{FONT_SANS}" font-size="8.4" fill="{C["ink"]}">AST-01 Weights · AST-02 LoRAs · AST-03 Datasets · AST-04 RAG Indexes · AST-05 Prompts</text>')
-    s.append(f'<text x="32" y="451" font-family="{FONT_SANS}" font-size="8.4" fill="{C["ink"]}">AST-06 KV/Prefix Caches · AST-07 API/KMS Keys · AST-08 GPU Nodes &amp; NVLink · AST-09 K8s Control Plane &amp; GitOps</text>')
-    s.append(f'<text x="32" y="466" font-family="{FONT_HEAD}" font-size="8.3" font-weight="700" fill="{C["red"]}">ADVERSARIES:  A1 External  |  A2 Compromised Tenant  |  A3 Malicious Insider  |  A4 Upstream Supply  |  A5 Compelled Vendor/Cloud</text>')
+    s.append(f'<text data-kit="1" x="32" y="434" font-family="{FONT_HEAD}" font-size="10.2" font-weight="700" fill="{C["navy"]}">ASSETS (AST-01–09):</text>')
+    s.append(f'<text data-kit="1" x="152" y="434" font-family="{FONT_SANS}" font-size="10.2" font-weight="500" fill="{C["ink"]}">AST-01 Weights · AST-02 LoRAs · AST-03 Datasets · AST-04 RAG Indexes · AST-05 Prompts</text>')
+    s.append(f'<text data-kit="1" x="32" y="451" font-family="{FONT_SANS}" font-size="10.2" font-weight="500" fill="{C["ink"]}">AST-06 KV/Prefix Caches · AST-07 API/KMS Keys · AST-08 GPU Nodes &amp; NVLink · AST-09 K8s Control Plane &amp; GitOps</text>')
+    s.append(f'<text data-kit="1" x="32" y="467" font-family="{FONT_HEAD}" font-size="10.0" font-weight="700" fill="{C["red"]}">ADVERSARIES: A1 External | A2 Compromised Tenant | A3 Malicious Insider | A4 Upstream Supply | A5 Compelled Cloud</text>')
     s.append("</svg>")
     return "\n".join(s)
 
@@ -377,12 +377,12 @@ def make_fig88_1() -> str:
     ]
     for rx, ry, fill, stroke, lbl, sub in rings:
         s.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{fill}" stroke="{stroke}" stroke-width="2.2"/>')
-    s.append(f'<text x="{cx}" y="{cy-135}" text-anchor="middle" font-family="{FONT_HEAD}" font-size="9.0" font-weight="700" fill="{C["teal"]}">RING 4 · PRIVATE VPC ENDPOINTS ONLY</text>')
-    s.append(f'<text x="{cx}" y="{cy-123}" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.0" fill="{C["ink"]}">PrivateLink Harbor + S3 · No public NAT · 0 US hops</text>')
-    s.append(f'<text x="{cx}" y="{cy-98}" text-anchor="middle" font-family="{FONT_HEAD}" font-size="9.0" font-weight="700" fill="{C["gold_d"]}">RING 3 · COREDNS SINKHOLE</text>')
-    s.append(f'<text x="{cx}" y="{cy-86}" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.0" fill="{C["ink"]}">External FQDNs -> NXDOMAIN + SIEM alert</text>')
-    s.append(f'<text x="{cx}" y="{cy-60}" text-anchor="middle" font-family="{FONT_HEAD}" font-size="8.8" font-weight="700" fill="{C["navy"]}">RING 2 · K8S + CILIUM L7</text>')
-    s.append(f'<text x="{cx}" y="{cy-49}" text-anchor="middle" font-family="{FONT_SANS}" font-size="7.8" fill="{C["ink"]}">Default-Deny NP · Hubble drops</text>')
+    s.append(f'<text data-kit="1" x="{cx}" y="{cy-135}" text-anchor="middle" font-family="{FONT_HEAD}" font-size="10.4" font-weight="700" fill="{C["teal"]}">RING 4 · PRIVATE VPC ENDPOINTS</text>')
+    s.append(f'<text data-kit="1" x="{cx}" y="{cy-122}" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.6" font-weight="500" fill="{C["ink"]}">PrivateLink Harbor + S3 · No NAT · 0 US hops</text>')
+    s.append(f'<text data-kit="1" x="{cx}" y="{cy-98}" text-anchor="middle" font-family="{FONT_HEAD}" font-size="10.4" font-weight="700" fill="{C["gold_d"]}">RING 3 · COREDNS SINKHOLE</text>')
+    s.append(f'<text data-kit="1" x="{cx}" y="{cy-85}" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.6" font-weight="500" fill="{C["ink"]}">Ext FQDNs -&gt; NXDOMAIN + SIEM</text>')
+    s.append(f'<text data-kit="1" x="{cx}" y="{cy-60}" text-anchor="middle" font-family="{FONT_HEAD}" font-size="10.2" font-weight="700" fill="{C["navy"]}">RING 2 · K8S + CILIUM L7</text>')
+    s.append(f'<text data-kit="1" x="{cx}" y="{cy-48}" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.4" font-weight="500" fill="{C["ink"]}">Default-Deny NP · Hubble drops</text>')
     s.append(icon_shield(cx, cy - 16, r=9, fill=C["sage"]))
     s.append(multiline_text(cx, cy + 5, ["RING 1 · RUNTIME", "vLLM Gemma 4 31B FP8", "HF_HUB_OFFLINE=1"], size=8.0, bold_first=True, first_fill=C["sage"], line_h=11.5))
 

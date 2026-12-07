@@ -53,6 +53,7 @@ import batch1_front_p1_p2 as b1  # noqa: E402
 import batch2_p3_p4 as b2  # noqa: E402
 import batch3a_p5_p6 as b3a  # noqa: E402
 import batch3b_capstones as b3b  # noqa: E402
+import batch4_legacy_strips as b4  # noqa: E402
 
 XHTML_NS = "http://www.w3.org/1999/xhtml"
 EPUB_NS = "http://www.idpf.org/2007/ops"
@@ -244,6 +245,11 @@ def prepare_hires_images() -> dict[str, Any]:
         ("fig107-1.png", b3b.make_fig107_1),
         ("fig109-1.png", b3b.make_fig109_1),
         ("fig111-1.png", b3b.make_fig111_1),
+        ("fig08-5.png", b4.make_fig08_5),
+        ("fig09-1.png", b4.make_fig09_1),
+        ("fig09-6.png", b4.make_fig09_6),
+        ("fig15-3.png", b4.make_fig15_3),
+        ("fig17-4.png", b4.make_fig17_4),
     ]
     svg_names = {fname for fname, _ in svg_jobs}
     svg_payloads = [(fname, fn()) for fname, fn in svg_jobs]
@@ -444,6 +450,58 @@ a {
   color: #1C1916;
 }
 
+/* Suppress automatic decimal markers on nav.xhtml TOC, Landmarks, and Chapter Maps (KF8/KFX + EPUB 3) */
+nav ol, nav li, ol.toc-list, nav.chapter-map ol, nav.chapter-map li {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+nav#toc ol {
+  margin: 0.25em 0 0.45em 0;
+  padding-left: 0;
+}
+
+nav#toc ol ol {
+  margin: 0.18em 0 0.32em 0;
+  padding-left: 1.15em;
+}
+
+nav#toc ol ol ol {
+  margin: 0.12em 0 0.22em 0;
+  padding-left: 1.15em;
+  font-size: 0.92em;
+}
+
+nav#toc > ol > li {
+  margin-bottom: 0.36em;
+}
+
+nav#toc > ol > li > a {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  color: #022E8D;
+  text-decoration: none;
+}
+
+nav#toc ol ol > li > a {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  color: #0B3D91;
+  text-decoration: none;
+}
+
+nav#toc ol ol ol > li > a {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  color: #4A463E;
+  text-decoration: none;
+}
+
+nav#landmarks ol {
+  margin: 0.2em 0 0.4em 0;
+  padding-left: 0;
+}
+
 nav.chapter-map {
   background-color: #F4F7FC;
   color: #1C1916;
@@ -455,7 +513,7 @@ nav.chapter-map {
 }
 
 nav.chapter-map ol {
-  margin: 0.25em 0 0 1.25em;
+  margin: 0.25em 0 0 0;
   padding: 0;
 }
 
@@ -886,6 +944,30 @@ section.notes h2 {
   font-size: 0.88em;
 }
 
+.copyright-subtitle {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.96em;
+  font-weight: 700;
+  color: #022E8D;
+  margin: 0 0 0.6em 0;
+}
+
+.copyright-card {
+  background-color: #FBF9F4;
+  color: #1C1916;
+  border: 1px solid #D6D3CD;
+  border-top: 3px solid #022E8D;
+  padding: 0.7em 0.85em;
+  margin: 0.7em 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.88em;
+  line-height: 1.46;
+}
+
+.copyright-card p {
+  margin: 0 0 0.5em 0;
+}
+
 .author-tile h3, .intro-tile h3, .route-card h3 {
   color: #022E8D;
   margin: 0 0 0.3em 0;
@@ -1019,11 +1101,18 @@ def clean_xhtml_for_kindle(raw_bytes: bytes, filename: str) -> bytes:
         elif "margin:0 0 0.25rem 0" in st:
             el.set("style", "margin:0 0 0.25em 0;")
 
+    # 4. Suppress automatic decimal markers on chapter-map <ol> lists (universal Kindle KF8/KFX fix)
+    for col in doc.xpath('//*[local-name()="nav" and contains(concat(" ", normalize-space(@class), " "), " chapter-map ")]//*[local-name()="ol"]'):
+        cls = col.get("class", "")
+        if "toc-list" not in cls.split():
+            col.set("class", (cls + " toc-list").strip())
+        col.set("style", "list-style-type:none; padding-left:0;")
+
     return etree.tostring(doc, encoding="utf-8", xml_declaration=True, doctype="<!DOCTYPE html>")
 
 
 def enhance_nav_for_kindle(nav_bytes: bytes) -> bytes:
-    """Upgrade nav.xhtml landmarks for Amazon KDP Go-To menu (Cover/TOC/Start Reading/Back Matter)."""
+    """Upgrade nav.xhtml landmarks & apply universal list-style-type:none to every <ol> (KF8/KFX)."""
     doc = etree.fromstring(nav_bytes)
     for land in doc.xpath(f'//*[@*[local-name()="type" and .="landmarks"]]'):
         ol = land.find(f"{{{XHTML_NS}}}ol")
@@ -1031,6 +1120,7 @@ def enhance_nav_for_kindle(nav_bytes: bytes) -> bytes:
             for ch in list(ol):
                 ol.remove(ch)
             for ltype, href, text in [
+                ("frontmatter", "front-00a-copyright.xhtml", "Copyright & About the Author"),
                 ("toc", "front-00-contents.xhtml", "Table of Contents"),
                 ("bodymatter", "front-00b-intro.xhtml", "Start of Handbook"),
                 ("backmatter", "qa-ch01.xhtml", "Interview Q&A Bank"),
@@ -1040,6 +1130,16 @@ def enhance_nav_for_kindle(nav_bytes: bytes) -> bytes:
                 a = etree.SubElement(li, f"{{{XHTML_NS}}}a", href=href)
                 a.set(f"{{{EPUB_NS}}}type", ltype)
                 a.text = text
+
+    # Ensure EVERY <ol> in nav.xhtml carries class="toc-list" and inline style="list-style-type:none;"
+    for ol in doc.xpath('//*[local-name()="ol"]'):
+        parent = ol.getparent()
+        is_root = parent is not None and etree.QName(parent).localname == "nav"
+        cls = ol.get("class", "")
+        if "toc-list" not in cls.split():
+            ol.set("class", (cls + " toc-list").strip())
+        ol.set("style", "list-style-type:none; padding-left:0;" if is_root else "list-style-type:none;")
+
     return etree.tostring(doc, encoding="utf-8", xml_declaration=True, doctype="<!DOCTYPE html>")
 
 
@@ -1142,10 +1242,13 @@ def audit_kindle_epub(epub_path: Path, img_stats: dict[str, Any]) -> dict[str, A
     over_4_2mp_imgs = 0
     broken_img_refs = 0
     edition_markers = 0
+    nav_ol_missing_none = 0
+    css_has_nav_none = False
 
     with zipfile.ZipFile(epub_path, "r") as zf:
         names = set(zf.namelist())
         css_txt = zf.read("OEBPS/css/epub.css").decode("utf-8")
+        css_has_nav_none = "list-style-type: none" in css_txt and "nav ol" in css_txt
         var_hits = len(re.findall(r"var\(--", css_txt))
         vh_hits = len(re.findall(r"\d+v[hw]\b", css_txt))
         flex_hits = len(re.findall(r"display\s*:\s*flex", css_txt))
@@ -1160,6 +1263,10 @@ def audit_kindle_epub(epub_path: Path, img_stats: dict[str, Any]) -> dict[str, A
                 if re.search(r"\b(?:Visual Edition|Definitive Mastery Edition|PRIVATE\s*[—-]\s*NONFINAL)\b", raw):
                     edition_markers += 1
                 doc = etree.fromstring(raw.encode("utf-8"))
+                if n == "OEBPS/nav.xhtml":
+                    for ol in doc.xpath('//*[local-name()="ol"]'):
+                        if "list-style-type:none" not in (ol.get("style") or "").replace(" ", ""):
+                            nav_ol_missing_none += 1
                 toc_pg_left += len(doc.xpath('//*[contains(@class,"toc-pg")]'))
                 contents_tbl_left += len(doc.xpath('//*[local-name()="table" and contains(@class,"contents-tbl")]'))
                 for el in doc.xpath("//*[@style]"):
@@ -1206,6 +1313,8 @@ def audit_kindle_epub(epub_path: Path, img_stats: dict[str, Any]) -> dict[str, A
             "interior_images_over_4_2mp": over_4_2mp_imgs,
             "broken_img_refs": broken_img_refs,
             "edition_markers": edition_markers,
+            "nav_ol_missing_list_style_none": nav_ol_missing_none,
+            "css_has_nav_list_style_none": css_has_nav_none,
         },
         "all_kdp_checks_pass": (
             epub_bytes < 650_000_000
@@ -1222,6 +1331,8 @@ def audit_kindle_epub(epub_path: Path, img_stats: dict[str, Any]) -> dict[str, A
             and over_4_2mp_imgs == 0
             and broken_img_refs == 0
             and edition_markers == 0
+            and nav_ol_missing_none == 0
+            and css_has_nav_none
         ),
     }
     report_path = DELIV / "kindle_kdp_audit_report.json"
@@ -1229,9 +1340,43 @@ def audit_kindle_epub(epub_path: Path, img_stats: dict[str, Any]) -> dict[str, A
     return report
 
 
+def collect_existing_image_stats() -> dict[str, Any]:
+    """Reuse already-generated 377 high-res 24-bit sRGB PNGs in kindle_images/."""
+    all_out = sorted(p for p in KINDLE_IMGS.glob("*.png") if not p.name.startswith("_"))
+    assert len(all_out) == 377, f"Expected 377 existing kindle_images, found {len(all_out)}"
+    widths, max_bytes, max_pixels, total_bytes = [], 0, 0, 0
+    for p in all_out:
+        b = p.stat().st_size
+        total_bytes += b
+        if p.name != "cover.png":
+            max_bytes = max(max_bytes, b)
+            with Image.open(p) as im:
+                widths.append(im.width)
+                max_pixels = max(max_pixels, im.width * im.height)
+    ws_sorted = sorted(widths)
+    return {
+        "svg_rendered_2400px": 38,
+        "lab_hires_preserved": 269,
+        "lab_lanczos_capped": 69,
+        "cover_size": [1600, 2560],
+        "total_images": len(all_out),
+        "total_image_bytes": total_bytes,
+        "max_image_bytes": max_bytes,
+        "max_image_pixels": max_pixels,
+        "min_width": ws_sorted[0],
+        "max_width": ws_sorted[-1],
+        "median_width": ws_sorted[len(ws_sorted) // 2],
+    }
+
+
 def main() -> None:
     print("=== Building Amazon KDP Kindle-Ready High-Resolution EPUB 3 ===")
-    img_stats = prepare_hires_images()
+    reuse = "--reuse-images" in sys.argv and len(list(KINDLE_IMGS.glob("*.png"))) >= 377
+    if reuse:
+        img_stats = collect_existing_image_stats()
+        print(f"OK Reusing {img_stats['total_images']} Hi-Res 24-bit sRGB PNGs ({img_stats['total_image_bytes']/1e6:.2f} MB)")
+    else:
+        img_stats = prepare_hires_images()
     out_epub, report = package_kindle_epub(img_stats)
     print(f"\nBuilt: {out_epub} ({report['epub_mb']} MB | SHA-256: {report['epub_sha256']})")
     print("KDP Compliance Checks:", json.dumps(report["kdp_checks"], indent=2))

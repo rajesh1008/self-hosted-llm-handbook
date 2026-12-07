@@ -210,11 +210,11 @@ def make_fig04_1() -> str:
     gx, gy = 568, 86
     s.append(f'<text x="{gx}" y="{gy-6}" font-family="{FONT_HEAD}" font-size="12.5" font-weight="700" fill="{C["navy"]}">EVIDENCE STRENGTH LADDER (STRONGEST -&gt; WEAKEST)</text>')
     rungs = [
-        ("5 · VERIFIED",    "Firm ran a live technical proof or drill (e.g., tcpdump 0-egress)", 385, C["sage"],  C["sage_l"]),
-        ("4 · ATTESTED",    "Independent third-party audit report covers this exact scope",       330, C["teal"],  C["teal_l"]),
-        ("3 · CONTRACTUAL", "Signed DPA / MSA clause binding provider &amp; sub-processors",     275, C["blue"],  C["blue_l"]),
-        ("2 · CLAIMED",     "Public documentation or marketing page without audit binding",      220, C["gold_d"],C["gold_l"]),
-        ("1 · MISSING",     "Unverified assumption: automatic HARD FAIL",                      165, C["red"],   C["red_l"]),
+        ("5 · VERIFIED",    "Live technical proof or drill (tcpdump 0-egress)",   385, C["sage"],  C["sage_l"]),
+        ("4 · ATTESTED",    "Independent 3rd-party audit covers this scope",      330, C["teal"],  C["teal_l"]),
+        ("3 · CONTRACTUAL", "Signed DPA / MSA binding provider &amp; subs",       275, C["blue"],  C["blue_l"]),
+        ("2 · CLAIMED",     "Public docs or marketing page (no audit)",           220, C["gold_d"],C["gold_l"]),
+        ("1 · MISSING",     "Unverified assumption: automatic HARD FAIL",         165, C["red"],   C["red_l"]),
     ]
     for i, (lvl, desc, bw, col, bg) in enumerate(rungs):
         ry_i = gy + 10 + i * 50

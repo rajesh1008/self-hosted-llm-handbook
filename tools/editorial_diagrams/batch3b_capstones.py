@@ -75,7 +75,7 @@ def make_fig104_3() -> str:
     # Bottom Supply-Chain Foundation Bar inside Workstation
     s.append(f'<rect x="32" y="376" width="710" height="38" rx="4" fill="{C["navy"]}"/>')
     s.append(icon_lock(52, 395, r=8, fill=C["gold"]))
-    s.append(f'<text x="72" y="399" font-family="{FONT_MONO}" font-size="8.7" font-weight="700" fill="#FFFFFF">SUPPLY-CHAIN LOCK: SHA-256 weights + tokeniser + chat_template + LICENSE  |  HF_HUB_OFFLINE=1  |  OLLAMA_NO_CLOUD=1</text>')
+    s.append(f'<text data-kit="1" x="68" y="399" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" fill="#FFFFFF">SUPPLY-CHAIN LOCK: SHA-256 weights + tokeniser + LICENSE | HF_HUB_OFFLINE=1 | OLLAMA_NO_CLOUD=1</text>')
 
     # Right Crimson Firewall + Blocked External Network Stamp
     s.append(firewall_barrier(770, 118, 28, 240, "DENY · 0 EGRESS PACKETS", vertical=True))

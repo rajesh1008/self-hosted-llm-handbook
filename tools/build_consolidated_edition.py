@@ -706,6 +706,18 @@ strong, b { font-weight: 700; }
 }
 .outcomes-box ul { margin: 0.2rem 0 0 1.1rem; padding: 0; }
 .outcomes-box li { margin-bottom: 0.22rem; }
+nav ol, nav li, ol.toc-list, nav.chapter-map ol, nav.chapter-map li {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+nav#toc ol { margin: 0.25rem 0 0.4rem 0; padding-left: 0; }
+nav#toc ol ol { margin: 0.16rem 0 0.3rem 0; padding-left: 1.15rem; }
+nav#toc ol ol ol { margin: 0.1rem 0 0.22rem 0; padding-left: 1.15rem; font-size: 0.92em; }
+nav#toc > ol > li { margin-bottom: 0.34rem; }
+nav#toc > ol > li > a { font-family: var(--head); font-weight: 700; color: var(--navy); text-decoration: none; }
+nav#toc ol ol > li > a { font-family: var(--sans); font-weight: 600; color: var(--ink); text-decoration: none; }
+nav#toc ol ol ol > li > a { font-family: var(--sans); font-weight: 400; color: var(--muted); text-decoration: none; }
+nav#landmarks ol { margin: 0.2rem 0 0.4rem 0; padding-left: 0; }
 nav.chapter-map {
   background: var(--paper);
   border: 1px solid var(--soft2);
@@ -715,7 +727,7 @@ nav.chapter-map {
   font-size: 0.86rem;
   text-align: left;
 }
-nav.chapter-map ol { margin: 0.25rem 0 0 1.2rem; padding: 0; }
+nav.chapter-map ol { margin: 0.25rem 0 0 0; padding: 0; }
 nav.chapter-map li { margin-bottom: 0.16rem; }
 h1 { font-size: 1.5rem; margin: 0.2rem 0 0.55rem 0; }
 h2 { font-size: 1.22rem; margin: 1.15rem 0 0.4rem 0; border-bottom: 1.5px solid var(--soft2); padding-bottom: 0.18rem; }
@@ -961,6 +973,9 @@ section.notes ol { margin: 0 0 0 1.2rem; }
 .toc-row a { color: var(--ink); text-decoration: none; }
 .toc-pg { display: none; font-family: var(--head); font-weight: 700; color: var(--navy); margin-left: 0.5rem; }
 .author-tile { background: var(--paper); border: 1px solid var(--soft2); border-left: 4px solid var(--navy); padding: 0.6rem 0.75rem; margin-top: 0.7rem; font-family: var(--sans); font-size: 0.82rem; }
+.copyright-card { background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--navy); padding: 0.7rem 0.85rem; margin: 0.65rem 0; font-family: var(--sans); font-size: 0.84rem; line-height: 1.44; }
+.copyright-card p { margin: 0 0 0.45rem 0; }
+.copyright-subtitle { font-family: var(--sans); font-size: 0.96rem; color: var(--navy); font-weight: 700; margin: 0 0 0.5rem 0; }
 .contact-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; font-size: 0.78rem; }
 .contact-cell { flex: 1 1 30%; min-width: 140px; }
 .cs-tile { background: var(--paper); border: 1px solid var(--soft2); border-left: 3px solid var(--navy); padding: 0.45rem 0.6rem; margin-bottom: 0.45rem; font-family: var(--sans); font-size: 0.82rem; }
@@ -1059,7 +1074,7 @@ nav.chapter-map {
   line-height: 1.24 !important;
   break-inside: avoid;
 }
-nav.chapter-map ol { column-count: 2; column-gap: 6.5mm; margin: 0.7mm 0 0 3.0mm !important; padding: 0; }
+nav.chapter-map ol { list-style: none !important; list-style-type: none !important; column-count: 2; column-gap: 6.5mm; margin: 0.7mm 0 0 0 !important; padding: 0; }
 nav.chapter-map li { margin-bottom: 0.4mm !important; }
 .outcomes-box {
   background: #ffffff;
@@ -1227,6 +1242,18 @@ section.notes ol { column-count: 2; column-gap: 4.2mm; margin: 0.6mm 0 0 3.0mm !
 .qa p.q { font-size: 6.35pt !important; margin-bottom: 0.65mm !important; break-after: avoid; }
 .qa p.meta { font-size: 5.25pt !important; margin-bottom: 0.85mm !important; }
 .qa p.weak { font-size: 5.75pt !important; padding: 1.0mm 1.5mm !important; line-height: 1.25 !important; }
+
+/* Exact 1-page Title, Copyright & About the Author spread */
+.copyright-page { column-count: 1; height: 187mm; overflow: hidden; }
+.copyright-page .opener { padding: 3.0mm 4.0mm 2.6mm 4.0mm !important; margin-bottom: 2.6mm !important; }
+.copyright-page .opener h1 { font-size: 13.5pt !important; }
+.copyright-page .copyright-subtitle { font-size: 7.4pt; margin: 0 0 2.4mm 0; color: var(--navy); }
+.copyright-page .copyright-card { padding: 2.8mm 3.4mm; margin: 0 0 2.8mm 0; font-size: 6.2pt; line-height: 1.38; }
+.copyright-page .copyright-card p { margin: 0 0 1.6mm 0; text-align: justify; text-align-last: left; }
+.copyright-page .author-tile { padding: 2.8mm 3.4mm; margin: 0; font-size: 6.2pt; line-height: 1.38; }
+.copyright-page .author-tile p { margin: 0 0 1.4mm 0; text-align: justify; text-align-last: left; }
+.copyright-page .contact-cell p { text-align: left !important; margin: 0 0 0.8mm 0; }
+.copyright-page .contact-grid { margin-top: 1.6mm; font-size: 5.9pt; gap: 2mm; }
 
 /* Exact 1-page Contents + About Author */
 .contents-page { column-count: 1; height: 188mm; overflow: hidden; }
@@ -1801,6 +1828,55 @@ def load_chapter_code_map() -> dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def build_copyright_author_xhtml() -> bytes:
+    """Dedicated 1-page Title, Copyright, Edition Imprint & About the Author spread."""
+    root = etree.Element(f"{{{XHTML_NS}}}section", {"class": "copyright-page", "id": "copyright"})
+    root.set(f"{{{EPUB_NS}}}type", "frontmatter")
+
+    opener = etree.SubElement(root, f"{{{XHTML_NS}}}div", {"class": "opener"})
+    etree.SubElement(opener, f"{{{XHTML_NS}}}p", {"class": "kicker"}).text = "Title, Copyright & About the Author"
+    etree.SubElement(opener, f"{{{XHTML_NS}}}h1").text = "The Self-Hosted LLM Handbook"
+
+    sub = etree.SubElement(root, f"{{{XHTML_NS}}}p", {"class": "copyright-subtitle"})
+    sub.text = "From First Principles to Production-Scale Model Infrastructure · By Rajesh Ranjan Mahapatra"
+
+    card = etree.SubElement(root, f"{{{XHTML_NS}}}div", {"class": "copyright-card"})
+    etree.SubElement(card, f"{{{XHTML_NS}}}p", {"class": "label"}).text = "Copyright & Publication Notice"
+    for html_p in [
+        "<strong>Copyright © 2026 Rajesh Ranjan Mahapatra.</strong> All rights reserved.",
+        "No part of this book — including its prose, mathematical derivations, reference tables, worked calculations, interview bank and bespoke architectural diagrams — may be reproduced, stored in a retrieval system or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise, without the prior written permission of the author, except in the case of brief quotations embodied in critical reviews and academic citations.",
+        f"<strong>Companion Source Code Licence:</strong> All runnable Python packages, Tier T0 CPU laboratory harnesses, configuration templates and automated test suites published in the companion repository (<a href='{REPO_URL}'>github.com/rajesh1008/self-hosted-llm-handbook</a>) are licensed separately under the <strong>Apache License 2.0</strong>.",
+        "<strong>Fictional Case Studies &amp; Regulatory Disclaimer:</strong> <em>Saffron Ledger Services</em>, <em>Nilgiri Labs</em> and <em>Aldermoor Health Data GmbH</em> are fictional teaching composites constructed to demonstrate realistic engineering, financial and compliance trade-offs; all named personnel and invoices within them are synthetic. Discussions of the EU AI Act, GDPR, DORA, India DPDP Act 2023 / Rules 2025 and HIPAA provide engineering guidance and do not constitute legal advice. All product names, logos and trademarks are the property of their respective owners.",
+        "<strong>Edition Imprint:</strong> First Edition (2026) · British English · 25 Chapters · 18 Laboratory Families (Lab A–R) · 12 Decision Frameworks · 20 Reference Architectures · 375 Technical Figures · 1,540 Technical Interview Questions &amp; Answers.",
+    ]:
+        card.append(etree.fromstring(f'<p xmlns="{XHTML_NS}">{html_p}</p>'))
+
+    auth = etree.SubElement(root, f"{{{XHTML_NS}}}div", {"class": "author-tile", "id": "about-author"})
+    etree.SubElement(auth, f"{{{XHTML_NS}}}p", {"class": "label"}).text = "About the Author"
+    for html_p in [
+        "<strong>Rajesh Ranjan Mahapatra</strong> is an engineering leader, systems architect and technical author focused on production AI infrastructure, large language model serving, evaluation engineering, cloud-native platforms and forward-deployed enterprise systems.",
+        "He holds a <strong>B.Tech in Computer Science</strong> and an <strong>MBA from XLRI Jamshedpur</strong>. Across his handbooks, he pairs first-principles mathematics and honest total-cost-of-ownership economics with runnable, reproducible open-source engineering repositories.",
+    ]:
+        auth.append(etree.fromstring(f'<p xmlns="{XHTML_NS}">{html_p}</p>'))
+
+    cg = etree.SubElement(auth, f"{{{XHTML_NS}}}div", {"class": "contact-grid"})
+    for items in [
+        [("Email: ", "mahapatra.rajeshranjan@gmail.com", "mailto:mahapatra.rajeshranjan@gmail.com"),
+         ("Website: ", "rajeshrmahapatra.com", "https://rajeshrmahapatra.com")],
+        [("LinkedIn: ", "linkedin.com/in/rajeshranjanmahapatra", "https://linkedin.com/in/rajeshranjanmahapatra"),
+         ("Amazon Author Page: ", "amazon.com/stores/author/B0HQPJXTBD", "https://amazon.com/stores/author/B0HQPJXTBD")],
+        [("Companion Repository (Ch 1–25): ", "github.com/rajesh1008/self-hosted-llm-handbook", REPO_URL)],
+    ]:
+        cell = etree.SubElement(cg, f"{{{XHTML_NS}}}div", {"class": "contact-cell"})
+        for k, txt, url in items:
+            p = etree.SubElement(cell, f"{{{XHTML_NS}}}p")
+            etree.SubElement(p, f"{{{XHTML_NS}}}strong").text = k
+            a = etree.SubElement(p, f"{{{XHTML_NS}}}a", href=url)
+            a.text = txt
+
+    return make_xhtml_doc("Copyright & About the Author", [root])
+
+
 def build_contents_xhtml(chapters_map: dict[int, list[dict[str, str]]], page_nums: dict[str, int] | None = None) -> bytes:
     pnums = page_nums or {}
     root = etree.Element(f"{{{XHTML_NS}}}section", {"class": "contents-page", "id": "contents"})
@@ -2083,7 +2159,11 @@ def assemble_consolidated() -> dict[str, Any]:
     spine_items: list[dict[str, str]] = []
     toc_entries: list[dict[str, Any]] = []
 
-    # 1. Fixed-Budget Visual Front Matter (1-page Contents, 2-page Intro, 2-page Cheat Sheet)
+    # 1. Fixed-Budget Visual Front Matter (1-page Copyright & Author, 1-page Contents, 2-page Intro, 2-page Cheat Sheet)
+    (CONS / "front-00a-copyright.xhtml").write_bytes(build_copyright_author_xhtml())
+    spine_items.append({"id": "front-00a", "href": "front-00a-copyright.xhtml", "title": "Copyright & About the Author", "kind": "front"})
+    toc_entries.append({"title": "Copyright & About the Author", "href": "front-00a-copyright.xhtml", "children": []})
+
     (CONS / "front-00-contents.xhtml").write_bytes(build_contents_xhtml(chapters_map))
     spine_items.append({"id": "front-00", "href": "front-00-contents.xhtml", "title": "Contents & About the Author", "kind": "front"})
     toc_entries.append({"href": "front-00-contents.xhtml", "title": "Contents & About the Author", "children": []})
@@ -2156,7 +2236,7 @@ def assemble_consolidated() -> dict[str, Any]:
         cnav = etree.SubElement(csec, f"{{{XHTML_NS}}}nav", {"class": "chapter-map", "id": f"{ch_id}-map"})
         cnp = etree.SubElement(cnav, f"{{{XHTML_NS}}}p", style="margin:0 0 0.25rem 0;")
         etree.SubElement(cnp, f"{{{XHTML_NS}}}strong").text = "In this chapter"
-        col = etree.SubElement(cnav, f"{{{XHTML_NS}}}ol")
+        col = etree.SubElement(cnav, f"{{{XHTML_NS}}}ol", {"class": "toc-list", "style": "list-style-type:none; padding-left:0;"})
 
         outbox = etree.SubElement(csec, f"{{{XHTML_NS}}}div", {"class": "outcomes-box"})
         etree.SubElement(outbox, f"{{{XHTML_NS}}}p", {"class": "box-label"}).text = "After this chapter you can"
@@ -2375,25 +2455,28 @@ def build_nav_xhtml(toc_entries: list[dict[str, Any]]) -> bytes:
     nav.set(f"{{{EPUB_NS}}}type", "toc")
     etree.SubElement(nav, f"{{{XHTML_NS}}}h1").text = "Table of Contents"
 
-    def add_ol(parent: etree._Element, items: list[dict[str, Any]]) -> None:
-        ol = etree.SubElement(parent, f"{{{XHTML_NS}}}ol")
+    def add_ol(parent: etree._Element, items: list[dict[str, Any]], depth: int = 0) -> None:
+        ol_style = "list-style-type:none; padding-left:0;" if depth == 0 else "list-style-type:none;"
+        ol = etree.SubElement(parent, f"{{{XHTML_NS}}}ol", {"class": "toc-list", "style": ol_style})
         for item in items:
             li = etree.SubElement(ol, f"{{{XHTML_NS}}}li")
             a = etree.SubElement(li, f"{{{XHTML_NS}}}a", href=item["href"])
             a.text = item["title"]
             if item.get("children"):
-                add_ol(li, item["children"])
+                add_ol(li, item["children"], depth + 1)
 
-    add_ol(nav, toc_entries)
+    add_ol(nav, toc_entries, 0)
 
     land = etree.Element(f"{{{XHTML_NS}}}nav", {"id": "landmarks"})
     land.set(f"{{{EPUB_NS}}}type", "landmarks")
     etree.SubElement(land, f"{{{XHTML_NS}}}h2").text = "Landmarks"
-    lol = etree.SubElement(land, f"{{{XHTML_NS}}}ol")
+    lol = etree.SubElement(land, f"{{{XHTML_NS}}}ol", {"class": "toc-list", "style": "list-style-type:none; padding-left:0;"})
     for ltype, href, text in [
-        ("frontmatter", "front-00-contents.xhtml", "Contents"),
-        ("bodymatter", "ch01.xhtml", "Start of Handbook"),
+        ("frontmatter", "front-00a-copyright.xhtml", "Copyright & About the Author"),
+        ("toc", "front-00-contents.xhtml", "Table of Contents"),
+        ("bodymatter", "front-00b-intro.xhtml", "Start of Handbook"),
         ("backmatter", "qa-ch01.xhtml", "Interview Q&A Bank"),
+        ("bibliography", "refs.xhtml", "References"),
     ]:
         li = etree.SubElement(lol, f"{{{XHTML_NS}}}li")
         a = etree.SubElement(li, f"{{{XHTML_NS}}}a", href=href)
@@ -2739,13 +2822,17 @@ items.forEach(li => li.querySelector('a').addEventListener('click', e => {{
 
 
 def _render_a5_chrome_pdf(args: tuple[int, str, str, str]) -> tuple[int, str]:
-    """Render one XHTML spine document to exact A5 two-column PDF using Headless Chrome 158 (fresh profile per attempt)."""
+    """Render one XHTML spine document to exact A5 two-column PDF using Headless Chrome 158."""
+    import fitz
     import time
     idx, html_path, out_pdf, user_data_dir = args
+    out_p = Path(out_pdf)
     last_err = ""
     for attempt in range(1, 5):
-        prof = f"{user_data_dir}_a{attempt}"
-        Path(prof).mkdir(parents=True, exist_ok=True)
+        prof = Path(f"{user_data_dir}_a{attempt}")
+        prof.mkdir(parents=True, exist_ok=True)
+        if out_p.exists():
+            out_p.unlink()
         cmd = [
             CHROME_BIN,
             "--headless=new",
@@ -2759,10 +2846,23 @@ def _render_a5_chrome_pdf(args: tuple[int, str, str, str]) -> tuple[int, str]:
             f"--print-to-pdf={out_pdf}",
             Path(html_path).as_uri(),
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
-        if res.returncode == 0 and Path(out_pdf).exists() and Path(out_pdf).stat().st_size > 1000:
-            return idx, out_pdf
-        last_err = res.stderr[:500]
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+            # Validate PDF structure with PyMuPDF (Chrome 158 on macOS occasionally exits non-zero on
+            # teardown AFTER writing a 100% complete, valid PDF).
+            if out_p.exists() and out_p.stat().st_size > 1000:
+                try:
+                    with fitz.open(str(out_p)) as d:
+                        if d.page_count >= 1:
+                            shutil.rmtree(prof, ignore_errors=True)
+                            return idx, out_pdf
+                except Exception:
+                    pass
+            last_err = f"rc={res.returncode} | {res.stderr[:500]}"
+        except subprocess.TimeoutExpired as exc:
+            last_err = f"timeout: {exc}"
+        finally:
+            shutil.rmtree(prof, ignore_errors=True)
         time.sleep(1.5 * attempt)
     raise RuntimeError(f"Headless Chrome failed after 4 attempts on {html_path}: {last_err}")
 
@@ -2782,9 +2882,10 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
     import fitz
 
     pdf_parts_dir = DELIV / "_pdf_a5_chrome_parts"
-    if pdf_parts_dir.exists():
+    resume_pdf = "--resume-pdf" in sys.argv
+    if pdf_parts_dir.exists() and not resume_pdf:
         shutil.rmtree(pdf_parts_dir)
-    pdf_parts_dir.mkdir(parents=True)
+    pdf_parts_dir.mkdir(parents=True, exist_ok=True)
 
     # Create print HTML wrappers inside CONS so relative images/ and fonts/ resolve cleanly
     print_html_dir = CONS / "_print_html"
@@ -2821,6 +2922,15 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
     # Pass 1: Render all spine documents sequentially with zero macOS Chrome launch contention
     rendered: dict[int, str] = {}
     for job in jobs:
+        idx, _, out_pdf, _ = job
+        if resume_pdf and Path(out_pdf).exists() and Path(out_pdf).stat().st_size > 1000:
+            try:
+                with fitz.open(out_pdf) as d:
+                    if d.page_count >= 1:
+                        rendered[idx] = out_pdf
+                        continue
+            except Exception:
+                pass
         idx, out_pdf = _render_a5_chrome_pdf(job)
         rendered[idx] = out_pdf
 
@@ -2841,11 +2951,12 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
             break
         prev_pages = dict(href_to_page)
         # Rebuild Contents XHTML with real page numbers & re-render ONLY Contents PDF
+        contents_idx = next(i for i, it in enumerate(meta["spine"], start=1) if it["href"] == "front-00-contents.xhtml")
         (CONS / "front-00-contents.xhtml").write_bytes(build_contents_xhtml(meta["chapters_map"], href_to_page))
         wrapped_c = CONS / "_p_front-00.html"
         _wrap_for_chrome_print(CONS / "front-00-contents.xhtml", wrapped_c)
-        _render_a5_chrome_pdf((1, str(wrapped_c), rendered[1], make_prof(900 + _pass)))
-        with fitz.open(rendered[1]) as d:
+        _render_a5_chrome_pdf((contents_idx, str(wrapped_c), rendered[contents_idx], make_prof(900 + _pass)))
+        with fitz.open(rendered[contents_idx]) as d:
             contents_pages = d.page_count
 
     # Measure front-matter & references exact page counts for verification
@@ -2854,6 +2965,7 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
         with fitz.open(rendered[idx_map[href]]) as d:
             return d.page_count
 
+    copyright_pages = _pg_cnt("front-00a-copyright.xhtml")
     intro_pages = _pg_cnt("front-00b-intro.xhtml")
     cs_pages = _pg_cnt("front-00c-cheatsheet.xhtml")
     refs_pages = _pg_cnt("refs.xhtml")
@@ -2954,6 +3066,7 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
 
     inspect_targets = {
         "01_cover": 1,
+        "01b_copyright_author": href_to_page["front-00a-copyright.xhtml"],
         "02_contents": href_to_page["front-00-contents.xhtml"],
         "03_intro_p1": href_to_page["front-00b-intro.xhtml"],
         "04_intro_p2": href_to_page["front-00b-intro.xhtml"] + 1,
@@ -2992,6 +3105,7 @@ def build_a5_two_col_pdf(meta: dict[str, Any]) -> dict[str, Any]:
         "pdf_sha256": hashlib.sha256(final_pdf.read_bytes()).hexdigest(),
         "pdf_pages": total_pages,
         "page_budgets": {
+            "copyright_author": copyright_pages,
             "contents": contents_pages,
             "intro": intro_pages,
             "cheatsheet": cs_pages,
